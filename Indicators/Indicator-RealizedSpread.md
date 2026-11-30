@@ -1,4 +1,4 @@
-# RealizedSpread
+# Realized Spread
 
 > The share of a trade's effective spread that a liquidity provider
 > keeps once the mid has moved over a fixed horizon. Effective spread

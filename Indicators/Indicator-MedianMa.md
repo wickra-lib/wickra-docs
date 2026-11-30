@@ -1,4 +1,4 @@
-# MedianMA
+# Median Moving Average (MedianMA)
 
 > Median Moving Average — the rolling median of the last `period` prices, a
 > rank-statistic average that shrugs off single outliers.

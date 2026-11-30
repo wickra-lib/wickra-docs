@@ -1,4 +1,4 @@
-# Dx
+# Directional Movement Index (DX)
 
 > Wilder's Directional Movement Index (`DX`) — `100 · |+DI − −DI| / (+DI + −DI)`,
 > the un-smoothed precursor to `Adx`.

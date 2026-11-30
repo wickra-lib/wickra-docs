@@ -1,4 +1,4 @@
-# MidPoint
+# Midpoint over Period (MIDPOINT)
 
 > Midpoint (`MIDPOINT`) — the average of the highest and lowest value of a
 > single scalar series over the last `period` points.

@@ -1,4 +1,5 @@
 ---
+title: "TA-Lib migration — talib functions mapped to Wickra"
 description: "Port TA-Lib code to Wickra: a function-by-function lookup table from talib.X(...) to the matching Wickra indicator, with argument-order conventions."
 ---
 

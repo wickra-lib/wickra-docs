@@ -1,4 +1,4 @@
-# Marubozu
+# Marubozu Candlestick Pattern
 
 > Single-bar strong-continuation candle with body equal to range and
 > (almost) no shadows. A clean directional bar — one side won the

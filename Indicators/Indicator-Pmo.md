@@ -1,4 +1,4 @@
-# PMO
+# Price Momentum Oscillator (PMO)
 
 > Price Momentum Oscillator — Carl Swenlin's DecisionPoint PMO line: a
 > doubly-smoothed rate of change.

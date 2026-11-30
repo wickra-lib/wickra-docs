@@ -1,4 +1,4 @@
-# RMI
+# Relative Momentum Index (RMI)
 
 > Relative Momentum Index — Wilder's RSI generalised to a multi-bar momentum
 > lookback, smoother and slower to flip than the RSI in a trend.

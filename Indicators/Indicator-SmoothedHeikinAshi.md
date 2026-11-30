@@ -1,4 +1,4 @@
-# SmoothedHeikinAshi
+# Smoothed Heikin-Ashi
 
 > The Heikin-Ashi transform applied to EMA-smoothed OHLC — long, clean runs of
 > same-colour candles for an even clearer trend read.

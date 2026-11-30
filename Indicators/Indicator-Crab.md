@@ -1,4 +1,4 @@
-# Crab
+# Crab Harmonic Pattern
 
 > Five-point (X-A-B-C-D) harmonic with the deepest D of the family — a `1.618`
 > extension of XA reached by a very long terminal leg. Bullish (D a swing low) →

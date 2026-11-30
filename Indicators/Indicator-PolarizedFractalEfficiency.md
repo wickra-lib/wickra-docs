@@ -1,4 +1,4 @@
-# PolarizedFractalEfficiency
+# Polarized Fractal Efficiency (PFE)
 
 > Polarized Fractal Efficiency (PFE) — how efficiently price travelled over the
 > lookback, signed by direction: `+100` for a clean up-move, `-100` for a clean

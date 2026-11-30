@@ -1,4 +1,4 @@
-# QQE
+# Quantitative Qualitative Estimation (QQE)
 
 > QQE — Quantitative Qualitative Estimation: a smoothed RSI with an "ATR of the
 > RSI" trailing line, for cleaner momentum crossover signals.

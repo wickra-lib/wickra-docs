@@ -1,4 +1,4 @@
-# Trendflex
+# Trendflex Indicator (Ehlers)
 
 > Ehlers' trend-sensitive companion to Reflex — averages how far the SuperSmoothed
 > price sits above/below its recent values, then self-normalises.

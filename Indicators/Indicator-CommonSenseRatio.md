@@ -1,4 +1,4 @@
-# CommonSenseRatio
+# Common Sense Ratio
 
 > One number that must win on both fronts — the profit factor (the body) multiplied
 > by the tail ratio (the extremes).

@@ -1,4 +1,4 @@
-# CumulativeVolumeDelta
+# Cumulative Volume Delta (CVD)
 
 > The running total of signed trade volume since the last reset. A
 > rising line is net buying, a falling line net selling; divergence

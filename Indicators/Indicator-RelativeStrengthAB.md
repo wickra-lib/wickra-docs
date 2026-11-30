@@ -1,4 +1,4 @@
-# RelativeStrengthAB
+# Relative Strength Comparison (A vs B)
 
 > Comparative relative strength of two assets: the ratio line `a / b`
 > together with its moving average and its RSI. The classic asset-vs-asset

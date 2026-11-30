@@ -1,4 +1,4 @@
-# DollarBars
+# Dollar Bars
 
 > Drift-robust OHLC bars — one bar per fixed amount of traded *value* (`price ×
 > volume`).

@@ -1,4 +1,4 @@
-# ThreeLineStrike
+# Three Line Strike Candlestick Pattern
 
 > Four-bar pattern: three candles marching in one direction (a
 > three-soldiers / three-crows run) followed by a fourth, opposite-colour

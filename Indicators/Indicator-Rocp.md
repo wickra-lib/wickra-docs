@@ -1,4 +1,4 @@
-# Rocp
+# Rate of Change Percentage (ROCP)
 
 > Rate of Change Percentage (`ROCP`) — `(close − close[period]) / close[period]`,
 > the same momentum measure as `Roc` expressed as a raw fraction.

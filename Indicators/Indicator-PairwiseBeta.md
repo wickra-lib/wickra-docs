@@ -1,4 +1,4 @@
-# PairwiseBeta
+# Pairwise Return Beta (PairwiseBeta)
 
 > Rolling OLS slope of one asset's **log-returns** on another's. Unlike
 > [Beta](/Indicators/Indicator-Beta), which regresses the raw inputs it is fed,

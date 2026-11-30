@@ -1,4 +1,4 @@
-# FryPanBottom
+# Frying Pan Bottom Candlestick Pattern (FryPanBottom)
 
 > A gently rounded (U-shaped) base confirmed by recovery above the rim — a bullish
 > accumulation pattern.

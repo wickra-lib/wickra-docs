@@ -1,4 +1,4 @@
-# SterlingRatio
+# Sterling Ratio
 
 > Return per unit of *typical* pain — mean return over the average depth of the
 > drawdown episodes of the compounded equity curve.

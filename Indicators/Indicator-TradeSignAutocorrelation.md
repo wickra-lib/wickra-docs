@@ -1,4 +1,4 @@
-# TradeSignAutocorrelation
+# Trade Sign Autocorrelation
 
 > The lag-1 autocorrelation of the trade-aggressor side — how strongly signed
 > order flow persists, a footprint of order-splitting and informed execution.

@@ -1,4 +1,4 @@
-# MaEnvelope
+# Moving Average Envelope (MaEnvelope)
 
 > SMA centerline with a fixed-percent envelope on each side. The oldest
 > band-style overlay still in regular use, and the only one whose width is

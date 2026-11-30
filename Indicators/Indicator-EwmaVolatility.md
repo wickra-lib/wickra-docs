@@ -1,4 +1,8 @@
-# EwmaVolatility
+---
+title: "EWMA Volatility (RiskMetrics λ = 0.94) — Formula & Code"
+---
+
+# EWMA Volatility (RiskMetrics)
 
 > EWMA Volatility — the RiskMetrics exponentially-weighted volatility of log
 > returns, reacting instantly to a shock and forgetting it at rate `λ`.

@@ -1,4 +1,4 @@
-# TimeBasedStop
+# Time-Based Stop
 
 > A holding-period timer — it ignores price entirely and fires after a fixed
 > number of bars, reporting the fraction of the window elapsed.

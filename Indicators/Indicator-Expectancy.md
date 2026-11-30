@@ -1,4 +1,4 @@
-# Expectancy
+# Trading Expectancy (R-Multiple)
 
 > The expected return per trade in units of average loss (the "R-multiple"
 > expectancy) over a rolling window of returns.

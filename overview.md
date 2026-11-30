@@ -1,4 +1,5 @@
 ---
+title: "Overview — what Wickra is, the core and the bindings"
 description: "What Wickra is: a streaming-first technical-indicator library in Rust with native Python, Node.js and WASM bindings and a C ABI for C, C++, C#, Go, Java and R."
 ---
 

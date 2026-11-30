@@ -1,4 +1,4 @@
-# TrueRange
+# True Range (TR)
 
 > True Range — the single-bar volatility measure that ATR is the average
 > of, exposed raw.

@@ -1,4 +1,4 @@
-# TdCamouflage
+# TD Camouflage (DeMark)
 
 > Tom DeMark's TD Camouflage — a one-bar reversal that looks weak (or strong) on
 > the close but reveals hidden accumulation (or distribution) intrabar.

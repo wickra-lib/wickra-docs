@@ -1,4 +1,4 @@
-# TdTrap
+# TD Trap (DeMark)
 
 > Tom DeMark's TD Trap — an inside ("trap") bar followed by a close beyond its
 > range fires a directional breakout signal.

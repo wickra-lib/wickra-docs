@@ -1,4 +1,4 @@
-# AdvanceDecline
+# Advance/Decline Line
 
 > The Advance/Decline Line — the running cumulative sum of net advancing-minus-
 > declining issues across a whole universe. The canonical breadth gauge: a rising

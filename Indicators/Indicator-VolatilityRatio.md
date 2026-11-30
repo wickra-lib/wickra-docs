@@ -1,4 +1,4 @@
-# VolatilityRatio
+# Volatility Ratio (Schwager)
 
 > Schwager's Volatility Ratio — today's true range divided by the EMA of the
 > prior true ranges; a reading above `2.0` marks a wide-ranging day.

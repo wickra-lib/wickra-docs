@@ -1,4 +1,4 @@
-# LongShortRatio
+# Long/Short Ratio
 
 > Aggregate long size divided by aggregate short size — a crowd-positioning
 > gauge straight off the venue's long/short feed.

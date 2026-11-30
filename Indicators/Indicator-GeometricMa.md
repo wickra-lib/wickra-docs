@@ -1,4 +1,4 @@
-# GMA
+# Geometric Moving Average (GMA)
 
 > Geometric Moving Average — the rolling geometric mean of the last `period`
 > prices, the natural average for compounding (multiplicative) quantities.

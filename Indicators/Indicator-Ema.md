@@ -1,4 +1,4 @@
-# EMA
+# Exponential Moving Average (EMA)
 
 > Exponential Moving Average with smoothing factor `α = 2 / (period + 1)`,
 > seeded from the SMA of the first `period` inputs (the TA-Lib convention).

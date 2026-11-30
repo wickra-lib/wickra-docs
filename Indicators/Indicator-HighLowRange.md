@@ -1,4 +1,4 @@
-# HighLowRange
+# High-Low Range Percent
 
 > The bar's high-low range as a fraction of its close: `(high − low) / close` —
 > a scale-free single-bar volatility proxy.

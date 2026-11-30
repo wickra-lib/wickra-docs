@@ -1,4 +1,4 @@
-# ModifiedMaStop
+# Modified Moving Average Stop (ModifiedMaStop)
 
 > A trailing stop riding the Modified Moving Average (SMMA / Wilder's RMA),
 > ratcheted so it only moves in the trend's favour and flips on a decisive cross.

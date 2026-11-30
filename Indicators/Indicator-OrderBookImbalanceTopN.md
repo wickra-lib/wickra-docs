@@ -1,4 +1,4 @@
-# OrderBookImbalanceTopN
+# Top-N Levels Order Book Imbalance (OrderBookImbalanceTopN)
 
 > Signed depth pressure over the top `levels` of each side — the same
 > imbalance as Top-1, but aggregated across the visible near book.

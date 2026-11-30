@@ -1,4 +1,4 @@
-# Shark
+# Shark Harmonic Pattern
 
 > Five-point (X-A-B-C-D) harmonic distinguished by an **expansion** leg (AB longer
 > than XA) and a `0.886`–`1.13` D completion near A. Bullish (D a swing low) →

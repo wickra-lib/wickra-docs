@@ -1,4 +1,4 @@
-# GD
+# Generalized DEMA (GD)
 
 > Generalized DEMA — Tim Tillson's volume-factor double EMA
 > `(1 + v)·EMA − v·EMA(EMA)`, the building block of the [`T3`](/Indicators/Indicator-T3)

@@ -1,4 +1,4 @@
-# ChoppinessIndex
+# Choppiness Index (CHOP)
 
 > Choppiness Index — is the market trending or just chopping sideways?
 

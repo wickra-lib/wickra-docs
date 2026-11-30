@@ -1,4 +1,4 @@
-# LinearRegression
+# Linear Regression Indicator
 
 > Linear Regression — the endpoint of a rolling ordinary-least-squares fit
 > over the last `period` prices.

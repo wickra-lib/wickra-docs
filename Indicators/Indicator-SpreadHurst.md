@@ -1,4 +1,4 @@
-# SpreadHurst
+# Spread Hurst Exponent
 
 > The Hurst exponent of the spread `a − b` over a rolling window — a regime
 > detector for pairs trading.

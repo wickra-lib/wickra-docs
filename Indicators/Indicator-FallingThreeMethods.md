@@ -1,4 +1,4 @@
-# FallingThreeMethods
+# Falling Three Methods Candlestick Pattern
 
 > Five-bar bearish continuation. A long black candle is followed by three
 > small white bars that drift up with their bodies inside its range (a brief rest), then

@@ -1,4 +1,4 @@
-# MacdHistogram
+# MACD Histogram
 
 > MACD Histogram — the `macd − signal` bar of MACD exposed as a standalone
 > scalar indicator.

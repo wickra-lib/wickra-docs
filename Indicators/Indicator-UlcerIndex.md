@@ -1,4 +1,4 @@
-# UlcerIndex
+# Ulcer Index
 
 > Ulcer Index — Peter Martin's downside-only risk measure: the
 > root-mean-square of recent drawdowns.

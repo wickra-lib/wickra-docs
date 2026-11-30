@@ -1,4 +1,4 @@
-# Thrusting
+# Thrusting Candlestick Pattern
 
 > Two-bar bearish continuation, deeper than In-Neck but short of a
 > piercing reversal. A long black candle in a decline is followed by a

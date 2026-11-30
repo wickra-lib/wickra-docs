@@ -1,4 +1,4 @@
-# SMA
+# Simple Moving Average (SMA)
 
 > Simple Moving Average — the equal-weighted rolling mean of the last
 > `period` closes, maintained as an O(1) rolling-sum state machine.

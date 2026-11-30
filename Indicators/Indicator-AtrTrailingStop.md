@@ -1,4 +1,4 @@
-# AtrTrailingStop
+# ATR Trailing Stop
 
 > ATR Trailing Stop — a single stop level that trails price by a fixed ATR
 > multiple, ratcheting toward the trend and flipping on a close through it.

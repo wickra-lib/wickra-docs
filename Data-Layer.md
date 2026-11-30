@@ -1,4 +1,5 @@
 ---
+title: "Data layer — CSV candles, resampling, live Binance feed"
 description: "Wickra's native data layer (wickra-data): CSV loading, tick-to-candle aggregation, resampling and live exchange feeds in all 10 languages with zero third-party packages."
 ---
 

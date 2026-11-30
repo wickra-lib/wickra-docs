@@ -1,4 +1,4 @@
-# MacdIndicator
+# Moving Average Convergence Divergence (MACD)
 
 > Moving Average Convergence Divergence — the difference of two EMAs, with
 > a third EMA on top as the signal line.

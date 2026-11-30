@@ -1,4 +1,4 @@
-# Variance
+# Rolling Variance
 
 > Rolling population variance of the input series. The second
 > central moment of the rolling distribution — the squared sibling

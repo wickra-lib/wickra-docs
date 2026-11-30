@@ -1,4 +1,4 @@
-# TdPropulsion
+# TD Propulsion (DeMark)
 
 > Tom DeMark's TD Propulsion — a two-bar continuation thrust: open on the trend
 > side of the prior close, then close beyond the prior bar's extreme.

@@ -1,4 +1,4 @@
-# EVWMA
+# Elastic Volume-Weighted Moving Average (EVWMA)
 
 > Elastic Volume-Weighted Moving Average — Fries' "elastic" recurrence whose
 > smoothing weight is the bar's volume relative to the running window-volume.

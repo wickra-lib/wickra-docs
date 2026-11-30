@@ -1,4 +1,4 @@
-# UniqueThreeRiver
+# Unique Three River Bottom Candlestick Pattern
 
 > Three-bar bullish reversal (the "Unique Three River Bottom"). A long
 > black candle, then a black candle whose body sits inside the first but

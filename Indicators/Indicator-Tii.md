@@ -1,4 +1,4 @@
-# TII
+# Trend Intensity Index (TII)
 
 > M.H. Pee's Trend Intensity Index — the share of the most recent
 > `dev_period` SMA-deviations that sit on the positive side, scaled to

@@ -102,6 +102,7 @@ export const sidebar = [
   },
   {
     "text": "Moving Averages",
+    "link": "/Indicators-Overview#moving-averages",
     "collapsed": true,
     "items": [
       {
@@ -212,6 +213,7 @@ export const sidebar = [
   },
   {
     "text": "Momentum Oscillators",
+    "link": "/Indicators-Overview#momentum-oscillators",
     "collapsed": true,
     "items": [
       {
@@ -350,6 +352,7 @@ export const sidebar = [
   },
   {
     "text": "Trend & Directional",
+    "link": "/Indicators-Overview#trend-directional",
     "collapsed": true,
     "items": [
       {
@@ -468,6 +471,7 @@ export const sidebar = [
   },
   {
     "text": "Price Oscillators",
+    "link": "/Indicators-Overview#price-oscillators",
     "collapsed": true,
     "items": [
       {
@@ -534,6 +538,7 @@ export const sidebar = [
   },
   {
     "text": "Volatility & Bands",
+    "link": "/Indicators-Overview#volatility-bands",
     "collapsed": true,
     "items": [
       {
@@ -644,6 +649,7 @@ export const sidebar = [
   },
   {
     "text": "Bands & Channels",
+    "link": "/Indicators-Overview#bands-channels",
     "collapsed": true,
     "items": [
       {
@@ -714,6 +720,7 @@ export const sidebar = [
   },
   {
     "text": "Trailing Stops",
+    "link": "/Indicators-Overview#trailing-stops",
     "collapsed": true,
     "items": [
       {
@@ -796,6 +803,7 @@ export const sidebar = [
   },
   {
     "text": "Volume",
+    "link": "/Indicators-Overview#volume",
     "collapsed": true,
     "items": [
       {
@@ -906,6 +914,7 @@ export const sidebar = [
   },
   {
     "text": "Price Statistics",
+    "link": "/Indicators-Overview#price-statistics",
     "collapsed": true,
     "items": [
       {
@@ -1128,6 +1137,7 @@ export const sidebar = [
   },
   {
     "text": "Market Profile",
+    "link": "/Indicators-Overview#market-profile",
     "collapsed": true,
     "items": [
       {
@@ -1174,6 +1184,7 @@ export const sidebar = [
   },
   {
     "text": "Ichimoku & Charts",
+    "link": "/Indicators-Overview#ichimoku-charts",
     "collapsed": true,
     "items": [
       {
@@ -1208,6 +1219,7 @@ export const sidebar = [
   },
   {
     "text": "Pivots & S/R",
+    "link": "/Indicators-Overview#pivots-s-r",
     "collapsed": true,
     "items": [
       {
@@ -1262,6 +1274,7 @@ export const sidebar = [
   },
   {
     "text": "DeMark",
+    "link": "/Indicators-Overview#demark",
     "collapsed": true,
     "items": [
       {
@@ -1344,6 +1357,7 @@ export const sidebar = [
   },
   {
     "text": "Candlestick Patterns",
+    "link": "/Indicators-Overview#candlestick-patterns",
     "collapsed": true,
     "items": [
       {
@@ -1614,6 +1628,7 @@ export const sidebar = [
   },
   {
     "text": "Chart Patterns",
+    "link": "/Indicators-Overview#chart-patterns",
     "collapsed": true,
     "items": [
       {
@@ -1652,6 +1667,7 @@ export const sidebar = [
   },
   {
     "text": "Harmonic Patterns",
+    "link": "/Indicators-Overview#harmonic-patterns",
     "collapsed": true,
     "items": [
       {
@@ -1690,6 +1706,7 @@ export const sidebar = [
   },
   {
     "text": "Fibonacci",
+    "link": "/Indicators-Overview#fibonacci",
     "collapsed": true,
     "items": [
       {
@@ -1736,6 +1753,7 @@ export const sidebar = [
   },
   {
     "text": "Ehlers / Cycle (DSP)",
+    "link": "/Indicators-Overview#ehlers-cycle-dsp",
     "collapsed": true,
     "items": [
       {
@@ -1858,6 +1876,7 @@ export const sidebar = [
   },
   {
     "text": "Risk / Performance",
+    "link": "/Indicators-Overview#risk-performance",
     "collapsed": true,
     "items": [
       {
@@ -1980,6 +1999,7 @@ export const sidebar = [
   },
   {
     "text": "Microstructure",
+    "link": "/Indicators-Overview#microstructure",
     "collapsed": true,
     "items": [
       {
@@ -2066,6 +2086,7 @@ export const sidebar = [
   },
   {
     "text": "Derivatives",
+    "link": "/Indicators-Overview#derivatives",
     "collapsed": true,
     "items": [
       {
@@ -2140,6 +2161,7 @@ export const sidebar = [
   },
   {
     "text": "Alt-Chart Bars",
+    "link": "/Indicators-Overview#alt-chart-bars",
     "collapsed": true,
     "items": [
       {
@@ -2186,6 +2208,7 @@ export const sidebar = [
   },
   {
     "text": "Market Breadth",
+    "link": "/Indicators-Overview#market-breadth",
     "collapsed": true,
     "items": [
       {
@@ -2252,6 +2275,7 @@ export const sidebar = [
   },
   {
     "text": "Seasonality & Session",
+    "link": "/Indicators-Overview#seasonality-session",
     "collapsed": true,
     "items": [
       {

@@ -1,4 +1,4 @@
-# VolumeRsi
+# Volume RSI
 
 > Wilder's RSI applied to the volume stream instead of price — a `[0, 100]`
 > oscillator of expanding versus contracting participation.

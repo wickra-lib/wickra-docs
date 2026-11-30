@@ -1,4 +1,4 @@
-# UpsideGapThreeMethods
+# Upside Gap Three Methods Candlestick Pattern
 
 > Three-bar bullish continuation. Two white candles advance with an
 > upside body gap between them, then a black candle opens inside the

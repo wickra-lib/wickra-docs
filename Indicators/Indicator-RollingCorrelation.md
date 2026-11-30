@@ -1,4 +1,4 @@
-# RollingCorrelation
+# Rolling Return Correlation (RollingCorrelation)
 
 > Rolling Pearson correlation of the period-over-period *returns* of two series
 > — the quantity that matters for hedging and portfolio risk.

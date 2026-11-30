@@ -1,4 +1,4 @@
-# VwapStdDevBands
+# VWAP Standard Deviation Bands (VwapStdDevBands)
 
 > Cumulative session VWAP with volume-weighted standard-deviation
 > envelopes. The intraday equivalent of Bollinger Bands — close inside

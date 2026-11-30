@@ -1,3 +1,8 @@
+---
+title: "WASM quickstart — wasm-pack, wickra-wasm in the browser"
+description: "Run technical indicators in the browser: npm install wickra-wasm or wasm-pack build --target web, await init(), then stream RSI and MACD."
+---
+
 # Quickstart: WASM
 
 > **Verified against the Rust reference.** Every one of Wickra's 515 indicators is replayed through all 10 languages and checked bit-for-bit against the Rust core's golden fixtures in CI — the math here is provably identical to every other binding ([how](FAQ#do-all-the-language-bindings-compute-the-same-values)).

@@ -1,4 +1,4 @@
-# SMMA
+# Smoothed Moving Average (SMMA / RMA)
 
 > Smoothed Moving Average — Wilder's running moving average (RMA): an
 > SMA-seeded exponential average with a slow `1 / period` smoothing factor.

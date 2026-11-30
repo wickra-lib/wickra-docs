@@ -1,4 +1,4 @@
-# ADX
+# Average Directional Index (ADX)
 
 > Wilder's Average Directional Index — the smoothed strength of a trend,
 > plus the two directional components (`+DI`, `−DI`) that say which

@@ -1,4 +1,4 @@
-# MorningDojiStar
+# Morning Doji Star Candlestick Pattern
 
 > Three-bar bullish bottom reversal. A long black bar extends the decline,
 > a doji gaps down below it (the star of indecision), then a white bar

@@ -1,4 +1,4 @@
-# CalendarSpread
+# Calendar Spread (Future vs Perpetual)
 
 > The dated future's relative premium to the perpetual mark — the roll yield
 > between the two contracts a basis trade actually holds.

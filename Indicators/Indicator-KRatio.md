@@ -1,4 +1,4 @@
-# KRatio
+# K-Ratio (Kestner)
 
 > Kestner's consistency score — the slope of the cumulative-return curve divided by
 > the standard error of that slope.

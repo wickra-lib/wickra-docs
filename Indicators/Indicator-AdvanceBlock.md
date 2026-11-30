@@ -1,4 +1,4 @@
-# AdvanceBlock
+# Advance Block Candlestick Pattern
 
 > Three-bar bearish warning. Three green candles still push to higher
 > closes, but visibly run out of steam — each real body shrinks while the

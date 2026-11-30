@@ -1,4 +1,4 @@
-# ClosingMarubozu
+# Closing Marubozu Candlestick Pattern
 
 > Single-bar strong-momentum candle with a long body and **no shadow on
 > the close end**. White closes right at the high; black closes right at

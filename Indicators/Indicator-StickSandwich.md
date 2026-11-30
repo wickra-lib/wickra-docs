@@ -1,4 +1,4 @@
-# StickSandwich
+# Stick Sandwich Candlestick Pattern
 
 > Three-bar bullish reversal. A black candle, then a white candle that
 > trades entirely above the first close, then a second black candle that

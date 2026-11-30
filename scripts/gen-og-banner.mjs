@@ -48,4 +48,17 @@ writeFileSync(resolve(root, 'public/og-banner.webp'), webp)
 // The pipeline emits WebP only; a PNG on disk is always a leftover.
 rmSync(resolve(root, 'public/og-banner.png'), { force: true })
 
-console.log(`gen-og-banner: wrote public/og-banner.webp (${count} indicators)`)
+// The 1200x630 card social networks show (og:image): the same SVG rendered at
+// 1200 px wide, its top and bottom edge extended to the 1.91:1 frame. The
+// large og-banner.webp above stays for the READMEs that embed it by URL.
+{
+  const r = new Resvg(svg, { fitTo: { mode: 'width', value: 1200 }, font: { loadSystemFonts: true } }).render()
+  const pad = 630 - r.height
+  let img = sharp(r.asPng())
+  img = pad >= 0
+    ? img.extend({ top: Math.floor(pad / 2), bottom: Math.ceil(pad / 2), extendWith: 'copy' })
+    : img.resize(1200, 630, { fit: 'cover' })
+  writeFileSync(resolve(root, 'public/og-card.jpg'), await img.jpeg({ quality: 86, mozjpeg: true }).toBuffer())
+}
+
+console.log(`gen-og-banner: wrote public/og-banner.webp + og-card.jpg (${count} indicators)`)

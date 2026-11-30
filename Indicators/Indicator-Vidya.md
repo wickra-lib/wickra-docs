@@ -1,4 +1,4 @@
-# VIDYA
+# Variable Index Dynamic Average (VIDYA)
 
 > Variable Index Dynamic Average — Chande's EMA whose smoothing factor is
 > scaled by the absolute Chande Momentum Oscillator (CMO).

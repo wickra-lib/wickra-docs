@@ -1,4 +1,4 @@
-# BeltHold
+# Belt Hold Candlestick Pattern
 
 > Single-bar reversal: a long candle that opens at one extreme of its
 > range (an opening marubozu) and runs the other way — a bullish belt-hold

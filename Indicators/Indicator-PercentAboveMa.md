@@ -1,4 +1,4 @@
-# PercentAboveMa
+# Percent of Stocks Above Moving Average (PercentAboveMa)
 
 > Percent Above Moving Average — the percentage of symbols in a universe trading
 > above their reference moving average. A bounded `0..=100` participation gauge.

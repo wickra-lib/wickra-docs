@@ -1,4 +1,4 @@
-# PlusDm
+# Plus Directional Movement (+DM)
 
 > Wilder's Plus Directional Movement (`PLUS_DM`) — the Wilder-smoothed running
 > total of the raw `+DM` that feeds `Adx` and `PlusDi`, exposed standalone.

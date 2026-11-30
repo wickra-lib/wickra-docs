@@ -1,4 +1,4 @@
-# TradeImbalance
+# Trade Volume Imbalance (TradeImbalance)
 
 > The rolling buy/sell volume imbalance over the last `window` trades.
 > `+1` all aggressive buying, `−1` all selling, `0` balanced.

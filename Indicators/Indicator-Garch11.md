@@ -1,4 +1,4 @@
-# Garch11
+# GARCH(1,1) Volatility
 
 > GARCH(1,1) conditional volatility — the EWMA recursion plus a constant `ω`
 > that anchors the estimate to a finite, mean-reverting long-run variance.

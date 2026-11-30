@@ -1,4 +1,4 @@
-# Harami
+# Harami Candlestick Pattern
 
 > Two-bar reversal pattern. The current candle's body sits entirely
 > inside the previous candle's body and points in the opposite

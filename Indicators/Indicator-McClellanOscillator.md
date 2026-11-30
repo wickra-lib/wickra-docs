@@ -1,4 +1,4 @@
-# McClellanOscillator
+# McClellan Oscillator
 
 > The McClellan Oscillator — the difference between a 19-period and a 39-period EMA
 > of ratio-adjusted net advances. A breadth-momentum oscillator that crosses zero

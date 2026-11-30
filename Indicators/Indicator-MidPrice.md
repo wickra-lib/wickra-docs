@@ -1,4 +1,4 @@
-# MidPrice
+# Midpoint Price over Period (MIDPRICE)
 
 > Midpoint Price (`MIDPRICE`) — the average of the highest high and the lowest
 > low over the last `period` candles.

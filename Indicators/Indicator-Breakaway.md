@@ -1,4 +1,4 @@
-# Breakaway
+# Breakaway Candlestick Pattern
 
 > Five-bar reversal that fades an exhausted run. A trend gaps away on the
 > second bar, drifts two more bars in the same direction, then the fifth

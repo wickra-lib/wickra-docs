@@ -1,4 +1,4 @@
-# FundingRate
+# Perpetual Funding Rate
 
 > The current perpetual-swap funding rate, surfaced straight from the
 > derivatives feed. The periodic payment that tethers the perpetual to spot —

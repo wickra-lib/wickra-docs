@@ -1,4 +1,4 @@
-# HighpassFilter
+# Highpass Filter (Ehlers)
 
 > Ehlers' two-pole highpass filter — strips the low-frequency trend and leaves the
 > cyclic content; the complement of the Decycler.

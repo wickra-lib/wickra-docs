@@ -1,4 +1,4 @@
-# OiToVolumeRatio
+# Open Interest to Volume Ratio (OiToVolumeRatio)
 
 > Open interest divided by traded volume — how much position is held versus turned
 > over.

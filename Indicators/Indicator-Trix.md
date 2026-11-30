@@ -1,4 +1,4 @@
-# TRIX
+# Triple Exponential Average (TRIX)
 
 > Triple-EMA percent rate of change — applies three EMAs in sequence to
 > smooth out short-term noise, then reports the one-bar percent change

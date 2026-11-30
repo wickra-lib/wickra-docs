@@ -1,4 +1,4 @@
-# TasukiGap
+# Tasuki Gap Candlestick Pattern
 
 > Three-bar continuation pattern. Two same-coloured candles open a body
 > gap in the trend direction, then an opposite-coloured candle opens

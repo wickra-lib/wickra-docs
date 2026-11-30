@@ -1,4 +1,4 @@
-# TRIMA
+# Triangular Moving Average (TRIMA)
 
 > Triangular Moving Average — a simple moving average applied twice, which
 > triangular-weights the window so the middle bars carry the most weight.

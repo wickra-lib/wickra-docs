@@ -1,4 +1,4 @@
-# StochRSI
+# Stochastic RSI (StochRSI)
 
 > Stochastic RSI — the Stochastic Oscillator formula applied to the RSI
 > series, sharpening RSI's overbought/oversold turns.

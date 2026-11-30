@@ -1,4 +1,4 @@
-# Cointegration
+# Engle-Granger Cointegration
 
 > The Engle–Granger two-step screen for pairs trading: a rolling OLS hedge
 > ratio `β`, the spread (residual) `a − (α + β·b)`, and an augmented

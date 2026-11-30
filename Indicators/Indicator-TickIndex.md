@@ -1,4 +1,4 @@
-# TickIndex
+# TICK Index
 
 > The TICK Index — the instantaneous net of advancing minus declining issues
 > across a universe. Unlike the cumulative A/D Line it is not accumulated: each

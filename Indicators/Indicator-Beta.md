@@ -1,4 +1,4 @@
-# Beta
+# Rolling Beta
 
 > Rolling sensitivity of an asset to a benchmark. Beta of 1 means
 > the two move together one-for-one; > 1 means the asset amplifies

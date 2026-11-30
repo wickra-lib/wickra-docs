@@ -1,4 +1,4 @@
-# RunBars
+# Tick Run Bars
 
 > Persistence bars — sample on an uninterrupted run of same-signed ticks.
 > *(Simplified López de Prado: fixed run length, unweighted ticks.)*

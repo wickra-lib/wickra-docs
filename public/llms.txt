@@ -29,11 +29,27 @@ Wickra implements each indicator once in Rust as a state machine, then re-export
 - [Cookbook](https://docs.wickra.org/Cookbook): Task-oriented recipes for common workflows.
 - [TA-Lib migration](https://docs.wickra.org/TA-Lib-Migration): Moving from TA-Lib to Wickra.
 - [FAQ](https://docs.wickra.org/FAQ): Common questions and answers.
+- [Requirements](https://docs.wickra.org/Requirements): Minimum runtime and toolchain per language.
+- [Ecosystem](https://docs.wickra.org/Ecosystem): The 23 products built on the core, one repository each.
+
+## API reference per language
+- [Rust](https://wickra.org/api/rust), [Python](https://wickra.org/api/python), [Node.js](https://wickra.org/api/node), [WebAssembly](https://wickra.org/api/wasm), [C and C++](https://wickra.org/api/c), [C#](https://wickra.org/api/csharp), [Go](https://wickra.org/api/go), [Java](https://wickra.org/api/java), [R](https://wickra.org/api/r): the shape of each binding on wickra.org.
+- [docs.rs](https://docs.rs/wickra): The Rust API reference.
+
+## Try it without installing
+- [live.wickra.org](https://live.wickra.org): All indicators over a real Binance feed, in the browser.
+- [backtest-live.wickra.org](https://backtest-live.wickra.org): The backtester compiled to WebAssembly.
+- [playground.wickra.org](https://playground.wickra.org): One strategy spec side by side in Python, Rust, JS and Go.
 
 ## Source and packages
 - [GitHub](https://github.com/wickra-lib/wickra): Source, issues, and releases.
 - [crates.io](https://crates.io/crates/wickra): Rust crate.
 - [PyPI](https://pypi.org/project/wickra/): Python package.
 - [npm](https://www.npmjs.com/package/wickra): Node package.
-- [Marketing site](https://wickra.org/): Live demo and benchmarks.
+- [npm: wickra-wasm](https://www.npmjs.com/package/wickra-wasm): WebAssembly package.
+- [NuGet](https://www.nuget.org/packages/Wickra): .NET package.
+- [Maven Central](https://central.sonatype.com/artifact/org.wickra/wickra): Java package.
+- [Go module](https://pkg.go.dev/github.com/wickra-lib/wickra-go/v2): Go module.
+- [r-universe](https://wickra-lib.r-universe.dev): R package.
+- [wickra.org](https://wickra.org/): Live demo, benchmarks, and the full llms.txt of the ecosystem at https://wickra.org/llms.txt.
 </content>

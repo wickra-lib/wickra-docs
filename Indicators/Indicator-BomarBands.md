@@ -1,4 +1,4 @@
-# BomarBands
+# Bomar Bands
 
 > Adaptive percentage bands around a moving average, sized so that a fixed
 > `coverage` fraction of recent closes falls inside them. The pre-Bollinger

@@ -1,4 +1,4 @@
-# UltimateOscillator
+# Ultimate Oscillator (UO)
 
 > Ultimate Oscillator — Larry Williams' momentum oscillator that blends
 > three lookback periods into one bounded `[0, 100]` reading.

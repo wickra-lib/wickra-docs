@@ -1,4 +1,4 @@
-# ADL
+# Accumulation/Distribution Line (ADL)
 
 > Accumulation/Distribution Line — a cumulative volume-flow line that
 > weights each bar's volume by where its close fell within the range.

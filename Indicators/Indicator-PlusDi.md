@@ -1,4 +1,4 @@
-# PlusDi
+# Plus Directional Indicator (+DI)
 
 > Wilder's Plus Directional Indicator (`PLUS_DI`) — `100 · smoothed(+DM) /
 > smoothed(TR)`, the bullish half of the directional system behind `Adx`.

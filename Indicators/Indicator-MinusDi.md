@@ -1,4 +1,4 @@
-# MinusDi
+# Minus Directional Indicator (-DI)
 
 > Wilder's Minus Directional Indicator (`MINUS_DI`) — `100 · smoothed(−DM) /
 > smoothed(TR)`, the bearish half of the directional system behind `Adx`.

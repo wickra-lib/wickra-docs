@@ -1,4 +1,4 @@
-# OrderFlowImbalance
+# Order Flow Imbalance (OFI)
 
 > The rolling sum of best-level order-flow events over the last `period`
 > order-book snapshots (Cont-Kukanov-Stoikov OFI).

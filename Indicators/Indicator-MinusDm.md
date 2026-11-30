@@ -1,4 +1,4 @@
-# MinusDm
+# Minus Directional Movement (-DM)
 
 > Wilder's Minus Directional Movement (`MINUS_DM`) — the Wilder-smoothed running
 > total of the raw `−DM` that feeds `Adx` and `MinusDi`, exposed standalone.

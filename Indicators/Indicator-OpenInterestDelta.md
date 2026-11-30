@@ -1,4 +1,4 @@
-# OpenInterestDelta
+# Open Interest Delta
 
 > The tick-over-tick change in open interest — new positioning versus mere
 > turnover. The raw input to OI-vs-price divergence analysis.

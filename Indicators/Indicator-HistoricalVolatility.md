@@ -1,4 +1,4 @@
-# HistoricalVolatility
+# Historical Volatility (HV)
 
 > Historical Volatility — the annualised standard deviation of log returns,
 > the realised volatility used to price options and size risk.

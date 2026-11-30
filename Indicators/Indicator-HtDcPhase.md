@@ -1,4 +1,4 @@
-# HtDcPhase
+# Hilbert Transform Dominant Cycle Phase (HT_DCPHASE)
 
 > Hilbert Transform Dominant Cycle Phase (`HT_DCPHASE`) — the phase angle, in
 > degrees, of the dominant cycle recovered by Ehlers' Hilbert-transform engine.

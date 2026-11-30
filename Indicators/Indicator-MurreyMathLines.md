@@ -1,4 +1,4 @@
-# MurreyMathLines
+# Murrey Math Lines
 
 > T. H. Murrey's eighths grid over the recent trading range — each line acts as
 > support/resistance, with 4/8 the mean pivot and 0/8 & 8/8 the strongest levels.

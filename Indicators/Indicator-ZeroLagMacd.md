@@ -1,4 +1,4 @@
-# ZeroLagMACD
+# Zero Lag MACD
 
 > The classic MACD topology with ZLEMA (zero-lag exponential moving
 > average) substituted for EMA everywhere. The de-lagged construction

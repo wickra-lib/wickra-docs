@@ -1,4 +1,5 @@
 ---
+title: "FAQ — batch vs streaming, speed, thread safety, TA-Lib"
 description: "Wickra FAQ — batch vs streaming parity, the exact fast batch, binding parity, warmup and NaN handling, thread safety, speed, custom indicators and how Wickra differs from TA-Lib."
 ---
 

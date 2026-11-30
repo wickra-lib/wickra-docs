@@ -1,4 +1,4 @@
-# StalledPattern
+# Stalled Pattern (Deliberation) Candlestick
 
 > Three-bar bearish reversal warning (also called Deliberation). Two long
 > white candles push higher, then a small-bodied white candle opens at or

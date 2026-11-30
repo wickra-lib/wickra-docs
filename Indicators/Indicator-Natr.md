@@ -1,4 +1,4 @@
-# NATR
+# Normalized Average True Range (NATR)
 
 > Normalized Average True Range — ATR expressed as a percentage of price, so
 > volatility is comparable across instruments.

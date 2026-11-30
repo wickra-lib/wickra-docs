@@ -1,4 +1,4 @@
-# T3
+# Tillson T3 Moving Average
 
 > Tillson T3 — a six-fold cascaded EMA recombined with a volume factor `v`
 > to give a smooth, low-lag trend line.

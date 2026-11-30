@@ -1,4 +1,4 @@
-# BodySizePct
+# Candle Body Size Percent (BodySizePct)
 
 > The absolute candle body as a fraction of the bar range:
 > `|close − open| / (high − low)` — the unsigned "body fill" of the bar.
@@ -126,6 +126,26 @@ geometric description of a bar.
 ## References
 
 A standard candlestick body/range ratio; Nison (1991) for body interpretation.
+
+## How it differs from WickRatio and Balance of Power
+Take one bar, `open 100, high 110, low 95, close 108` (range 15), and its
+mirror image with open and close swapped (`open 108, close 100`):
+
+| Indicator | Formula | Up bar | Mirrored down bar |
+|---|---|---|---|
+| [BodySizePct](/Indicators/Indicator-BodySizePct) | `\|close − open\| / (high − low)` | `0.533` | `0.533` |
+| [BalanceOfPower](/Indicators/Indicator-BalanceOfPower) | `(close − open) / (high − low)` | `+0.533` | `−0.533` |
+| [WickRatio](/Indicators/Indicator-WickRatio) | `(upper wick − lower wick) / (high − low)` | `−0.200` | `−0.200` |
+
+BodySizePct answers *how much of the bar is body*, and nothing else: both bars
+score the same `0.533`, because the sign of the move is dropped on purpose.
+Balance of Power keeps exactly that sign. WickRatio looks at the part BodySizePct
+ignores — the shadows — and asks on which side they fall: here the longer lower
+shadow (`5` against `2`) gives `−0.2` on both bars, whatever the body's colour.
+
+Use BodySizePct as a conviction filter ("only take bars whose body fills more
+than 60 % of the range"), Balance of Power when the direction of that conviction
+matters, and WickRatio when the question is where price was rejected.
 
 ## See also
 

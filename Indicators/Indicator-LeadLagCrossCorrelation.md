@@ -1,4 +1,4 @@
-# LeadLagCrossCorrelation
+# Lead-Lag Cross-Correlation
 
 > Which of two assets leads the other, and by how many bars. Reports the
 > integer offset `k ∈ [−max_lag, max_lag]` that maximises

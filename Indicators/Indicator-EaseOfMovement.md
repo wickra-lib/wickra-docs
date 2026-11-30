@@ -1,4 +1,4 @@
-# EaseOfMovement
+# Ease of Movement (EOM)
 
 > Ease of Movement (EOM) — Richard Arms' measure of how far price travels
 > per unit of volume, averaged over a window.

@@ -1,4 +1,4 @@
-# Skewness
+# Rolling Skewness
 
 > Rolling Pearson skewness (third standardised central moment) of
 > the last `period` values. Positive skewness means the right tail

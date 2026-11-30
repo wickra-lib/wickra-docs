@@ -1,4 +1,4 @@
-# Autocorrelation
+# Rolling Autocorrelation
 
 > Rolling lag-`k` Pearson autocorrelation of the input series.
 > Quantifies linear dependence between the series and itself shifted

@@ -1,4 +1,4 @@
-# IMI
+# Intraday Momentum Index (IMI)
 
 > Intraday Momentum Index — Tushar Chande's RSI built from the candle body
 > (open→close) instead of the close-to-close change.

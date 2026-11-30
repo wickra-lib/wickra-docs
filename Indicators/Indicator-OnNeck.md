@@ -1,4 +1,4 @@
-# OnNeck
+# On-Neck Candlestick Pattern
 
 > Two-bar bearish continuation. In a decline a long black candle is
 > followed by a white candle that opens below the black bar's low yet

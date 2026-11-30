@@ -1,4 +1,4 @@
-# SMI
+# Stochastic Momentum Index (SMI)
 
 > William Blau's Stochastic Momentum Index — a doubly-EMA-smoothed bounded
 > oscillator measuring the close's displacement from the centre of the recent

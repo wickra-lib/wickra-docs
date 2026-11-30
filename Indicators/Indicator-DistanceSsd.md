@@ -1,4 +1,4 @@
-# DistanceSsd
+# Distance Method SSD (Pairs Trading)
 
 > The Gatev sum-of-squared-deviations distance between two price series,
 > normalised to a common start — the classic pairs-selection screen.

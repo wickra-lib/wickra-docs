@@ -1,4 +1,4 @@
-# LadderBottom
+# Ladder Bottom Candlestick Pattern
 
 > Five-bar bullish reversal. Three long black candles step the market down
 > like rungs of a ladder, a fourth black candle finally shows an upper

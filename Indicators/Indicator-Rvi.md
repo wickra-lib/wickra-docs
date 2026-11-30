@@ -1,4 +1,4 @@
-# RVI
+# Relative Vigor Index (RVI)
 
 > Relative Vigor Index — John Ehlers' ratio of intra-bar drive
 > `(close − open)` to intra-bar range `(high − low)`, each first smoothed

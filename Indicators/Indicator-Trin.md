@@ -1,4 +1,4 @@
-# Trin
+# TRIN Arms Index
 
 > TRIN (the Arms Index) — the advance/decline ratio divided by the up/down volume
 > ratio. It compares the breadth of a move in *issues* to the breadth in *volume*;

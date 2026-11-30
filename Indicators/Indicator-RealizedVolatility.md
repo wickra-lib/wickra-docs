@@ -1,4 +1,4 @@
-# RealizedVolatility
+# Realized Volatility
 
 > The square root of the sum of squared log returns over a window — raw,
 > un-annualised quadratic variation, the high-frequency volatility estimator.

@@ -1,4 +1,4 @@
-# BreadthThrust
+# Zweig Breadth Thrust
 
 > The Breadth Thrust (Zweig) — an exponential moving average of the
 > advancing-issues share, `advancers / (advancers + decliners)`. A "thrust"

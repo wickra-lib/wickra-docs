@@ -153,6 +153,28 @@ for o, h, l, c, v, ts in candle_feed:
 - **One signal per confirmed pivot.** The bias can flip between consecutive pivots
   as the legs evolve; it is a running read, not a one-shot flag.
 
+## How it differs from Rectangle Range and Wedge
+
+Triangle, [RectangleRange](/Indicators/Indicator-RectangleRange) and
+[Wedge](/Indicators/Indicator-Wedge) read the same last four swing pivots; they
+differ in which shape of highs and lows they accept and in what their sign
+means:
+
+| Highs | Lows | Pattern | Sign means |
+|---|---|---|---|
+| flat | rising | ascending triangle | `+1`, breakout up expected |
+| falling | flat | descending triangle | `−1`, breakout down expected |
+| falling | rising | symmetrical triangle | the side of the last pivot |
+| flat | flat | rectangle (RectangleRange, not Triangle) | the bounce off the level just touched |
+| rising | rising faster | rising wedge (Wedge, not Triangle) | `−1`, bearish |
+| falling faster | falling | falling wedge (Wedge, not Triangle) | `+1`, bullish |
+
+"Flat" is within ±3 % between the two pivots, as for every swing pattern of the
+family. A triangle is a **converging** range, read for its breakout; a
+rectangle is a **parallel** range, read for mean reversion inside it — so the
+same `+1` asks for opposite trades on the two pages. A wedge converges too, but
+with both lines sloping the same way, and is read against that slope.
+
 ## See also
 
 - [Wedge](/Indicators/Indicator-Wedge) — same-direction converging trendlines.

@@ -1,4 +1,4 @@
-# HtPhasor
+# Hilbert Transform Phasor (HT_PHASOR)
 
 > Hilbert Transform Phasor (`HT_PHASOR`) — the in-phase (`I1`) and quadrature
 > (`Q1`) components of the analytic signal from Ehlers' Hilbert-transform engine.

@@ -1,4 +1,4 @@
-# JarqueBera
+# Jarque-Bera Normality Test
 
 > The Jarque-Bera statistic on a rolling window — a normality test that flags
 > fat-tailed or skewed return regimes from skewness and excess kurtosis.

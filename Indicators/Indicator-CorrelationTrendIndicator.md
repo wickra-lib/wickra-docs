@@ -1,4 +1,4 @@
-# CorrelationTrendIndicator
+# Correlation Trend Indicator (CTI)
 
 > Ehlers' CTI — the Pearson correlation of price against a straight time ramp;
 > `+1` is a clean uptrend, `−1` a clean downtrend, `0` no linear trend.

@@ -1,4 +1,4 @@
-# ChaikinVolatility
+# Chaikin Volatility
 
 > Chaikin Volatility — the rate of change of a smoothed high-low spread;
 > is the trading range widening or narrowing?

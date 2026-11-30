@@ -1,4 +1,4 @@
-# NewPriceLines
+# New Price Lines (Shinne)
 
 > The Japanese "eight/ten new price lines" exhaustion count — `count` consecutive
 > higher (or lower) closes warns the run is stretched.

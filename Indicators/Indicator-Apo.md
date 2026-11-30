@@ -1,4 +1,4 @@
-# APO
+# Absolute Price Oscillator (APO)
 
 > Absolute Price Oscillator — `EMA(close, fast) − EMA(close, slow)`.
 > Like MACD but without the signal-EMA: just the momentum-direction line.

@@ -1,4 +1,4 @@
-# KST
+# Know Sure Thing (KST)
 
 > Martin Pring's Know Sure Thing — a long-horizon momentum oscillator
 > combining four SMA-smoothed [Roc](/Indicators/Indicator-Roc) series with Pring's fixed

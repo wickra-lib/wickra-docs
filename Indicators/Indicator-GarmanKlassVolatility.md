@@ -1,4 +1,8 @@
-# GarmanKlassVolatility
+---
+title: "Garman-Klass Volatility — Formula & Code in Python, Rust"
+---
+
+# Garman-Klass Volatility
 
 > OHLC realised-volatility estimator. ~7.4× more statistically efficient
 > than close-to-close stddev under driftless GBM, but biased when overnight

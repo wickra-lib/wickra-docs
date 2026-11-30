@@ -1,4 +1,4 @@
-# TermStructureBasis
+# Term Structure Basis (Future vs Spot)
 
 > The dated future's relative premium to the spot index — the term-structure
 > carry a calendar or cash-and-carry trade harvests as the contract converges

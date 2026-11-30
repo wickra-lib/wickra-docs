@@ -1,4 +1,4 @@
-# MedianChannel
+# Median Channel (Robust Bollinger)
 
 > A robust analogue of Bollinger Bands: centre on the rolling median, size by
 > the median absolute deviation (MAD). 50% breakdown point — outliers barely

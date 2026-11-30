@@ -1,4 +1,4 @@
-# StdDev
+# Standard Deviation (Rolling)
 
 > Rolling population standard deviation — the dispersion of the last
 > `period` prices around their mean.

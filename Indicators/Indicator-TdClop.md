@@ -1,4 +1,4 @@
-# TdClop
+# TD Clop (DeMark)
 
 > Tom DeMark's TD Clop — a two-bar open/close reversal: the bar opens beyond the
 > whole prior body and closes back beyond it.

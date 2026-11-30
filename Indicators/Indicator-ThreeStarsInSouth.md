@@ -1,4 +1,4 @@
-# ThreeStarsInSouth
+# Three Stars in the South Candlestick Pattern (ThreeStarsInSouth)
 
 > Rare three-bar bullish reversal. Three shrinking black candles, each
 > carving a higher low and contracting toward a tiny black marubozu, show

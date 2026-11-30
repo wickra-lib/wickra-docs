@@ -4,7 +4,7 @@ title: Wickra Documentation — streaming-first technical indicators
 titleTemplate: false
 
 hero:
-  name: Wickra
+  name: "Wickra "
   text: Streaming-first technical indicators
   tagline: One Rust core. The same incremental update for live ticks and backtests. Native Rust, Python, Node.js and WASM bindings, plus a C ABI reaching C, C++, C#, Go, Java and R — install-free.
   image:

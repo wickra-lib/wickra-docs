@@ -1,4 +1,4 @@
-# HighLowVolumeNodes
+# High and Low Volume Nodes (HVN/LVN)
 
 > The price levels of greatest (HVN) and least (LVN) acceptance in a rolling volume
 > profile — magnets and rejection zones.

@@ -1,4 +1,4 @@
-# FundingRateMean
+# Funding Rate Moving Average (FundingRateMean)
 
 > The rolling mean funding rate over a trailing window of ticks. Smoothing the
 > raw rate reveals the persistent carry regime behind the per-interval noise.

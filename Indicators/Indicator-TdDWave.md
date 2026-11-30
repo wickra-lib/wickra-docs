@@ -1,4 +1,4 @@
-# TdDWave
+# TD D-Wave (DeMark)
 
 > Tom DeMark's TD D-Wave — an objective Elliott-style wave counter that labels the
 > swing sequence `1–5` (impulse) then `A–C` (correction).

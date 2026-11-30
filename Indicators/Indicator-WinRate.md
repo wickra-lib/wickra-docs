@@ -1,4 +1,4 @@
-# WinRate
+# Rolling Win Rate
 
 > The fraction of strictly-positive returns over a rolling window of returns, in
 > `[0, 1]`.

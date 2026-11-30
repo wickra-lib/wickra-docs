@@ -1,4 +1,4 @@
-# RollingMinMaxScaler
+# Rolling Min-Max Scaler
 
 > The streaming `MinMaxScaler` — maps the current value onto `[0, 1]` against the
 > min and max of the trailing window.

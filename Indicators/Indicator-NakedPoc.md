@@ -1,4 +1,4 @@
-# NakedPoc
+# Naked Point of Control (Virgin POC)
 
 > The nearest untested ("virgin") point of control — a heavily-traded prior-session
 > price the market has not yet revisited, an outstanding magnet.

@@ -1,4 +1,4 @@
-# TypicalPrice
+# Typical Price (TYPPRICE)
 
 > Typical Price — the bar's `(high + low + close) / 3`, a single
 > representative price per candle.

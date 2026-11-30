@@ -1,4 +1,4 @@
-# LinRegIntercept
+# Linear Regression Intercept (LinRegIntercept)
 
 > Linear Regression Intercept (`LINEARREG_INTERCEPT`) — the intercept `a` of the
 > rolling least-squares fit `y = a + b·x` over the last `period` inputs.

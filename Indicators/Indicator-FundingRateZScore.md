@@ -1,4 +1,4 @@
-# FundingRateZScore
+# Funding Rate Z-Score
 
 > The latest funding rate expressed in standard deviations from its rolling
 > mean. Makes funding extremes comparable across regimes and assets — a

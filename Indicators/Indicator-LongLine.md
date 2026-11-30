@@ -1,4 +1,4 @@
-# LongLine
+# Long Line Candlestick Pattern
 
 > A single candle whose range is *longer* than the recent average and
 > whose body dominates that range — a solid directional bar. Because

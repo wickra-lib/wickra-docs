@@ -1,4 +1,4 @@
-# KasePermissionStochastic
+# Kase Permission Stochastic
 
 > Kase Permission Stochastic — Cynthia Kase's double-smoothed stochastic, used as
 > a fast/slow "permission" gate for trades in the direction of a higher

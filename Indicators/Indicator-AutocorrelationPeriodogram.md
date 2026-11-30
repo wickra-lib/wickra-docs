@@ -1,4 +1,4 @@
-# AutocorrelationPeriodogram
+# Autocorrelation Periodogram (Ehlers)
 
 > Ehlers' Autocorrelation Periodogram — estimates the market's **dominant cycle
 > period** by correlating a roofing-filtered price with lagged copies of itself.

@@ -1,4 +1,4 @@
-# Stochastic
+# Stochastic Oscillator (%K %D)
 
 > The fast Stochastic Oscillator — `%K` measures where the current close
 > sits inside the high/low range of the last `k_period` bars, and `%D` is

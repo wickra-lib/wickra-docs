@@ -1,4 +1,4 @@
-# TtmTrend
+# TTM Trend
 
 > TTM Trend — John Carter's bar-coloring filter: is the close above or below the
 > average of recent median prices?

@@ -1,4 +1,4 @@
-# WeightedClose
+# Weighted Close Price (WCLPRICE)
 
 > Weighted Close — the bar's `(high + low + 2·close) / 4`, a per-bar price
 > that gives the close double weight.

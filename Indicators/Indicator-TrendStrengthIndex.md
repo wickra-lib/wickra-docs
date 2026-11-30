@@ -1,4 +1,8 @@
-# TrendStrengthIndex
+---
+title: "Trend Strength Index — Formula, Indicator & Code"
+---
+
+# Trend Strength Index
 
 > Trend Strength Index — the signed coefficient of determination (`r²`) of a
 > linear regression of price against time: how cleanly, and in which direction,

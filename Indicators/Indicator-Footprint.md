@@ -1,4 +1,4 @@
-# Footprint
+# Footprint Chart (Bid/Ask Volume by Price)
 
 > The buy/sell volume profile of a bar, bucketed by price. Decomposes
 > where inside a bar volume printed and which side was the aggressor

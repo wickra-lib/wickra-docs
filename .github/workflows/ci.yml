@@ -57,6 +57,9 @@ jobs:
       # this script. The check fails if any of them drifts — run
       # `node scripts/sync-doc-counts.mjs` to fix.
       - run: node scripts/sync-doc-counts.mjs --check
+      # Every indicator page's <title> and description come from its full name
+      # in .vitepress/indicator-names.ts; a new page needs an entry there.
+      - run: node scripts/check-indicator-names.mjs
 
   rust-snippets:
     name: Rust doc snippets compile

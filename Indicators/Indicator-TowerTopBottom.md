@@ -1,4 +1,4 @@
-# TowerTopBottom
+# Tower Top and Tower Bottom Pattern (TowerTopBottom)
 
 > A tall directional bar, a small pause bar, then a tall opposite bar — two
 > "towers" flanking a low wall, a compact reversal.

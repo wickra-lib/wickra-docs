@@ -1,4 +1,4 @@
-# OrderBookImbalanceFull
+# Full-Depth Order Book Imbalance (OrderBookImbalanceFull)
 
 > Signed depth pressure over the entire posted book — the imbalance of
 > total bid versus total ask size across every level.

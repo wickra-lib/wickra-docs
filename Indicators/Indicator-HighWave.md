@@ -1,4 +1,4 @@
-# HighWave
+# High Wave Candlestick Pattern
 
 > Single-bar extreme-indecision signal. A small body with very long
 > shadows on *both* sides: price swung far up and far down yet finished

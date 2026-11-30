@@ -1,4 +1,4 @@
-# AtrBands
+# ATR Bands
 
 > A close-anchored envelope of width `multiplier · ATR`. The standard
 > volatility-targeting band traders use to set initial stop-loss and

@@ -1,4 +1,4 @@
-# ConcealingBabySwallow
+# Concealing Baby Swallow Candlestick Pattern
 
 > Rare four-bar bullish reversal. Two black marubozu lead a steep
 > decline; the third is a black candle that gaps down on the open yet

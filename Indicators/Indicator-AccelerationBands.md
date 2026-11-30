@@ -1,4 +1,4 @@
-# AccelerationBands
+# Acceleration Bands (Headley)
 
 > Price Headley's momentum-biased band: the upper and lower envelopes
 > widen with the bar's relative range `(H − L) / (H + L)`, so impulsive

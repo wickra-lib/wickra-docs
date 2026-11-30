@@ -1,4 +1,4 @@
-# BullishPercentIndex
+# Bullish Percent Index (BPI)
 
 > The Bullish Percent Index (BPI) — the percentage of symbols in a universe on a
 > point-and-figure buy signal. A bounded `0..=100` gauge of how many issues are in

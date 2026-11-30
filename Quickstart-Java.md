@@ -1,3 +1,7 @@
+---
+title: "Java quickstart — org.wickra:wickra on Maven Central"
+---
+
 # Quickstart: Java
 
 > **Verified against the Rust reference.** Every one of Wickra's 515 indicators is replayed through all 10 languages and checked bit-for-bit against the Rust core's golden fixtures in CI — the math here is provably identical to every other binding ([how](FAQ#do-all-the-language-bindings-compute-the-same-values)).

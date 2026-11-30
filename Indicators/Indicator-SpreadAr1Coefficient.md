@@ -1,4 +1,4 @@
-# SpreadAr1Coefficient
+# Spread AR(1) Coefficient
 
 > The first-order autoregression coefficient `ρ` of the spread `a − b` — a
 > direct measure of pairs cointegration / mean-reversion strength.
@@ -144,6 +144,24 @@ it with `OuHalfLife` (holding-period sizing) and
 
 Roll's and Engle-Granger's cointegration framework; the AR(1) unit-root
 intuition underlies the Augmented Dickey-Fuller test (Dickey & Fuller, 1979).
+
+## How it differs from the Ornstein-Uhlenbeck half-life
+
+SpreadAr1Coefficient and [OuHalfLife](/Indicators/Indicator-OuHalfLife) fit the
+same regression on the same spread. Regressing the level `sₜ` on `sₜ₋₁` gives
+the slope `ρ`; regressing the change `Δsₜ` on `sₜ₋₁` gives `λ`, and since the
+regressor is identical, `λ = ρ − 1` exactly. The two indicators report that one
+fit in two units:
+
+| ρ (this page) | OuHalfLife `−ln 2 / λ` | exact discrete half-life `−ln 2 / ln ρ` |
+|---|---|---|
+| `0.90` | `6.93` bars | `6.58` bars |
+| `0.97` | `23.1` bars | `22.8` bars |
+| `≥ 1` | `0` — no mean reversion | undefined — no mean reversion |
+
+Read `ρ` when a screen thresholds on stationarity ("keep pairs with `ρ < 0.95`")
+and the half-life when sizing a holding period or a look-back window. The two
+half-life columns agree as `ρ` approaches 1, where pairs trading lives.
 
 ## See also
 

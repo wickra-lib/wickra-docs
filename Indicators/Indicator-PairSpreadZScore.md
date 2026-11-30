@@ -1,4 +1,4 @@
-# PairSpreadZScore
+# Pair Spread Z-Score
 
 > The standardised log-spread `ln(a) − β·ln(b)` of two assets, where `β` is
 > a rolling-OLS hedge ratio and the spread is z-scored over its own

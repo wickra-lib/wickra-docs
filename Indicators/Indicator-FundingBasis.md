@@ -1,4 +1,4 @@
-# FundingBasis
+# Funding Basis (Perpetual vs Spot)
 
 > The perpetual mark's relative premium to the spot index — the spread the
 > funding mechanism continuously pulls toward zero.

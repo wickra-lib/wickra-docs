@@ -1,4 +1,4 @@
-# Butterfly
+# Butterfly Harmonic Pattern
 
 > Five-point (X-A-B-C-D) harmonic with a `0.786` B and an **extended** D that
 > overshoots X (AD/XA 1.27–1.618). Bullish (D a swing low) → `+1`, bearish → `-1`.

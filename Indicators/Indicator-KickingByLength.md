@@ -1,4 +1,4 @@
-# KickingByLength
+# Kicking by Length Candlestick Pattern
 
 > The [Kicking](/Indicators/Indicator-Kicking) pattern with the signal taken from the
 > *longer* of the two marubozu rather than from the gap direction. When the

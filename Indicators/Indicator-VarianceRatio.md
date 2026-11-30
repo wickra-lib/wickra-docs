@@ -1,4 +1,4 @@
-# VarianceRatio
+# Variance Ratio Test (Lo-MacKinlay)
 
 > The Lo–MacKinlay variance-ratio test on the spread `a − b` — does the spread
 > mean-revert, random-walk, or trend?

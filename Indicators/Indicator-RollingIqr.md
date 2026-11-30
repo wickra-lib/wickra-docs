@@ -1,4 +1,4 @@
-# RollingIqr
+# Rolling Interquartile Range (IQR)
 
 > The interquartile range `Q3 − Q1` of the last `period` values — a robust
 > dispersion measure that ignores the tails.

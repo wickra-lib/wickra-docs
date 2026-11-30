@@ -1,4 +1,4 @@
-# EveningDojiStar
+# Evening Doji Star Candlestick Pattern
 
 > Three-bar bearish top reversal. A long white bar extends the advance, a
 > doji gaps up above it (the star of indecision), then a black bar gaps

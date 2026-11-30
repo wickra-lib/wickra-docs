@@ -1,4 +1,4 @@
-# ThreeLineBreakBars
+# Three Line Break Chart Bars (ThreeLineBreakBars)
 
 > Line-break chart segments — a new line per close extreme, reversing only on a break
 > of the last three lines.

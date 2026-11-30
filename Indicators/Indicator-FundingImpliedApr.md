@@ -1,4 +1,4 @@
-# FundingImpliedApr
+# Funding Rate APR (FundingImpliedApr)
 
 > The per-interval funding rate annualised — the carry cost (or yield) of holding a
 > perpetual position for a year.

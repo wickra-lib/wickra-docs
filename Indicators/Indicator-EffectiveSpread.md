@@ -1,4 +1,4 @@
-# EffectiveSpread
+# Effective Spread
 
 > The realised round-trip cost of a single trade, measured as twice
 > the signed distance of its price from the prevailing mid, in basis

@@ -1,4 +1,4 @@
-# SinglePrints
+# Single Prints (Market Profile)
 
 > The count of price levels touched by exactly one bar — Market Profile "single
 > prints" that mark fast, low-acceptance moves.

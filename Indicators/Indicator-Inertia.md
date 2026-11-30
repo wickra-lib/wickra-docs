@@ -1,4 +1,4 @@
-# Inertia
+# Inertia Indicator (Dorsey)
 
 > Donald Dorsey's Inertia — a [LinearRegression](/Indicators/Indicator-LinearRegression)
 > smoothing of his Relative **Volatility** Index

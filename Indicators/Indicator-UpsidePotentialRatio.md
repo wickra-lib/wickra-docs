@@ -1,4 +1,4 @@
-# UpsidePotentialRatio
+# Upside Potential Ratio
 
 > The Sortino purist's ratio — average outperformance above a threshold over the
 > downside deviation below it.

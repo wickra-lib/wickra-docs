@@ -1,4 +1,4 @@
-# VolumePriceTrend
+# Volume Price Trend (VPT)
 
 > Volume-Price Trend (VPT) — a cumulative volume line where each bar's
 > contribution is scaled by its percentage price change.

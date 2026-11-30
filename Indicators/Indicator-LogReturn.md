@@ -1,4 +1,4 @@
-# LogReturn
+# Log Return
 
 > Logarithmic return over a fixed lag: `ln(price_t / price_{t−period})` — the
 > additive, scale-free return basis for volatility and statistical models.

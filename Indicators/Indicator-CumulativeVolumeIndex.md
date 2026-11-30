@@ -1,4 +1,4 @@
-# CumulativeVolumeIndex
+# Cumulative Volume Index (CVI)
 
 > The Cumulative Volume Index — the running total of net advancing volume,
 > `CVI_t = CVI_{t−1} + (advancing volume − declining volume)`. Only its slope and

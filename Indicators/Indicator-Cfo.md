@@ -1,4 +1,4 @@
-# CFO
+# Chande Forecast Oscillator (CFO)
 
 > Chande Forecast Oscillator — the percentage difference between the
 > close and the endpoint of an `n`-bar linear-regression forecast of the

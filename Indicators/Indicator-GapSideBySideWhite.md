@@ -1,4 +1,4 @@
-# GapSideBySideWhite
+# Side-by-Side White Lines Candlestick Pattern (GapSideBySideWhite)
 
 > Three-bar continuation. After a gap away from the first bar, two white
 > candles of similar size open at roughly the same level (side by side)

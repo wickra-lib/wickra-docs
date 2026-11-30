@@ -1,4 +1,4 @@
-# ProjectionOscillator
+# Projection Oscillator (Widner)
 
 > Mel Widner's companion to the projection bands: where the close sits inside
 > the `[lower, upper]` projection envelope, scaled to `0..100`.

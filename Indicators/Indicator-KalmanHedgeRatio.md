@@ -1,4 +1,4 @@
-# KalmanHedgeRatio
+# Kalman Filter Hedge Ratio (KalmanHedgeRatio)
 
 > A dynamic hedge ratio between two series, estimated online with a Kalman
 > filter — the OLS slope's adaptive cousin.

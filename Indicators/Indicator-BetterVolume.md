@@ -1,4 +1,4 @@
-# BetterVolume
+# Better Volume Indicator
 
 > Barry Taylor's (emini-watch) Better Volume — classifies each bar by its
 > **effort** (volume) against its **result** (range) over a lookback: low

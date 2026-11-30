@@ -1,4 +1,4 @@
-# McClellanSummationIndex
+# McClellan Summation Index
 
 > The McClellan Summation Index — the running cumulative sum of the McClellan
 > Oscillator. Where the oscillator measures breadth *momentum*, the summation index

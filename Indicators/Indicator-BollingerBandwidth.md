@@ -1,4 +1,4 @@
-# BollingerBandwidth
+# Bollinger Bandwidth
 
 > Bollinger Bandwidth — the width of the Bollinger Bands relative to the
 > middle band: a normalised volatility reading.

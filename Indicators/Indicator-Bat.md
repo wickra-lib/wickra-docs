@@ -1,4 +1,4 @@
-# Bat
+# Bat Harmonic Pattern
 
 > Five-point (X-A-B-C-D) harmonic with a shallow B and a deep `0.886` D
 > completion. Bullish (D a swing low) → `+1`, bearish → `-1`.

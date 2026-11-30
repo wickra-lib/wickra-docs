@@ -1,4 +1,4 @@
-# PercentB
+# Bollinger %B (PercentB)
 
 > Bollinger %b — where price sits within the Bollinger Bands, scaled so
 > `0` is the lower band and `1` is the upper band.

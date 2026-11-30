@@ -1,4 +1,5 @@
 ---
+title: "Warmup periods of every indicator, with formulas"
 description: "Warmup period of every Wickra indicator — the formula, the value for default parameters and the input index of the first emitted value."
 ---
 

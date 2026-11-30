@@ -1,4 +1,4 @@
-# Heikin-Ashi
+# Heikin-Ashi Candles
 
 > "Average bar" — a Japanese candle-smoothing transform that
 > emphasises trend continuity. Each Heikin-Ashi candle's OHLC is

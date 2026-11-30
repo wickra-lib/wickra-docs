@@ -1,4 +1,4 @@
-# DepthSlope
+# Order Book Depth Slope
 
 > How fast resting liquidity accumulates away from the mid. The mean
 > per-side OLS slope of cumulative size against distance from the mid —

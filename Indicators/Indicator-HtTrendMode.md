@@ -1,4 +1,4 @@
-# HtTrendMode
+# Hilbert Transform Trend vs Cycle Mode (HT_TRENDMODE)
 
 > Hilbert Transform Trend vs Cycle Mode (`HT_TRENDMODE`) — Ehlers' binary
 > classification of the market as trending (`1`) or cycling (`0`).

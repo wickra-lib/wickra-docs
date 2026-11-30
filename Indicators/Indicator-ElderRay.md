@@ -1,4 +1,4 @@
-# ElderRay
+# Elder Ray Index (Bull and Bear Power)
 
 > Elder Ray — Alexander Elder's Bull Power / Bear Power: how far each bar's high
 > and low stretch from an EMA of the close.

@@ -1,4 +1,4 @@
-# Wad
+# Williams Accumulation/Distribution (WAD)
 
 > Larry Williams' Accumulation/Distribution — a cumulative, **volume-free** line
 > that adds true-low accumulation on up-closes and true-high distribution on

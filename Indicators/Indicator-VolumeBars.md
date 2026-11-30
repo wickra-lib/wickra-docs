@@ -1,4 +1,4 @@
-# VolumeBars
+# Volume Bars
 
 > Equal-participation OHLCV bars — one bar per fixed amount of traded volume.
 

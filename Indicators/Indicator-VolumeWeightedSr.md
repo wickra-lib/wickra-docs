@@ -1,4 +1,4 @@
-# VolumeWeightedSr
+# Volume-Weighted Support and Resistance (VolumeWeightedSr)
 
 > A support/resistance band whose edges are the volume-weighted average of recent
 > lows and highs — levels gravitate to where trading actually happened.

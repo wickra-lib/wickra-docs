@@ -1,4 +1,4 @@
-# NewHighsNewLows
+# New Highs - New Lows
 
 > New Highs − New Lows — the number of symbols printing a new period high minus the
 > number printing a new period low across a universe. A leadership gauge built from

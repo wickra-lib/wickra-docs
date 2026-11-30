@@ -1,4 +1,4 @@
-# CompositeProfile
+# Composite Volume Profile (CompositeProfile)
 
 > A multi-session volume profile reduced to its point of control and value area —
 > the swing-horizon levels that matter.

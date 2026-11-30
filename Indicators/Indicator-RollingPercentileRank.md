@@ -1,4 +1,4 @@
-# RollingPercentileRank
+# Rolling Percentile Rank
 
 > The percentile rank of the most-recent value within its trailing window, in
 > `[0, 100]` — a self-normalising oscillator with no distributional assumption.

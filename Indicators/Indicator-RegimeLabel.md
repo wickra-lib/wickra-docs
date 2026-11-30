@@ -1,4 +1,4 @@
-# RegimeLabel
+# Volatility Regime Label
 
 > A discrete `{−1, 0, +1}` volatility-regime classification by where the rolling
 > volatility sits within its own recent distribution.

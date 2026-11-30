@@ -1,4 +1,4 @@
-# AdaptiveRsi
+# Adaptive RSI (Efficiency-Ratio Adaptive)
 
 > Wilder's RSI whose up/down averaging adapts to trendiness via Kaufman's
 > efficiency ratio — fast in clean moves, smooth through chop.

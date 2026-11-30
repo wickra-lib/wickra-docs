@@ -1,4 +1,4 @@
-# AdVolumeLine
+# Advance/Decline Volume Line (AdVolumeLine)
 
 > The Advance/Decline Volume Line — the running cumulative sum of net advancing
 > volume across a universe. The volume-weighted analogue of the A/D Line: a rising
@@ -148,6 +148,23 @@ The AD Volume Line answers "is volume confirming the breadth move?".
 
 - Colby, R. W. (2002). *The Encyclopedia of Technical Market Indicators* (2nd ed.)
   — Advance/Decline Volume Line.
+
+## How it differs from the Accumulation/Distribution Line and the Up/Down Volume Ratio
+
+The names are close, the inputs are not:
+
+| Indicator | Input | Per tick | Accumulates |
+|---|---|---|---|
+| AdVolumeLine | a whole universe's volume, split by advancing/declining symbols | `adv_volume − decl_volume` | yes, a running total |
+| [UpDownVolumeRatio](/Indicators/Indicator-UpDownVolumeRatio) | the same universe snapshot | `adv_volume / decl_volume` | no |
+| [Adl](/Indicators/Indicator-Adl) | **one** instrument's candles | close location × volume | yes, a running total |
+
+A tick where advancing symbols trade 600 units and declining symbols 400 adds
+`+200` to the AdVolumeLine and reads `1.5` on the Up/Down Volume Ratio. The
+ADL never sees that tick at all — it is a single-instrument money-flow line,
+fed one candle at a time. AdVolumeLine is a **breadth** measure: it tracks
+whether volume is flowing into the rising or the falling part of the market, and
+its divergences against an index are what it is read for.
 
 ## See also
 

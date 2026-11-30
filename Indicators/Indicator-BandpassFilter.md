@@ -1,4 +1,4 @@
-# BandpassFilter
+# Bandpass Filter (Ehlers)
 
 > Ehlers' two-pole bandpass resonator — isolates the cyclic component around a
 > target period, rejecting both trend and high-frequency noise.

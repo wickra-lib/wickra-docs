@@ -1,4 +1,4 @@
-# RWI
+# Random Walk Index (RWI)
 
 > Mike Poulos' Random Walk Index — measures how many "random-walk
 > standard deviations" the current move is away from noise. Higher RWI means

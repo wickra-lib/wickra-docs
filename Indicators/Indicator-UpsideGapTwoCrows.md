@@ -1,4 +1,4 @@
-# UpsideGapTwoCrows
+# Upside Gap Two Crows Candlestick Pattern
 
 > Three-bar bearish reversal after an advance. Two black candles gap up
 > above a long white candle; the second black candle engulfs the first

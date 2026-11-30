@@ -1,4 +1,4 @@
-# EstimatedLeverageRatio
+# Estimated Leverage Ratio (ELR)
 
 > A derivatives exchange's open interest divided by its coin reserve —
 > CryptoQuant's measure of how much leverage traders use on average.

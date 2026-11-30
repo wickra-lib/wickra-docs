@@ -1,4 +1,4 @@
-# Engulfing
+# Engulfing Candlestick Pattern
 
 > Two-bar reversal pattern. The current candle's body fully engulfs
 > the prior candle's body and points in the opposite direction. One

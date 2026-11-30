@@ -1,4 +1,4 @@
-# FRAMA
+# Fractal Adaptive Moving Average (FRAMA)
 
 > Ehlers' Fractal Adaptive Moving Average — an EMA whose smoothing constant
 > tracks the fractal dimension of the recent window.

@@ -1,4 +1,4 @@
-# JMA
+# Jurik Moving Average (JMA)
 
 > Jurik Moving Average — three-stage filter reconstruction of Mark Jurik's
 > proprietary adaptive MA. Smoother than `EMA(period)` with less phase lag.

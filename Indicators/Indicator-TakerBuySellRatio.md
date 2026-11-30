@@ -1,4 +1,4 @@
-# TakerBuySellRatio
+# Taker Buy/Sell Volume Ratio (TakerBuySellRatio)
 
 > Aggressive (taker) buy volume divided by taker sell volume — the
 > perpetual-feed analogue of trade imbalance, read straight off the venue's

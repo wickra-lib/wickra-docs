@@ -1,4 +1,4 @@
-# Gartley
+# Gartley Harmonic Pattern
 
 > The classic five-point (X-A-B-C-D) harmonic pattern with a `0.618` B
 > retracement and a `0.786` D completion. Bullish (D a swing low) → `+1`,

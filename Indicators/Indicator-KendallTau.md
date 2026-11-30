@@ -1,4 +1,4 @@
-# KendallTau
+# Kendall's Tau Rank Correlation (KendallTau)
 
 > Kendall's tau-b — a robust rank correlation between two series measured by the
 > balance of concordant and discordant pairs, with a tie correction.

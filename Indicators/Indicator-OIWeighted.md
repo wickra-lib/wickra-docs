@@ -1,4 +1,4 @@
-# OIWeighted
+# Open-Interest-Weighted Price (OIWeighted)
 
 > The running mean mark price, weighting each tick by its open interest — the
 > price level the bulk of outstanding positioning sits around.

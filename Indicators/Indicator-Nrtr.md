@@ -1,4 +1,4 @@
-# Nrtr
+# Nick Rypock Trailing Reverse (NRTR)
 
 > Nick Rypock Trailing Reverse — a scale-free **percentage** trailing-reverse
 > stop that follows the trend extreme and flips when price retraces by a fixed

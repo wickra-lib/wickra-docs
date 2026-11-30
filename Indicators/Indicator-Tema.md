@@ -1,4 +1,4 @@
-# TEMA
+# Triple Exponential Moving Average (TEMA)
 
 > Triple Exponential Moving Average — Mulloy's
 > `3·EMA1 − 3·EMA2 + EMA3` (where each EMA is fed from the previous one),

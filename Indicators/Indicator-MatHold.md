@@ -1,4 +1,4 @@
-# MatHold
+# Mat Hold Candlestick Pattern
 
 > Five-bar bullish continuation. A long white candle is followed by a brief
 > three-bar pullback that gaps up and then drifts on small bodies *without*

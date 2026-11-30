@@ -1,4 +1,4 @@
-# Decycler
+# Decycler (Ehlers)
 
 > John Ehlers' trend extractor — `decycler = input - HighPass(input)`.
 > Subtracts a 2-pole high-pass filter from the raw price, leaving

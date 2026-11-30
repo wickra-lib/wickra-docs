@@ -1,4 +1,4 @@
-# Reflex
+# Reflex Indicator (Ehlers)
 
 > Ehlers' near-zero-lag cycle oscillator — averages how far the SuperSmoothed
 > price deviates from the straight line across the lookback, then self-normalises.

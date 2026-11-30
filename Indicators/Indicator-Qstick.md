@@ -1,4 +1,4 @@
-# Qstick
+# Qstick Indicator
 
 > Qstick — Tushar Chande's running average of the candle body (`close − open`),
 > a direct read of net buying vs. selling pressure.

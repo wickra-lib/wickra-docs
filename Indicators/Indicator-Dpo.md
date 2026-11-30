@@ -1,4 +1,4 @@
-# DPO
+# Detrended Price Oscillator (DPO)
 
 > Detrended Price Oscillator — removes the trend from price by comparing a
 > shifted past price to the moving average, exposing the underlying cycle.

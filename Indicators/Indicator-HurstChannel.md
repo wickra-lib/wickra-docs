@@ -1,4 +1,4 @@
-# HurstChannel
+# Hurst Channel
 
 > SMA centerline wrapped by the rolling high-low range. A simpler,
 > range-based volatility envelope than Bollinger's stddev or Keltner's

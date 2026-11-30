@@ -1,4 +1,4 @@
-# EHMA
+# Exponential Hull Moving Average (EHMA)
 
 > Exponential Hull Moving Average — Alan Hull's lag-reduction construction
 > `EMA(2·EMA(n/2) − EMA(n), √n)`, built from EMAs instead of WMAs for a

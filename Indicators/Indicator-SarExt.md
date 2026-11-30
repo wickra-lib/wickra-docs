@@ -1,4 +1,4 @@
-# SarExt
+# Parabolic SAR Extended (SAREXT)
 
 > Parabolic SAR Extended (`SAREXT`) — Wilder's Parabolic SAR with a start value,
 > a reversal offset, independent long/short acceleration, and a **signed** output.
