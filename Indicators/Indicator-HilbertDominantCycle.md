@@ -14,7 +14,7 @@
 | Family              | Ehlers / Cycle (DSP)                                                   |
 | Input type          | `f64`                                                                  |
 | Output type         | `f64` — the estimated dominant cycle period in bars                    |
-| Output range        | `[6, 50]`                                                              |
+| Output range        | `[6, 50]` once settled; the first values can sit just below `6`        |
 | Default parameters  | none — `HilbertDominantCycle::new()` takes no arguments                |
 | Warmup period       | `50` bars (chain of smoothers must fill)                               |
 | Interpretation      | Adaptive period estimate for downstream cycle-aware oscillators        |
@@ -94,11 +94,14 @@ bars).
   hovers near `20`.
 - **Trending input.** Phase rotates slowly; period reads near the
   upper end of `[6, 50]`.
-- **Output clamp.** Raw periods outside `[6, 50]` are clamped
+- **Period clamp.** Raw periods outside `[6, 50]` are clamped
   (`output_within_clamp_band`) — Ehlers'
   rationale is that periods outside this band are not tradable
   cycles (too noisy below 6, indistinguishable from trend above
-  50).
+  50). The output is the clamped period smoothed from a start of
+  zero, as in TA-Lib's `HT_DCPERIOD`, so the first values after
+  warmup can still sit just below `6` (`5.98` on a flat-then-rising
+  series) before the smoothing settles into the band.
 - **Non-finite input.** `NaN` / `±inf` returns `None` without
   touching state (`ignores_non_finite_input`).
 - **Reset.** `reset()` clears all internal buffers and the last

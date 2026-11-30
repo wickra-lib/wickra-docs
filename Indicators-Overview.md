@@ -176,7 +176,7 @@ Measure the *rate* of price change. Several are bounded by construction
 | [`Smi`](/Indicators/Indicator-Smi) | Blau's doubly-EMA-smoothed close-vs-range displacement. | `Candle` | `f64` | `[−100, 100]` | `(period=5, d=3, d2=3)` | `period + d + d2 − 2` |
 | [`LaguerreRsi`](/Indicators/Indicator-LaguerreRsi) | Ehlers' 4-stage Laguerre filter with RSI up/down accumulator. | `f64` | `f64` | `[0, 100]` (clamped) | `gamma = 0.5` | `1` |
 | [`ConnorsRsi`](/Indicators/Indicator-ConnorsRsi) | Average of `RSI(close)`, `RSI(streak)`, percentile-rank of returns. | `f64` | `f64` | `[0, 100]` | `(3, 2, 100)` | `max(period_rsi+1, period_streak+2, period_rank+1)` |
-| [`Inertia`](/Indicators/Indicator-Inertia) | `LinearRegression(RelativeVolatilityIndex(close, rvi_period), linreg_period)` (Dorsey). | `Candle` | `f64` | `[0, 100]` (centred on 50) | `(rvi=14, linreg=20)` | `RVI warmup + linreg_period − 1` |
+| [`Inertia`](/Indicators/Indicator-Inertia) | `LinearRegression(RelativeVolatilityIndex(close, rvi_period), linreg_period)` (Dorsey). | `Candle` | `f64` | ≈ `[0, 100]` (centred on 50; the regression endpoint can overshoot) | `(rvi=14, linreg=20)` | `RVI warmup + linreg_period − 1` |
 | [`Rocp`](/Indicators/Indicator-Rocp) | Rate of Change Percentage; `(close − close[period]) / close[period]`. | `f64` | `f64` | unbounded around zero | `period` required | `period` |
 | [`Rocr`](/Indicators/Indicator-Rocr) | Rate of Change Ratio; `close / close[period]`. | `f64` | `f64` | `> 0` around `1` | `period` required | `period` |
 | [`Rocr100`](/Indicators/Indicator-Rocr100) | Rate of Change Ratio ×100; `close / close[period] · 100`. | `f64` | `f64` | `> 0` around `100` | `period` required | `period` |
@@ -209,7 +209,7 @@ crossover packages and trend-versus-range filters.
 | [`Tii`](/Indicators/Indicator-Tii) | Share of recent SMA-deviations that are positive, scaled to `[0, 100]`. | `f64` | `f64` | `[0, 100]` | `(sma_period=60, dev_period=30)` (Python) | `sma_period + dev_period − 1` |
 | [`WaveTrend`](/Indicators/Indicator-WaveTrend) | LazyBear: 3-stage EMA cascade through the typical-price channel index. | `Candle` | `(wt1, wt2)` | typically `[-100, +100]` | `(channel=10, average=21, signal=4)` (Python) | `2·channel + average + signal − 3` |
 | [`MassIndex`](/Indicators/Indicator-MassIndex) | Dorsey's range-expansion sum of the EMA-of-range ratio. | `Candle` | `f64` | `> 0` | `(ema_period=9, sum_period=25)` (Python) | `2·ema_period + sum_period − 2` |
-| [`ChoppinessIndex`](/Indicators/Indicator-ChoppinessIndex) | Summed true range over the high-low span, log-scaled. | `Candle` | `f64` | `[0, 100]` | `period = 14` (Python) | `period` |
+| [`ChoppinessIndex`](/Indicators/Indicator-ChoppinessIndex) | Summed true range over the high-low span, log-scaled. | `Candle` | `f64` | ≈ `[0, 100]` (a gap into a short window can exceed 100) | `period = 14` (Python) | `period` |
 | [`VerticalHorizontalFilter`](/Indicators/Indicator-VerticalHorizontalFilter) | Net price move divided by total move over `period`. | `f64` | `f64` | `[0, 1]` | `period = 28` (Python) | `period + 1` |
 | [`MacdFix`](/Indicators/Indicator-MacdFix) | TA-Lib MACDFIX — fast/slow EMAs with fixed constants 0.15 / 0.075; only the signal period is tunable. | `f64` | `(macd, signal, histogram)` | unbounded | `signal` required | `26 + signal − 1` |
 | [`MacdExt`](/Indicators/Indicator-MacdExt) | MACD with a selectable MA type (SMA/EMA/WMA/DEMA/TEMA/TRIMA) per line. | `f64` | `(macd, signal, histogram)` | unbounded | `(fast, fast_type, slow, slow_type, signal, signal_type)` | `slow + signal` |
@@ -441,7 +441,7 @@ adaptive smoothers. All take `f64` price input.
 | [`FisherTransform`](/Indicators/Indicator-FisherTransform) | Ehlers: recursively smoothed min/max position `x`, then `0.5·ln((1+x)/(1-x)) + 0.5·prev`. | `f64` | `f64` | unbounded; mostly `[-2, +2]` | `period` | `period` |
 | [`InverseFisherTransform`](/Indicators/Indicator-InverseFisherTransform) | `tanh(scale · input)`; bounded squash. | `f64` | `f64` | `[-1, +1]` | `scale` | `1` |
 | [`SuperSmoother`](/Indicators/Indicator-SuperSmoother) | Ehlers' 2-pole Butterworth lowpass filter. | `f64` | `f64` | unbounded (price scale) | `period` | `2` |
-| [`HilbertDominantCycle`](/Indicators/Indicator-HilbertDominantCycle) | Truncated-Hilbert phase-derived dominant cycle period. | `f64` | `f64` | `[6, 50]` | (no parameters) | ~50 |
+| [`HilbertDominantCycle`](/Indicators/Indicator-HilbertDominantCycle) | Truncated-Hilbert phase-derived dominant cycle period. | `f64` | `f64` | `[6, 50]` once settled (first values can sit just below 6) | (no parameters) | ~50 |
 | [`SineWave`](/Indicators/Indicator-SineWave) | `sin(phase)` from Hilbert phase; pair with `lead()` for cross. | `f64` | `f64` | `[-1, +1]` | (no parameters) | ~50 |
 | [`Decycler`](/Indicators/Indicator-Decycler) | `price − HighPass(price)` — low-lag trend extractor. | `f64` | `f64` | unbounded (price scale) | `period` | `2` |
 | [`DecyclerOscillator`](/Indicators/Indicator-DecyclerOscillator) | Difference of fast and slow `Decycler`s — MACD-shape. | `f64` | `f64` | unbounded around zero | `(fast, slow)` | `2` |

@@ -9,7 +9,7 @@
 | Family | Trend & Directional |
 | Input type | `Candle` (uses `high`, `low`, `close`) |
 | Output type | `f64` |
-| Output range | `[0, 100]` (typical) |
+| Output range | `[0, 100]` (typical); the first bar's true range reaches the close before the window, so a gap into a short window can push it above `100` |
 | Default parameters | `period = 14` (Python) |
 | Warmup period | `period` |
 | Interpretation | High = choppy/ranging, low = trending; `61.8` / `38.2` thresholds. |
