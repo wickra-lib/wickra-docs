@@ -7,7 +7,9 @@ description: "Port TA-Lib code to Wickra: a function-by-function lookup table fr
 
 A quick lookup table for users porting code from TA-Lib (the C library, or
 its Python binding `talib`) to Wickra. Replace `talib.X(...)` with the
-matching Wickra expression and the rest of your code keeps working.
+matching Wickra expression and the rest of your code keeps working. For a
+side-by-side comparison of the two — API, streaming, speed, install — see
+[Wickra vs TA-Lib](Wickra-vs-TA-Lib).
 
 ## Argument-order conventions
 

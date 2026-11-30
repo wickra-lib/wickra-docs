@@ -91,6 +91,10 @@ export const sidebar = [
         "link": "/TA-Lib-Migration"
       },
       {
+        "text": "Wickra vs TA-Lib",
+        "link": "/Wickra-vs-TA-Lib"
+      },
+      {
         "text": "FAQ",
         "link": "/FAQ"
       },

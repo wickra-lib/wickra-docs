@@ -28,6 +28,7 @@ Wickra implements each indicator once in Rust as a state machine, then re-export
 ## Guides
 - [Cookbook](https://docs.wickra.org/Cookbook): Task-oriented recipes for common workflows.
 - [TA-Lib migration](https://docs.wickra.org/TA-Lib-Migration): Moving from TA-Lib to Wickra.
+- [Wickra vs TA-Lib](https://docs.wickra.org/Wickra-vs-TA-Lib): API, streaming, batch speed and install compared.
 - [FAQ](https://docs.wickra.org/FAQ): Common questions and answers.
 - [Requirements](https://docs.wickra.org/Requirements): Minimum runtime and toolchain per language.
 - [Ecosystem](https://docs.wickra.org/Ecosystem): The 23 products built on the core, one repository each.
