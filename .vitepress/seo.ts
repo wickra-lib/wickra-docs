@@ -206,7 +206,8 @@ export function applySeo(page: PageData, { siteConfig }: { siteConfig: SiteConfi
     const name = page.title || full
     const crumbs = site.crumbs?.(rel, page, name, url) ?? [{ name, url }]
     const trail = [{ name: site.name, url: `${site.host}/` }, ...crumbs]
-    const article = /^(api\/|Indicators\/|Quickstart|Indicator-)/.test(rel)
+    // Reference pages and the benchmark write-ups are articles; the rest is a page.
+    const article = /^(api\/|Indicators\/|Quickstart|Indicator-|benchmarks\.md$|Wickra-vs-)/.test(rel)
     const node: Record<string, unknown> = {
       '@type': article ? 'TechArticle' : 'WebPage',
       '@id': `${url}#page`,

@@ -269,28 +269,28 @@
 }
 
 /*
- * Touch screens: menu, sidebar and footer links at least 44 px tall so a
- * finger hits the one it aims at.
+ * Touch screens: menu, sidebar and footer links at least 48 px tall (the size
+ * Lighthouse asks for) so a finger hits the one it aims at.
  */
 @media (pointer: coarse) {
   .VPNavScreenMenuLink,
   .VPNavScreenMenuGroupLink,
   .VPNavScreenMenuGroup .button {
-    min-height: 44px;
+    min-height: 48px;
     display: flex;
     align-items: center;
   }
   .VPSidebarItem .item > .link > .text,
   .VPSidebarItem .item > .text {
-    padding-top: 10px;
-    padding-bottom: 10px;
+    padding-top: 12px;
+    padding-bottom: 12px;
   }
   .wk-footer-badges a {
-    padding: 4px;
+    padding: 8px 4px;
   }
   .wk-footer-meta a {
     display: inline-block;
-    padding: 12px 4px;
+    padding: 14px 4px;
   }
 }
 
@@ -306,6 +306,21 @@
 }
 .dark {
   --vp-c-text-3: #8b8b92;
+}
+/*
+ * Light mode: the brand cyan (#0ea5e9) is 2.8:1 on white, so text drawn in it
+ * -- links, inline code, the active tab and sidebar entry -- uses the darker
+ * brand shade (#0369a1, 5.6:1). Dark mode's #38bdf8 is 7.9:1 already.
+ */
+:root:not(.dark) {
+  --vp-code-color: var(--vp-c-brand-3);
+}
+:root:not(.dark) .vp-doc a,
+:root:not(.dark) .wk-tabs-tab.active,
+:root:not(.dark) .wk-tabs-tab:hover,
+:root:not(.dark) .VPSidebarItem.is-active > .item .text,
+:root:not(.dark) .VPNavBarMenuLink.active {
+  color: var(--vp-c-brand-3) !important;
 }
 .vp-code span[style*='--shiki-light:#6a737d' i] {
   --shiki-light: #57606a !important;
