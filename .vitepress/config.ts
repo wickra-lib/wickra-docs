@@ -163,6 +163,13 @@ export default defineConfig({
   base: '/',
   cleanUrls: true,
 
+  // VitePress prefetches the page chunk of every link in view
+  // (/assets/<page>.md.<hash>.js). With Cloudflare's Speed Brain on, a prefetch
+  // that misses the edge cache is answered 503, and Search Console counted those
+  // as server errors on 40 % of Googlebot's requests. Pages load their chunk on
+  // navigation instead.
+  router: { prefetchLinks: false },
+
   // Sitemap is emitted into the build output by VitePress' built-in generator
   // (no extra dependency); CF Pages serves dist/sitemap.xml at the domain root.
   // <lastmod> per page comes from `lastUpdated` (Git). robots.txt points here.
