@@ -16,6 +16,18 @@
 | Warmup period      | `2`                                                      |
 | Interpretation     | Intraday return seasonality curve                        |
 
+## When to use it
+
+Use the time-of-day return profile to find the parts of the trading day that
+lean one way: the mean bar return in each time bucket of the local day. A
+persistent drift at the open or into the close becomes a time filter for
+entries, and a bucket with adverse drift is the wrong time to rest a passive
+order. Profiles need many days before a difference is real. The
+[intraday volatility profile](/Indicators/Indicator-IntradayVolatilityProfile) shows how risk
+changes through the day, the [volume-by-time profile](/Indicators/Indicator-VolumeByTimeProfile)
+the liquidity, and the [day-of-week profile](/Indicators/Indicator-DayOfWeekProfile) the same
+idea across weekdays.
+
 ## Formula
 
 ```

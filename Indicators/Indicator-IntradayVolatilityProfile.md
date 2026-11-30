@@ -16,6 +16,17 @@
 | Warmup period      | `2`                                                          |
 | Interpretation     | Intraday volatility seasonality (the "volatility smile")     |
 
+## When to use it
+
+Use the intraday volatility profile to see how volatility changes through the
+day: the standard deviation of returns in each time bucket of the local day.
+Most markets trace a smile — busy at the open and close, quiet at midday — and
+crypto shows the hand-offs between regional sessions. Size positions and set
+stops for the bucket you trade in rather than from one daily figure. The
+[time-of-day return profile](/Indicators/Indicator-TimeOfDayReturnProfile) gives the mean
+return per bucket and the [volume-by-time profile](/Indicators/Indicator-VolumeByTimeProfile)
+the volume.
+
 ## Formula
 
 ```

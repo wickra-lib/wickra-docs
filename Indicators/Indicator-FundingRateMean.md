@@ -15,6 +15,16 @@
 | Warmup period       | `window`                                                       |
 | Interpretation      | Sustained carry regime                                        |
 
+## When to use it
+
+Use the funding rate mean to see the carry regime behind the per-interval noise
+of the [funding rate](/Indicators/Indicator-FundingRate): a positive mean over the window is a
+market that has paid to be long for a while, a negative one a market paying to
+be short. A strategy that collects funding sizes on this average, not on the
+latest print. The [funding rate z-score](/Indicators/Indicator-FundingRateZScore) tells how
+far today's rate sits from this mean, and the [funding basis](/Indicators/Indicator-FundingBasis)
+separates a real premium from a stale rate.
+
 ## Formula
 
 ```

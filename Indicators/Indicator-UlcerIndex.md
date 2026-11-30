@@ -15,6 +15,18 @@
 | Warmup period | `2·period − 1` |
 | Interpretation | Depth and duration of drawdowns; `0` means no drawdown at all. |
 
+## What is the Ulcer Index?
+
+The Ulcer Index, published by Peter Martin in 1987, measures downside risk as
+the root mean square of percentage drawdowns from the running high over the
+window. Unlike [standard deviation](/Indicators/Indicator-StdDev), it ignores upward moves
+entirely and grows with both the depth and the length of drawdowns — it measures
+how uncomfortable an investment was to hold. A low value is a smooth ride, a
+high one deep or prolonged losses. Return above the risk-free rate divided by
+the Ulcer Index is the [Martin ratio](/Indicators/Indicator-MartinRatio), or Ulcer Performance
+Index. The [Pain Index](/Indicators/Indicator-PainIndex) averages drawdowns without squaring
+them.
+
 ## Formula
 
 ```

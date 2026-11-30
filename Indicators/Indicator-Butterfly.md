@@ -15,6 +15,16 @@
 | Warmup period      | `6`                                                    |
 | Interpretation     | Reversal at an extended D                              |
 
+## When to use it
+
+Use the Butterfly to catch a reversal at a new extreme: unlike the
+[Gartley](/Indicators/Indicator-Gartley) and [Bat](/Indicators/Indicator-Bat), whose D sits inside the XA
+leg, the Butterfly's D overshoots X, at 1.27–1.618 of XA. That makes it a
+pattern of exhaustion after a final push, with a strong reversal when it works
+and a wider stop than the inside patterns. The `0.786` B retracement is its
+marker. The [Crab](/Indicators/Indicator-Crab) extends further still, to 1.618. The signal is
+`+1` for a bullish D at a swing low and `-1` for a bearish one.
+
 ## Formula
 
 ```

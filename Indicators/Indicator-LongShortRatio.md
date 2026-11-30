@@ -15,6 +15,17 @@
 | Warmup period       | `1`                                                            |
 | Interpretation      | Crowd positioning / contrarian extreme                      |
 
+## When to use it
+
+Use the long/short ratio to read crowd positioning on a derivatives venue:
+aggregate long size over aggregate short size. Above 1, longs dominate. Its
+extremes are contrarian — an overwhelmingly long crowd is fuel for a long
+squeeze when price turns — and its baseline differs between venues and
+instruments, so watch its drift and extremes rather than the level. The
+[taker buy/sell ratio](/Indicators/Indicator-TakerBuySellRatio) shows who is trading
+aggressively right now, and the [funding rate](/Indicators/Indicator-FundingRate) what the
+crowded side pays.
+
 ## Formula
 
 ```

@@ -15,6 +15,18 @@
 | Warmup period | `1` (emits from the first update) |
 | Interpretation | `hedge_ratio` is the live β; `spread` is the forecast error a pairs trade fades. |
 
+## When to use it
+
+Use the Kalman hedge ratio when the relationship between two assets drifts, as
+most real pairs do. Instead of a fixed-window regression, it updates the slope
+and intercept with every new pair of prices, weighing the new evidence against
+its current estimate, so the hedge ratio adapts without a window to choose. It
+outputs how many units of `b` to short per unit of `a` now, and the spread —
+the residual to trade back to zero. `delta` sets how fast it lets the ratio
+move. The [beta-neutral spread](/Indicators/Indicator-BetaNeutralSpread) uses a rolling OLS
+ratio instead, and [cointegration](/Indicators/Indicator-Cointegration) tests whether the pair
+mean-reverts at all.
+
 ## Formula
 
 Each `update` treats the linear relation `aₜ = αₜ + βₜ·bₜ + noise` as a

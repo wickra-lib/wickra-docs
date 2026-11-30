@@ -15,6 +15,19 @@
 | Warmup period | `max_period + 3` |
 | Interpretation | The current dominant cycle length; feed it to adaptive indicators. |
 
+## When to use it
+
+Use the periodogram when an indicator's look-back should follow the market's
+rhythm instead of a fixed number of bars. It reports the dominant cycle length,
+in bars, between `min_period` and `max_period`; half of it is a common period
+for a self-tuning [RSI](/Indicators/Indicator-Rsi), stochastic or moving average, which is what
+[Adaptive RSI](/Indicators/Indicator-AdaptiveRsi) does with an efficiency ratio instead. A
+stable reading means a clear cycle; a jumping one means the market is currently
+trending or noisy and cycle tools deserve less weight. Feed it a smooth series
+— it applies a [roofing filter](/Indicators/Indicator-RoofingFilter) internally — and compare
+it with the [Hilbert dominant cycle](/Indicators/Indicator-HilbertDominantCycle), which tracks
+faster but noisier.
+
 ## Formula
 
 ```

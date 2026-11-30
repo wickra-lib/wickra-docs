@@ -17,6 +17,18 @@
 | Warmup period       | `period`                                                             |
 | Interpretation      | `> 0.5` persistence; `0.5` random walk; `< 0.5` mean reversion        |
 
+## When to use it
+
+Use the Hurst exponent to classify a market's memory before choosing a strategy
+style. Estimated by rescaled-range analysis over the window, it sits near `0.5`
+for a random walk, above `0.5` for a persistent, trending series and below
+`0.5` for an anti-persistent, mean-reverting one. Applied to the spread of a
+pair, a low value says the spread snaps back — see the
+[spread Hurst exponent](/Indicators/Indicator-SpreadHurst). Estimates from short windows are
+noisy, so give it enough data and read its drift rather than single values.
+[Autocorrelation](/Indicators/Indicator-Autocorrelation) measures the same persistence at one
+lag at a time.
+
 ## Formula
 
 ```

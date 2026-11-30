@@ -16,6 +16,16 @@
 | Warmup | none (seeds on the first candle) |
 | Interpretation | Each bar = a streak of one-directional ticks. |
 
+## When to use it
+
+Use run bars to sample a market only when it moves persistently in one
+direction: a bar closes after `run_length` same-signed ticks in a row. A string
+of same-direction run bars is strong evidence of a trend, and choppy two-sided
+trading produces none, which keeps noise out of the series. This is a simplified
+version of Marcos López de Prado's run bars, with a fixed run length.
+[Imbalance bars](/Indicators/Indicator-ImbalanceBars) sample on net imbalance instead and do
+form in choppy flow; [tick bars](/Indicators/Indicator-TickBars) sample on activity alone.
+
 ## Formula
 
 ```

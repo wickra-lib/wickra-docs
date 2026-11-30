@@ -17,6 +17,17 @@
 | Warmup period       | `beta_period + z_period − 1`                            |
 | Interpretation      | Pair richness / cheapness                               |
 
+## When to use it
+
+Use the pair spread z-score as the entry signal of a pairs trade. It builds the
+log spread `ln(a) − β·ln(b)` with a rolling hedge ratio and expresses its latest
+value in standard deviations from its recent mean: well above zero, `a` is rich
+against `b` (sell the spread), well below, cheap (buy it). The rule only makes
+sense for a pair that mean-reverts, which the
+[Engle-Granger cointegration](/Indicators/Indicator-Cointegration) test checks first; the
+[pairwise beta](/Indicators/Indicator-PairwiseBeta) is the hedge ratio in return space, and
+[z-score](/Indicators/Indicator-ZScore) the same normalisation for a single series.
+
 ## Formula
 
 ```

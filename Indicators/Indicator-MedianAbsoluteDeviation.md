@@ -18,6 +18,16 @@
 | Warmup period       | `period`                                                             |
 | Interpretation      | Outlier-resistant volatility measure                                  |
 
+## When to use it
+
+Use the median absolute deviation when outliers would distort an ordinary
+volatility measure. It takes the median of the distances from the window's
+median, so half the window can be extreme before it breaks, where one spike
+moves a [standard deviation](/Indicators/Indicator-StdDev). Multiplied by 1.4826 it estimates
+the standard deviation of normally distributed data, which makes robust z-scores
+and bands easy to build. Pair it with the [median moving average](/Indicators/Indicator-MedianMa)
+for a fully robust centre and width.
+
 ## Formula
 
 ```

@@ -19,6 +19,17 @@
 | Warmup period       | `2` (uses input directly until recursion fills)                        |
 | Interpretation      | Trend line; no group delay at low frequencies                          |
 
+## When to use it
+
+Use the Decycler as a trend line with almost no lag on slow moves. It subtracts
+a high-pass filter from price, so what remains is the slow component: a line
+that follows trend changes sooner than a [simple moving average](/Indicators/Indicator-Sma) of
+similar smoothness. Price above a rising Decycler is an uptrend, below a falling
+one a downtrend. The [SuperSmoother](/Indicators/Indicator-SuperSmoother) is its dual, a
+low-pass filter with a sharper cutoff but some phase lag; the
+[Decycler Oscillator](/Indicators/Indicator-DecyclerOscillator) takes the difference of two
+Decyclers for a trend-strength reading.
+
 ## Formula
 
 ```

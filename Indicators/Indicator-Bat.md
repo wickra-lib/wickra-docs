@@ -15,6 +15,16 @@
 | Warmup period      | `6`                                                    |
 | Interpretation     | Reversal at the D completion                           |
 
+## When to use it
+
+Use the Bat when you trade harmonic reversals and want a tight stop: its D point
+completes at the `0.886` retracement of XA, close to X, so the stop just beyond X
+is small against the reversal it targets. The shallow B (`0.382`–`0.50`) is what
+tells it apart from the [Gartley](/Indicators/Indicator-Gartley), whose B sits at `0.618`; the
+[Butterfly](/Indicators/Indicator-Butterfly) and [Crab](/Indicators/Indicator-Crab) complete beyond X instead.
+The signal is `+1` when D is a swing low and `-1` when it is a swing high; treat
+it as a zone to watch for confirmation, not a market order.
+
 ## Formula
 
 ```

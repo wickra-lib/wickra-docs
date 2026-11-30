@@ -16,6 +16,16 @@
 | Warmup period      | `6`                                                    |
 | Interpretation     | Reversal at the D completion                           |
 
+## When to use it
+
+Use the Shark for a harmonic reversal whose structure expands: its B overshoots
+X (the AB leg is longer than XA), and D completes near A, at `0.886`–`1.13` of
+XA, a tighter reversal zone than the [Crab](/Indicators/Indicator-Crab)'s. It is often traded as
+a quick reversal into the zone rather than a long hold. The
+[Cypher](/Indicators/Indicator-Cypher) is the closest relative in structure, and the
+[Gartley](/Indicators/Indicator-Gartley) is the classic pattern the family is measured against.
+`+1` marks a bullish D at a swing low, `-1` a bearish one.
+
 ## Formula
 
 ```

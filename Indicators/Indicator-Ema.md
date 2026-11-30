@@ -15,6 +15,17 @@
 | Warmup period | `period` |
 | Interpretation | Smoother, less laggy than `Sma` of the same length. |
 
+## When to use it
+
+Use the EMA as the default smoothed trend line. Its weights decay exponentially,
+so it reacts to a turn sooner than a [simple moving average](/Indicators/Indicator-Sma) of the
+same period, at the cost of a little more noise. The two usual signals are price
+crossing the EMA and a fast EMA crossing a slow one — the second is
+[MACD](/Indicators/Indicator-MacdIndicator). Seeded from the SMA of the first `period` values,
+it matches TA-Lib's output. When the lag still matters, the
+[DEMA](/Indicators/Indicator-Dema) and [TEMA](/Indicators/Indicator-Tema) subtract part of it, and the
+[ZLEMA](/Indicators/Indicator-Zlema) de-lags the input before smoothing.
+
 ## Formula
 
 For `t >= period` (after warmup):

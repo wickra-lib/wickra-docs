@@ -15,6 +15,17 @@
 | Warmup period      | `period`                                                 |
 | Interpretation     | Typical day's travel; sizing stops / targets             |
 
+## When to use it
+
+Average Daily Range is the yardstick for intraday distances: how far does this
+instrument usually travel in a day? Size stops and targets as a fraction of it
+(a target of one ADR from the open, a stop at a third of one), and treat a day
+whose range already equals the ADR as stretched — follow-through gets less
+likely from there. Because it averages completed calendar days only, it does not
+move while today is forming. [ATR](/Indicators/Indicator-Atr) measures the same idea per bar
+and includes gaps; the [session range](/Indicators/Indicator-SessionRange) reports today's
+range so far, the number to compare against the ADR.
+
 ## Formula
 
 ```

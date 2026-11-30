@@ -17,6 +17,17 @@
 | Warmup period       | `period`                                                             |
 | Interpretation      | Trend-detrended typical deviation                                     |
 
+## When to use it
+
+Use the standard error to measure noise around a trend rather than total
+movement. It fits a regression line over the window and reports the typical
+distance of prices from it, with the regression's degrees of freedom, so a
+clean trend reads low even though its [standard deviation](/Indicators/Indicator-StdDev) is
+high. Two of them on each side of the [linear regression](/Indicators/Indicator-LinearRegression)
+line make the [standard error bands](/Indicators/Indicator-StandardErrorBands); a narrowing
+reading says the trend is getting cleaner. [R²](/Indicators/Indicator-RSquared) gives the same
+fit's explained share in `[0, 1]`.
+
 ## Formula
 
 ```

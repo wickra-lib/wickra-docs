@@ -17,6 +17,18 @@
 | Warmup period       | `1` after anchor set                                                 |
 | Interpretation      | Volume-weighted "fair price" since anchor event                       |
 
+## What is anchored VWAP?
+
+Anchored VWAP is the volume-weighted average price of every trade since a bar
+you choose — an earnings release, a gap day, a swing high — instead of since the
+session open. It answers one question: on average, are the people who bought
+since that event in profit or not? Price above the line says the buyers since
+the anchor are ahead; price below it says they are under water. Traders anchor
+two or three of them on the events that matter and watch price react at each.
+Use the session [VWAP](/Indicators/Indicator-Vwap) for the day's fair price, a
+[rolling VWAP](/Indicators/Indicator-RollingVwap) for a fixed look-back, and the anchored one
+when the starting point is an event rather than a clock time.
+
 ## Formula
 
 ```

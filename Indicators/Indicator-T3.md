@@ -15,6 +15,16 @@
 | Warmup period | `6·period − 5` |
 | Interpretation | Smooth trend line with less lag than a same-period EMA. |
 
+## When to use it
+
+Use Tillson's T3 when you want a smooth trend line that still turns early. It
+cascades six EMAs and recombines them with a volume factor `v` (0.7 by default),
+which keeps the lag close to a [TEMA](/Indicators/Indicator-Tema) while filtering much of the
+noise the TEMA lets through. Raise `v` toward 1 for sharper turns with more
+overshoot, lower it for a smoother, laggier line. It works as a single trend
+filter or as the slow line of a crossover. The [DEMA](/Indicators/Indicator-Dema) and
+[ZLEMA](/Indicators/Indicator-Zlema) are simpler lag-reduced averages.
+
 ## Formula
 
 T3 is the *generalised DEMA* (`GD`) applied three times. Tim Tillson's

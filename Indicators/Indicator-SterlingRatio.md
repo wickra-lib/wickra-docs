@@ -15,6 +15,18 @@
 | Warmup period | `period` |
 | Interpretation | Higher = more return per average drawdown episode. |
 
+## What is the Sterling ratio?
+
+The Sterling ratio divides a strategy's mean return by the average depth of its
+drawdown episodes — return per unit of the typical loss rather than the worst
+one. It rewards equity curves that grind higher with shallow, frequent dips over
+those with rare deep crashes, and it is steadier than the
+[Calmar ratio](/Indicators/Indicator-CalmarRatio), which a single drawdown dominates. Wickra
+computes it over a rolling window of returns. The [Burke ratio](/Indicators/Indicator-BurkeRatio)
+uses the root-sum-square of drawdowns and the [Martin ratio](/Indicators/Indicator-MartinRatio)
+the Ulcer Index; together with the [Sharpe ratio](/Indicators/Indicator-SharpeRatio) they show
+whether volatility and drawdowns tell the same story.
+
 ## Formula
 
 ```

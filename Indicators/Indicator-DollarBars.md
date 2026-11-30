@@ -16,6 +16,18 @@
 | Warmup | none (emits once accumulated value reaches the threshold) |
 | Interpretation | Each bar = equal traded value. |
 
+## What are dollar bars?
+
+Dollar bars are price bars sampled by traded value instead of time: a new bar
+closes each time `price × volume` adds up to a fixed amount. Marcos López de
+Prado recommends them as the default sampling for machine-learning features,
+because each bar carries the same economic weight whether the market is quiet
+or busy, and whether the asset traded at 10 or at 60 000. Time bars over-sample
+quiet hours and under-sample busy ones; dollar bars fix that, and unlike
+[volume bars](/Indicators/Indicator-VolumeBars) they stay comparable across years of price
+appreciation. [Tick bars](/Indicators/Indicator-TickBars) sample by trade count and
+[imbalance bars](/Indicators/Indicator-ImbalanceBars) by order-flow imbalance.
+
 ## Formula
 
 ```

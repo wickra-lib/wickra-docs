@@ -15,6 +15,17 @@
 | Warmup period | `2` (the first candle only seeds the trend) |
 | Interpretation | A trailing stop whose **sign** is the position: positive (below price) in a long, negative (above price) in a short. |
 
+## When to use it
+
+Use the extended Parabolic SAR as a stop-and-reverse system with control over
+both sides. It is J. Welles Wilder's trailing stop — it ratchets toward price and
+accelerates the longer a trend runs, and flips when price touches it — with a
+start value, an offset at each reversal, separate acceleration for long and
+short trends, and a signed output: positive while long, negative while short.
+The sign is the position and the absolute value is the stop. The standard
+[Parabolic SAR](/Indicators/Indicator-Psar) uses one acceleration for both sides, and
+[SuperTrend](/Indicators/Indicator-SuperTrend) trails by an ATR multiple instead.
+
 ## Formula
 
 `SarExt` is [`Psar`](/Indicators/Indicator-Psar) with TA-Lib's extended controls. Each bar the

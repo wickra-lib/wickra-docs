@@ -15,6 +15,18 @@
 | Warmup period      | `1`                                                        |
 | Interpretation     | Intraday liquidity / participation curve                  |
 
+## When to use it
+
+Use the volume-by-time profile to see when a market is liquid: the mean volume
+in each time bucket of the local day, usually a U shape heavy at the open and
+close. Execution algorithms schedule child orders by it — trading more when the
+market is deep — and a VWAP execution weights its slices by exactly this curve.
+It also explains why a signal at midday moves price more than the same signal at
+the open. The [time-of-day return profile](/Indicators/Indicator-TimeOfDayReturnProfile) and
+[intraday volatility profile](/Indicators/Indicator-IntradayVolatilityProfile) map return and
+risk on the same buckets; [VWAP](/Indicators/Indicator-Vwap) is the benchmark that schedule
+aims for.
+
 ## Formula
 
 ```

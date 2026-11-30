@@ -15,6 +15,16 @@
 | Warmup period      | `2`                                                   |
 | Interpretation     | Overnight repricing; gap-fill / continuation setups   |
 
+## When to use it
+
+Use the overnight gap to measure how far a market opened from where it closed —
+the return earned while no one could trade the position. Small gaps often fill
+during the session; large, news-driven gaps more often continue, so the size is
+the signal for a gap-fade or gap-and-go rule. It is detected at each local day
+boundary in your chosen UTC offset and held for the session. The
+[overnight vs intraday return](/Indicators/Indicator-OvernightIntradayReturn) splits a whole
+day into this gap and the move after the open.
+
 ## Formula
 
 ```

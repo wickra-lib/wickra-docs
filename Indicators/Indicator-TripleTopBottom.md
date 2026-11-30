@@ -15,6 +15,17 @@
 | Warmup period      | `6`                                                    |
 | Interpretation     | Reversal — confirmed on the third matching extreme     |
 
+## When to use it
+
+Use the triple top/bottom detector for the reversal that follows three failed
+attempts at the same level: three matching highs (`−1`) or lows (`+1`) within
+3 % of each other. Three rejections mark a firmer supply or demand zone than
+a [double top or bottom](/Indicators/Indicator-DoubleTopBottom), and the breakout after a
+failed triple often runs further. It confirms on the third pivot, after a 5 %
+move away from the extreme, so the signal arrives after the visual top. A
+fourth test that holds turns the level into a range — see the
+[rectangle](/Indicators/Indicator-RectangleRange).
+
 ## Formula
 
 ```

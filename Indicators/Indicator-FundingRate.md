@@ -16,6 +16,17 @@
 | Warmup period       | `1`                                                            |
 | Interpretation      | Carry / crowd-positioning regime                              |
 
+## When to use it
+
+Use the funding rate to read positioning in perpetual futures. A persistently
+positive rate means longs pay shorts to keep their positions — the market is
+crowded long and vulnerable to a squeeze; a persistently negative rate is the
+mirror. A single print is noisy, so trade it smoothed with the
+[funding rate mean](/Indicators/Indicator-FundingRateMean) or normalised with the
+[funding rate z-score](/Indicators/Indicator-FundingRateZScore), which shows how extreme
+today's rate is against its own history. The
+[funding basis](/Indicators/Indicator-FundingBasis) is the premium funding is trying to close.
+
 ## Formula
 
 ```

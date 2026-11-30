@@ -15,6 +15,16 @@
 | Warmup period (`warmup_period()`) | `period` — first emission lands on input `period` |
 | Interpretation | Compounding-aware average; symmetric to percentage moves. |
 
+## When to use it
+
+Use the geometric moving average when the quantity compounds — prices, equity
+curves, growth factors. It averages logarithms, so a +10 % and a −10 % move are
+treated symmetrically as percentage changes, which an arithmetic
+[simple moving average](/Indicators/Indicator-Sma) does not do, and a single upward spike lifts
+it less. It always sits at or below the arithmetic mean of the same window. It
+needs strictly positive input. For returns rather than prices, average
+[log returns](/Indicators/Indicator-LogReturn) directly.
+
 ## Formula
 
 ```

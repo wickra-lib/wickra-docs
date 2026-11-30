@@ -19,6 +19,18 @@
 | Warmup period       | `max(setup_lookback, countdown_lookback) + 1`                         |
 | Interpretation      | `+13` = buy combo complete; `−13` = sell combo complete              |
 
+## When to use it
+
+Use TD Combo as the stricter of Tom DeMark's two countdowns. After a completed
+[TD Setup](/Indicators/Indicator-TdSetup), it counts bars toward 13 like the countdown of
+[TD Sequential](/Indicators/Indicator-TdSequential), but a bar only counts when its close is
+at or below the low two bars earlier, as in the vanilla countdown, *and* its low
+is no higher and its close strictly lower than the bar before — so the count
+captures a real capitulation rather than a slow drift. A completed Combo
+13 is a higher-conviction exhaustion signal than the vanilla countdown, and on a
+sharp sell-off it can even complete first. Traders often watch both and act when
+they agree.
+
 ## Formula
 
 Setup phase is identical to [TdSetup](/Indicators/Indicator-TdSetup) (arms the

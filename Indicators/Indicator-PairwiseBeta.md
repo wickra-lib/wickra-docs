@@ -18,6 +18,17 @@
 | Warmup period       | `period + 1`                                            |
 | Interpretation      | Cross-asset return sensitivity                          |
 
+## When to use it
+
+Use the pairwise beta for the hedge ratio between two assets in return space.
+It turns both price series into log returns internally and regresses one on the
+other, so it is the conventional cross-asset beta: 1.3 means a 1 % move in `b`
+has come with a 1.3 % move in `a`. Plain [beta](/Indicators/Indicator-Beta) regresses whatever
+it is fed, so it needs returns as input to mean the same. The
+[pair spread z-score](/Indicators/Indicator-PairSpreadZScore) uses a hedge ratio to build a
+tradable spread, and [Pearson correlation](/Indicators/Indicator-PearsonCorrelation) says how
+reliable the relationship is.
+
 ## Formula
 
 ```

@@ -15,6 +15,16 @@
 | Warmup period      | `5`                                                    |
 | Interpretation     | Reversal — converging same-direction trendlines        |
 
+## When to use it
+
+Use the wedge detector for exhaustion inside a trend: both trendlines slope the
+same way but converge. In a rising wedge the lows climb faster than the highs —
+buyers stretching to keep it going — and the signal is bearish (`−1`); a falling
+wedge is the mirror and bullish (`+1`). The signal often opposes the visible
+slope, so wait for the break of the lower (or upper) line before acting. A
+[triangle](/Indicators/Indicator-Triangle) converges with the lines sloping toward each other
+and is read for its breakout instead.
+
 ## Formula
 
 ```

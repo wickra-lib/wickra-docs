@@ -19,6 +19,17 @@
 | Warmup period       | `period`                                                             |
 | Interpretation      | `> 0.5` good active manager; `> 1` excellent                          |
 
+## When to use it
+
+Use the information ratio to judge a strategy or a fund against its benchmark
+rather than against cash: the mean return above the benchmark divided by the
+volatility of that difference, the tracking error. It rewards consistency — a
+manager who beats the index by a little every period scores higher than one who
+beats it by a lot in some periods and trails it in others. Above 0.5 is good,
+above 1 is rare. The [Sharpe ratio](/Indicators/Indicator-SharpeRatio) measures against the
+risk-free rate, the [Treynor ratio](/Indicators/Indicator-TreynorRatio) divides by beta, and
+[alpha](/Indicators/Indicator-Alpha) is the excess return itself.
+
 ## Formula
 
 ```

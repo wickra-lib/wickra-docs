@@ -17,6 +17,17 @@
 | Warmup period | `4` (first three bars always `0.0`) |
 | Interpretation | Classically a *continuation*; the strike is a one-bar pullback |
 
+## When to use it
+
+Use the three line strike as context, not as a standalone signal. Three candles
+march one way — a [three white soldiers or three black crows](/Indicators/Indicator-ThreeSoldiersOrCrows)
+run — and a fourth candle opens beyond the third and closes back past the first
+one's open, erasing the whole run in a bar. The classical reading is
+continuation: the strike is a one-bar shake-out and the trend resumes. Modern
+tests of that edge disagree, so confirm with the bars that follow. The sign
+gives the direction of the original run. [Rising three methods](/Indicators/Indicator-RisingThreeMethods)
+is the gentler continuation pattern of the same idea.
+
 ## Formula
 
 ```

@@ -20,6 +20,18 @@ This page documents two distinct public types — jump straight to
 | Warmup period       | `1` for `Vwap`, `period` for `RollingVwap`                     |
 | Interpretation      | intraday fair-price benchmark for execution                    |
 
+## When to use it
+
+Use VWAP as the fair price of the session: the average price weighted by the
+volume traded at each price since the open. Institutions measure execution
+against it — buying below VWAP is a good fill — and intraday traders treat it as
+a magnet and a dividing line: above it the session's buyers are in profit, below
+it they are not. Wickra ships the cumulative session VWAP and a
+[rolling VWAP](/Indicators/Indicator-RollingVwap) over a fixed window;
+[anchored VWAP](/Indicators/Indicator-AnchoredVwap) starts from an event of your choice, and
+[VWAP standard-deviation bands](/Indicators/Indicator-VwapStdDevBands) frame the value area
+around it.
+
 ## Formula
 
 Both variants use the typical price `tp_t = (H_t + L_t + C_t) / 3`

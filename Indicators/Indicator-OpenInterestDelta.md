@@ -15,6 +15,18 @@
 | Warmup period       | `2`                                                            |
 | Interpretation      | Position building vs unwinding                               |
 
+## When to use it
+
+Use the open interest delta to separate new positioning from churn. Open
+interest counts outstanding contracts, so its change says whether a move is
+built on fresh positions or on positions closing: rising open interest with a
+rising price confirms new longs, rising open interest into a falling price marks
+new shorts, and falling open interest is an unwind in either direction — a
+squeeze or a liquidation cascade. The
+[OI/price divergence](/Indicators/Indicator-OIPriceDivergence) puts this delta against the
+price move in one number, and the
+[open-interest-weighted price](/Indicators/Indicator-OIWeighted) shows where those positions sit.
+
 ## Formula
 
 ```

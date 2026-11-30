@@ -15,6 +15,17 @@
 | Warmup period | `period` |
 | Interpretation | Volume-weighted band; edges are sticky S/R levels. |
 
+## When to use it
+
+Use volume-weighted support and resistance for levels set by where trading
+happened rather than by the extreme wicks: the edges are the volume-weighted
+averages of the window's lows and highs. Heavy volume at a level pulls the edge
+toward it, so the band marks prices the market accepted. Trade reversals at the
+edges in a range, and read a widening band as a volume-backed expansion. A
+[Donchian channel](/Indicators/Indicator-Donchian) uses the raw extremes instead, and a
+[volume profile](/Indicators/Indicator-VolumeProfile) maps volume across every price; where its
+point of control agrees with an edge, the level is stronger.
+
 ## Formula
 
 ```

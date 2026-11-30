@@ -16,6 +16,18 @@
 | Warmup period       | `1`                                                         |
 | Interpretation      | Confirmed-uptrend participation                          |
 
+## When to use it
+
+Use the Bullish Percent Index to read how much of a market is in a confirmed
+uptrend on point-and-figure terms, as one bounded number. Above 70 the
+advance is broad but crowded; below 30 it is washed out. The classic signals are
+the turns: a reversal down from above 70 or up from below 30. It counts
+participation, not price — an index can rise on a few heavy names while the BPI
+falls, and that divergence is the warning it gives. The
+[percent above moving average](/Indicators/Indicator-PercentAboveMa) is the same breadth idea
+with a moving-average filter, and the [Zweig Breadth Thrust](/Indicators/Indicator-BreadthThrust)
+catches the rare surge from washed out to broad.
+
 ## Formula
 
 ```

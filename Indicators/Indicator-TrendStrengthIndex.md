@@ -20,6 +20,19 @@ title: "Trend Strength Index — Formula, Indicator & Code"
 | Warmup period (`warmup_period()`) | `period` |
 | Interpretation | Linear trend quality (`r²`), polarised by the regression slope. |
 
+## What is the Trend Strength Index?
+
+The Trend Strength Index measures how cleanly a market has trended over a
+window: it fits a straight line to price against time and reports the fit's
+r², signed by the direction of the slope. `+1` is a perfectly straight advance,
+`−1` a perfectly straight decline, and values near `0` mean no linear structure
+— a range or noise. It answers whether there is a trend, how strong, and which
+way, in one number, which makes it a regime filter: run trend-following rules
+when its absolute value is high. It is not the True Strength Index, a
+double-smoothed momentum oscillator that shares the abbreviation. [R²](/Indicators/Indicator-RSquared)
+is the unsigned fit, and the [Choppiness Index](/Indicators/Indicator-ChoppinessIndex) a
+range-based trend filter.
+
 ## Formula
 
 ```

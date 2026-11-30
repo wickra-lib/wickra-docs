@@ -15,6 +15,17 @@
 | Warmup period       | `1`                                                            |
 | Interpretation      | Perp-vs-spot carry                                            |
 
+## When to use it
+
+Use the funding basis to see the premium the perpetual holds over spot — the
+gap funding payments exist to close. A positive basis with a positive
+[funding rate](/Indicators/Indicator-FundingRate) is a crowded long market paying to stay
+long; a basis that disagrees with funding flags a stale rate. It is also the
+carry a cash-and-carry trade captures: long spot, short the perpetual, collect
+the basis as it converges. Multiply by 10 000 for basis points. The
+[term-structure basis](/Indicators/Indicator-TermStructureBasis) and
+[calendar spread](/Indicators/Indicator-CalendarSpread) cover the dated futures.
+
 ## Formula
 
 ```

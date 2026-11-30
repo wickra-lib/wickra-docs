@@ -15,6 +15,18 @@
 | Warmup period (`warmup_period()`) | `period` — first emission lands on input `period` |
 | Interpretation | Robust central line; ignores lone spikes. |
 
+## What is a median moving average?
+
+A median moving average (MedianMA) is the middle value of the last `period`
+prices instead of their mean. Because it is a rank statistic, one or two extreme
+prints in the window — a bad tick, a flash spike, a gap — cannot pull it away
+from the central level, which a [simple moving average](/Indicators/Indicator-Sma) cannot
+resist. On clean data it tracks like an SMA of the same length but steps rather
+than glides. Use it on feeds with bad prints or fat-tailed noise, and pair it
+with the [median absolute deviation](/Indicators/Indicator-MedianAbsoluteDeviation) for robust
+bands. The [median price](/Indicators/Indicator-MedianPrice) is a different thing: the midpoint
+of one bar's high and low.
+
 ## Formula
 
 ```

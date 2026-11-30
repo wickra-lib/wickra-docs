@@ -16,6 +16,20 @@ state — it has rolled its state forward and will produce a steady value on
 every subsequent `update()`. Calling `reset()` returns to the warming-up
 state, equivalent to a freshly constructed instance.
 
+## Why the warmup matters
+
+The warmup decides how much history to load before a signal can be trusted. A
+live strategy that starts with fewer bars than its slowest indicator's warmup
+trades on nothing for its first minutes; a backtest that ignores it compares a
+[MACD](/Indicators/Indicator-MacdIndicator) that has not yet formed with one that
+has. Exponential indicators such as the [EMA](/Indicators/Indicator-Ema) emit
+after `period` inputs but carry their seed for a while longer, so long-history
+strategies often load several times the formal warmup. In a batch call the
+positions before the first value are `NaN`, and the indicator fed one value at
+a time emits its first value at the same input — see
+[Streaming vs Batch](Streaming-vs-Batch). Chained indicators stack their
+warmups, as [Indicator chaining](Indicator-Chaining) explains.
+
 ## How to read the formula column
 
 The formulas below are taken verbatim from the `warmup_period()` methods in
