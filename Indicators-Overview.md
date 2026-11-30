@@ -191,7 +191,7 @@ Measure the *rate* of price change. Several are bounded by construction
 | [`Rsx`](/Indicators/Indicator-Rsx) | Jurik-smoothed, low-noise RSI. | `f64` | `f64` | `[0, 100]` | `length` | `length + 1` |
 | [`StochasticCci`](/Indicators/Indicator-StochasticCci) | Stochastic oscillator over the CCI; bounded `[0, 100]`. | `Candle` | `f64` | `[0, 100]` | `period` | `2·period − 1` |
 
-## Trend & Directional
+## Trend & Directional {#trend-directional}
 
 Answer whether a trend exists and which way it points — directional systems,
 crossover packages and trend-versus-range filters.
@@ -248,7 +248,7 @@ Difference-of-averages and intrabar oscillators that swing around a zero line.
 | [`MacdHistogram`](/Indicators/Indicator-MacdHistogram) | Standalone MACD histogram; `macd − signal`. | `f64` | `f64` | unbounded around zero | `(fast=12, slow=26, signal=9)` (Python) | `slow + signal − 1` |
 | [`PpoHistogram`](/Indicators/Indicator-PpoHistogram) | PPO histogram; `ppo − EMA(ppo, signal)`, scale-free. | `f64` | `f64` | unbounded around zero (percent) | `(fast=12, slow=26, signal=9)` (Python) | `slow + signal − 1` |
 
-## Volatility & Bands
+## Volatility & Bands {#volatility-bands}
 
 Indicators that measure dispersion / range and those that draw an envelope
 around price.
@@ -282,7 +282,7 @@ around price.
 | [`VolatilityOfVolatility`](/Indicators/Indicator-VolatilityOfVolatility) | Volatility of Volatility — the standard deviation of a rolling realized- volatility series; how unstable the volatility regime itself is. | `f64` | `f64` | `[0, ∞)` | `(vol_window = 20, vov_window = 20)` (Python) | `vol_window + vov_window` |
 | [`VolatilityRatio`](/Indicators/Indicator-VolatilityRatio) | Schwager's Volatility Ratio — today's true range divided by the EMA of the prior true ranges; a reading above `2.0` marks a wide-ranging day. | `Candle` | `f64` | `[0, ∞)` (1.0 = today's range equals its typical level) | `(period = 14)` (Python) | `period + 2` |
 
-## Bands & Channels
+## Bands & Channels {#bands-channels}
 
 Price-envelope overlays beyond the volatility-housed Bollinger / Keltner /
 Donchian trio. Eleven additional bands organised by what *drives* their
@@ -429,7 +429,7 @@ Per-bar price transforms and rolling least-squares regressions.
 | [`SampleEntropy`](/Indicators/Indicator-SampleEntropy) | Richman & Moorman's Sample Entropy (SampEn) — how *regular* a window is: the negative log probability that points similar for `m` steps stay similar at the next step. | `f64` | `f64` | `[0, ∞)` (low = regular/predictable, high = irregular) | `(period = 50, m = 2, r_factor = 0.2)` | `period` |
 | [`ShannonEntropy`](/Indicators/Indicator-ShannonEntropy) | The Shannon information entropy (in bits) of a rolling window's binned distribution — a regime gauge for how spread-out and unpredictable recent prices are. | `f64` | `f64` | `[0, log2(bins)]` | `(period = 32, bins = 8)` (Python) | `period` |
 
-## Ehlers / Cycle (DSP)
+## Ehlers / Cycle (DSP) {#ehlers-cycle-dsp}
 
 John Ehlers' family of DSP cycle filters, phase-extraction tools, and
 adaptive smoothers. All take `f64` price input.
@@ -466,7 +466,7 @@ adaptive smoothers. All take `f64` price input.
 | [`Trendflex`](/Indicators/Indicator-Trendflex) | Ehlers' trend-sensitive companion to Reflex — averages how far the SuperSmoothed price sits above/below its recent values, then self-normalises. | `f64` | `f64` | self-normalised, roughly `[−3, +3]` | `(period = 20)` (Python) | `period + 1` |
 | [`UniversalOscillator`](/Indicators/Indicator-UniversalOscillator) | Ehlers' Universal Oscillator — whitens the price, SuperSmooths it, then AGC-normalises to a clean `[−1, +1]` cycle reading on any instrument. | `f64` | `f64` | `[−1, +1]` | `(period = 20)` (Python) | `3` |
 
-## Pivots & S/R
+## Pivots & S/R {#pivots-s-r}
 
 Session-anchored pivot levels and swing detectors. Pivots take a single
 (typically session-aggregated) candle and emit fixed S/R levels for the next
@@ -514,7 +514,7 @@ oscillators, exhaustion detectors, and protective-stop levels.
 | [`TdPropulsion`](/Indicators/Indicator-TdPropulsion) | Tom DeMark's TD Propulsion — a two-bar continuation thrust: open on the trend side of the prior close, then close beyond the prior bar's extreme. | `Candle` | `f64` | `{−1, 0, +1}` | (no parameters) | `2` |
 | [`TdTrap`](/Indicators/Indicator-TdTrap) | Tom DeMark's TD Trap — an inside ("trap") bar followed by a close beyond its range fires a directional breakout signal. | `Candle` | `f64` | `{−1, 0, +1}` | (no parameters) | `3` |
 
-## Ichimoku & Charts
+## Ichimoku & Charts {#ichimoku-charts}
 
 Japanese cloud charting and candle-smoothing transforms.
 
@@ -622,7 +622,7 @@ All require manual `reset()` at session boundaries.
 | [`ProfileShape`](/Indicators/Indicator-ProfileShape) | Classifies the rolling volume profile by where its point of control sits: P-shape (+1), b-shape (−1), or D/normal (0). | `Candle` | `f64` | `{−1, 0, +1}` | `(period = 20, bins = 24)` (Python) | `period` |
 | [`SinglePrints`](/Indicators/Indicator-SinglePrints) | The count of price levels touched by exactly one bar — Market Profile "single prints" that mark fast, low-acceptance moves. | `Candle` | `f64` | `[0, bins]` | `(period = 20, bins = 24)` (Python) | `period` |
 
-## Risk / Performance
+## Risk / Performance {#risk-performance}
 
 Risk-adjusted return ratios, drawdown analytics, and tail-risk measures.
 Single-stream metrics take `f64` returns / equity; benchmark-relative metrics
@@ -803,7 +803,7 @@ cross-section into a single participation reading.
 | [`Trin`](/Indicators/Indicator-Trin) | Advance-decline ratio over the up-down volume ratio (Arms Index). | `CrossSection` | `f64` | `0..` | none | 1 |
 | [`UpDownVolumeRatio`](/Indicators/Indicator-UpDownVolumeRatio) | Advancing volume divided by declining volume. | `CrossSection` | `f64` | `0..` | none | 1 |
 
-## Seasonality & Session
+## Seasonality & Session {#seasonality-session}
 
 Timestamp-driven indicators that key off the wall-clock fields of
 `Candle::timestamp` (shifted by a `utc_offset_minutes` constructor argument so

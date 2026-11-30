@@ -131,6 +131,7 @@ body plus a one-sided wick is the canonical pin-bar) to build reversal filters.
 Candlestick shadow / rejection geometry; Nison (1991).
 
 ## How it differs from BodySizePct and Balance of Power
+
 Take one bar, `open 100, high 110, low 95, close 108` (range 15), and its
 mirror image with open and close swapped (`open 108, close 100`):
 

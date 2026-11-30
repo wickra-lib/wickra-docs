@@ -128,6 +128,7 @@ geometric description of a bar.
 A standard candlestick body/range ratio; Nison (1991) for body interpretation.
 
 ## How it differs from WickRatio and Balance of Power
+
 Take one bar, `open 100, high 110, low 95, close 108` (range 15), and its
 mirror image with open and close swapped (`open 108, close 100`):
 
