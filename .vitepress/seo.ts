@@ -10,9 +10,43 @@
 // description of at most 155 characters (Google cuts longer ones), matching
 // og/twitter tags, page-level JSON-LD, and leaves thin boilerplate pages out of
 // the index while their links are still followed.
+import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import type { HeadConfig, PageData, SiteConfig } from 'vitepress'
+
+/**
+ * Every date a page states -- the sitemap's <lastmod>, the JSON-LD
+ * dateModified, the theme's "Last updated" -- is VitePress's `lastUpdated`:
+ * `git log -1` of the page's own Markdown file. Cloudflare Pages builds from a
+ * shallow clone, where that last commit is the build commit for every file, so
+ * every page would claim the day of the build. This module is loaded with
+ * config.ts, before any page is read, so the full history is fetched here.
+ * A build that cannot get it fails instead of publishing wrong dates.
+ */
+function ensureFullHistory(): void {
+  const git = (...args: string[]): string =>
+    execFileSync('git', args, { encoding: 'utf-8', stdio: ['ignore', 'pipe', 'pipe'] }).trim()
+  let shallow: string
+  try {
+    shallow = git('rev-parse', '--is-shallow-repository')
+  } catch {
+    return // not a git checkout: VitePress has no dates to give, and states none
+  }
+  if (shallow !== 'true') return
+  for (let attempt = 1; ; attempt++) {
+    try {
+      git('fetch', '--unshallow', '--quiet')
+      return
+    } catch (err) {
+      if (attempt === 3) {
+        throw new Error(`seo.ts: the build checkout is shallow and \`git fetch --unshallow\` failed 3 times, `
+          + `so every page would carry the build's date: ${String(err)}`)
+      }
+    }
+  }
+}
+ensureFullHistory()
 
 export interface Crumb {
   name: string
@@ -194,14 +228,25 @@ export function applySeo(page: PageData, { siteConfig }: { siteConfig: SiteConfi
     noindexed.add(path)
   }
 
-  // Page-level JSON-LD below the home page (the home page keeps the site's
-  // Organization + SoftwareApplication graph from config.ts, plus any extra
-  // node the site adds for it, such as a FAQPage).
+  // Page-level JSON-LD. The home page keeps the site's Organization +
+  // SoftwareApplication graph from config.ts and adds its own WebPage node,
+  // which carries the home page's dateModified, plus any extra node the site
+  // adds for it, such as a FAQPage.
   if (isHome) {
-    const extra = site.extraLd?.(rel, page, src, url) ?? []
-    if (extra.length) {
-      head.push(['script', { type: 'application/ld+json' }, JSON.stringify({ '@context': 'https://schema.org', '@graph': extra })])
+    const home: Record<string, unknown> = {
+      '@type': 'WebPage',
+      '@id': `${url}#page`,
+      url,
+      name: full,
+      description,
+      inLanguage: 'en-US',
+      isPartOf: { '@type': 'WebSite', name: site.name, url: `${site.host}/` },
     }
+    const modified = isoDate(page.lastUpdated)
+    if (modified) home.dateModified = modified
+    if (site.software) home.about = { '@id': site.software }
+    const graph = [home, ...(site.extraLd?.(rel, page, src, url) ?? [])]
+    head.push(['script', { type: 'application/ld+json' }, JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })])
   } else {
     const name = page.title || full
     const crumbs = site.crumbs?.(rel, page, name, url) ?? [{ name, url }]
