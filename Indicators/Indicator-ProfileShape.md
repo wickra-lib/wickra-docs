@@ -1,4 +1,4 @@
-# ProfileShape
+# Volume Profile Shape (P, b, D)
 
 > Classifies the rolling volume profile by where its point of control sits: P-shape
 > (+1), b-shape (−1), or D/normal (0).

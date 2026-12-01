@@ -1,4 +1,4 @@
-# SpreadBollingerBands
+# Spread Bollinger Bands (Pairs Trading)
 
 > Bollinger bands applied to the spread `a − b` of two series — a ready-made
 > pairs mean-reversion envelope.

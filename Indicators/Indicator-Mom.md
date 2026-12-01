@@ -1,4 +1,4 @@
-# MOM
+# Momentum Indicator (MOM)
 
 > Momentum — the raw price change over a fixed lookback,
 > `price_t − price_{t−period}`, in absolute price units.

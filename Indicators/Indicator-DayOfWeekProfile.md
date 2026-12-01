@@ -15,6 +15,17 @@
 | Warmup period      | `2`                                                      |
 | Interpretation     | Weekday return seasonality                               |
 
+## When to use it
+
+Use the day-of-week profile to find out whether a market behaves differently on
+particular weekdays — the classic "Monday effect", or for crypto, weekends that
+trade unlike weekdays. Each bucket holds the mean bar return of its weekday in
+your chosen UTC offset, so a persistently negative Monday or strong Friday
+becomes a calendar filter for entries. Profiles need many weeks of data before a
+difference means anything. The [time-of-day profile](/Indicators/Indicator-TimeOfDayReturnProfile)
+does the same within the day, and the [turn-of-month](/Indicators/Indicator-TurnOfMonth)
+indicator isolates the month-end effect.
+
 ## Formula
 
 ```

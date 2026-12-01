@@ -1,4 +1,4 @@
-# OpenInterestMomentum
+# Open Interest Momentum
 
 > The percentage rate of change of open interest over a lookback — positioning
 > trend rather than the single-tick delta.

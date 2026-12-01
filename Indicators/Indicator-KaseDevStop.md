@@ -1,4 +1,4 @@
-# KaseDevStop
+# Kase Dev Stop
 
 > Cynthia Kase's volatility trailing stop, built on the **standard deviation of
 > the two-bar true range** — it ratchets in the trend's favour and flips on a

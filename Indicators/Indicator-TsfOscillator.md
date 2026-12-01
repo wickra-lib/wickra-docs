@@ -1,4 +1,4 @@
-# TsfOscillator
+# Time Series Forecast Oscillator (TsfOscillator)
 
 > Time Series Forecast Oscillator — the percentage gap between the close
 > and the one-bar-ahead time-series forecast of the close.

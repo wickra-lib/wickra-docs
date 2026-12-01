@@ -1,4 +1,4 @@
-# AbandonedBaby
+# Abandoned Baby Candlestick Pattern
 
 > Strong three-bar reversal where a doji is "abandoned" by price gaps on
 > both sides, isolating it from the candle before and after. One of the

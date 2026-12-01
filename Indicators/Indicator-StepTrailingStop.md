@@ -19,6 +19,16 @@
 | Warmup period       | `1`                                                                    |
 | Interpretation      | Stop on a round-number grid; flips to opposite side on close-through   |
 
+## When to use it
+
+Use the step trailing stop when a stop should sit on round numbers and move in
+discrete jumps, the way many discretionary traders move theirs. It snaps the
+trailing level to a grid of `step_size` — say 5 points on an index or `0.001` on
+EUR/USD — moves only when the snapped level changes, and flips side when a close
+crosses it. That keeps the stop from inching every bar and places it where
+round-number orders cluster. The [percentage trailing stop](/Indicators/Indicator-PercentageTrailingStop)
+and [ATR trailing stop](/Indicators/Indicator-AtrTrailingStop) adjust continuously instead.
+
 ## Formula
 
 ```

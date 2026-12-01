@@ -1,4 +1,4 @@
-# Pin
+# Probability of Informed Trading (PIN)
 
 > The Probability of Informed Trading (EKOP) — estimated from the buy/sell
 > imbalance over a rolling window of trades.

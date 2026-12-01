@@ -1,4 +1,4 @@
-# RollMeasure
+# Roll Measure (Implied Bid-Ask Spread)
 
 > The effective bid-ask spread implied by the negative first-order serial
 > covariance of trade-price changes (Roll, 1984).

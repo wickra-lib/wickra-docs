@@ -1,4 +1,4 @@
-# ZLEMA
+# Zero-Lag Exponential Moving Average (ZLEMA)
 
 > Zero-Lag Exponential Moving Average — an EMA fed a de-lagged price series
 > so it tracks turns with almost no group delay.

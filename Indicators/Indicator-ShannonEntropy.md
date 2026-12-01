@@ -1,4 +1,4 @@
-# ShannonEntropy
+# Shannon Entropy
 
 > The Shannon information entropy (in bits) of a rolling window's binned
 > distribution — a regime gauge for how spread-out and unpredictable recent

@@ -1,4 +1,4 @@
-# OrderBookImbalanceTop1
+# Top-of-Book Order Imbalance (OrderBookImbalanceTop1)
 
 > Signed depth pressure at the touch: how lopsided the best bid and
 > best ask sizes are. `+1` all bid, `−1` all ask, `0` balanced.

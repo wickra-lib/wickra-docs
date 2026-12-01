@@ -1,4 +1,4 @@
-# TSI
+# True Strength Index (TSI)
 
 > True Strength Index — a double-smoothed momentum oscillator that strips
 > noise while keeping a clean, zero-centred read on trend pressure.

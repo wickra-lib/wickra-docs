@@ -1,4 +1,4 @@
-# SuperSmoother
+# Super Smoother Filter (Ehlers)
 
 > John Ehlers' 2-pole Butterworth-style lowpass filter. Critically
 > damped, so it removes high-frequency noise without ringing,

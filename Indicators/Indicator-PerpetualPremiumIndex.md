@@ -1,4 +1,4 @@
-# PerpetualPremiumIndex
+# Perpetual Premium Index
 
 > The perpetual's mark price relative to spot — positive means the perp trades at a
 > premium (net long demand), negative a discount.

@@ -1,4 +1,4 @@
-# LinRegAngle
+# Linear Regression Angle (LinRegAngle)
 
 > Linear Regression Angle — the slope of the rolling least-squares fit,
 > expressed as an angle in degrees.

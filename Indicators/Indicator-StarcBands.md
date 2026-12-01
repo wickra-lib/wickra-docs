@@ -1,4 +1,4 @@
-# StarcBands
+# STARC Bands
 
 > Stoller Average Range Channel — an SMA(close) centerline with bands
 > sized by ATR. Same skeleton as Keltner Channels but with an SMA midline

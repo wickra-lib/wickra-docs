@@ -1,4 +1,4 @@
-# SuperTrend
+# SuperTrend Indicator
 
 > SuperTrend — an ATR-banded trailing stop that flips sides when price
 > closes through the band, reporting both the stop level and the trend

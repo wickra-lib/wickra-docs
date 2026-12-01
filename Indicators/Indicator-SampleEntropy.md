@@ -1,4 +1,4 @@
-# SampleEntropy
+# Sample Entropy (SampEn)
 
 > Richman & Moorman's Sample Entropy (SampEn) — how *regular* a window is: the
 > negative log probability that points similar for `m` steps stay similar at the

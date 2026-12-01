@@ -16,6 +16,17 @@
 | Warmup period      | `2`                                                      |
 | Interpretation     | Strength of the turn-of-month calendar anomaly           |
 
+## When to use it
+
+Use the turn-of-month indicator to test one of the best-documented calendar
+effects: returns around the month boundary — the last day of one month and the
+first three of the next, by default — have historically been higher than the
+rest, an effect often attributed to month-end flows into funds. It keeps the running mean return
+of the sessions inside that window, so a stable positive value supports a
+calendar-timed long bias and a fading one warns that the effect is weakening
+for the instrument. The [day-of-week profile](/Indicators/Indicator-DayOfWeekProfile) and the
+[seasonal z-score](/Indicators/Indicator-SeasonalZScore) test other calendar patterns.
+
 ## Formula
 
 ```

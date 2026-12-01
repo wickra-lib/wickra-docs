@@ -1,4 +1,4 @@
-# TtmSqueeze
+# TTM Squeeze
 
 > John Carter's volatility squeeze: Bollinger Bands sitting *inside* a
 > Keltner Channel signals a coiled market about to expand. Paired with a

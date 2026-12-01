@@ -1,4 +1,4 @@
-# GainToPainRatio
+# Gain to Pain Ratio
 
 > Jack Schwager's return-per-unit-of-downside — the sum of all returns over the sum
 > of the absolute losses.

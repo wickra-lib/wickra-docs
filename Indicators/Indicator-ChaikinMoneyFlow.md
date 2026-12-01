@@ -1,4 +1,4 @@
-# ChaikinMoneyFlow
+# Chaikin Money Flow (CMF)
 
 > Chaikin Money Flow (CMF) — the ratio of money-flow volume to total
 > volume over a rolling window, bounded to `[−1, +1]`.

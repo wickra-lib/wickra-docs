@@ -1,4 +1,4 @@
-# TrendLabel
+# Trend Label (Regression Slope Sign)
 
 > A discrete `{−1, 0, +1}` trend state from the sign of the rolling
 > least-squares slope — scale-invariant.

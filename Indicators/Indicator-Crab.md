@@ -1,4 +1,4 @@
-# Crab
+# Crab Harmonic Pattern
 
 > Five-point (X-A-B-C-D) harmonic with the deepest D of the family — a `1.618`
 > extension of XA reached by a very long terminal leg. Bullish (D a swing low) →
@@ -15,6 +15,16 @@
 | Default parameters | none (swing threshold 5%, baked)                       |
 | Warmup period      | `6`                                                    |
 | Interpretation     | Reversal at a deep extended D                          |
+
+## When to use it
+
+Use the Crab for the deepest harmonic reversal: its D completes at a `1.618`
+extension of XA, reached by a long, fast CD leg (`2.24`–`3.618` of BC). It
+catches capitulation lows and blow-off highs, where the reward can be large and
+the stop, beyond D, is far away. Compared with the [Butterfly](/Indicators/Indicator-Butterfly),
+which also completes beyond X, the Crab's D is deeper and its CD leg longer; the
+[Gartley](/Indicators/Indicator-Gartley) and [Bat](/Indicators/Indicator-Bat) complete inside the XA leg.
+`+1` marks a bullish D at a swing low, `-1` a bearish one.
 
 ## Formula
 

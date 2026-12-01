@@ -1,4 +1,4 @@
-# StalledPattern
+# Stalled Pattern (Deliberation) Candlestick
 
 > Three-bar bearish reversal warning (also called Deliberation). Two long
 > white candles push higher, then a small-bodied white candle opens at or
@@ -16,6 +16,17 @@
 | Default parameters | none — `StalledPattern::new()` |
 | Warmup period | `3` (first two bars always `0.0`) |
 | Interpretation | Bearish exhaustion warning near the top of an advance |
+
+## When to use it
+
+Use the stalled pattern — also called deliberation — as a warning on a long
+position, not as a short signal. Two long white candles push higher, then a
+small white candle opens near the top of the second and barely advances: demand
+is thinning at the highs. Tighten a stop or take partial profit, and wait for a
+bearish confirmation candle before acting on a reversal. The
+[advance block](/Indicators/Indicator-AdvanceBlock) is the same warning drawn out over three
+weakening candles, and [three white soldiers](/Indicators/Indicator-ThreeSoldiersOrCrows) is
+the healthy advance it interrupts.
 
 ## Formula
 

@@ -1,4 +1,4 @@
-# AcceleratorOscillator
+# Accelerator Oscillator (AC)
 
 > Accelerator Oscillator (AC) — Bill Williams' measure of how fast
 > momentum itself is changing.

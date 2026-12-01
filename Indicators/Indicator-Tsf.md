@@ -1,4 +1,4 @@
-# Tsf
+# Time Series Forecast (TSF)
 
 > Time Series Forecast (`TSF`) — the rolling least-squares line projected one bar
 > past the window, a trend-following one-step-ahead forecast.

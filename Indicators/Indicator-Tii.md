@@ -1,4 +1,4 @@
-# TII
+# Trend Intensity Index (TII)
 
 > M.H. Pee's Trend Intensity Index — the share of the most recent
 > `dev_period` SMA-deviations that sit on the positive side, scaled to
@@ -15,6 +15,17 @@
 | Default parameters | `sma_period = 60`, `dev_period = 30` |
 | Warmup period | `sma_period + dev_period − 1` (`89` for defaults) |
 | Interpretation | `> 80` strong uptrend, `< 20` strong downtrend, `50` flat / no trend. |
+
+## When to use it
+
+Use M.H. Pee's Trend Intensity Index to measure how one-sided price has been
+relative to its moving average: how much of its deviation from the 60-bar SMA
+over the last 30 bars lies on the positive side, as a percentage. Above 80 is a confirmed uptrend, below 20 a
+confirmed downtrend, and readings near 50 say price is crossing its average back
+and forth — no trend to follow. It is a trend-quality filter for other signals.
+[ADX](/Indicators/Indicator-Adx) measures trend strength without direction, and the
+[Vertical Horizontal Filter](/Indicators/Indicator-VerticalHorizontalFilter) and
+[Choppiness Index](/Indicators/Indicator-ChoppinessIndex) separate trends from ranges.
 
 ## Formula
 

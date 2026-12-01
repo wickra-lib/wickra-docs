@@ -1,4 +1,4 @@
-# TermStructureBasis
+# Term Structure Basis (Future vs Spot)
 
 > The dated future's relative premium to the spot index — the term-structure
 > carry a calendar or cash-and-carry trade harvests as the contract converges
@@ -15,6 +15,17 @@
 | Default parameters  | none                                                           |
 | Warmup period       | `1`                                                            |
 | Interpretation      | Contango / backwardation carry                              |
+
+## When to use it
+
+Use the term-structure basis to price the carry of a dated future against spot:
+positive in contango, when the future trades above the index, negative in
+backwardation. That premium is what a cash-and-carry trade earns — long spot,
+short the future — as the contract converges to spot at expiry; annualised by
+the time left to expiry it is the implied roll yield, comparable across
+contracts. The [calendar spread](/Indicators/Indicator-CalendarSpread) measures the same future
+against the perpetual, and the [funding basis](/Indicators/Indicator-FundingBasis) the
+perpetual against spot.
 
 ## Formula
 

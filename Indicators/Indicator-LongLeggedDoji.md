@@ -1,4 +1,4 @@
-# LongLeggedDoji
+# Long-Legged Doji Candlestick Pattern
 
 > Single-bar indecision signal. A doji with long shadows on *both* sides:
 > price ranged widely up and down yet closed essentially where it opened —

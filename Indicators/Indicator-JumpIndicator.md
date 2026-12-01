@@ -1,4 +1,4 @@
-# JumpIndicator
+# Price Jump Indicator
 
 > A discrete `{−1, 0, +1}` flag for whether the current log return is an outlier
 > relative to the trailing volatility of returns.

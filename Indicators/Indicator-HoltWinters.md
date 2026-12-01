@@ -1,4 +1,4 @@
-# HoltWinters
+# Holt-Winters Double Exponential Smoothing
 
 > Holt's linear method — double exponential smoothing with a level and a trend
 > component, reporting the one-step-ahead forecast `level + trend` for a

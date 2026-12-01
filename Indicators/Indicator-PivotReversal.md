@@ -1,4 +1,4 @@
-# PivotReversal
+# Pivot Reversal Strategy Signal
 
 > A breakout signal off the most recent confirmed swing pivots — `+1` when price
 > closes back above a swing high, `−1` when it closes below a swing low.

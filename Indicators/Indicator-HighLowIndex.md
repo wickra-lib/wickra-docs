@@ -1,4 +1,4 @@
-# HighLowIndex
+# High-Low Index
 
 > The High-Low Index — a simple moving average of the *record high percent*,
 > `100 * new_highs / (new_highs + new_lows)`. Above 50 means new highs dominate;

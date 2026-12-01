@@ -1,4 +1,4 @@
-# Vpin
+# Volume-Synchronized Probability of Informed Trading (VPIN)
 
 > Volume-Synchronised Probability of Informed Trading — order-flow toxicity from
 > volume-bucketed buy/sell imbalance (Easley, López de Prado & O'Hara, 2012).

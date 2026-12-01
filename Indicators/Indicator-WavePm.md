@@ -1,4 +1,4 @@
-# WavePm
+# Wave PM (Kase Peak Momentum)
 
 > Wave PM — Cynthia Kase's peak-momentum statistic: a `0..100` reading that rises
 > when momentum is large relative to its own recent energy. (Wickra

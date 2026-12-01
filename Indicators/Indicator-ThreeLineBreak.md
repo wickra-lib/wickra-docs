@@ -1,4 +1,4 @@
-# ThreeLineBreak
+# Three Line Break Trend
 
 > The trend direction of a line-break chart — a reversal needs the close to break
 > the extreme of the last three lines, filtering out minor pullbacks.

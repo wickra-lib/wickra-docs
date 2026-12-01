@@ -1,4 +1,4 @@
-# CalendarSpread
+# Calendar Spread (Future vs Perpetual)
 
 > The dated future's relative premium to the perpetual mark — the roll yield
 > between the two contracts a basis trade actually holds.
@@ -14,6 +14,16 @@
 | Default parameters  | none                                                           |
 | Warmup period       | `1`                                                            |
 | Interpretation      | Inter-contract roll yield                                   |
+
+## When to use it
+
+Use the calendar spread when you hold, or are pricing, a basis trade between a
+dated future and the perpetual: it is the premium of that future over the
+perpetual's mark, the exact roll yield the trade earns or pays. Positive means
+the future trades above the perpetual (contango), negative means below
+(backwardation). The [term-structure basis](/Indicators/Indicator-TermStructureBasis) measures
+the future against spot instead, and the [funding basis](/Indicators/Indicator-FundingBasis)
+the perpetual against spot — together the three legs show where a carry sits.
 
 ## Formula
 

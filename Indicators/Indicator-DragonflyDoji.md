@@ -1,4 +1,4 @@
-# DragonflyDoji
+# Dragonfly Doji Candlestick Pattern
 
 > Single-bar bullish reversal. Open, close and high sit at the top of the
 > bar while a long lower shadow shows price was driven down hard and then

@@ -1,4 +1,4 @@
-# OrderFlowImbalance
+# Order Flow Imbalance (OFI)
 
 > The rolling sum of best-level order-flow events over the last `period`
 > order-book snapshots (Cont-Kukanov-Stoikov OFI).
@@ -14,6 +14,18 @@
 | Default parameters | `period` is required |
 | Warmup period | `period + 1` |
 | Interpretation | Large positive = net buying pressure at top of book; negative = net selling. |
+
+## When to use it
+
+Use order flow imbalance as a short-horizon predictor of price pressure from the
+order book itself. Following Cont, Kukanov and Stoikov, each snapshot adds the
+change in bid size at the best bid and subtracts the change at the best ask —
+orders arriving, cancelled or filled at the top of the book — and the rolling
+sum over `period` snapshots says which side is pushing. Cont, Kukanov and
+Stoikov found it explains most of the price change over short intervals. The
+[top-of-book imbalance](/Indicators/Indicator-OrderBookImbalanceTop1) is the static version,
+the size skew at one instant, and [VPIN](/Indicators/Indicator-Vpin) measures the same pressure
+from trades instead of quotes.
 
 ## Formula
 

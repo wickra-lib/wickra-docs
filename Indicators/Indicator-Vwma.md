@@ -1,4 +1,4 @@
-# VWMA
+# Volume-Weighted Moving Average (VWMA)
 
 > Volume-Weighted Moving Average — a rolling mean of closes where each bar
 > is weighted by its own traded volume.

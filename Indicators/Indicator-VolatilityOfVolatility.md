@@ -1,4 +1,4 @@
-# VolatilityOfVolatility
+# Volatility of Volatility
 
 > Volatility of Volatility — the standard deviation of a rolling realized-
 > volatility series; how unstable the volatility regime itself is.

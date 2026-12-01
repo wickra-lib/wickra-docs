@@ -1,4 +1,4 @@
-# TwoCrows
+# Two Crows Candlestick Pattern
 
 > Three-bar bearish reversal after an advance. A long white candle is
 > followed by two black candles: the first gaps its body up, the second

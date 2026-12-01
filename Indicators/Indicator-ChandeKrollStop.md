@@ -1,4 +1,4 @@
-# ChandeKrollStop
+# Chande Kroll Stop
 
 > Chande Kroll Stop — a two-stage ATR stop: an ATR stop off the recent
 > extreme, then smoothed by taking the most extreme such stop over a

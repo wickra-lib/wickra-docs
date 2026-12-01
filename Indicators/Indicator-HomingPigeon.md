@@ -1,4 +1,4 @@
-# HomingPigeon
+# Homing Pigeon Candlestick Pattern
 
 > Two-bar bullish reversal. Two black candles in a decline, the second a
 > small body sitting entirely inside the first body (a same-colour

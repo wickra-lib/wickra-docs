@@ -17,6 +17,17 @@
 | Warmup period | `period` |
 | Interpretation | Average worst depth across separate drawdowns in the window |
 
+## When to use it
+
+Use the average drawdown to set expectations for an equity curve: how deep does
+a typical losing stretch go, rather than the worst one? Where
+[maximum drawdown](/Indicators/Indicator-MaxDrawdown) is a single number dominated by one bad
+episode, this averages the worst depth of every episode in the window, so it
+describes what an investor will live through repeatedly. Read it with the
+[drawdown duration](/Indicators/Indicator-DrawdownDuration) for how long those stretches last,
+and with the [Pain Index](/Indicators/Indicator-PainIndex) or [Ulcer Index](/Indicators/Indicator-UlcerIndex)
+when depth and duration should count together.
+
 ## Formula
 
 ```text

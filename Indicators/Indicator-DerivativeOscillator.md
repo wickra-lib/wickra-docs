@@ -1,4 +1,4 @@
-# DerivativeOscillator
+# Derivative Oscillator
 
 > Derivative Oscillator — Constance Brown's double-EMA-smoothed RSI minus an SMA
 > signal, a zero-centered momentum histogram that strips RSI noise.
@@ -188,6 +188,24 @@ Typical uses:
 
 Constance Brown, *Technical Analysis for the Trading Professional*, 1999 — the
 Derivative Oscillator.
+
+## How it differs from MACD Histogram and Stochastic RSI
+
+All three turn a momentum line into something to trade crossings of, by
+different routes:
+
+| Indicator | Built from | Output | Scale |
+|---|---|---|---|
+| DerivativeOscillator | RSI, double EMA-smoothed, minus its SMA signal | a histogram around `0` | RSI points |
+| [MacdHistogram](/Indicators/Indicator-MacdHistogram) | price EMAs, minus an EMA signal | a histogram around `0` | price units |
+| [StochRsi](/Indicators/Indicator-StochRsi) | RSI, placed inside its own recent range | a line in `[0, 100]` | percent of range |
+
+The Derivative Oscillator is Constance Brown's histogram of RSI rather than of
+price: it inherits RSI's bounded, asset-independent scale, and the two EMA passes
+remove the jitter that makes a raw RSI histogram unreadable. With Brown's
+parameters (14, 5, 3, 9) its first value arrives at bar `14 + 5 + 3 + 9 − 2 = 29`.
+Stochastic RSI keeps RSI's jitter and instead stretches it to fill `[0, 100]`; it
+signals extremes, where the Derivative Oscillator signals acceleration.
 
 ## See also
 

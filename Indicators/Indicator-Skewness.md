@@ -1,4 +1,4 @@
-# Skewness
+# Rolling Skewness
 
 > Rolling Pearson skewness (third standardised central moment) of
 > the last `period` values. Positive skewness means the right tail
@@ -16,6 +16,17 @@
 | Default parameters  | `period` required                                                    |
 | Warmup period       | `period`                                                             |
 | Interpretation      | Distribution asymmetry; financial returns typically `-0.5 to -2`     |
+
+## When to use it
+
+Use skewness to see which way the tail of a return distribution leans. Positive
+skew means occasional large gains and many small losses — the profile of trend
+following; negative skew means many small gains and occasional large losses —
+the profile of selling volatility and of many mean-reversion strategies, and of
+equity index returns. Two strategies with the same Sharpe ratio can carry very
+different skew, and negative skew is the one that ends careers. Read it with
+[kurtosis](/Indicators/Indicator-Kurtosis), which measures how heavy both tails are, and with
+[variance](/Indicators/Indicator-Variance) for the spread.
 
 ## Formula
 

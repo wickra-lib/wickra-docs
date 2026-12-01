@@ -1,4 +1,4 @@
-# Aroon
+# Aroon Indicator
 
 > Tushar Chande's Aroon indicator — tracks the bars-since-highest-high
 > and bars-since-lowest-low inside a `period + 1`-bar window, reported

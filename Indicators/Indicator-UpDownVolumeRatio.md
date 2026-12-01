@@ -1,4 +1,4 @@
-# UpDownVolumeRatio
+# Up/Down Volume Ratio
 
 > The Up/Down Volume Ratio — total advancing volume divided by total declining
 > volume across a universe. Above one is accumulation, below one is distribution.

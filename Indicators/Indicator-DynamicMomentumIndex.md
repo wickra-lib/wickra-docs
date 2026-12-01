@@ -1,4 +1,4 @@
-# DynamicMomentumIndex
+# Dynamic Momentum Index
 
 > Dynamic Momentum Index — Chande's RSI whose lookback shortens when volatility
 > rises and lengthens when it falls, adapting responsiveness to the market.

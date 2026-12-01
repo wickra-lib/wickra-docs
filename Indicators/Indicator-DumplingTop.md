@@ -1,4 +1,4 @@
-# DumplingTop
+# Dumpling Top Candlestick Pattern
 
 > The bearish mirror of the Frying Pan Bottom — a gently rounded top (dome)
 > confirmed by a close back below where the dome began.

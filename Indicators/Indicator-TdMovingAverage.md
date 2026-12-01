@@ -1,4 +1,4 @@
-# TdMovingAverage
+# TD Moving Averages (DeMark)
 
 > Tom DeMark's TD Moving Averages — a fast (ST1) / slow (ST2) ribbon on the median
 > price; their relationship defines the trend.

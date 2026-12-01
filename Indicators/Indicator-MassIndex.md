@@ -1,4 +1,4 @@
-# MassIndex
+# Mass Index
 
 > Mass Index — Donald Dorsey's range-expansion indicator: it watches the
 > high–low range widen and contract to anticipate reversals.

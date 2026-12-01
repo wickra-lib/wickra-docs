@@ -1,4 +1,4 @@
-# AdvanceDeclineRatio
+# Advance/Decline Ratio
 
 > The Advance/Decline Ratio — advancing issues divided by declining issues across
 > a whole universe. A size-independent breadth gauge: above one means advancers

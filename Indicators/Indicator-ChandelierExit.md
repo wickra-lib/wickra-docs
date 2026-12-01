@@ -1,4 +1,4 @@
-# ChandelierExit
+# Chandelier Exit
 
 > Chandelier Exit — an ATR trailing stop hung a fixed number of ATRs off
 > the highest high (for longs) or the lowest low (for shorts) of a window.

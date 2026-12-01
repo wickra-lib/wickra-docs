@@ -1,4 +1,4 @@
-# Vortex
+# Vortex Indicator (VI)
 
 > Vortex Indicator — a pair of oscillators (`VI+`, `VI−`) whose crossings
 > identify the start of a new trend.

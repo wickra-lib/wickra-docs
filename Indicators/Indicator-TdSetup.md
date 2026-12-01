@@ -19,6 +19,17 @@
 | Warmup period       | `lookback + 1`                                                       |
 | Interpretation      | `+9` = completed buy setup; `−9` = completed sell setup              |
 
+## What is TD Setup?
+
+TD Setup is the first phase of Tom DeMark's TD Sequential: it counts consecutive
+bars whose close is lower than the close four bars earlier (a buy setup) or
+higher (a sell setup), and completes at 9. A completed setup is DeMark's first
+sign that a move is exhausting — tradable as a short-term reversal, stronger when
+"perfected" (the low of bar 8 or 9 below the lows of bars 6 and 7 for a buy).
+The output counts up to `+9` for a buy setup and down to `−9` for a sell setup.
+After it, the countdown of [TD Sequential](/Indicators/Indicator-TdSequential) or
+[TD Combo](/Indicators/Indicator-TdCombo) runs to 13 for the stronger signal.
+
 ## Formula
 
 ```

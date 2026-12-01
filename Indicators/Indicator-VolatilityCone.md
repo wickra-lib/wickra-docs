@@ -1,4 +1,4 @@
-# VolatilityCone
+# Volatility Cone
 
 > Volatility Cone — where the current realized volatility sits inside its own
 > historical envelope (min / median / max / percentile) over a lookback window.

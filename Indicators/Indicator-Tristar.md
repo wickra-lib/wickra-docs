@@ -1,4 +1,4 @@
-# Tristar
+# Tristar Candlestick Pattern
 
 > Three consecutive Doji where the middle one's body gaps away from the first — a
 > rare top (middle gaps above) or bottom (middle gaps below) reversal (Nison; TA-Lib

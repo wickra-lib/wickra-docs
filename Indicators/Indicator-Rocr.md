@@ -1,4 +1,4 @@
-# Rocr
+# Rate of Change Ratio (ROCR)
 
 > Rate of Change Ratio (`ROCR`) — `close / close[period]`, the momentum ratio
 > relative to the price `period` bars ago.

@@ -1,4 +1,4 @@
-# CandleVolume
+# CandleVolume Chart
 
 > The candlestick analogue of Equivolume — each bar's signed body paired with a
 > width proportional to its volume relative to the recent average.

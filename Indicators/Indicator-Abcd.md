@@ -1,4 +1,4 @@
-# AB=CD
+# AB=CD Harmonic Pattern
 
 > The simplest four-point harmonic: an A→B leg, a B→C retracement, and a C→D leg
 > that mirrors A→B in length. Bullish (D a swing low) → `+1`, bearish → `-1`.

@@ -1,4 +1,5 @@
 ---
+title: "FAQ — batch vs streaming, speed, thread safety, TA-Lib"
 description: "Wickra FAQ — batch vs streaming parity, the exact fast batch, binding parity, warmup and NaN handling, thread safety, speed, custom indicators and how Wickra differs from TA-Lib."
 ---
 
@@ -154,7 +155,8 @@ with the latest market history via
   Wickra ships pre-built native wheels.
 
 See the [TA-Lib Migration](TA-Lib-Migration) guide for a direct
-function-by-function mapping.
+function-by-function mapping, and [Wickra vs TA-Lib](Wickra-vs-TA-Lib) for the
+two compared on API, streaming, speed and install.
 
 ## See also
 

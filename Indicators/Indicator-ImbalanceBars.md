@@ -1,4 +1,4 @@
-# ImbalanceBars
+# Tick Imbalance Bars
 
 > Order-flow bars — sample when cumulative signed tick imbalance becomes one-sided.
 > *(Simplified López de Prado: fixed threshold, unweighted ticks.)*

@@ -1,4 +1,4 @@
-# RollingQuantile
+# Rolling Quantile
 
 > The interpolated `quantile`-th quantile of the last `period` values (type-7 /
 > NumPy-default definition).

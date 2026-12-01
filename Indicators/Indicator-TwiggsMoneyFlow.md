@@ -1,4 +1,4 @@
-# TwiggsMoneyFlow
+# Twiggs Money Flow
 
 > Colin Twiggs' refinement of Chaikin Money Flow — true-range boundaries and
 > Wilder exponential smoothing make a faster, gap-aware `[−1, +1]` money-flow

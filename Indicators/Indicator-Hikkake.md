@@ -1,4 +1,4 @@
-# Hikkake
+# Hikkake Pattern
 
 > Three-bar trap. An inside bar sets up a breakout that immediately fails
 > on the next bar, trapping breakout traders and pointing the opposite

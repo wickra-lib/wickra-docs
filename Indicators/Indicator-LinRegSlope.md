@@ -1,4 +1,4 @@
-# LinRegSlope
+# Linear Regression Slope (LinRegSlope)
 
 > Linear Regression Slope — the slope of a rolling ordinary-least-squares
 > fit over the last `period` prices.

@@ -1,4 +1,4 @@
-# Takuri
+# Takuri Line Candlestick Pattern
 
 > Single-bar bullish reversal — a stricter Dragonfly Doji. Open, close
 > and high sit at the very top with a negligible upper shadow, while an

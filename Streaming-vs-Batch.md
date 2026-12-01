@@ -9,6 +9,21 @@ a single method, `Indicator::update`, and the batch API is a thin loop over
 that method. This page is the concept doc for why that matters, and what
 contracts you can rely on when you mix the two in real code.
 
+## When the difference matters
+
+Streaming is how a live system sees prices: one tick arrives, one value comes
+out. Batch is how a backtest or a notebook sees them: a whole array at once.
+Libraries built for batch, such as TA-Lib, recompute the full history on every
+tick, so a live bot pays for its own history again with each price — the
+comparison is on [Wickra vs TA-Lib](Wickra-vs-TA-Lib). In Wickra both paths run
+the same `update`, so an [EMA](/Indicators/Indicator-Ema) or
+[RSI](/Indicators/Indicator-Rsi) backtested over years produces exactly the
+values it will produce live, and switching between the two never changes a
+strategy's decisions. What does change is cost: streaming is constant time per
+tick, batch amortises a loop over the whole array, and the opt-in fast batch
+trades bit-exactness for SIMD speed. How many inputs each indicator needs
+before its first value is on [Warmup periods](Warmup-Periods).
+
 ## The `update` contract
 
 `Indicator::update` is the only state transition. From `crates/wickra-core/src/traits.rs`:

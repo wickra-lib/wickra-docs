@@ -17,6 +17,18 @@
 | Warmup period       | `1`                                                                  |
 | Interpretation      | Price-move per unit-volume; pair with prior-bar comparison           |
 
+## What is the Market Facilitation Index?
+
+The Market Facilitation Index (BW MFI) is Bill Williams' measure of how much
+price movement each unit of volume buys: the bar's range divided by its volume.
+Williams read it together with volume, bar against bar, in four classes — both
+rising (green, a confirmed move), MFI up on falling volume (fade, a move likely
+to retrace), MFI down on rising volume (fake, absorption before a breakout) and
+both falling (squat, the market pausing). It is part of his Trading Chaos method
+alongside the [Alligator](/Indicators/Indicator-Alligator) and
+[Williams fractals](/Indicators/Indicator-WilliamsFractals). Do not confuse it with the
+[Money Flow Index](/Indicators/Indicator-Mfi), a volume-weighted RSI that shares the initials.
+
 ## Formula
 
 ```

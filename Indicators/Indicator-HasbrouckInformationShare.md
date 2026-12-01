@@ -1,4 +1,4 @@
-# HasbrouckInformationShare
+# Hasbrouck Information Share
 
 > Each venue's contribution to price discovery — Hasbrouck's (1995) information
 > share of the first of two synchronised price series, estimated from a rolling

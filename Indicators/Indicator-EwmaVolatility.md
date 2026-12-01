@@ -1,4 +1,8 @@
-# EwmaVolatility
+---
+title: "EWMA Volatility (RiskMetrics λ = 0.94) — Formula & Code"
+---
+
+# EWMA Volatility (RiskMetrics)
 
 > EWMA Volatility — the RiskMetrics exponentially-weighted volatility of log
 > returns, reacting instantly to a shock and forgetting it at rate `λ`.
@@ -14,6 +18,18 @@
 | Default parameters | `(lambda = 0.94)` (Python) |
 | Warmup period | `2` |
 | Interpretation | Exponentially-weighted volatility; rises fast on a shock, decays at rate `λ`. |
+
+## What is EWMA volatility?
+
+EWMA volatility is the exponentially weighted volatility of log returns used by
+J.P. Morgan's RiskMetrics: each period, the variance estimate keeps `λ` of its
+old value and takes `1 − λ` of the newest squared return. With RiskMetrics'
+`λ = 0.94` for daily data, a shock lifts the estimate at once and fades over a
+few weeks — the standard input to value-at-risk and to volatility-targeted
+position sizing. [Historical volatility](/Indicators/Indicator-HistoricalVolatility) weights
+the window equally and reacts slowly; [GARCH(1,1)](/Indicators/Indicator-Garch11) adds a
+long-run level the estimate reverts to. The output is per period; multiply by
+`√252` for an annual figure on daily bars.
 
 ## Formula
 

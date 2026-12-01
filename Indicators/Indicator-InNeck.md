@@ -1,4 +1,4 @@
-# InNeck
+# In-Neck Candlestick Pattern
 
 > Two-bar bearish continuation, slightly stronger than On-Neck. A long
 > black candle in a decline is followed by a white candle that opens below

@@ -1,4 +1,4 @@
-# ZScore
+# Rolling Z-Score
 
 > Z-Score — how many standard deviations the latest price sits from its
 > rolling mean.

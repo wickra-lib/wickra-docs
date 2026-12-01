@@ -1,4 +1,4 @@
-# MacdExt
+# MACD Extended (MACDEXT)
 
 > MACD Extended (`MACDEXT`) — MACD with an independently selectable moving-average
 > type (SMA / EMA / WMA / DEMA / TEMA / TRIMA) for each of the fast, slow and

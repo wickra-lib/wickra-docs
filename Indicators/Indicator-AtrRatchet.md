@@ -1,4 +1,4 @@
-# AtrRatchet
+# ATR Ratchet Stop (Kaufman)
 
 > Perry Kaufman's time-based volatility stop — it tightens by a fixed fraction of
 > ATR **every bar**, so a stalled trade is squeezed out even in a flat market.

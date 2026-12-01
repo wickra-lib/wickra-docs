@@ -1,4 +1,4 @@
-# SignedVolume
+# Signed Trade Volume (SignedVolume)
 
 > A trade's size signed by its aggressor: `+size` for a buy, `−size`
 > for a sell. The atom of order-flow analysis.

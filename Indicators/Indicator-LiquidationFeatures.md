@@ -1,4 +1,4 @@
-# LiquidationFeatures
+# Liquidation Features (Long and Short)
 
 > A multi-output breakdown of the long- and short-side liquidation notional on
 > each tick into net, total and a bounded imbalance — model-ready liquidation

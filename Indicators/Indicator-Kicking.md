@@ -1,4 +1,4 @@
-# Kicking
+# Kicking Candlestick Pattern
 
 > Two-bar reversal of two opposite-coloured marubozu separated by a gap. A
 > shadowless candle is "kicked" the other way by a shadowless candle of the

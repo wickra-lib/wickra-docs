@@ -1,4 +1,4 @@
-# M2Measure
+# Modigliani M2 Measure
 
 > The Modigliani–Modigliani measure — the Sharpe ratio rescaled into the
 > benchmark's return units.

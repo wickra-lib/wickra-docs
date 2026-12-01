@@ -1,4 +1,4 @@
-# OuHalfLife
+# Ornstein-Uhlenbeck Half-Life (OuHalfLife)
 
 > The Ornstein–Uhlenbeck half-life of mean reversion for the spread `a − b` —
 > how many bars a deviation takes to decay by half.

@@ -1,4 +1,4 @@
-# CMO
+# Chande Momentum Oscillator (CMO)
 
 > Chande Momentum Oscillator — a bounded `[−100, 100]` momentum gauge from
 > the unsmoothed sum of gains versus losses.

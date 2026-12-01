@@ -1,4 +1,4 @@
-# AmihudIlliquidity
+# Amihud Illiquidity Ratio
 
 > The average absolute log return per unit of traded value over the last
 > `period` trades — the classic price-impact liquidity proxy (Amihud, 2002).

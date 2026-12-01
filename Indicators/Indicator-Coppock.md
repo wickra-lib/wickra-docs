@@ -1,4 +1,4 @@
-# Coppock
+# Coppock Curve
 
 > Coppock Curve — a long-horizon momentum indicator: a weighted moving
 > average of two rates of change, designed to flag major bottoms.

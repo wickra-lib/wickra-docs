@@ -1,4 +1,4 @@
-# RogersSatchellVolatility
+# Rogers-Satchell Volatility
 
 > Drift-free OHLC realised-volatility estimator. Exact under arbitrary
 > Brownian drift — the drift component cancels algebraically.

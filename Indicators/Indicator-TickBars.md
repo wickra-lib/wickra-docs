@@ -1,4 +1,4 @@
-# TickBars
+# Tick Bars
 
 > Activity-sampled OHLCV bars — one bar per fixed number of input candles (ticks).
 

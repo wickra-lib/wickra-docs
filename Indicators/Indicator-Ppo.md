@@ -1,4 +1,4 @@
-# PPO
+# Percentage Price Oscillator (PPO)
 
 > Percentage Price Oscillator — MACD expressed as a percentage of the slow
 > EMA, so readings are comparable across instruments.

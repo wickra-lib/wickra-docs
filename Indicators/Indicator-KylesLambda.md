@@ -1,4 +1,4 @@
-# KylesLambda
+# Kyle's Lambda (Price Impact)
 
 > The rolling OLS slope of mid-price changes on signed trade volume —
 > Kyle's λ, the canonical measure of price impact and market depth.

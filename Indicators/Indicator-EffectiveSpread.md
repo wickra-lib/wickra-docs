@@ -1,4 +1,4 @@
-# EffectiveSpread
+# Effective Spread
 
 > The realised round-trip cost of a single trade, measured as twice
 > the signed distance of its price from the prevailing mid, in basis
@@ -15,6 +15,17 @@
 | Default parameters  | none                                                           |
 | Warmup period       | `1`                                                            |
 | Interpretation      | Execution cost / spread capture                                |
+
+## What is the effective spread?
+
+The effective spread is the cost a trade actually paid for immediacy: twice the
+distance between its price and the mid-price at that moment, in basis points.
+The [quoted spread](/Indicators/Indicator-QuotedSpread) is what the order book advertised;
+the effective spread is what the fill got — smaller when an order was filled
+inside the quote, larger when it walked the book. Execution analysts compare
+the two to judge fill quality, and the [realized spread](/Indicators/Indicator-RealizedSpread)
+splits it into what the liquidity provider kept and what price impact took away.
+[Kyle's lambda](/Indicators/Indicator-KylesLambda) measures that impact per unit of volume.
 
 ## Formula
 

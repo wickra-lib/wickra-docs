@@ -1,4 +1,4 @@
-# OIWeighted
+# Open-Interest-Weighted Price (OIWeighted)
 
 > The running mean mark price, weighting each tick by its open interest — the
 > price level the bulk of outstanding positioning sits around.
@@ -14,6 +14,18 @@
 | Default parameters  | none                                                           |
 | Warmup period       | `1`                                                            |
 | Interpretation      | Fair-value anchor for positioning                           |
+
+## When to use it
+
+Use the open-interest-weighted price as the fair-value anchor of a futures
+market: the average mark price, each tick weighted by the contracts open at the
+time, so it sits where most outstanding positions were built. Price far above
+it means the bulk of recent positioning is in profit and the market is
+stretched; far below, the positioning is under water — the setting for
+liquidations. It plays the role [VWAP](/Indicators/Indicator-Vwap) plays for traded volume. The
+[open interest delta](/Indicators/Indicator-OpenInterestDelta) shows positions being built or
+closed, and the [OI/price divergence](/Indicators/Indicator-OIPriceDivergence) compares that
+with the price move.
 
 ## Formula
 

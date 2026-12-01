@@ -1,4 +1,4 @@
-# TailRatio
+# Tail Ratio
 
 > The fatness of the right tail against the left — the 95th percentile of returns
 > over the absolute 5th percentile.

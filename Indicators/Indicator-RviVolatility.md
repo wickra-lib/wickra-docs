@@ -20,6 +20,17 @@
 | Warmup period | `2 · period − 1` |
 | Interpretation | Volatility *direction*. `> 50` = up-bars are more volatile, `< 50` = down-bars are. |
 
+## When to use it
+
+Use Donald Dorsey's Relative Volatility Index to tell on which side volatility
+is expanding. It is built like the [RSI](/Indicators/Indicator-Rsi), but its input is the
+rolling [standard deviation](/Indicators/Indicator-StdDev) of the close, sorted into up bars
+and down bars: above 50, the up moves have been the more volatile; below 50, the
+down moves. Dorsey meant it as a confirmation filter for other signals — take a
+breakout only when this agrees — rather than a signal of its own. Do not confuse
+it with the [Relative Vigor Index](/Indicators/Indicator-Rvi), which shares the abbreviation
+and measures close-versus-open conviction.
+
 ## Formula
 
 ```

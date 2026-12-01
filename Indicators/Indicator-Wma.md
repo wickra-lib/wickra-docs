@@ -1,4 +1,4 @@
-# WMA
+# Weighted Moving Average (WMA)
 
 > Weighted Moving Average with linear weights `1, 2, …, period`, so the
 > most recent bar carries the most weight.

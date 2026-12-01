@@ -20,6 +20,20 @@
 | Warmup period       | 50 bars (inherited from `HtDcPhase`)                                   |
 | Interpretation      | `sin(phase)` for chart panel; pair with `lead` for cross signal       |
 
+## What is the Hilbert sine wave?
+
+The Hilbert sine wave (TA-Lib `HT_SINE`) is John Ehlers' cycle indicator: it
+takes the phase of the market's dominant cycle, measured with a Hilbert
+transform, and plots its sine together with a lead line 45° ahead. In a cycling
+market the two lines oscillate and cross — the lead crossing above the sine
+marks a cycle low, crossing below a cycle high, often before price turns. When
+the market trends, the lines flatten and run together, and the crossings stop
+meaning anything. The phase comes from the
+[dominant cycle phase](/Indicators/Indicator-HtDcPhase); the
+[Hilbert trend mode](/Indicators/Indicator-HtTrendMode) says which regime applies, and the
+[Even Better Sinewave](/Indicators/Indicator-EvenBetterSinewave) is Ehlers' later, self-normalising
+variant.
+
 ## Formula
 
 The phase is the dominant-cycle phase of

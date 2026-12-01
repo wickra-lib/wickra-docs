@@ -1,4 +1,4 @@
-# ParkinsonVolatility
+# Parkinson Volatility
 
 > High-low realised-volatility estimator. Roughly 5× more statistically
 > efficient than close-to-close stddev under driftless Geometric Brownian

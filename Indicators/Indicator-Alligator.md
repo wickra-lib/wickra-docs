@@ -1,4 +1,4 @@
-# Alligator
+# Williams Alligator
 
 > Bill Williams' Alligator — three SMMA lines (Jaw / Teeth / Lips) of the
 > median price `(high + low) / 2` with different smoothing periods.

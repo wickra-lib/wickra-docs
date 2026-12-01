@@ -1,4 +1,4 @@
-# StandardErrorBands
+# Standard Error Bands
 
 > Linear-regression line wrapped by the OLS standard error (`n − 2`
 > denominator). Statistically-correct prediction-interval bands;

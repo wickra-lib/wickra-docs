@@ -1,4 +1,4 @@
-# BetaNeutralSpread
+# Beta-Neutral Spread
 
 > The beta-neutral spread between two assets — the residual of a rolling OLS
 > regression of `a` on `b`, in price units.

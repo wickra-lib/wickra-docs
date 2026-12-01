@@ -1,4 +1,4 @@
-# IdenticalThreeCrows
+# Identical Three Crows Candlestick Pattern
 
 > Three-bar bearish reversal: three consecutive black candles with
 > steadily lower closes where each opens at (or very near) the prior

@@ -1,4 +1,4 @@
-# BurkeRatio
+# Burke Ratio
 
 > Return per unit of *severe* pain — mean return over the Euclidean norm of the
 > equity curve's drawdown-episode depths.

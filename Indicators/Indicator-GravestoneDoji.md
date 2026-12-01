@@ -1,4 +1,4 @@
-# GravestoneDoji
+# Gravestone Doji Candlestick Pattern
 
 > Single-bar bearish reversal. Open, close and low sit at the bottom of
 > the bar while a long upper shadow shows price was pushed up hard and

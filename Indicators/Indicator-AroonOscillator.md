@@ -1,4 +1,4 @@
-# AroonOscillator
+# Aroon Oscillator
 
 > Aroon Oscillator — the single-line difference `AroonUp − AroonDown`,
 > condensing the two Aroon lines into one trend gauge.

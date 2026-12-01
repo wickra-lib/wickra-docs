@@ -1,4 +1,4 @@
-# QuotedSpread
+# Quoted Bid-Ask Spread (QuotedSpread)
 
 > The top-of-book bid-ask spread expressed in basis points of the mid —
 > the standing cost of crossing the spread at the touch.

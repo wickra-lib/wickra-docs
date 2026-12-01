@@ -1,4 +1,4 @@
-# ForceIndex
+# Force Index
 
 > Force Index — Alexander Elder's price change scaled by volume, then
 > smoothed with an EMA.

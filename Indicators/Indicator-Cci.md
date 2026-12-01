@@ -1,4 +1,4 @@
-# CCI
+# Commodity Channel Index (CCI)
 
 > Commodity Channel Index — measures how far the current typical price
 > deviates from its rolling mean, in units of mean absolute deviation

@@ -1,4 +1,4 @@
-# Hammer
+# Hammer Candlestick Pattern
 
 > Single-bar bullish reversal candidate. A Hammer has a small real
 > body sitting near the top of the bar, a long lower shadow at

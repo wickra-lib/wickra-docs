@@ -1,10 +1,16 @@
+---
+title: "C# quickstart — dotnet add package Wickra"
+description: "Wickra for C#: dotnet add package Wickra, the native library prebuilt for Linux, macOS and Windows on x64 and arm64, nothing to compile. Targets .NET 8+."
+---
+
 # Quickstart: C&#35;
 
-> **Verified against the Rust reference.** Every one of Wickra's 515 indicators is replayed through all 10 languages and checked bit-for-bit against the Rust core's golden fixtures in CI — the math here is provably identical to every other binding ([how](FAQ#do-all-the-language-bindings-compute-the-same-values)).
+> **Same bits as Rust.** `Wickra.Tests/GoldenAllTests.g.cs`, generated from the Rust core's golden fixtures, runs all 515 indicators through this package under `dotnet test` and fails on a single differing bit ([details](FAQ#do-all-the-language-bindings-compute-the-same-values)).
 
 A five-minute tour of the Wickra C# binding — the first language shim on the
-C ABI hub. By the end you will have streamed an RSI, run a batch SMA, and read a
-multi-output MACD, all as idiomatic C#.
+C ABI hub. Indicators are `IDisposable` classes behind a `SafeHandle`
+(`using var sma = new Sma(14)`); the tour streams an `Rsi`, batches an `Sma` and
+reads the three outputs of a `MacdIndicator`.
 
 ## Install
 
@@ -88,15 +94,7 @@ using var ema = new Ema(20);
 double[] fast = ema.BatchFast(prices);   // or ema.BatchFast(prices, output)
 ```
 
-The fast batch runs a SIMD kernel where the indicator has one (moving
-averages, RSI, ATR, MACD and MACDFIX, Bollinger Bands, the Chaikin oscillator, skewness,
-Pearson correlation and more). The kernel reassociates the arithmetic, so each
-value agrees with the exact batch to within a few units in the last place
-rather than bit for bit; `NaN` placement and length are identical, and the
-result is the same on every platform. Where an indicator has no kernel, the
-fast batch is the exact batch. Keep the exact batch wherever you compare
-against streaming bit for bit; reach for the fast one when throughput is the
-point. See [Streaming vs Batch](Streaming-vs-Batch#the-opt-in-fast-batch).
+`BatchFast` gives up the bit-for-bit promise of `Batch` for speed; when a C# backtest has to replay a live run exactly, stay on `Batch` ([why](Streaming-vs-Batch#the-opt-in-fast-batch)).
 
 ## Multi-output indicators
 

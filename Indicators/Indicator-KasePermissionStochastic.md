@@ -1,4 +1,4 @@
-# KasePermissionStochastic
+# Kase Permission Stochastic
 
 > Kase Permission Stochastic — Cynthia Kase's double-smoothed stochastic, used as
 > a fast/slow "permission" gate for trades in the direction of a higher
@@ -15,6 +15,16 @@
 | Default parameters | `length = 9`, `smooth = 3` via `classic()` |
 | Warmup period (`warmup_period()`) | `length + 2·smooth − 2` |
 | Interpretation | Fast over slow = permission long; fast under slow = permission short. |
+
+## When to use it
+
+Use Cynthia Kase's permission stochastic as a gate for trades signalled on a
+higher timeframe. Its two double-smoothed stochastic lines give permission long
+when the fast line is above the slow one and rising, permission short when below
+and falling, and no permission when they tangle near 50 — then the trade waits.
+The extra smoothing makes it steadier than the classic
+[stochastic oscillator](/Indicators/Indicator-Stochastic), at the cost of reacting later; it is
+a filter for timing, not a signal on its own.
 
 ## Formula
 

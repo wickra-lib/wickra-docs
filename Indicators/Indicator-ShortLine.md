@@ -1,4 +1,4 @@
-# ShortLine
+# Short Line Candlestick Pattern
 
 > A single candle whose range is *shorter* than the recent average while
 > its body still dominates that (small) range — a compact directional bar.

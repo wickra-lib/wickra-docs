@@ -1,4 +1,4 @@
-# MartinRatio
+# Martin Ratio (Ulcer Performance Index)
 
 > The Ulcer Performance Index — mean return over the Ulcer Index (the RMS of
 > percentage drawdowns).

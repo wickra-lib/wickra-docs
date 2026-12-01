@@ -1,4 +1,4 @@
-# AdaptiveCci
+# Adaptive CCI (Commodity Channel Index)
 
 > Lambert's CCI with an efficiency-ratio-adaptive centre line — it leads in trends
 > and stays calm in chop.

@@ -1,4 +1,4 @@
-# WilliamsR
+# Williams %R
 
 > Williams %R — Larry Williams' negated mirror of fast Stochastic %K,
 > plotted on `[−100, 0]` instead of `[0, 100]`.

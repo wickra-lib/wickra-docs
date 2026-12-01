@@ -1,4 +1,4 @@
-# RickshawMan
+# Rickshaw Man Candlestick Pattern
 
 > Single-bar indecision signal. A long-legged doji whose tiny body sits
 > near the *middle* of a wide range — the most balanced form of

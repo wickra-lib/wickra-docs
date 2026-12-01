@@ -17,6 +17,16 @@
 | Warmup period       | `1`                                                                  |
 | Interpretation      | Time spent recovering from drawdown                                   |
 
+## When to use it
+
+Use the drawdown duration to see how long an equity curve has gone without a
+new high — the number that tests an investor's patience more than any depth.
+It counts bars since the last peak and resets on every new one. A strategy can
+have a modest [maximum drawdown](/Indicators/Indicator-MaxDrawdown) and still spend two years
+under water; together the two describe a drawdown fully. The
+[average drawdown](/Indicators/Indicator-AverageDrawdown) reports the typical depth, and the
+[Ulcer Index](/Indicators/Indicator-UlcerIndex) folds depth and duration into one figure.
+
 ## Formula
 
 ```

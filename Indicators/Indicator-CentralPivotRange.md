@@ -1,4 +1,4 @@
-# CentralPivotRange
+# Central Pivot Range (CPR)
 
 > The pivot point plus its two central lines — the width of the range forecasts a
 > trending vs. range-bound session.

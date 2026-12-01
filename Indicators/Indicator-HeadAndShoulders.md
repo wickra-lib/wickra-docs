@@ -16,6 +16,17 @@
 | Warmup period      | `6`                                                    |
 | Interpretation     | Reversal — confirmed on the right shoulder             |
 
+## When to use it
+
+Use the head-and-shoulders detector to flag the classic topping pattern — and
+its inverse at a bottom — from confirmed swing pivots: a central extreme between
+two shoulders of similar height over a roughly flat neckline. It confirms on the
+right shoulder, one pivot before the textbook neckline break, so pair it with
+the neckline level for the entry and the stop. The tighter the shoulders match,
+the more reliable the reversal. The [double top/bottom](/Indicators/Indicator-DoubleTopBottom)
+and [triple top/bottom](/Indicators/Indicator-TripleTopBottom) are the simpler reversal
+patterns of the same family.
+
 ## Formula
 
 ```

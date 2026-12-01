@@ -1,4 +1,4 @@
-# AdaptiveLaguerre
+# Adaptive Laguerre Filter (Ehlers)
 
 > Ehlers' Adaptive Laguerre Filter — a four-stage Laguerre smoother whose
 > smoothing factor `alpha` adapts each bar to how well it is tracking price:

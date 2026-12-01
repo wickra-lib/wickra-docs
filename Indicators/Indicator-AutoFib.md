@@ -1,4 +1,4 @@
-# Auto-Fibonacci
+# Auto Fibonacci Retracement
 
 > Fibonacci retracement anchored automatically on the dominant
 > (largest-magnitude) leg among the last six confirmed pivots, rather than the

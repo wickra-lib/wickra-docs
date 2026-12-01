@@ -1,4 +1,4 @@
-# Microprice
+# Microprice (Order Book Fair Value)
 
 > A size-weighted fair value that tilts the mid toward the side more
 > likely to be hit. The standard high-frequency "true price" estimate.

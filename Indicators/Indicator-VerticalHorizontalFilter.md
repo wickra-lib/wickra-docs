@@ -1,4 +1,4 @@
-# VerticalHorizontalFilter
+# Vertical Horizontal Filter (VHF)
 
 > Vertical Horizontal Filter (VHF) — net distance covered divided by total
 > distance walked; a trend-versus-range gauge.

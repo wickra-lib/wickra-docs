@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   workflow_dispatch:
 
 permissions:
@@ -11,6 +12,7 @@ permissions:
 
 jobs:
   build:
+    if: ${{ !github.event.pull_request.draft }}
     name: Build site
     runs-on: ubuntu-latest
     steps:
@@ -27,6 +29,7 @@ jobs:
       - run: npm run build
 
   markdownlint:
+    if: ${{ !github.event.pull_request.draft }}
     name: Markdown lint
     runs-on: ubuntu-latest
     steps:
@@ -43,6 +46,7 @@ jobs:
             Indicators/*.md
 
   doc-counts:
+    if: ${{ !github.event.pull_request.draft }}
     name: Doc counts in sync
     runs-on: ubuntu-latest
     steps:
@@ -57,8 +61,12 @@ jobs:
       # this script. The check fails if any of them drifts — run
       # `node scripts/sync-doc-counts.mjs` to fix.
       - run: node scripts/sync-doc-counts.mjs --check
+      # Every indicator page's <title> and description come from its full name
+      # in .vitepress/indicator-names.ts; a new page needs an entry there.
+      - run: node scripts/check-indicator-names.mjs
 
   rust-snippets:
+    if: ${{ !github.event.pull_request.draft }}
     name: Rust doc snippets compile
     runs-on: ubuntu-latest
     steps:
@@ -86,6 +94,7 @@ jobs:
         run: WICKRA_CRATE_PATH="$GITHUB_WORKSPACE/wickra/crates/wickra" node scripts/check-rust-snippets.mjs
 
   native-snippets:
+    if: ${{ !github.event.pull_request.draft }}
     name: Python/Node doc snippets reference real names
     runs-on: ubuntu-latest
     steps:

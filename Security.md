@@ -1,4 +1,5 @@
 ---
+title: "Security policy — report a vulnerability"
 description: "How to report a security vulnerability in Wickra privately, via GitHub security advisories or support@wickra.org."
 canonical: https://wickra.org/security
 ---

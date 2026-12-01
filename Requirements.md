@@ -1,4 +1,5 @@
 ---
+title: "Requirements — Rust, Python, Node.js, C#, Go, Java, R"
 description: "Minimum toolchains for every Wickra binding — Rust, Python, Node.js, WASM, C, C++, C#, Go, Java and R — to use the published packages or build from source."
 ---
 

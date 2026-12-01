@@ -1,4 +1,4 @@
-# MatchingLow
+# Matching Low Candlestick Pattern
 
 > Two-bar bullish reversal. Two black candles in a decline close at the
 > *same* level: the second sell-off cannot push price any lower, so the

@@ -1,4 +1,4 @@
-# Autocorrelation
+# Rolling Autocorrelation
 
 > Rolling lag-`k` Pearson autocorrelation of the input series.
 > Quantifies linear dependence between the series and itself shifted
@@ -17,6 +17,18 @@
 | Default parameters  | `period`, `lag` both required                                        |
 | Warmup period       | `period`                                                             |
 | Interpretation      | Linear self-dependence at the given lag                               |
+
+## When to use it
+
+Reach for autocorrelation before choosing between a trend-following and a
+mean-reversion rule. A positive lag-1 reading over returns says moves tend to
+continue; a negative one says they tend to reverse; a reading near zero says the
+series is close to a random walk at that lag and neither style has an edge from
+it. Sweep several lags to find a period that repeats (lag 5 on daily bars for a
+weekly rhythm). The [Hurst exponent](/Indicators/Indicator-HurstExponent) summarises the same
+persistence across all scales in one number, and
+[Pearson correlation](/Indicators/Indicator-PearsonCorrelation) measures the dependence between
+two different series instead of one series and its past.
 
 ## Formula
 

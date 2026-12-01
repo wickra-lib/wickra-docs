@@ -1,4 +1,4 @@
-# Beta
+# Rolling Beta
 
 > Rolling sensitivity of an asset to a benchmark. Beta of 1 means
 > the two move together one-for-one; > 1 means the asset amplifies
@@ -16,6 +16,18 @@
 | Default parameters  | `period` required (`> 1`)                                            |
 | Warmup period       | `period`                                                             |
 | Interpretation      | Market-risk sensitivity                                               |
+
+## When to use it
+
+Use beta to know how much of an asset's move is just the market's: a beta of
+1.4 against an index means a 1 % index move has come with a 1.4 % move in the
+asset on average over the window. It sizes hedges (short beta times the
+position in the index to neutralise market exposure) and sorts holdings into
+defensive and aggressive. It is a slope, not a correlation: two series can be
+loosely correlated and still have a large beta. [Alpha](/Indicators/Indicator-Alpha) is the
+return left over after beta, [Pearson correlation](/Indicators/Indicator-PearsonCorrelation)
+says how tight the relationship is, and [pairwise beta](/Indicators/Indicator-PairwiseBeta)
+regresses log returns instead.
 
 ## Formula
 

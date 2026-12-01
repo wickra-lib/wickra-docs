@@ -1,4 +1,4 @@
-# RSI
+# Relative Strength Index (RSI)
 
 > Relative Strength Index — Wilder's bounded momentum oscillator that maps
 > the ratio of average gains to average losses onto the `[0, 100]` range.

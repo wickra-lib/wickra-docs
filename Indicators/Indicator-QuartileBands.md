@@ -1,4 +1,4 @@
-# QuartileBands
+# Quartile Bands
 
 > A non-parametric envelope drawn at the rolling 25th / 50th / 75th
 > percentiles — order statistics instead of mean ± sigma.

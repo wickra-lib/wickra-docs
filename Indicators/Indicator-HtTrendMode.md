@@ -1,4 +1,4 @@
-# HtTrendMode
+# Hilbert Transform Trend vs Cycle Mode (HT_TRENDMODE)
 
 > Hilbert Transform Trend vs Cycle Mode (`HT_TRENDMODE`) — Ehlers' binary
 > classification of the market as trending (`1`) or cycling (`0`).
@@ -14,6 +14,16 @@
 | Default parameters | none (no parameters) |
 | Warmup period | `50` |
 | Interpretation | A regime switch: `1` = trade trend-following tools, `0` = trade mean-reversion / cycle tools. |
+
+## When to use it
+
+Use the Hilbert trend mode as a switch that decides which tools to trust. A `1`
+says the market is trending: moving-average crossovers, breakouts and
+[parabolic SAR](/Indicators/Indicator-SarExt) tend to work, and oscillators give false
+reversals. A `0` says it is cycling: oscillators such as [RSI](/Indicators/Indicator-Rsi) and
+cycle tools work, and trend rules get chopped up. It produces no trades by
+itself; it gates others. It reads the same Hilbert-transform cycle as the
+[dominant cycle phase](/Indicators/Indicator-HtDcPhase) and the [phasor](/Indicators/Indicator-HtPhasor).
 
 ## Formula
 

@@ -1,4 +1,4 @@
-# ProjectionBands
+# Projection Bands (Widner)
 
 > Mel Widner's forward-projected high/low envelope: fit a separate regression
 > to the highs and to the lows, slide every bar forward along its slope, and

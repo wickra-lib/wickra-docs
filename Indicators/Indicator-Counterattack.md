@@ -1,4 +1,4 @@
-# Counterattack
+# Counterattack Candlestick Pattern
 
 > Two-bar reversal where the second bar storms back to close right where
 > the first closed. A long candle runs with the trend, then an

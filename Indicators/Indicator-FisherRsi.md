@@ -1,4 +1,4 @@
-# FisherRSI
+# Fisher Transform of RSI (FisherRSI)
 
 > Fisher RSI — the Fisher transform applied to a normalised RSI, reshaping the
 > bounded, middle-heavy RSI into sharp, near-symmetric momentum extremes.

@@ -1,4 +1,4 @@
-# HaramiCross
+# Harami Cross Candlestick Pattern
 
 > A stronger Harami — a large real body followed by a Doji contained within it; the
 > total indecision after a strong move makes the reversal more potent.

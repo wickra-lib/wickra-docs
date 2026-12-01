@@ -1,4 +1,4 @@
-# MacdFix
+# MACD Fix 12/26 (MACDFIX)
 
 > MACD Fix (`MACDFIX`) — the classic MACD with the fast and slow EMAs fixed at
 > 12 and 26, leaving only the signal period configurable. Following TA-Lib, the

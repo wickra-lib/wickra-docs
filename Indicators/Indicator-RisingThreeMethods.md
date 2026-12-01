@@ -1,4 +1,4 @@
-# RisingThreeMethods
+# Rising Three Methods Candlestick Pattern
 
 > Five-bar bullish continuation. A long white candle is followed by three
 > small black bars that drift back with their bodies inside its range (a brief rest),

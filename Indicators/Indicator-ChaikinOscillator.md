@@ -1,4 +1,4 @@
-# ChaikinOscillator
+# Chaikin Oscillator
 
 > Chaikin Oscillator — the MACD of the Accumulation/Distribution Line:
 > a fast EMA of the ADL minus a slow EMA of the ADL. With the classic

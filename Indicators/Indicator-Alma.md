@@ -1,4 +1,4 @@
-# ALMA
+# Arnaud Legoux Moving Average (ALMA)
 
 > Arnaud Legoux Moving Average — a Gaussian-weighted moving average over the
 > last `period` closes, with the kernel centred at `offset · (period − 1)`

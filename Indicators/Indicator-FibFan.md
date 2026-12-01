@@ -16,6 +16,17 @@
 | Warmup period      | `2` (two confirmed pivots)                             |
 | Interpretation     | Sloped, time-aware support/resistance                  |
 
+## What is a Fibonacci fan?
+
+A Fibonacci fan draws three lines from the start of the latest swing through its
+38.2 %, 50 % and 61.8 % retracement levels at the swing's end, and extends them
+forward. Where a [Fibonacci retracement](/Indicators/Indicator-FibRetracement) gives flat
+price levels, the fan's levels slope, so the support or resistance they imply
+moves with time. In an uptrend, holding above the fan lines is strength and
+breaking through them in turn is the trend fading. The
+[Fibonacci arcs](/Indicators/Indicator-FibArcs) curve the same levels and the
+[Fibonacci channel](/Indicators/Indicator-FibChannel) runs them parallel to the trend.
+
 ## Formula
 
 ```

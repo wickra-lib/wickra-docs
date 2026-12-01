@@ -168,12 +168,24 @@ function syncSidebar({ byFamily }) {
   const m = current.match(/(\[[\s\S]*\])\s*$/)
   if (!m) fail('sidebar.ts: could not locate the exported array')
   const data = JSON.parse(m[1])
-  for (const group of data) {
+  // Each family heading links to its section of Indicators-Overview (the
+  // anchors of its summary table). Pages render only their own family's items
+  // (theme/SidebarGroups.vue); the heading link is the way to the others.
+  const overview = fs.readFileSync(path.join(repoRoot, 'Indicators-Overview.md'), 'utf8')
+  for (let i = 0; i < data.length; i++) {
+    const group = data[i]
     if (!CANON.has(group.text)) continue
-    group.items = byFamily.get(group.text).map((n) => ({
-      text: n,
-      link: `/Indicators/Indicator-${n}`,
-    }))
+    const a = overview.match(new RegExp(`\\|\\s*\\d+\\s*\\|\\s*\\[${escapeRe(group.text)}\\]\\((#[^)]+)\\)`))
+    if (!a) fail(`Indicators-Overview.md has no summary-table anchor for "${group.text}"`)
+    data[i] = {
+      text: group.text,
+      link: `/Indicators-Overview${a[1]}`,
+      collapsed: group.collapsed,
+      items: byFamily.get(group.text).map((n) => ({
+        text: n,
+        link: `/Indicators/Indicator-${n}`,
+      })),
+    }
   }
   const next = `${SIDEBAR_HEADER}export const sidebar = ${JSON.stringify(data, null, 2)}\n`
   reconcile(rel, current, next)

@@ -1,4 +1,4 @@
-# WickRatio
+# Candle Wick Ratio
 
 > The signed imbalance between the upper and lower shadows as a fraction of the
 > bar range — the rejection asymmetry of a candle.
@@ -129,6 +129,28 @@ body plus a one-sided wick is the canonical pin-bar) to build reversal filters.
 ## References
 
 Candlestick shadow / rejection geometry; Nison (1991).
+
+## How it differs from BodySizePct and Balance of Power
+
+Take one bar, `open 100, high 110, low 95, close 108` (range 15), and its
+mirror image with open and close swapped (`open 108, close 100`):
+
+| Indicator | Formula | Up bar | Mirrored down bar |
+|---|---|---|---|
+| [BodySizePct](/Indicators/Indicator-BodySizePct) | `\|close − open\| / (high − low)` | `0.533` | `0.533` |
+| [BalanceOfPower](/Indicators/Indicator-BalanceOfPower) | `(close − open) / (high − low)` | `+0.533` | `−0.533` |
+| [WickRatio](/Indicators/Indicator-WickRatio) | `(upper wick − lower wick) / (high − low)` | `−0.200` | `−0.200` |
+
+WickRatio is the only one of the three that reads the shadows. A long lower
+shadow — price pushed down and bought back — drives it negative, a long upper
+shadow positive, and the body's colour plays no part: both bars above score
+`−0.2`. BodySizePct measures the body's share of the range (unsigned, `0.533`
+on both bars) and Balance of Power the same share with the direction kept.
+
+A hammer and a hanging man have the same WickRatio; a strong trend bar with no
+shadows scores `0` here and close to `1` on BodySizePct. Combine the two to tell
+a rejection bar (large |WickRatio|, small body) from a conviction bar (small
+|WickRatio|, large body).
 
 ## See also
 

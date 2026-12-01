@@ -1,4 +1,4 @@
-# MedianPrice
+# Median Price (MEDPRICE)
 
 > Median Price — the bar's `(high + low) / 2`, the midpoint of its range.
 

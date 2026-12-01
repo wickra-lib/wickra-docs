@@ -1,4 +1,4 @@
-# RollingCovariance
+# Rolling Return Covariance (RollingCovariance)
 
 > Rolling covariance of the period-over-period *returns* of two series — the
 > raw building block behind correlation, beta and portfolio variance.

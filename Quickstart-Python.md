@@ -1,6 +1,11 @@
+---
+title: "Python quickstart — pip install wickra, RSI, MACD"
+description: "Wickra for Python: pip install wickra, prebuilt wheels for 3.9-3.13 with zero dependencies, NumPy optional. Batch an RSI, then feed it tick by tick."
+---
+
 # Quickstart: Python
 
-> **Verified against the Rust reference.** Every one of Wickra's 515 indicators is replayed through all 10 languages and checked bit-for-bit against the Rust core's golden fixtures in CI — the math here is provably identical to every other binding ([how](FAQ#do-all-the-language-bindings-compute-the-same-values)).
+> **Bit for bit with Rust.** Six pytest modules (`test_golden_scalar.py`, `test_golden_multi.py` and four more) compare this package's outputs with the Rust core's golden fixtures in CI ([how](FAQ#do-all-the-language-bindings-compute-the-same-values)).
 
 A five-minute tour of the Wickra Python binding. By the end you will have run
 a batch RSI over a list of prices, fed the same indicator one tick at a time,
@@ -189,15 +194,7 @@ fast = ta.EMA(20).batch_fast(prices)          # array.array('d'), NaN during war
 rows = ta.MACD(12, 26, 9).batch_fast(prices)  # Matrix, like MACD.batch
 ```
 
-The fast batch runs a SIMD kernel where the indicator has one (moving
-averages, RSI, ATR, MACD and MACDFIX, Bollinger Bands, the Chaikin oscillator, skewness,
-Pearson correlation and more). The kernel reassociates the arithmetic, so each
-value agrees with the exact batch to within a few units in the last place
-rather than bit for bit; `NaN` placement and length are identical, and the
-result is the same on every platform. Where an indicator has no kernel, the
-fast batch is the exact batch. Keep the exact batch wherever you compare
-against streaming bit for bit; reach for the fast one when throughput is the
-point. See [Streaming vs Batch](Streaming-vs-Batch#the-opt-in-fast-batch).
+`batch_fast` returns the same `array.array('d')` or `Matrix` as `batch`; only the rounding of the final bits can differ, as [Streaming vs Batch](Streaming-vs-Batch#the-opt-in-fast-batch) explains.
 
 ## A deeper example
 

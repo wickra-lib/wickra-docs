@@ -1,4 +1,4 @@
-# DojiStar
+# Doji Star Candlestick Pattern
 
 > Two-bar reversal warning. A long trending body is followed by a doji
 > whose tiny body gaps away in the direction of the trend — the

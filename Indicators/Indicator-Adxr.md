@@ -1,4 +1,4 @@
-# ADXR
+# Average Directional Movement Rating (ADXR)
 
 > Wilder's Average Directional Movement Index Rating — the average of the
 > current [ADX](/Indicators/Indicator-Adx) and the ADX from `period − 1` bars ago. A more

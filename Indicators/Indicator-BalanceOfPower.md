@@ -1,4 +1,4 @@
-# BalanceOfPower
+# Balance of Power (BOP)
 
 > Balance of Power (BOP) — where the bar closed within its range relative
 > to where it opened.

@@ -1,4 +1,4 @@
-# RSX
+# Jurik RSX (Noise-Free RSI)
 
 > RSX — a noise-free RSI built from Jurik's three-stage smoothing cascade:
 > RSI-like readings with a fraction of the bar-to-bar jitter.

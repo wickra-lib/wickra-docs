@@ -1,4 +1,4 @@
-# RangeBars
+# Range Bars
 
 > Fixed price-range bars with no reversal penalty — one bar per `range` of close
 > movement in either direction.

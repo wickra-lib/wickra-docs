@@ -1,4 +1,4 @@
-# Cypher
+# Cypher Harmonic Pattern
 
 > Five-point (X-A-B-C-D) harmonic whose C point projects the XA leg beyond A and
 > whose D retraces the XC leg by `0.786`. Bullish (D a swing low) → `+1`,

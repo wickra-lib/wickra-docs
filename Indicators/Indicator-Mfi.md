@@ -1,4 +1,4 @@
-# MFI
+# Money Flow Index (MFI)
 
 > Money Flow Index — a volume-weighted RSI built on typical price times
 > volume.

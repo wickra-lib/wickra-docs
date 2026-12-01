@@ -1,4 +1,4 @@
-# DEMA
+# Double Exponential Moving Average (DEMA)
 
 > Double Exponential Moving Average — Patrick Mulloy's `2·EMA − EMA(EMA)`,
 > a single-line trend filter that removes the first-order lag of a plain

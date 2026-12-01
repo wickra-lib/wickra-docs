@@ -1,4 +1,4 @@
-# GrangerCausality
+# Granger Causality Test
 
 > The Granger-causality F-statistic over a rolling window: does series `b` help
 > predict series `a` beyond `a`'s own past?

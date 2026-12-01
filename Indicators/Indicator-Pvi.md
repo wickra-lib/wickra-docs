@@ -18,6 +18,17 @@
 | Warmup period       | `2`                                                                  |
 | Interpretation      | "Crowd money" trend on noisy days                                     |
 
+## When to use it
+
+Use the Positive Volume Index to follow what price does on busy days. It only
+moves when volume rises above the previous bar's, on the idea — Norman
+Fosback's — that the crowd trades on volume spikes. A rising PVI means advances
+are happening on heavy days, the crowd buying; Fosback compared it with its
+255-day average for a bull-market reading, which he found less reliable than the
+[Negative Volume Index](/Indicators/Indicator-Nvi), its mirror for quiet days. Read the two
+together. [On-balance volume](/Indicators/Indicator-Obv) and the
+[accumulation/distribution line](/Indicators/Indicator-Adl) weigh every bar's volume instead.
+
 ## Formula
 
 ```

@@ -1,4 +1,4 @@
-# HikkakeModified
+# Modified Hikkake Pattern (HikkakeModified)
 
 > Dan Chesler's Modified Hikkake (TA-Lib `CDLHIKKAKEMOD`) — a refinement of the
 > [Hikkake](/Indicators/Indicator-Hikkake) trap. Two nested inside bars coil the

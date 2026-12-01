@@ -1,4 +1,4 @@
-# VwapStdDevBands
+# VWAP Standard Deviation Bands (VwapStdDevBands)
 
 > Cumulative session VWAP with volume-weighted standard-deviation
 > envelopes. The intraday equivalent of Bollinger Bands — close inside
@@ -16,6 +16,17 @@
 | Default parameters | `multiplier = 2.0` |
 | Warmup period | `1` (first bar with non-zero volume) |
 | Interpretation | Intraday value area. Reset at session boundaries. |
+
+## When to use it
+
+Use the VWAP bands to frame the session's value area: the volume-weighted
+standard deviation of price around [VWAP](/Indicators/Indicator-Vwap), at a multiple of 2 by
+default. Inside one deviation is balanced two-sided trading; the two-deviation
+bands are the edges that larger participants defend. On a balanced day price
+oscillates around VWAP and fades from the bands; on a trend day it rides one
+band and the fades fail. They are the intraday, volume-weighted counterpart of
+[Bollinger Bands](/Indicators/Indicator-BollingerBands), and the
+[rolling VWAP](/Indicators/Indicator-RollingVwap) is the centre without a session reset.
 
 ## Formula
 

@@ -1,4 +1,4 @@
-# OIPriceDivergence
+# Open Interest / Price Divergence (OIPriceDivergence)
 
 > The gap between how fast open interest and the mark price have moved over a
 > window — the classic positioning-vs-price divergence signal.

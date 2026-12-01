@@ -1,4 +1,4 @@
-# UniversalOscillator
+# Universal Oscillator (Ehlers)
 
 > Ehlers' Universal Oscillator — whitens the price, SuperSmooths it, then
 > AGC-normalises to a clean `[−1, +1]` cycle reading on any instrument.

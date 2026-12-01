@@ -18,6 +18,18 @@
 | Warmup period       | `period`                                                             |
 | Interpretation      | `> 1.5` typical win > 1.5× typical loss                              |
 
+## When to use it
+
+Use the gain/loss ratio to see the shape of a strategy's payoff: how large the
+average winning return is against the average losing one. Combined with the
+[win rate](/Indicators/Indicator-WinRate) it gives the expectancy — `win_rate × GLR −
+(1 − win_rate)` per unit of average loss — so a 40 % win rate is profitable
+with a ratio above 1.5. Trend-following systems typically show high ratios and
+low win rates; mean-reversion systems the opposite. The
+[profit factor](/Indicators/Indicator-ProfitFactor) sums wins and losses instead of averaging
+them, and the [Kelly criterion](/Indicators/Indicator-KellyCriterion) turns the same inputs into
+a position size.
+
 ## Formula
 
 ```

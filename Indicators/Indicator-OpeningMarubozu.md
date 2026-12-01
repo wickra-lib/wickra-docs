@@ -1,4 +1,4 @@
-# OpeningMarubozu
+# Opening Marubozu Candlestick Pattern
 
 > Single-bar strong-momentum candle with a long body and **no shadow on
 > the open end**. White opens right at the low; black opens right at the

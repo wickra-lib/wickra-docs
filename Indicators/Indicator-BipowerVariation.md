@@ -1,4 +1,4 @@
-# BipowerVariation
+# Realized Bipower Variation
 
 > Realized Bipower Variation — a jump-robust estimator of integrated variance
 > built from products of *adjacent* absolute log returns instead of squares.

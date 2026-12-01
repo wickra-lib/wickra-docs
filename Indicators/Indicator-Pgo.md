@@ -1,4 +1,4 @@
-# PGO
+# Pretty Good Oscillator (PGO)
 
 > Pretty Good Oscillator — Mark Johnson's displacement of the close from
 > its `period`-bar SMA, normalised by the `period`-bar EMA of the True

@@ -1,4 +1,4 @@
-# AndrewsPitchfork
+# Andrews' Pitchfork
 
 > Alan Andrews' median-line tool — a central line through three auto-detected
 > swing pivots, flanked by two parallels, projected to the current bar.

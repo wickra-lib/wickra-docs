@@ -1,4 +1,4 @@
-# CloseVsOpen
+# Close vs Open (Signed Body Return)
 
 > The bar's body as a signed fraction of its open price: `(close − open) / open`
 > — a scale-free, directional per-bar return.

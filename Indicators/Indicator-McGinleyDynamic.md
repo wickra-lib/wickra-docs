@@ -1,4 +1,4 @@
-# McGinleyDynamic
+# McGinley Dynamic
 
 > John McGinley's self-adjusting moving average — speeds up when price falls
 > below the indicator and damps when price runs above.

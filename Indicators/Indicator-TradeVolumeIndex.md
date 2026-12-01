@@ -1,4 +1,4 @@
-# TradeVolumeIndex
+# Trade Volume Index (TVI)
 
 > Cumulative volume signed by a **minimum-tick** rule — adds volume on up-ticks,
 > subtracts on down-ticks, and holds direction through sub-tick churn.

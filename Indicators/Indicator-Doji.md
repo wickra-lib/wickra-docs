@@ -1,4 +1,4 @@
-# Doji
+# Doji Candlestick Pattern
 
 > Single-bar indecision candle. A Doji prints whenever the absolute
 > distance between open and close is small compared to the bar's

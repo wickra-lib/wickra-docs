@@ -1,4 +1,4 @@
-# DisparityIndex
+# Disparity Index
 
 > Disparity Index — the percentage gap between price and its simple moving
 > average, the Japanese *kairi* measure of how over-extended a move is.

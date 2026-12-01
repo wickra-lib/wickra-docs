@@ -1,4 +1,4 @@
-# VolumeWeightedMacd
+# Volume-Weighted MACD
 
 > MACD built on volume-weighted moving averages — heavy-volume bars dominate the
 > trend estimate, so crossovers reflect where real participation occurred.

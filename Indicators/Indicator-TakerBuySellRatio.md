@@ -1,4 +1,4 @@
-# TakerBuySellRatio
+# Taker Buy/Sell Volume Ratio (TakerBuySellRatio)
 
 > Aggressive (taker) buy volume divided by taker sell volume — the
 > perpetual-feed analogue of trade imbalance, read straight off the venue's
@@ -15,6 +15,15 @@
 | Default parameters  | none                                                           |
 | Warmup period       | `1`                                                            |
 | Interpretation      | Aggressive order-flow balance                               |
+
+## When to use it
+
+Use the taker buy/sell ratio to see which side is trading aggressively: volume
+that lifted offers divided by volume that hit bids. Takers move price, so a
+ratio held above 1 confirms buyers driving an advance, and a flip below 1 during
+a rally can precede a turn. It is the derivatives-feed version of the
+[trade imbalance](/Indicators/Indicator-TradeImbalance) computed from individual trades. The
+[long/short ratio](/Indicators/Indicator-LongShortRatio) shows positions held rather than flow.
 
 ## Formula
 

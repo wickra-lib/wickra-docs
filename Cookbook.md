@@ -1,4 +1,5 @@
 ---
+title: "Cookbook — RSI, MACD and Bollinger strategy recipes"
 description: "Runnable Wickra strategy recipes — RSI mean reversion, MACD crossovers, Bollinger breakouts and more — that work unchanged in backtests and live streaming loops."
 ---
 

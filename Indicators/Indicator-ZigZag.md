@@ -1,4 +1,4 @@
-# ZigZag
+# ZigZag Indicator
 
 > A non-repainting percent-threshold swing detector. Tracks the most
 > recent extreme (high or low) and confirms a reversal once price

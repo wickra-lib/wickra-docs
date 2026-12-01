@@ -1,4 +1,4 @@
-# ElderSafeZone
+# Elder SafeZone Stop
 
 > Alexander Elder's trailing stop placed a multiple of the **average market
 > noise** away from price — wide enough to survive normal pullbacks, tight enough

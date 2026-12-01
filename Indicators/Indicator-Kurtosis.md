@@ -1,4 +1,4 @@
-# Kurtosis
+# Rolling Kurtosis
 
 > Rolling **excess** kurtosis (fourth standardised central moment
 > minus 3) of the last `period` values. Positive readings flag fat

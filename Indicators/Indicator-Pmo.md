@@ -1,4 +1,4 @@
-# PMO
+# Price Momentum Oscillator (PMO)
 
 > Price Momentum Oscillator — Carl Swenlin's DecisionPoint PMO line: a
 > doubly-smoothed rate of change.
@@ -14,6 +14,18 @@
 | Default parameters | `(smoothing1 = 35, smoothing2 = 20)` (Python) |
 | Warmup period | `2` |
 | Interpretation | Smoothed momentum; zero-line and signal-line crosses are the signals. |
+
+## What is the PMO indicator?
+
+The Price Momentum Oscillator (PMO) is Carl Swenlin's DecisionPoint momentum
+line: a one-bar percentage rate of change, smoothed twice with custom
+exponential averages (35 and 20 periods by default). The smoothing makes it far
+calmer than a raw [rate of change](/Indicators/Indicator-Roc). Traders read three signals:
+PMO crossing zero (momentum changing sign), PMO crossing its signal line (a
+10-period EMA of PMO, built with a chained EMA), and PMO turning from an
+extreme. Because it works in percentage terms, readings compare across
+instruments. The [True Strength Index](/Indicators/Indicator-Tsi) is the closest relative, a
+double-smoothed momentum measure scaled to a fixed range.
 
 ## Formula
 

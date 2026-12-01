@@ -1,4 +1,4 @@
-# WaveTrend
+# WaveTrend Oscillator
 
 > LazyBear's Wave Trend Oscillator — a two-line mean-reverting momentum gauge
 > built from the typical price and three cascaded EMAs. Most useful at

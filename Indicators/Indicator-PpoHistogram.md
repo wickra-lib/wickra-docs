@@ -1,4 +1,4 @@
-# PpoHistogram
+# PPO Histogram
 
 > PPO Histogram — the `ppo − signal` bar of the Percentage Price Oscillator,
 > a scale-free counterpart to the MACD histogram.
@@ -162,6 +162,24 @@ version, see [MacdHistogram](/Indicators/Indicator-MacdHistogram).
 
 - Gerald Appel, *Technical Analysis: Power Tools for Active Investors*,
   Financial Times Prentice Hall, 2005.
+
+## How it differs from MACD Histogram and PPO
+
+All three come from the same two EMAs; they differ in the unit and in whether
+the signal line is subtracted:
+
+| Indicator | Output | Unit | Comparable across assets |
+|---|---|---|---|
+| [MacdHistogram](/Indicators/Indicator-MacdHistogram) | `macd − EMA(macd)` | price | no |
+| [Ppo](/Indicators/Indicator-Ppo) | `100 · (EMA_fast − EMA_slow) / EMA_slow` | percent | yes |
+| PpoHistogram | `ppo − EMA(ppo)` | percent | yes |
+
+An asset at `$100` with `EMA_fast = 101`, `EMA_slow = 100`, and one at `$10,000`
+with `10,100` against `10,000`, have MACD lines of `1` and `100` — but the same
+PPO of `1.0 %`. The MACD histogram inherits that factor of 100; the PPO
+histogram does not, so one threshold ("histogram above `0.2`") works across a
+whole watch-list. Within one instrument the two histograms cross zero on the
+same bars; only their scale differs.
 
 ## See also
 

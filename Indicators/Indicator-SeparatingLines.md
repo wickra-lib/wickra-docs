@@ -1,4 +1,4 @@
-# SeparatingLines
+# Separating Lines Candlestick Pattern
 
 > Two-bar continuation. After a counter-trend candle, the next candle of
 > the *opposite* colour opens right back at the prior open and runs as an

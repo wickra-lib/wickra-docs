@@ -20,6 +20,18 @@
 | Warmup period       | `3`                                                                  |
 | Interpretation      | Strong three-bar reversal signal                                      |
 
+## What are the morning star and evening star patterns?
+
+The morning star and the evening star are three-candle reversal patterns. A
+morning star forms after a decline: a long black candle, a small "star" whose
+body gaps below it, then a long white candle that closes well into the first
+candle's body — the selling ran out and buyers took over. The evening star is
+the mirror at a top. They are among the more reliable classical patterns, best
+at a support or resistance level and weakest in the middle of a range. A doji
+as the star makes the [morning doji star](/Indicators/Indicator-MorningDojiStar) and
+[evening doji star](/Indicators/Indicator-EveningDojiStar); the two-bar
+[engulfing](/Indicators/Indicator-Engulfing) pattern is the faster relative.
+
 ## Formula
 
 **Morning Star** (`+1.0`):

@@ -1,4 +1,4 @@
-# ElderImpulse
+# Elder Impulse System
 
 > Alexander Elder's Impulse System — a tri-state momentum gauge combining
 > the slope of an EMA trend filter with the slope of the MACD histogram.

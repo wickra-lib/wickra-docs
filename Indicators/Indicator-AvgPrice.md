@@ -1,4 +1,4 @@
-# AvgPrice
+# Average Price (AVGPRICE)
 
 > Average Price (`AVGPRICE`) — the bar's `(open + high + low + close) / 4`, a
 > single per-bar price aggregate that folds in the open as well as the high,

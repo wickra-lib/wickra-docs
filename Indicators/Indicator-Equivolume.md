@@ -1,4 +1,4 @@
-# Equivolume
+# Equivolume Chart
 
 > Richard Arms' Equivolume chart as numbers — each bar is a box whose height is its
 > price range and whose width is its volume relative to the recent average.

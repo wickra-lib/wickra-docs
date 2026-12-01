@@ -1,4 +1,4 @@
-# DoubleBollinger
+# Double Bollinger Bands
 
 > Two concentric Bollinger envelopes (Kathy Lien). The narrow `±k_inner·σ`
 > band partitions price into buy / neutral / sell zones; the wide

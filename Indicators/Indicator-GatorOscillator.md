@@ -1,4 +1,4 @@
-# GatorOscillator
+# Gator Oscillator
 
 > Gator Oscillator — Bill Williams' convergence/divergence view of the
 > Alligator: how far apart the Jaw, Teeth and Lips are spread.

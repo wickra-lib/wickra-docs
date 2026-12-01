@@ -1,4 +1,4 @@
-# DownsideGapThreeMethods
+# Downside Gap Three Methods Candlestick Pattern
 
 > Three-bar bearish continuation. Two black candles decline with a
 > downside body gap between them, then a white candle opens inside the

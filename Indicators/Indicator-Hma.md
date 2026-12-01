@@ -1,4 +1,4 @@
-# HMA
+# Hull Moving Average (HMA)
 
 > Hull Moving Average — Alan Hull's
 > `WMA(2·WMA(n/2) − WMA(n), √n)`, a near-lag-free trend filter that

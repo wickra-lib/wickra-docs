@@ -1,10 +1,16 @@
+---
+title: "C and C++ quickstart — wickra.h and the prebuilt library"
+description: "Wickra in C and C++: link the prebuilt libwickra, include wickra.h or the wickra.hpp wrapper, then stream an RSI and batch an SMA across the FFI boundary."
+---
+
 # Quickstart: C / C++
 
-> **Verified against the Rust reference.** Every one of Wickra's 515 indicators is replayed through all 10 languages and checked bit-for-bit against the Rust core's golden fixtures in CI — the math here is provably identical to every other binding ([how](FAQ#do-all-the-language-bindings-compute-the-same-values)).
+> **Checked through the shims built on it.** C#, Go, Java and R all call into this C ABI, and their golden suites replay all 515 indicators through it in CI against the Rust core's fixtures, bit for bit; the C job itself builds and runs a CMake smoke example under ctest ([how](FAQ#do-all-the-language-bindings-compute-the-same-values)).
 
 A five-minute tour of the Wickra C ABI — the hub every C-capable language links
-against. By the end you will have streamed an RSI, run a batch SMA, and read a
-multi-output MACD across the FFI boundary.
+against. Each indicator is an opaque handle from `wickra_<name>_new` that you
+release with `wickra_<name>_free` exactly once; with it you push prices into an
+RSI, fill a caller-owned buffer from an SMA batch and read MACD's three outputs.
 
 ## Install
 
@@ -102,15 +108,7 @@ wickra_ema_free(ema);
 free(out);
 ```
 
-The fast batch runs a SIMD kernel where the indicator has one (moving
-averages, RSI, ATR, MACD and MACDFIX, Bollinger Bands, the Chaikin oscillator, skewness,
-Pearson correlation and more). The kernel reassociates the arithmetic, so each
-value agrees with the exact batch to within a few units in the last place
-rather than bit for bit; `NaN` placement and length are identical, and the
-result is the same on every platform. Where an indicator has no kernel, the
-fast batch is the exact batch. Keep the exact batch wherever you compare
-against streaming bit for bit; reach for the fast one when throughput is the
-point. See [Streaming vs Batch](Streaming-vs-Batch#the-opt-in-fast-batch).
+Which indicators have a kernel, and why `wickra_ema_batch_fast` can differ from `wickra_ema_batch` in the last digits, is on [Streaming vs Batch](Streaming-vs-Batch#the-opt-in-fast-batch).
 
 ## Multi-output indicators
 

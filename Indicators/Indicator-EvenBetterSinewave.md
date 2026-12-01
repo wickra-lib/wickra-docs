@@ -1,4 +1,4 @@
-# EvenBetterSinewave
+# Even Better Sinewave (Ehlers)
 
 > Ehlers' EBSW — a self-normalising cycle oscillator that swings cleanly in
 > `[−1, +1]` regardless of price amplitude.

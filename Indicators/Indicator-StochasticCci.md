@@ -1,4 +1,4 @@
-# StochasticCCI
+# Stochastic CCI
 
 > Stochastic CCI — a stochastic oscillator computed over the CCI, re-scaling the
 > unbounded CCI into a bounded `[0, 100]` momentum oscillator.

@@ -1,4 +1,4 @@
-# AbsoluteBreadthIndex
+# Absolute Breadth Index (ABI)
 
 > The Absolute Breadth Index — the magnitude of net advancing issues,
 > `|advancers - decliners|`. It ignores direction and measures only how decisively

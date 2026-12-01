@@ -1,4 +1,4 @@
-# LinRegChannel
+# Linear Regression Channel (LinRegChannel)
 
 > Rolling linear-regression line wrapped by `±k·σ` of the residuals.
 > Where Bollinger measures dispersion about the *mean*, the LinReg

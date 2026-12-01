@@ -1,4 +1,4 @@
-# YangZhangVolatility
+# Yang-Zhang Volatility
 
 > Gold-standard OHLC realised-volatility estimator. Drift- and gap-robust
 > convex combination of overnight, open-to-close and Rogers-Satchell

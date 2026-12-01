@@ -17,6 +17,18 @@
 | Warmup period       | `3`                                                                  |
 | Interpretation      | Strong continuation signal in the direction of the pattern            |
 
+## When to use it
+
+Use three white soldiers and three black crows to confirm a trend rather than to
+call a turn: three long candles in a row, each opening inside the previous body
+and closing beyond it. Soldiers breaking out of a base are a strong
+continuation signal; late in a long advance they can mark a climax instead, so
+check how stretched the move already is. A small fourth candle that stalls
+after them is the [stalled pattern](/Indicators/Indicator-StalledPattern); the
+[advance block](/Indicators/Indicator-AdvanceBlock) is the same three candles losing strength.
+The [three line strike](/Indicators/Indicator-ThreeLineStrike) adds a fourth candle that
+reverses the whole run.
+
 ## Formula
 
 **Three White Soldiers** (`+1.0`):

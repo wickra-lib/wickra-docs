@@ -1,4 +1,4 @@
-# HeikinAshiOscillator
+# Heikin-Ashi Oscillator
 
 > The Heikin-Ashi candle body (`ha_close − ha_open`), optionally EMA-smoothed, as
 > a zero-line oscillator — the HA colour/strength turned into a number.

@@ -1,4 +1,4 @@
-# TdClopwin
+# TD Clopwin (DeMark)
 
 > Tom DeMark's TD Clopwin — the inside-body cousin of TD Clop: the bar's open and
 > close both sit inside the prior body, a compression bar whose direction hints at

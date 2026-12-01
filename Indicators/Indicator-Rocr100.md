@@ -1,4 +1,4 @@
-# Rocr100
+# Rate of Change Ratio x100 (ROCR100)
 
 > Rate of Change Ratio × 100 (`ROCR100`) — `close / close[period] · 100`, the
 > momentum ratio rescaled so an unchanged price reads `100`.

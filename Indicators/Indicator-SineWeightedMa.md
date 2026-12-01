@@ -1,4 +1,4 @@
-# SWMA
+# Sine-Weighted Moving Average (SWMA)
 
 > Sine-Weighted Moving Average — a windowed average whose weights trace one
 > half-cycle of a sine wave, peaking in the middle of the window so the central

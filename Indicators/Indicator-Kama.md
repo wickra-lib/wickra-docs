@@ -1,4 +1,4 @@
-# KAMA
+# Kaufman's Adaptive Moving Average (KAMA)
 
 > Kaufman's Adaptive Moving Average — picks its own smoothing constant
 > on every bar from a fast/slow EMA pair, weighted by an efficiency

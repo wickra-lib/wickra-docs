@@ -1,4 +1,4 @@
-# STC
+# Schaff Trend Cycle (STC)
 
 > Doug Schaff's Trend Cycle — a doubly-Stochastic-smoothed MACD that
 > produces a bounded `[0, 100]` reading reacting faster than MACD itself.
