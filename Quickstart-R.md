@@ -1,14 +1,16 @@
 ---
 title: "R quickstart — install the Wickra R package"
+description: "Wickra for R: a .Call package over the Wickra C ABI. Build the C library with cargo, R CMD INSTALL bindings/r (Rtools on Windows), then stream an RSI."
 ---
 
 # Quickstart: R
 
-> **Verified against the Rust reference.** Every one of Wickra's 515 indicators is replayed through all 10 languages and checked bit-for-bit against the Rust core's golden fixtures in CI — the math here is provably identical to every other binding ([how](FAQ#do-all-the-language-bindings-compute-the-same-values)).
+> **Tested like the other nine.** testthat's `test-golden-all.R` replays the Rust fixtures through this package on every CI run and expects identical doubles ([how](FAQ#do-all-the-language-bindings-compute-the-same-values)).
 
 A five-minute tour of the Wickra R binding — a `.Call` shim on the C ABI hub.
-By the end you will have streamed an RSI, run a batch SMA, and read a
-multi-output MACD, all from idiomatic R.
+Its handles are freed by a registered finalizer, so nothing is released by
+hand; the page walks through a streaming RSI, a vectorised SMA batch and a
+MACD returned as an n x 3 matrix.
 
 ## Install
 
@@ -86,15 +88,7 @@ fast <- batch_fast(Ema(20), prices)
 macd <- batch_fast(MacdIndicator(12, 26, 9), prices)  # n x 3 matrix
 ```
 
-The fast batch runs a SIMD kernel where the indicator has one (moving
-averages, RSI, ATR, MACD and MACDFIX, Bollinger Bands, the Chaikin oscillator, skewness,
-Pearson correlation and more). The kernel reassociates the arithmetic, so each
-value agrees with the exact batch to within a few units in the last place
-rather than bit for bit; `NaN` placement and length are identical, and the
-result is the same on every platform. Where an indicator has no kernel, the
-fast batch is the exact batch. Keep the exact batch wherever you compare
-against streaming bit for bit; reach for the fast one when throughput is the
-point. See [Streaming vs Batch](Streaming-vs-Batch#the-opt-in-fast-batch).
+In R, `batch_fast(Ema(20), prices)` is as long as `batch()` and within a few ulps of it ([which indicators have a kernel](Streaming-vs-Batch#the-opt-in-fast-batch)).
 
 ## Multi-output indicators
 

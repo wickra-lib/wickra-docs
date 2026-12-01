@@ -1,15 +1,17 @@
 ---
 title: "Java quickstart — org.wickra:wickra on Maven Central"
+description: "Wickra for Java 22+: the Foreign Function & Memory API (Panama), no JNI; run with --enable-native-access=ALL-UNNAMED and stream an RSI from Java."
 ---
 
 # Quickstart: Java
 
-> **Verified against the Rust reference.** Every one of Wickra's 515 indicators is replayed through all 10 languages and checked bit-for-bit against the Rust core's golden fixtures in CI — the math here is provably identical to every other binding ([how](FAQ#do-all-the-language-bindings-compute-the-same-values)).
+> **Asserted against Rust's outputs.** The JUnit suite `GoldenAllTest` feeds each of the 515 indicators the fixture inputs and expects the Rust core's results exactly, on every CI run ([why that holds](FAQ#do-all-the-language-bindings-compute-the-same-values)).
 
 A five-minute tour of the Wickra Java binding — a language shim on the C ABI
-hub built on the Java Foreign Function & Memory API (Panama). By the end you
-will have streamed an RSI, run a batch SMA, and read a multi-output MACD, all as
-idiomatic Java.
+hub built on the Java Foreign Function & Memory API (Panama). Indicators are
+`AutoCloseable`, so they live in try-with-resources blocks, and a batch can
+write straight into a `MemorySegment`; you will update an RSI per price, batch
+an SMA and take a MACD apart into its three series.
 
 ## Requirements
 
@@ -119,15 +121,7 @@ try (Ema ema = new Ema(20); Arena arena = Arena.ofConfined()) {
 }
 ```
 
-The fast batch runs a SIMD kernel where the indicator has one (moving
-averages, RSI, ATR, MACD and MACDFIX, Bollinger Bands, the Chaikin oscillator, skewness,
-Pearson correlation and more). The kernel reassociates the arithmetic, so each
-value agrees with the exact batch to within a few units in the last place
-rather than bit for bit; `NaN` placement and length are identical, and the
-result is the same on every platform. Where an indicator has no kernel, the
-fast batch is the exact batch. Keep the exact batch wherever you compare
-against streaming bit for bit; reach for the fast one when throughput is the
-point. See [Streaming vs Batch](Streaming-vs-Batch#the-opt-in-fast-batch).
+`batchFastInto` with a `MemorySegment` is the zero-copy fast path; how far its values may sit from `batch`, and for which indicators, is on [Streaming vs Batch](Streaming-vs-Batch#the-opt-in-fast-batch).
 
 ## Multi-output indicators
 

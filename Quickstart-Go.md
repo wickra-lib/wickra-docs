@@ -1,14 +1,16 @@
 ---
 title: "Go quickstart — go get the Wickra cgo module"
+description: "Wickra for Go: go get github.com/wickra-lib/wickra-go/v2, a cgo module that bundles the C ABI library per platform, so no manual library build or staging."
 ---
 
 # Quickstart: Go
 
-> **Verified against the Rust reference.** Every one of Wickra's 515 indicators is replayed through all 10 languages and checked bit-for-bit against the Rust core's golden fixtures in CI — the math here is provably identical to every other binding ([how](FAQ#do-all-the-language-bindings-compute-the-same-values)).
+> **Pinned to the Rust core.** `golden_all_test.go` runs every one of the 515 indicators under `go test` and compares each output with the Rust core's golden fixture, so a drift of one bit fails CI ([how](FAQ#do-all-the-language-bindings-compute-the-same-values)).
 
-A five-minute tour of the Wickra Go binding — a cgo shim on the C ABI hub. By
-the end you will have streamed an RSI, run a batch SMA, and read a multi-output
-MACD, all as idiomatic Go.
+A five-minute tour of the Wickra Go binding — a cgo shim on the C ABI hub.
+Constructors such as `wickra.NewSma(14)` return the indicator and an `error`,
+and `defer sma.Close()` frees its native handle; the examples feed an RSI tick
+by tick, batch an SMA over a slice and unpack a MACD.
 
 ## Install
 
@@ -108,15 +110,7 @@ defer ema.Close()
 fast := ema.BatchFast(prices) // or ema.BatchFastInto(out, prices)
 ```
 
-The fast batch runs a SIMD kernel where the indicator has one (moving
-averages, RSI, ATR, MACD and MACDFIX, Bollinger Bands, the Chaikin oscillator, skewness,
-Pearson correlation and more). The kernel reassociates the arithmetic, so each
-value agrees with the exact batch to within a few units in the last place
-rather than bit for bit; `NaN` placement and length are identical, and the
-result is the same on every platform. Where an indicator has no kernel, the
-fast batch is the exact batch. Keep the exact batch wherever you compare
-against streaming bit for bit; reach for the fast one when throughput is the
-point. See [Streaming vs Batch](Streaming-vs-Batch#the-opt-in-fast-batch).
+For a hot backfill loop in Go, `BatchFastInto` reuses `out` and runs the SIMD kernel, paying with last-place rounding ([details](Streaming-vs-Batch#the-opt-in-fast-batch)).
 
 ## Multi-output indicators
 
