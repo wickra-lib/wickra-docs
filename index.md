@@ -10,6 +10,8 @@ hero:
   image:
     src: /wickra-mark.svg
     alt: Wickra
+    width: 320
+    height: 320
   actions:
     - theme: alt
       text: Home

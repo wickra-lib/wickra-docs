@@ -354,4 +354,14 @@
   width: auto;
 }
 
+/*
+ * The hero mark carries width/height attributes (index.md's hero.image) so the
+ * browser reserves its square before the SVG loads. Without them the SVG had
+ * no intrinsic size and filled half its container, capped by VitePress'
+ * max-width; this keeps exactly that size (160 / 196 / 280 px, measured).
+ */
+.VPHero .image-src {
+  width: 50%;
+}
+
 /* seo-a11y: end */

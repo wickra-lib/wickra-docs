@@ -389,6 +389,11 @@ export default defineConfig({
       // A page renders only its own indicator family in the sidebar, the
       // others as heading links (theme/SidebarGroups.vue).
       alias: [
+        // The home page's root as a <main> landmark (theme/HomeMain.vue).
+        {
+          find: /^.*\/VPHome\.vue$/,
+          replacement: fileURLToPath(new URL('./theme/HomeMain.vue', import.meta.url)),
+        },
         {
           find: /^.*\/VPSidebarGroup\.vue$/,
           replacement: fileURLToPath(new URL('./theme/SidebarGroups.vue', import.meta.url)),
