@@ -74,7 +74,7 @@ export const sidebar = [
       },
       {
         "text": "Security",
-        "link": "/Security"
+        "link": "https://wickra.org/security"
       }
     ]
   },

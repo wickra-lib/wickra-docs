@@ -168,10 +168,8 @@ export default defineConfig({
   // <lastmod> per page comes from `lastUpdated` (Git). robots.txt points here.
   sitemap: {
     hostname: 'https://docs.wickra.org',
-    // Security's canonical copy lives on wickra.org/security; listing the docs
-    // mirror here would contradict its cross-domain canonical.
-    // Pages seo.ts marked noindex leave it too.
-    transformItems: (items) => sitemapItems(items.filter((item) => !/(^|\/)Security$/.test(item.url))),
+    // Pages seo.ts marked noindex leave it.
+    transformItems: (items) => sitemapItems(items),
   },
 
   // README.md is repo documentation, not a site page — keep it out of the build
@@ -220,7 +218,7 @@ export default defineConfig({
   ],
 
   // Per-page canonical (a page may point elsewhere with `canonical:` in its
-  // frontmatter, as Security does), title, description of at most 155
+  // frontmatter), title, description of at most 155
   // characters, og/twitter tags and JSON-LD. Without them every indicator page
   // shipped the same description and og tags, which Search Console answered
   // with "Duplicate, Google chose a different canonical". See seo.ts.
