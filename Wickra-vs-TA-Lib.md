@@ -1,6 +1,6 @@
 ---
-title: "Wickra vs TA-Lib — API, streaming, speed and install compared"
-description: "Wickra vs TA-Lib: the same indicator conventions, a streaming API TA-Lib lacks, measured batch and per-tick speed, and an install without a C library."
+title: "Wickra vs TA-Lib — streaming, speed and install"
+description: "Wickra vs TA-Lib: the same indicator conventions, streaming from the first price, measured batch and per-tick speed, languages and install compared."
 ---
 
 # Wickra vs TA-Lib
@@ -8,22 +8,25 @@ description: "Wickra vs TA-Lib: the same indicator conventions, a streaming API 
 TA-Lib has been the reference technical-analysis library for two decades, and
 most indicator code in the wild calls it. Wickra keeps TA-Lib's conventions
 where they matter — the same seeding, the same smoothing, the same warmup
-positions — and changes the model underneath: an indicator is a state machine
-that advances one price at a time, so a backtest and a live feed run the same
-code. This page compares the two on what decides a switch. To port code, the
+positions — and starts from the other end: an indicator is a state machine that
+advances one price at a time, and a batch is that same step run over an array.
+This page compares the two on what decides a switch. To port code, the
 [TA-Lib migration guide](TA-Lib-Migration) maps every function.
+
+What is said about TA-Lib here was read from its Python package `ta-lib` 0.8.4
+in December 2026.
 
 ## At a glance
 
 | | TA-Lib | Wickra |
 |---|---|---|
-| Model | function over an array: `talib.RSI(close, 14)` | object with state: `RSI(14)`, then `.update(price)` or `.batch(close)` |
-| Live data | recomputes the whole history on every new tick | one `update` per tick, constant time, no pass over the history |
-| Batch vs streaming | no streaming path to compare against | `batch` is bit for bit what `update` produces, pinned by tests |
-| Install (Python) | the TA-Lib C library first, then the wrapper | `pip install wickra`: prebuilt wheels, no C toolchain, no NumPy needed |
-| Languages | C, with community wrappers | Rust, Python, Node.js, WebAssembly, C, C++, C#, Go, Java, R — one core |
-| Same values in every language | each wrapper calls the same C | every indicator replayed through all ten languages against the Rust core's golden fixtures in CI |
-| Catalogue | the classic indicators and candlestick patterns | the classics plus market breadth, microstructure, derivatives, cycle filters, risk metrics — see the [indicator catalogue](Indicators-Overview) |
+| Main API | function over an array: `talib.RSI(close, 14)` | object with state: `RSI(14)`, then `.update(price)` or `.batch(close)` |
+| Live data | the Function API walks the array again on every call; the Streaming API keeps a handle, `stream.RSI(history, 14)`, and takes one bar at a time | one `update` per tick on the same object that ran the backtest |
+| Starting a stream | the handle opens over enough history, else `InsufficientHistory` | from nothing: `update` returns `None` until the warmup is over |
+| Install (Python) | `pip install TA-Lib`, wheels with the C library inside; needs NumPy | `pip install wickra`, wheels; NumPy optional |
+| Languages | C/C++, Java, C#, Rust, TypeScript; Python through the wrapper | Rust, Python, Node.js, WebAssembly, C, C++, C#, Go, Java, R — one core |
+| Same values in every language | see the TA-Lib project | every indicator replayed through all ten languages against the Rust core's golden fixtures in CI |
+| Catalogue | 200+ functions, candlestick patterns included | the classics plus market breadth, microstructure, derivatives, cycle filters, risk metrics — see the [indicator catalogue](Indicators-Overview) |
 | License | BSD | MIT or Apache-2.0 |
 
 ## The same conventions
@@ -43,15 +46,19 @@ ported strategy produces the numbers it produced before:
   `wickra.RSI`, `wickra.MACD`); multi-output indicators such as
   `BollingerBands` return one column per output.
 
-The reference-value tests of the Python binding check Wickra's output against
-TA-Lib's for the indicators both libraries ship.
+A test in the Rust core replays TA-Lib's own output, committed as CSV files, and
+compares every value with Wickra's; the
+[migration guide](TA-Lib-Migration#verified-against-ta-lib) lists the functions
+and the tolerance.
 
 ## The difference: streaming
 
-A live trading system sees one new price at a time. TA-Lib has no way to
-advance an indicator by one value: `talib.RSI(close, 14)` walks the entire
-`close` array again, so the work per tick grows with the history kept. Wickra
-holds the indicator's state in the object and advances it once:
+A live trading system sees one new price at a time. TA-Lib's Function API, the
+one most scripts call, has no memory: `talib.RSI(close, 14)` walks the entire
+`close` array again, so the work per tick grows with the history kept. Its
+Streaming API avoids that with a second kind of object, opened over the history
+and then advanced bar by bar. Wickra has only the one object, and `update` is
+what it is made of:
 
 ```python
 import wickra
@@ -61,11 +68,12 @@ for price in live_feed:            # one price per tick
     value = rsi.update(price)      # None during warmup, then a float
 ```
 
-With a 5 000-bar history, re-running TA-Lib's RSI on every tick costs about
-**298 µs**; Wickra's `update` costs about **0.061 µs** through the Python
-binding — the gap grows linearly with the history. The full measurements,
-against TA-Lib, tulipy, pandas-ta, finta and the incremental `talipp`, are on
-the [benchmark page](https://wickra.org/benchmarks).
+After a 5 000-bar history, re-running `talib.RSI` on every tick costs about
+**265 µs**; Wickra's `update` costs about **0.068 µs** through the Python
+binding, and the gap grows with the history. That is the Function API; TA-Lib's
+Streaming API has not been measured against Wickra yet. The other libraries —
+tulipy, pandas-ta, finta and the incremental `talipp` — are on the
+[benchmark page](https://wickra.org/benchmarks).
 
 The same object serves the backtest: `RSI(14).batch(close)` returns the full
 series, and it is bit for bit what feeding `close` through `update` returns.
@@ -113,12 +121,12 @@ arguments are grouped differently).
 
 ## When TA-Lib is enough
 
-If your code computes indicators once over a finished array, TA-Lib is already
-installed, and you never run the same logic on live data, the batch numbers
-above say the speed difference is small. Wickra matters when the same indicator
-has to run on a live feed, when the code has to run outside Python, when an
-install without a C library matters, or when the indicator you need is not in
-TA-Lib's catalogue.
+If TA-Lib is already installed and your code computes indicators once over a
+finished array, the batch numbers above say the speed difference is small, and
+its Streaming API covers a live feed in Python. Wickra matters when a feed has to
+start without a history, when backtest and live should be one object, when
+several languages have to agree on every value, or when the indicator you need is
+not in TA-Lib's catalogue.
 
 ## See also
 

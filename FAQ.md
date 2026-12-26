@@ -116,8 +116,8 @@ you configure instead: most indicators do constant work, and the ones that need
 an order statistic or a full-window pass scale with the period, never with the
 series. In Python the exact batch beats TA-Lib on RSI, MACD and ATR, and the
 opt-in fast batch leads TA-Lib and tulipy on every indicator measured; per tick
-Wickra is 9–56× faster than `talipp` (the only incremental Python peer) and
-thousands of times faster than the libraries that recompute. Against the other
+Wickra is 9–56× faster than the incremental `talipp` and thousands of times
+faster than calling an array function again on every tick. Against the other
 Rust TA crates (`kand`, `ta-rs`, `yata`) the fast batch wins every indicator and
 the exact batch RSI, MACD, Bollinger and ATR; per tick `ta-rs`, which skips
 warmup and validation, leads. In .NET, on QuanTAlib's own benchmark setup, the
@@ -144,15 +144,15 @@ with the latest market history via
 
 ## How is Wickra different from TA-Lib / pandas-ta / talipp?
 
-- TA-Lib and pandas-ta are batch-only — every new tick triggers a full
-  recomputation. Wickra never revisits the history behind the tick. The
-  numerical results are the
-  same; the speed gap shows up in live trading and large backtests.
+- pandas-ta and TA-Lib's Function API work on arrays — every new tick triggers a
+  full recomputation. TA-Lib's Streaming API opens a handle over the history and
+  advances that. Wickra's one object starts empty, warms up tick by tick and
+  serves the backtest too.
 - talipp is streaming-first like Wickra but Python-only and slower per
   update.
 - `finta` is batch-only and pure-Python.
-- `ta-lib-python` and TA-Lib both require C build tooling on Windows;
-  Wickra ships pre-built native wheels.
+- All of them are Python (TA-Lib has a C core with ports to a few other
+  languages); Wickra gives the same values in ten languages.
 
 See the [TA-Lib Migration](TA-Lib-Migration) guide for a direct
 function-by-function mapping, and [Wickra vs TA-Lib](Wickra-vs-TA-Lib) for the

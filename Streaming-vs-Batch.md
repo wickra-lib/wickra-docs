@@ -13,8 +13,8 @@ contracts you can rely on when you mix the two in real code.
 
 Streaming is how a live system sees prices: one tick arrives, one value comes
 out. Batch is how a backtest or a notebook sees them: a whole array at once.
-Libraries built for batch, such as TA-Lib, recompute the full history on every
-tick, so a live bot pays for its own history again with each price — the
+A function over an array, such as `talib.RSI(close)`, recomputes the full history
+on every tick, so a live bot pays for its own history again with each price — the
 comparison is on [Wickra vs TA-Lib](Wickra-vs-TA-Lib). In Wickra both paths run
 the same `update`, so an [EMA](/Indicators/Indicator-Ema) or
 [RSI](/Indicators/Indicator-Rsi) backtested over years produces exactly the
@@ -124,7 +124,7 @@ This passes; the last three values of both arrays are
 ## Why batch-only libraries fall behind live
 
 Suppose a strategy looks at RSI(14) on each new minute-bar of a market. A
-classical batch-only library (TA-Lib, pandas-ta, finta, ...) gives you a
+classical array API (TA-Lib's Function API, pandas-ta, finta, ...) gives you a
 single function `rsi(prices)` that recomputes the indicator over the entire
 input array. To use it inside a streaming loop, you concatenate each new
 tick onto your history and call `rsi(history)` again. That's
@@ -144,9 +144,10 @@ summary:
   `batch_fast` runs in 9–33 µs and leads TA-Lib and tulipy on every indicator
   measured.
 - **Python streaming** (one `update` per tick): Wickra updates in roughly
-  0.06–0.10 µs/tick, about 9–56× faster than `talipp`, the only Python library
-  with a true incremental API, and thousands of times faster than the libraries
-  that recompute the history on every tick.
+  0.06–0.10 µs/tick, about 9–56× faster than the incremental `talipp`, and
+  thousands of times faster than calling an array function (`talib.RSI`,
+  pandas-ta, finta, tulipy) again on every tick. TA-Lib's Streaming API is not
+  in these tables yet.
 - **Rust core** (vs the other Rust TA crates `kand`, `ta-rs`, `yata`): the fast
   batch beats `kand` on every indicator and the exact batch on RSI, MACD,
   Bollinger and ATR; streaming is a mixed picture — Wickra leads `kand` on RSI,
