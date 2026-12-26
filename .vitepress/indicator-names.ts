@@ -377,7 +377,7 @@ export const INDICATOR_NAMES: Record<string, string> = {
   "Indicator-ShootingStar": "Shooting Star",
   "Indicator-ShortLine": "Short Line Candlestick Pattern",
   "Indicator-SignedVolume": "Signed Trade Volume",
-  "Indicator-SineWave": "Sine Wave",
+  "Indicator-SineWave": "Hilbert Sine Wave",
   "Indicator-SineWeightedMa": "Sine-Weighted Moving Average (SWMA)",
   "Indicator-SinglePrints": "Single Prints (Market Profile)",
   "Indicator-Skewness": "Rolling Skewness",

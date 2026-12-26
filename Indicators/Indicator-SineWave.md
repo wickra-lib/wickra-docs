@@ -1,4 +1,4 @@
-# Sine Wave
+# Hilbert Sine Wave
 
 > John Ehlers' Hilbert-transform-based phase visualiser (TA-Lib
 > `HT_SINE`). Takes the dominant-cycle phase of
