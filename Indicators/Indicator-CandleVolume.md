@@ -11,7 +11,7 @@
 | Input type | `Candle` (open / close / volume) |
 | Output type | `CandleVolumeOutput { body, width }` |
 | Output range | `body` signed (price units); `width` ≥ 0 (1.0 = average) |
-| Default parameters | `(period = 14)` (Python) |
+| Default parameters | `(period = 20)` (Python) |
 | Warmup period | `period` |
 | Interpretation | Wide bullish body = demand; wide bearish = supply; narrow+wide = churn. |
 
@@ -32,7 +32,7 @@ supply; a narrow body on heavy volume is churn. Source:
 
 | Name     | Type    | Default       | Valid range | Source | Description |
 |----------|---------|---------------|-------------|--------|-------------|
-| `period` | `usize` | `14` (Python) | `>= 1`      | `candle_volume.rs:56` | Volume-averaging window for the width. `0` errors with `Error::PeriodZero`. |
+| `period` | `usize` | `20` (Python) | `>= 1`      | `candle_volume.rs:56` | Volume-averaging window for the width. `0` errors with `Error::PeriodZero`. |
 
 The `period` getter returns the window; `value` returns the current box if ready.
 

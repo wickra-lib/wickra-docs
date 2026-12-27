@@ -11,7 +11,7 @@
 | Input type | `Candle` (close) |
 | Output type | `f64` (signed signal) |
 | Output range | `{−1, 0, +1}` |
-| Default parameters | `(count = 8)` (Python) |
+| Default parameters | `(count = 5)` (Python) |
 | Warmup period | `2` |
 | Interpretation | `−1` overbought (up-run exhausted); `+1` oversold. |
 
@@ -35,7 +35,7 @@ above `count` and clears the instant a close breaks it. Source:
 
 | Name    | Type    | Default      | Valid range | Source | Description |
 |---------|---------|--------------|-------------|--------|-------------|
-| `count` | `usize` | `8` (Python) | `>= 2`      | `new_price_lines.rs:55` | Consecutive new closes that trigger the exhaustion signal. `< 2` errors with `Error::InvalidPeriod`. |
+| `count` | `usize` | `5` (Python) | `>= 2`      | `new_price_lines.rs:55` | Consecutive new closes that trigger the exhaustion signal. `< 2` errors with `Error::InvalidPeriod`. |
 
 `count()` returns the threshold; `streak()` the current `(up, down)` run length;
 `value` returns the current signal if ready.

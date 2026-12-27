@@ -11,7 +11,7 @@
 | Input type | `f64` |
 | Output type | `f64` |
 | Output range | `[0, ∞)` (0 = perfectly normal sample) |
-| Default parameters | `(period = 50)` (Python) |
+| Default parameters | `(period = 20)` (Python) |
 | Warmup period | `period` |
 | Interpretation | `> ~6` rejects normality at 95% (χ², 2 d.o.f.). |
 
@@ -33,7 +33,7 @@ Source: `crates/wickra-core/src/indicators/jarque_bera.rs`.
 
 | Name     | Type    | Default       | Valid range | Source | Description |
 |----------|---------|---------------|-------------|--------|-------------|
-| `period` | `usize` | `50` (Python) | `>= 4`      | `jarque_bera.rs:54` | Rolling window length. `0` errors with `Error::PeriodZero`; `< 4` errors with `Error::InvalidPeriod`. |
+| `period` | `usize` | `20` (Python) | `>= 4`      | `jarque_bera.rs:54` | Rolling window length. `0` errors with `Error::PeriodZero`; `< 4` errors with `Error::InvalidPeriod`. |
 
 ## Inputs / Outputs
 

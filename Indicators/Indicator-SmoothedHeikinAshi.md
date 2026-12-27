@@ -11,7 +11,7 @@
 | Input type | `Candle` (open / high / low / close) |
 | Output type | `SmoothedHeikinAshiOutput { open, high, low, close }` |
 | Output range | price units; `low <= open,close <= high` |
-| Default parameters | `(period = 10)` (Python) |
+| Default parameters | `(period = 5)` (Python) |
 | Warmup period | `period` |
 | Interpretation | `close > open` bullish candle; long runs = strong trend. |
 
@@ -34,7 +34,7 @@ Source: `crates/wickra-core/src/indicators/smoothed_heikin_ashi.rs`.
 
 | Name     | Type    | Default       | Valid range | Source | Description |
 |----------|---------|---------------|-------------|--------|-------------|
-| `period` | `usize` | `10` (Python) | `>= 1`      | `smoothed_heikin_ashi.rs:69` | EMA smoothing length applied to each OHLC series. `0` errors with `Error::PeriodZero`. |
+| `period` | `usize` | `5` (Python) | `>= 1`      | `smoothed_heikin_ashi.rs:69` | EMA smoothing length applied to each OHLC series. `0` errors with `Error::PeriodZero`. |
 
 The `period` getter returns the window; `value` returns the current candle if
 ready.

@@ -11,7 +11,7 @@
 | Input type | `Trade` (price / size / side) |
 | Output type | `f64` |
 | Output range | `[−1, +1]` |
-| Default parameters | `(period = 20)` (Python) |
+| Default parameters | none, `period` is required |
 | Warmup period | `period` |
 | Interpretation | `> 0` flow persists; `< 0` bid-ask bounce; `~0` balanced. |
 
@@ -33,7 +33,7 @@ algorithmic execution); near zero is balanced flow; negative is alternating
 
 | Name     | Type    | Default       | Valid range | Source | Description |
 |----------|---------|---------------|-------------|--------|-------------|
-| `period` | `usize` | `20` (Python) | `>= 2`      | `trade_sign_autocorrelation.rs:55` | Rolling window of trades. `< 2` errors with `Error::InvalidPeriod`. |
+| `period` | `usize` | none          | `>= 2`      | `trade_sign_autocorrelation.rs:55` | Rolling window of trades. `< 2` errors with `Error::InvalidPeriod`. |
 
 Getters: `period`, `value`.
 

@@ -11,7 +11,7 @@
 | Input type | `f64` (per-period returns) |
 | Output type | `f64` |
 | Output range | `>= 0`, unbounded (`> 1` sound, `< 1` flawed) |
-| Default parameters | `(period = 252)` (Python) |
+| Default parameters | `(period = 20)` (Python); a year of daily returns is `252` |
 | Warmup period | `period` |
 | Interpretation | `> 1` good on body *and* tails; `< 1` one of them is failing. |
 
@@ -36,7 +36,7 @@ tail reports `0.0` rather than dividing by zero. Source:
 
 | Name     | Type    | Default        | Valid range | Source | Description |
 |----------|---------|----------------|-------------|--------|-------------|
-| `period` | `usize` | `252` (Python) | `>= 2`      | `common_sense_ratio.rs:60` | Window of returns. `< 2` errors with `Error::InvalidPeriod`. |
+| `period` | `usize` | `20` (Python) | `>= 2`      | `common_sense_ratio.rs:60` | Window of returns. `< 2` errors with `Error::InvalidPeriod`. |
 
 The `period` getter returns the window.
 

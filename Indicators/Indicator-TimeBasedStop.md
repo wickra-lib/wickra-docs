@@ -11,7 +11,7 @@
 | Input type | `Candle` (price ignored; only bars are counted) |
 | Output type | `f64` |
 | Output range | `[0, 1]` (`1.0` = stop fired) |
-| Default parameters | `(max_bars = 10)` (Python) |
+| Default parameters | `(max_bars = 5)` (Python) |
 | Warmup period | `1` |
 | Interpretation | `value == 1.0` → holding period elapsed, exit. |
 
@@ -34,7 +34,7 @@ Source: `crates/wickra-core/src/indicators/time_based_stop.rs`.
 
 | Name       | Type    | Default | Valid range | Source | Description |
 |------------|---------|---------|-------------|--------|-------------|
-| `max_bars` | `usize` | `10`    | `>= 1`      | `time_based_stop.rs:46` | Holding period in bars before the stop fires. `0` errors with `Error::PeriodZero`. |
+| `max_bars` | `usize` | `5`     | `>= 1`      | `time_based_stop.rs:46` | Holding period in bars before the stop fires. `0` errors with `Error::PeriodZero`. |
 
 `max_bars()` returns the window; `bars_held()` the current count; `triggered()`
 whether the stop has fired; `value` the current progress if ready.

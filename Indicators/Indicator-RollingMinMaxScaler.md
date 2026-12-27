@@ -11,7 +11,7 @@
 | Input type | `f64` |
 | Output type | `f64` |
 | Output range | `[0, 1]` (0 = window low, 1 = window high) |
-| Default parameters | `(period = 14)` (Python) |
+| Default parameters | `(period = 20)` (Python) |
 | Warmup period | `period` |
 | Interpretation | Position of the latest value within its recent range. |
 
@@ -32,7 +32,7 @@ instruments and price levels. Source:
 
 | Name     | Type    | Default       | Valid range | Source | Description |
 |----------|---------|---------------|-------------|--------|-------------|
-| `period` | `usize` | `14` (Python) | `>= 2`      | `rolling_min_max_scaler.rs:53` | Rolling window length. `0` errors with `Error::PeriodZero`; `< 2` errors with `Error::InvalidPeriod`. |
+| `period` | `usize` | `20` (Python) | `>= 2`      | `rolling_min_max_scaler.rs:53` | Rolling window length. `0` errors with `Error::PeriodZero`; `< 2` errors with `Error::InvalidPeriod`. |
 
 ## Inputs / Outputs
 

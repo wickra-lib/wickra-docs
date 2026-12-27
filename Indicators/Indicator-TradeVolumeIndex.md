@@ -11,7 +11,7 @@
 | Input type | `Candle` (close / volume) |
 | Output type | `f64` |
 | Output range | unbounded running sum of volume; read its slope |
-| Default parameters | `(min_tick = 0.5)` (Python) |
+| Default parameters | `(min_tick = 0.25)` (Python) |
 | Warmup period | `2` |
 | Interpretation | Rising = net buying; falling = net selling; watch divergence vs price. |
 
@@ -37,7 +37,7 @@ instruments that trade in a tight band. Source:
 
 | Name       | Type  | Default        | Valid range | Source | Description |
 |------------|-------|----------------|-------------|--------|-------------|
-| `min_tick` | `f64` | `0.5` (Python) | `>= 0`, finite | `trade_volume_index.rs:54` | Dead-band: moves at or below this size hold the prior direction. Non-finite or negative errors with `Error::InvalidParameter`. |
+| `min_tick` | `f64` | `0.25` (Python) | `>= 0`, finite | `trade_volume_index.rs:54` | Dead-band: moves at or below this size hold the prior direction. Non-finite or negative errors with `Error::InvalidParameter`. |
 
 The `min_tick` getter returns the dead-band; `value` returns the current output
 if ready.

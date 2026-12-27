@@ -11,7 +11,7 @@
 | Input type | `f64` (per-period returns) |
 | Output type | `f64` |
 | Output range | `>= 0`, unbounded |
-| Default parameters | `(period = 20, mar = 0.0)` (Python) |
+| Default parameters | `mar = 0.0` (Python); `period` is required |
 | Warmup period | `period` |
 | Interpretation | Higher is better; rewards upside, penalises only shortfall. |
 
@@ -35,7 +35,7 @@ reports `0.0`. Source: `crates/wickra-core/src/indicators/upside_potential_ratio
 
 | Name     | Type    | Default       | Valid range | Source | Description |
 |----------|---------|---------------|-------------|--------|-------------|
-| `period` | `usize` | `20` (Python) | `>= 2`      | `upside_potential_ratio.rs:66` | Window of returns. `< 2` errors with `Error::InvalidPeriod`. |
+| `period` | `usize` | none          | `>= 2`      | `upside_potential_ratio.rs:66` | Window of returns. `< 2` errors with `Error::InvalidPeriod`. |
 | `mar`    | `f64`   | `0.0`         | finite      | `upside_potential_ratio.rs:71` | Minimal acceptable return. Non-finite errors with `Error::InvalidParameter`. |
 
 The `period` and `mar` getters return the configuration.

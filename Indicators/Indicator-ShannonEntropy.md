@@ -12,7 +12,7 @@
 | Input type | `f64` |
 | Output type | `f64` |
 | Output range | `[0, log2(bins)]` |
-| Default parameters | `(period = 32, bins = 8)` (Python) |
+| Default parameters | `(period = 20, bins = 8)` (Python) |
 | Warmup period | `period` |
 | Interpretation | Low = concentrated/trending; high = diffuse/noisy. |
 
@@ -35,7 +35,7 @@ so the measure is scale-free. Source:
 
 | Name     | Type    | Default | Valid range | Source | Description |
 |----------|---------|---------|-------------|--------|-------------|
-| `period` | `usize` | `32`    | `>= 1`      | `shannon_entropy.rs:60` | Rolling window length. `0` errors with `Error::PeriodZero`. |
+| `period` | `usize` | `20`    | `>= 1`      | `shannon_entropy.rs:60` | Rolling window length. `0` errors with `Error::PeriodZero`. |
 | `bins`   | `usize` | `8`     | `>= 2`      | `shannon_entropy.rs:60` | Number of histogram buckets. `< 2` errors with `Error::InvalidPeriod`. |
 
 `params()` returns `(period, bins)`; `value` returns the current output if ready.

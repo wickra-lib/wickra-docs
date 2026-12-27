@@ -11,7 +11,7 @@
 | Input type | `Trade` (price / size / side) |
 | Output type | `f64` |
 | Output range | `[0, 1]` |
-| Default parameters | `(window = 20)` (Python) |
+| Default parameters | none, `window` is required |
 | Warmup period | `window` |
 | Interpretation | High = one-sided/informed flow; low = balanced/uninformed. |
 
@@ -32,7 +32,7 @@ giving this moment estimator. Source: `pin.rs`.
 
 | Name     | Type    | Default       | Valid range | Source | Description |
 |----------|---------|---------------|-------------|--------|-------------|
-| `window` | `usize` | `20` (Python) | `>= 1`      | `pin.rs:58` | Rolling window of trades. `0` errors with `Error::PeriodZero`. |
+| `window` | `usize` | none          | `>= 1`      | `pin.rs:58` | Rolling window of trades. `0` errors with `Error::PeriodZero`. |
 
 The `window` getter returns the window; `value` returns the current output if
 ready.

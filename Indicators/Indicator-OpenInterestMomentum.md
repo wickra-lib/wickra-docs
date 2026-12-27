@@ -11,7 +11,7 @@
 | Input type | `DerivativesTick` (open interest) |
 | Output type | `f64` (percent) |
 | Output range | signed (percent) |
-| Default parameters | `(period = 5)` (Python) |
+| Default parameters | none, `period` is required |
 | Warmup period | `period + 1` |
 | Interpretation | `> 0` OI expanding (new money); `< 0` contracting (deleveraging). |
 
@@ -31,7 +31,7 @@ short-covering). Source:
 
 | Name     | Type    | Default      | Valid range | Source | Description |
 |----------|---------|--------------|-------------|--------|-------------|
-| `period` | `usize` | `5` (Python) | `>= 1`      | `open_interest_momentum.rs:52` | Lookback in ticks for the rate of change. `0` errors with `Error::PeriodZero`. |
+| `period` | `usize` | none         | `>= 1`      | `open_interest_momentum.rs:52` | Lookback in ticks for the rate of change. `0` errors with `Error::PeriodZero`. |
 
 The `period` getter returns the lookback; `value` returns the current output if
 ready.

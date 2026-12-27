@@ -11,7 +11,7 @@
 | Input type | `Candle` (high / low / volume) |
 | Output type | `CompositeProfileOutput { poc, vah, val }` |
 | Output range | price levels; `val <= poc <= vah` |
-| Default parameters | `(period = 100, bins = 50, value_area_pct = 0.70)` |
+| Default parameters | `(period = 20, bin_count = 24, value_area_pct = 0.70)` (Python) |
 | Warmup period | `period` |
 | Interpretation | POC = fair price; value area = in-balance zone. |
 
@@ -34,8 +34,8 @@ value area over a longer horizon. The POC is the fairest price; the value area
 
 | Name             | Type    | Default | Valid range | Source | Description |
 |------------------|---------|---------|-------------|--------|-------------|
-| `period`         | `usize` | `100`   | `>= 1`      | `composite_profile.rs:73` | Composite window length. |
-| `bins`           | `usize` | `50`    | `>= 1`      | `composite_profile.rs:73` | Price buckets between the window's lowest low and highest high. |
+| `period`         | `usize` | `20` (Python) | `>= 1`      | `composite_profile.rs:73` | Composite window length. |
+| `bins`           | `usize` | `24` (Python: `bin_count`) | `>= 1`      | `composite_profile.rs:73` | Price buckets between the window's lowest low and highest high. |
 | `value_area_pct` | `f64`   | `0.70`  | `(0, 1]`    | `composite_profile.rs:73` | Fraction of volume in the value area. Outside `(0, 1]` errors with `Error::InvalidParameter`. |
 
 `params()` returns `(period, bins, value_area_pct)`; `value` returns the current

@@ -12,7 +12,7 @@
 | Input type | `f64` |
 | Output type | `f64` |
 | Output range | `[0, ∞)` (low = regular/predictable, high = irregular) |
-| Default parameters | `(period = 50, m = 2, r_factor = 0.2)` |
+| Default parameters | `(period = 20, m = 2, r_factor = 0.2)` (Python) |
 | Warmup period | `period` |
 | Interpretation | Low = trending/cyclic; high = noisy/unpredictable. |
 
@@ -37,7 +37,7 @@ short-window bias. Source:
 
 | Name       | Type    | Default | Valid range | Source | Description |
 |------------|---------|---------|-------------|--------|-------------|
-| `period`   | `usize` | `50`    | `>= m + 2`  | `sample_entropy.rs:84` | Rolling window length. `< m + 2` errors with `Error::InvalidPeriod`. |
+| `period`   | `usize` | `20`    | `>= m + 2`  | `sample_entropy.rs:84` | Rolling window length. `< m + 2` errors with `Error::InvalidPeriod`. |
 | `m`        | `usize` | `2`     | `>= 1`      | `sample_entropy.rs:84` | Embedding dimension (template length). `0` errors with `Error::PeriodZero`. |
 | `r_factor` | `f64`   | `0.2`   | `> 0`, finite | `sample_entropy.rs:84` | Tolerance as a fraction of the window standard deviation. Non-positive errors with `Error::InvalidParameter`. |
 

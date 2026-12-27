@@ -11,7 +11,7 @@
 | Input type | `f64` (per-period returns) |
 | Output type | `f64` (per-period return units) |
 | Output range | unbounded |
-| Default parameters | `(period = 20, risk_free = 0.0, benchmark_stddev = 0.02)` (Python) |
+| Default parameters | none, all three are required |
 | Warmup period | `period` |
 | Interpretation | Risk-matched return: higher beats the benchmark on equal volatility. |
 
@@ -35,9 +35,9 @@ Sharpe ratio is undefined, and the indicator reports `0.0`. Source:
 
 | Name               | Type    | Default        | Valid range      | Source | Description |
 |--------------------|---------|----------------|------------------|--------|-------------|
-| `period`           | `usize` | `20` (Python)  | `>= 2`           | `m2_measure.rs:60` | Window of returns. `< 2` errors with `Error::InvalidPeriod`. |
-| `risk_free`        | `f64`   | `0.0`          | finite           | `m2_measure.rs:65` | Per-period risk-free rate. |
-| `benchmark_stddev` | `f64`   | `0.02`         | finite, `>= 0`   | `m2_measure.rs:65` | Per-period benchmark volatility. Negative/non-finite errors with `Error::InvalidParameter`. |
+| `period`           | `usize` | none           | `>= 2`           | `m2_measure.rs:60` | Window of returns. `< 2` errors with `Error::InvalidPeriod`. |
+| `risk_free`        | `f64`   | none           | finite           | `m2_measure.rs:65` | Per-period risk-free rate. |
+| `benchmark_stddev` | `f64`   | none           | finite, `>= 0`   | `m2_measure.rs:65` | Per-period benchmark volatility. Negative/non-finite errors with `Error::InvalidParameter`. |
 
 The `period`, `risk_free`, and `benchmark_stddev` getters return the configuration.
 

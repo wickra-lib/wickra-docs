@@ -11,7 +11,7 @@
 | Input type | `f64` (per-period returns) |
 | Output type | `f64` |
 | Output range | `>= 0`, unbounded (`> 1` = fatter upside, `< 1` = fatter downside) |
-| Default parameters | `(period = 252)` (Python) |
+| Default parameters | `(period = 20)` (Python); take more for a real tail |
 | Warmup period | `period` |
 | Interpretation | `> 1` upside surprises dominate; `< 1` crashes dominate. |
 
@@ -34,7 +34,7 @@ exactly zero has no measurable left tail and reports `0.0`. Source:
 
 | Name     | Type    | Default        | Valid range | Source | Description |
 |----------|---------|----------------|-------------|--------|-------------|
-| `period` | `usize` | `252` (Python) | `>= 2`      | `tail_ratio.rs:60` | Window of returns. `< 2` errors with `Error::InvalidPeriod` (percentiles need two points to interpolate). |
+| `period` | `usize` | `20` (Python) | `>= 2`      | `tail_ratio.rs:60` | Window of returns. `< 2` errors with `Error::InvalidPeriod` (percentiles need two points to interpolate). |
 
 The `period` getter returns the window.
 

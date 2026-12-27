@@ -11,7 +11,7 @@
 | Input type | `Candle` (high / low / volume) |
 | Output type | `EquivolumeOutput { height, width }` |
 | Output range | `height` ≥ 0 (price units); `width` ≥ 0 (1.0 = average volume) |
-| Default parameters | `(period = 14)` (Python) |
+| Default parameters | `(period = 20)` (Python) |
 | Warmup period | `period` |
 | Interpretation | Tall+narrow = easy move; short+wide = churn (S/R). |
 
