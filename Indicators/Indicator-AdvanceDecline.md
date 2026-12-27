@@ -47,8 +47,8 @@ const _: fn(&mut AdvanceDecline, CrossSection) -> Option<f64> =
     <AdvanceDecline as Indicator>::update;
 ```
 
-The A/D Line reads only `change`; fill the other three arrays with zeros if you have
-nothing better.
+The A/D Line reads only `change`; without the rest, pass a volume of `0.0` and
+`False` for both flags.
 [Signatures](/Conventions#cross-section): four arrays per tick.
 
 ## Warmup
