@@ -37,7 +37,7 @@ Source: `crates/wickra-core/src/indicators/stochastic_cci.rs`.
 |----------|---------|---------|-------------|--------|-------------|
 | `period` | `usize` | none    | `>= 1`      | `stochastic_cci.rs:55` | CCI period and stochastic lookback. `0` errors with `Error::PeriodZero`. |
 
-(Python class `wickra.StochasticCCI(period)`; Node `new ta.StochasticCCI(period)`.)
+Python's `StochasticCCI()` uses 14 for the CCI and for the window laid over it.
 
 ## Inputs / Outputs
 
@@ -50,9 +50,7 @@ const _: fn(&mut StochasticCci, Candle) -> Option<f64> =
     <StochasticCci as Indicator>::update;
 ```
 
-Node: `update(high, low, close)` / `batch(h[], l[], c[])`. Python:
-`update(candle)` / `batch(high, low, close)` → `array.array('d')` (`NaN` for warmup).
-Node returns `number | null` / `Array<number>` with `NaN`.
+[Signatures](/Conventions#signatures): high, low, close.
 
 ## Warmup
 
@@ -69,7 +67,8 @@ index 8).
   and the neutral `50`; pinned by `flat_market_is_neutral`.
 - **Top of range → 100.** `highest_cci_in_window_is_hundred` checks the latest
   CCI being the window maximum yields `%K = 100`.
-- **Reset.** `reset_clears_state`. **Streaming/batch:** `batch_equals_streaming`.
+- **Reset** clears the CCI and the window of CCI values, so `2·period − 1` bars pass before
+  the next reading (`reset_clears_state`).
 
 ## Examples
 
@@ -182,4 +181,4 @@ The stochastic-of-an-oscillator construction is a common refinement (cf.
 - [Indicator-Cci](/Indicators/Indicator-Cci) — the underlying oscillator.
 - [Indicator-StochRsi](/Indicators/Indicator-StochRsi) — the same idea applied to the RSI.
 - [Indicator-Stochastic](/Indicators/Indicator-Stochastic) — the price-based stochastic.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All momentum oscillators](/Indicators-Overview#momentum-oscillators)

@@ -42,11 +42,8 @@ manual [Ema](/Indicators/Indicator-Ema).
 | `d_period`  | `usize` | `3`     | `>= 1`     | `smi.rs:60` |
 | `d2_period` | `usize` | `3`     | `>= 1`     | `smi.rs:60` |
 
-Any zero period returns [`Error::PeriodZero`]. `Smi::classic()` returns
-`(5, 3, 3)`. Python defaults come from
-`#[pyo3(signature = (period=5, d_period=3, d2_period=3))]`; the Node
-constructor takes all three explicitly. The public class is `SMI` in both
-bindings.
+`Smi::classic()` returns `(5, 3, 3)`, and so does Python's `SMI()`. A length of `0` in any
+of the three places is [`PeriodZero`](/Conventions#errors).
 
 ## Inputs / Outputs
 
@@ -58,11 +55,7 @@ const _: fn(&mut Smi, Candle) -> Option<f64> = <Smi as Indicator>::update;
 
 Uses `high`, `low`, `close`.
 
-- **Python.** `update(candle)` returns `float | None`;
-  `batch(high, low, close)` returns an `array.array('d')` with `NaN`
-  warmup.
-- **Node.** `update(high, low, close)` returns `number | null`;
-  `batch(high, low, close)` returns an `Array<number>` with `NaN` warmup.
+[Signatures](/Conventions#signatures): high, low, close.
 
 ## Warmup
 

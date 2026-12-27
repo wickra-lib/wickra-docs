@@ -82,9 +82,8 @@ reflects price action. Pinned by `accessors_and_metadata`
 - **Constant input.** All four `L_i` seed to the constant and stay
   equal on subsequent flat inputs; `cu = cd = 0` → mid-band `50.0`.
   Pinned by `constant_series_stays_at_mid_band`.
-- **Non-finite input.** `NaN` / `±∞` are dropped — the indicator
-  returns its previous value (or `None` if it has not yet emitted).
-  Pinned by `ignores_non_finite_input`.
+- **NaN or infinity** [is skipped](/Conventions#invalid-input) before it reaches the four
+  filter stages.
 - **`gamma = 0`.** `alpha = 1`, so `L0` mirrors input exactly. The
   polynomial chain still produces a bounded reading on subsequent
   bars; pinned by `gamma_zero_passes_through_l0`.

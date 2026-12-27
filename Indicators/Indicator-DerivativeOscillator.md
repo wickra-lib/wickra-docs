@@ -58,8 +58,7 @@ const _: fn(&mut DerivativeOscillator, f64) -> Option<f64> =
     <DerivativeOscillator as Indicator>::update;
 ```
 
-Python returns `float | None` (streaming) / `array.array('d')` (batch, `NaN` for
-warmup). Node returns `number | null` / `Array<number>` with `NaN`.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -78,7 +77,8 @@ the RSI seeds at `rsi_period + 1`, then each EMA adds `len − 1` and the SMA ad
   RSI → EMA → EMA, minus SMA, alongside and asserts equality bar-for-bar.
 - **Zero periods.** `rejects_zero_periods` pins the `Error::PeriodZero` path for
   each of the four arguments.
-- **Reset.** `reset_clears_state`. **Streaming/batch:** `batch_equals_streaming`.
+- **Reset** takes the RSI, both smoothing EMAs and the signal average back together; all
+  four warm up again (`reset_clears_state`).
 
 ## Examples
 
@@ -209,7 +209,7 @@ signals extremes, where the Derivative Oscillator signals acceleration.
 
 ## See also
 
-- [Indicator-Rsi](/Indicators/Indicator-Rsi) — the underlying oscillator.
+- [Indicator-Rsi](/Indicators/Indicator-Rsi) — the first of the four stages.
 - [Indicator-Tsi](/Indicators/Indicator-Tsi) — another double-smoothed momentum measure.
 - [Indicator-MacdIndicator](/Indicators/Indicator-MacdIndicator) — histogram-style momentum on price EMAs.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All momentum oscillators](/Indicators-Overview#momentum-oscillators)

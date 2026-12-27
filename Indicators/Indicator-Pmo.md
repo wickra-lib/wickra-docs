@@ -58,7 +58,7 @@ property returns `(smoothing1, smoothing2)`.
 
 ## Inputs / Outputs
 
-From `crates/wickra-core/src/indicators/pmo.rs`:
+Source: `pmo.rs`.
 
 ```rust
 use wickra::{Indicator, Pmo};
@@ -66,9 +66,7 @@ use wickra::{Indicator, Pmo};
 const _: fn(&mut Pmo, f64) -> Option<f64> = <Pmo as Indicator>::update;
 ```
 
-A single `f64` close in, an `Option<f64>` out. Python maps this to
-`float | None` / `array.array('d')` (NaN warmup); Node to `number | null` /
-`Array<number>` (NaN warmup).
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -176,4 +174,4 @@ Carl Swenlin, DecisionPoint Price Momentum Oscillator. The
   oscillator.
 - [Indicator-Chaining](/Indicator-Chaining) — how to add the
   signal-line EMA.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All momentum oscillators](/Indicators-Overview#momentum-oscillators)

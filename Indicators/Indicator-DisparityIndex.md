@@ -11,7 +11,7 @@
 | Input type | `f64` (single price) |
 | Output type | `f64` (percent) |
 | Output range | unbounded; centered on `0` (price at its mean) |
-| Default parameters | `period` is required (no default in either binding) |
+| Default parameters | `period = 14` in Python |
 | Warmup period (`warmup_period()`) | `period` — first emission once the inner SMA is ready |
 | Interpretation | Distance of price from its mean, as a percentage. |
 
@@ -36,7 +36,7 @@ returns `0.0`. Source:
 
 | Name     | Type    | Default | Valid range | Source | Description |
 |----------|---------|---------|-------------|--------|-------------|
-| `period` | `usize` | none    | `>= 1`      | `disparity_index.rs:51` | SMA lookback. `period = 0` errors with `Error::PeriodZero`. |
+| `period` | `usize` | none    | `>= 1`      | `disparity_index.rs:51` | SMA lookback. |
 
 (Python class `wickra.DisparityIndex(period)` has no `#[pyo3(signature)]`
 default; pass `period` explicitly.)
@@ -52,8 +52,7 @@ const _: fn(&mut DisparityIndex, f64) -> Option<f64> =
     <DisparityIndex as Indicator>::update;
 ```
 
-Python returns `float | None` (streaming) / `array.array('d')` (batch, `NaN` for
-warmup). Node returns `number | null` / `Array<number>` with `NaN`.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -71,7 +70,8 @@ third returns the percentage gap.
   `[10, 8, 6]` (mean 8), price 6 → `−25`.
 - **Zero mean.** `zero_mean_returns_zero` feeds `[-3, 3]` (mean 0) and asserts
   the guarded `0.0` rather than a non-finite value.
-- **Reset.** `reset_clears_state` clears the inner SMA.
+- **Reset.** The SMA is the only state there is; clearing it clears everything
+  (`reset_clears_state`).
 - **Streaming/batch equivalence.** `batch_equals_streaming` checks both paths
   agree.
 
@@ -189,4 +189,4 @@ analysis, measuring the deviation of price from its moving average in percent.
 
 - [Indicator-Sma](/Indicators/Indicator-Sma) — the moving average the index is measured against.
 - [Indicator-PercentB](/Indicators/Indicator-PercentB) — analogous over-extension gauge within Bollinger bands.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All momentum oscillators](/Indicators-Overview#momentum-oscillators)

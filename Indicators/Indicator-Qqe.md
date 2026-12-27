@@ -37,7 +37,7 @@ trailing line ratchets in the trend direction — only ever tightening until the
 smoothed RSI crosses it — exactly like a [`SuperTrend`](/Indicators/Indicator-SuperTrend) on
 the RSI. The `rsi_ma` crossing the `trailing_line` is the QQE signal.
 
-Source: `crates/wickra-core/src/indicators/qqe.rs`.
+Source: `qqe.rs`.
 
 ## Parameters
 
@@ -52,8 +52,6 @@ non-finite `factor` errors with `Error::InvalidPeriod`. (Python
 `wickra.QQE(rsi_period, smoothing, factor)`; Node `new ta.QQE(...)`.)
 
 ## Inputs / Outputs
-
-From `crates/wickra-core/src/indicators/qqe.rs`:
 
 ```rust
 use wickra::{Indicator, Qqe, QqeOutput};
@@ -84,7 +82,8 @@ defaults. Pinned by `first_emission_matches_warmup` (first `Some` exactly at
   the entire band/trend state machine over an up-range-down series and asserts
   both outputs match bar-for-bar.
 - **Bad params.** `rejects_bad_params` pins each error path.
-- **Reset.** `reset_clears_state`. **Streaming/batch:** `batch_equals_streaming`.
+- **Reset** drops both bands and the trend; the first line after it is the long band again
+  (`reset_clears_state`).
 
 ## Examples
 
@@ -200,4 +199,4 @@ Wilder's RSI (1978).
 - [Indicator-Rsi](/Indicators/Indicator-Rsi) — the oscillator QQE smooths and trails.
 - [Indicator-SuperTrend](/Indicators/Indicator-SuperTrend) — the same trailing-stop idea on price.
 - [Indicator-Rsx](/Indicators/Indicator-Rsx) — another smoothed-RSI refinement.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All momentum oscillators](/Indicators-Overview#momentum-oscillators)

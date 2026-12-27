@@ -37,7 +37,7 @@ Source: `crates/wickra-core/src/indicators/elder_ray.rs`.
 |----------|---------|---------|-------------|--------|-------------|
 | `period` | `usize` | 13      | `>= 1`      | `elder_ray.rs:60` | EMA period for the consensus mean. `0` errors with `Error::PeriodZero`. |
 
-(Python class `wickra.ElderRay(period)`; Node `new ta.ElderRay(period)`.)
+Elder's own 13 is the default in Python; the other languages ask for it.
 
 ## Inputs / Outputs
 
@@ -70,7 +70,7 @@ seeded (bar `period`, index `period − 1`). Pinned by `accessors_and_metadata`
 - **Equivalence to a manual EMA.** `matches_manual_ema` runs a standalone EMA on
   the closes and reproduces both powers bar-for-bar.
 - **Reset.** `reset_clears_state` clears the inner EMA.
-- **Streaming/batch:** `batch_equals_streaming`.
+- [Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Examples
 
@@ -179,8 +179,8 @@ the EMA's slope:
 - **Ignoring the EMA slope.** The powers are only meaningful alongside the trend
   direction; Bull/Bear Power signals are filtered by the EMA's slope, not taken
   in isolation.
-- **Comparing magnitudes across instruments.** The powers are in price units;
-  normalise (or compare to ATR) before cross-instrument comparison.
+- **One threshold for several markets.** The powers are in price units; normalise (or
+  compare to ATR) before you compare one instrument's with another's.
 
 ## References
 
@@ -191,4 +191,4 @@ Power) system.
 
 - [Indicator-Ema](/Indicators/Indicator-Ema) — the consensus mean the powers are measured against.
 - [Indicator-ElderImpulse](/Indicators/Indicator-ElderImpulse) — Elder's impulse system (EMA slope + MACD-hist).
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All momentum oscillators](/Indicators-Overview#momentum-oscillators)

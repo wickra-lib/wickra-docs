@@ -34,13 +34,13 @@ faster and wider-swinging than RSI at the same period.
 
 | Name     | Type    | Default       | Valid range | Description |
 |----------|---------|---------------|-------------|-------------|
-| `period` | `usize` | `14` (Python) | `>= 1`      | Number of price changes summed. `period = 0` errors with `Error::PeriodZero`. |
+| `period` | `usize` | `14` (Python) | `>= 1`      | Number of price changes summed. |
 
 The Python binding defaults `period` to `14` via `#[pyo3(signature = (period=14))]`.
 
 ## Inputs / Outputs
 
-From `crates/wickra-core/src/indicators/cmo.rs`:
+Source: `cmo.rs`.
 
 ```rust
 use wickra::{Indicator, Cmo};
@@ -48,13 +48,11 @@ use wickra::{Indicator, Cmo};
 const _: fn(&mut Cmo, f64) -> Option<f64> = <Cmo as Indicator>::update;
 ```
 
-A single `f64` close in, an `Option<f64>` out. Python maps this to
-`float | None` / `array.array('d')` (NaN warmup); Node to `number | null` /
-`Array<number>` (NaN warmup).
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
-`Cmo::new(period).warmup_period() == period + 1`. The first price change
+`warmup_period()` is `period + 1`. The first price change
 needs two inputs, and the gain/loss window must hold `period` changes, so
 the first non-`None` output lands on input `period + 1`.
 
@@ -150,4 +148,4 @@ gain/loss sum here matches the original definition and TA-Lib's `CMO`.
 
 - [Indicator-Rsi](/Indicators/Indicator-Rsi) — the Wilder-smoothed relative.
 - [Indicator-Mom](/Indicators/Indicator-Mom) — raw price-difference momentum.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All momentum oscillators](/Indicators-Overview#momentum-oscillators)

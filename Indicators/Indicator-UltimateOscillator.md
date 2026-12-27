@@ -54,10 +54,9 @@ use wickra::{Indicator, UltimateOscillator, Candle};
 const _: fn(&mut UltimateOscillator, Candle) -> Option<f64> = <UltimateOscillator as Indicator>::update;
 ```
 
-`UltimateOscillator` is a **candle-input** indicator: it reads `high`,
-`low` and `close`. In Python the streaming `update` accepts a 6-tuple or
-a dict; the batch helper takes `high`, `low`, `close` numpy arrays. Node
-and WASM expose `update(high, low, close)` and `batch(high, low, close)`.
+High and low are never used alone: both are widened by the previous close first, so a gap
+counts as buying or selling pressure.
+[Signatures](/Conventions#signatures): high, low, close.
 
 ## Warmup
 
@@ -173,4 +172,4 @@ Larry Williams, "The Ultimate Oscillator", *Technical Analysis of Stocks
 - [Indicator-Stochastic](/Indicators/Indicator-Stochastic) — single-timeframe
   bounded oscillator.
 - [Indicator-Rsi](/Indicators/Indicator-Rsi) — the canonical momentum oscillator.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All momentum oscillators](/Indicators-Overview#momentum-oscillators)

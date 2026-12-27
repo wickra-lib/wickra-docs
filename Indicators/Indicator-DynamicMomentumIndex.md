@@ -41,8 +41,7 @@ Source: `crates/wickra-core/src/indicators/dynamic_momentum_index.rs`.
 |----------|---------|---------|-------------|--------|-------------|
 | `period` | `usize` | 14      | `>= 1`      | `dynamic_momentum_index.rs:70` | Base RSI lookback, scaled by the volatility index. `0` errors with `Error::PeriodZero`. |
 
-(Python class `wickra.DynamicMomentumIndex(period)`; Node
-`new ta.DynamicMomentumIndex(period)`.)
+Python fills in `period = 14`.
 
 ## Inputs / Outputs
 
@@ -55,8 +54,7 @@ const _: fn(&mut DynamicMomentumIndex, f64) -> Option<f64> =
     <DynamicMomentumIndex as Indicator>::update;
 ```
 
-Python returns `float | None` (streaming) / `array.array('d')` (batch, `NaN` for
-warmup). Node returns `number | null` / `Array<number>` with `NaN`.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -75,7 +73,8 @@ shorter volatility chain (`5 + 10 − 1 = 14`). Pinned by `accessors_and_metadat
   `flat_market_is_neutral`.
 - **Bounded.** `output_stays_in_range` pins every emission to `[0, 100]`.
 - **NaN / infinity inputs.** Ignored — `ignores_non_finite_input`.
-- **Reset.** `reset_clears_state`. **Streaming/batch:** `batch_equals_streaming`.
+- **Reset** forgets the volatility average too, so the lookback starts to adapt from nothing
+  (`reset_clears_state`).
 
 ## Examples
 
@@ -189,4 +188,4 @@ Momentum Index.
 - [Indicator-Rsi](/Indicators/Indicator-Rsi) — the fixed-period baseline.
 - [Indicator-Rmi](/Indicators/Indicator-Rmi) — RSI over a multi-bar momentum window.
 - [Indicator-Kama](/Indicators/Indicator-Kama) — another volatility-adaptive construction.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All momentum oscillators](/Indicators-Overview#momentum-oscillators)

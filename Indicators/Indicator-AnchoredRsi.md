@@ -56,9 +56,7 @@ use wickra::{AnchoredRsi, Indicator};
 const _: fn(&mut AnchoredRsi, f64) -> Option<f64> = <AnchoredRsi as Indicator>::update;
 ```
 
-Python streams as `float | None`, batches a close column to a 1-D
-`array.array('d')` (`NaN` for warmup). Node streams as `number | null`, batches as
-`Array<number>` with `NaN` placeholders.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -79,9 +77,8 @@ of the new window likewise re-seeds and returns `None`. The unit test
 - **Re-anchor.** `set_anchor()` discards the old window; a downtrend that read `0`
   followed by a re-anchored uptrend reads a fresh `100`. Pinned by
   `set_anchor_clears_old_window`.
-- **Non-finite inputs.** `NaN` / `±inf` are ignored: they do not advance the
-  window and the last value is returned unchanged. Pinned by
-  `ignores_non_finite_input` and `non_finite_before_any_bar_returns_none`.
+- **NaN or infinity** [is skipped](/Conventions#invalid-input). It cannot become the anchor
+  either: a pending anchor waits for the next finite close.
 - **Reset.** `reset()` clears the window and previous close; the next close
   re-seeds. Pinned by `reset_clears_state`.
 
@@ -197,4 +194,4 @@ runtime-anchor idea popularised for VWAP by Brian Shannon to the RSI ratio.
 
 - [Indicator-Rsi](/Indicators/Indicator-Rsi) — the fixed-period Wilder RSI.
 - [Indicator-AnchoredVwap](/Indicators/Indicator-AnchoredVwap) — the volume-weighted anchored sibling.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All momentum oscillators](/Indicators-Overview#momentum-oscillators)
