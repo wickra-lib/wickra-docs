@@ -83,7 +83,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output (small, near zero — close to normal):
 
 ```
-Some(0.41...)
+Some(0.3333333333333333)
 ```
 
 ### Python

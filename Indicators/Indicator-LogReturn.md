@@ -84,7 +84,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-[None, Some(0.09531017980432486)]
+[None, Some(0.09531017980432493)]
 ```
 
 `ln(110 / 100) = ln(1.1) ≈ 0.0953`. This matches the `known_value` unit test.
@@ -103,7 +103,7 @@ Output:
 
 ```
 100.0 -> None
-110.0 -> 0.09531017980432486
+110.0 -> 0.09531017980432493
 ```
 
 ### Node
@@ -118,7 +118,7 @@ Output:
 
 ```
 100 -> null
-110 -> 0.09531017980432486
+110 -> 0.09531017980432493
 ```
 
 ## Interpretation

@@ -81,7 +81,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-[None, None, Some(2.0), Some(2.6666666666666665), Some(3.4444444444444446)]
+[None, None, Some(2.0), Some(2.6666666666666665), Some(3.444444444444444)]
 warmup_period = 3
 ```
 
@@ -120,7 +120,7 @@ console.log('warmupPeriod:', smma.warmupPeriod());
 Output:
 
 ```
-[ NaN, NaN, 2, 2.6666666666666665, 3.4444444444444446 ]
+[ NaN, NaN, 2, 2.6666666666666665, 3.444444444444444 ]
 warmupPeriod: 3
 ```
 

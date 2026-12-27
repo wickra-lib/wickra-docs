@@ -78,7 +78,7 @@ use wickra::{BatchExt, Candle, Indicator, HeikinAshiOscillator};
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut h = HeikinAshiOscillator::new(3)?;
     let candles: Vec<Candle> = (0..40)
-        .map(|i| { let b = 100.0 + 2.0 * f64::from(i); Candle::new(b, b + 1.0, b - 1.0, b + 1.5, 1_000.0, 0).unwrap() })
+        .map(|i| { let b = 100.0 + 2.0 * f64::from(i); Candle::new(b, b + 2.0, b - 1.0, b + 1.5, 1_000.0, 0).unwrap() })
         .collect();
     println!("last > 0: {}", h.batch(&candles).last().unwrap().unwrap() > 0.0);
     Ok(())

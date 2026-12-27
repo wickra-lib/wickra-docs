@@ -101,7 +101,7 @@ Output:
 
 ```
 warmup_period = 9
-[None, None, None, None, None, None, None, None, Some(8.4), Some(9.4), Some(10.4), Some(11.4), Some(12.4), Some(13.4), Some(14.4), Some(15.4), Some(16.4), Some(17.4), Some(18.4), Some(19.4)]
+[None, None, None, None, None, None, None, None, Some(8.4), Some(9.4), Some(10.399999999999999), Some(11.4), Some(12.400000000000002), Some(13.400000000000002), Some(14.4), Some(15.400000000000002), Some(16.400000000000006), Some(17.400000000000006), Some(18.400000000000002), Some(19.4)]
 ```
 
 On the linear ramp `1, 2, …, 20` the first `Some` lands at index 8 (the 9th
@@ -117,7 +117,7 @@ import wickra as ta
 gd = ta.GD(5, 0.7)
 out = gd.batch(np.arange(1.0, 21.0))
 print("warmup_period =", gd.warmup_period())
-print(out)
+print(np.asarray(out))
 ```
 
 Output:
@@ -142,9 +142,16 @@ Output:
 
 ```
 [
-  NaN, NaN, NaN, NaN, NaN, NaN, NaN, NaN,
-  8.4, 9.4, 10.4, 11.4, 12.4, 13.4, 14.4,
-  15.4, 16.4, 17.4, 18.4, 19.4
+                 NaN,                NaN,
+                 NaN,                NaN,
+                 NaN,                NaN,
+                 NaN,                NaN,
+                 8.4,                9.4,
+  10.399999999999999,               11.4,
+  12.400000000000002, 13.400000000000002,
+                14.4, 15.400000000000002,
+  16.400000000000006, 17.400000000000006,
+  18.400000000000002,               19.4
 ]
 warmupPeriod: 9
 ```

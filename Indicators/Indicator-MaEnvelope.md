@@ -106,7 +106,7 @@ import numpy as np
 import wickra as ta
 
 env = ta.MaEnvelope(3, 0.10)
-print(env.batch(np.array([10.0, 20.0, 30.0])))
+print(np.array(env.batch(np.array([10.0, 20.0, 30.0])).tolist()))
 ```
 
 Output:

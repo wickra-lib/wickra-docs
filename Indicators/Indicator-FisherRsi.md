@@ -93,11 +93,11 @@ Output:
 
 ```
 warmup_period = 4
-[None, None, None, Some(3.800451295800734), Some(3.800451295800734), Some(3.800451295800734), Some(3.800451295800734), Some(3.800451295800734), Some(3.800451295800734), Some(3.800451295800734)]
+[None, None, None, Some(3.8002011672502), Some(3.8002011672502), Some(3.8002011672502), Some(3.8002011672502), Some(3.8002011672502), Some(3.8002011672502), Some(3.8002011672502)]
 ```
 
 A pure uptrend pins RSI at `100`, so `x` clamps to `0.999` and the Fisher value
-saturates at `0.5·ln(1999) ≈ 3.8005` — the upper rail of the transform.
+saturates at `0.5·ln(1999) ≈ 3.8002` — the upper rail of the transform.
 
 ### Python
 
@@ -115,7 +115,7 @@ Output:
 
 ```
 warmup_period = 4
-[   nan    nan    nan 3.8005 3.8005 3.8005 3.8005 3.8005 3.8005 3.8005]
+[   nan    nan    nan 3.8002 3.8002 3.8002 3.8002 3.8002 3.8002 3.8002]
 ```
 
 ### Node
@@ -132,8 +132,11 @@ Output:
 
 ```
 [
-  NaN, NaN, NaN, 3.8005, 3.8005,
-  3.8005, 3.8005, 3.8005, 3.8005, 3.8005
+     NaN,    NaN,
+     NaN, 3.8002,
+  3.8002, 3.8002,
+  3.8002, 3.8002,
+  3.8002, 3.8002
 ]
 warmupPeriod: 4
 ```

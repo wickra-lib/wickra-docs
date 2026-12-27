@@ -109,7 +109,7 @@ import numpy as np
 import wickra as ta
 
 qb = ta.QuartileBands(4)
-print(qb.batch(np.array([40.0, 30.0, 20.0, 10.0])))
+print(np.array(qb.batch(np.array([40.0, 30.0, 20.0, 10.0])).tolist()))
 ```
 
 Output:

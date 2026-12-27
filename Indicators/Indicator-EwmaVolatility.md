@@ -116,7 +116,7 @@ Output:
 
 ```
 warmup_period = 2
-[None, Some(0.09531017980432493), Some(0.0959428936787596)]
+[None, Some(0.09531017980432493), Some(0.09594289367875959)]
 ```
 
 The seed reading `0.09531` is `|ln(110/100)|`; the next applies the decay:

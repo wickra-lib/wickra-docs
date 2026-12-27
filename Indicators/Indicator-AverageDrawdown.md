@@ -120,7 +120,7 @@ Output:
 
 ```
 [None, None, None, Some(0.25)]
-Some(Some(0.15))
+Some(Some(0.15000000000000002))
 ```
 
 The first three samples are warmup (`None`); `out[3] = 0.25` matches the

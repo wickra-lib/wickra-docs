@@ -89,7 +89,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     // close = 9 → 100·(9 − 12)/9 = −33.33…
     let mut osc = TsfOscillator::new(3)?;
     let out = osc.batch(&[1.0, 2.0, 9.0]);
-    println!("{:?}", out); // [None, None, Some(-33.33333333333333)]
+    println!("{:?}", out); // [None, None, Some(-33.333333333333336)]
     Ok(())
 }
 ```
@@ -97,7 +97,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-[None, None, Some(-33.33333333333333)]
+[None, None, Some(-33.333333333333336)]
 ```
 
 ### Python

@@ -103,7 +103,7 @@ Output:
 
 ```
 warmup_period = 5
-[None, None, None, None, Some(3.0), Some(4.0), Some(5.0), Some(6.0), Some(7.0), Some(8.0), Some(9.0), Some(10.0), Some(11.0), Some(12.0), Some(13.0), Some(14.0), Some(15.0), Some(16.0), Some(17.0), Some(18.0)]
+[None, None, None, None, Some(3.0), Some(4.000000000000001), Some(5.0), Some(6.0), Some(7.000000000000001), Some(8.0), Some(9.0), Some(10.0), Some(11.0), Some(12.0), Some(13.000000000000002), Some(14.0), Some(15.0), Some(16.000000000000004), Some(17.0), Some(18.0)]
 ```
 
 On the linear ramp `1, 2, …, 20` the symmetric weighting reproduces the centre
@@ -119,7 +119,7 @@ import wickra as ta
 swma = ta.SWMA(5)
 out = swma.batch(np.arange(1.0, 21.0))
 print("warmup_period =", swma.warmup_period())
-print(out)
+print(np.asarray(out))
 ```
 
 Output:
@@ -144,10 +144,16 @@ Output:
 
 ```
 [
-  NaN, NaN, NaN, NaN,  3,  4,
-    5,   6,   7,  8,  9, 10,
-   11,  12,  13, 14, 15, 16,
-   17,  18
+                 NaN,                NaN,
+                 NaN,                NaN,
+                   3,  4.000000000000001,
+                   5,                  6,
+   7.000000000000001,                  8,
+                   9,                 10,
+                  11,                 12,
+  13.000000000000002,                 14,
+                  15, 16.000000000000004,
+                  17,                 18
 ]
 warmupPeriod: 5
 ```

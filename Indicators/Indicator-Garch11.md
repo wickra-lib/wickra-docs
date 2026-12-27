@@ -99,8 +99,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-unconditional = 0.04
-[None, Some(0.2), Some(0.19211559811070333)]
+unconditional = 0.039999999999999966
+[None, Some(0.19999999999999993), Some(0.19211559811070325)]
 ```
 
 The seed `0.2` is `√0.04`; the next applies the recursion

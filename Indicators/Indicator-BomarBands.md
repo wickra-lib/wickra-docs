@@ -112,7 +112,7 @@ import numpy as np
 import wickra as ta
 
 bb = ta.BomarBands(4, 0.85)
-print(bb.batch(np.array([100.0, 102.0, 98.0, 104.0])))
+print(np.array(bb.batch(np.array([100.0, 102.0, 98.0, 104.0])).tolist()))
 ```
 
 Output:

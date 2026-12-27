@@ -106,7 +106,7 @@ Output:
 
 ```
 None
-Some(10.0)
+Some(10.000000000000009)
 ```
 
 The first `update` only records the price. The second produces

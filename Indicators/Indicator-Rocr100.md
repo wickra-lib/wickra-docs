@@ -80,10 +80,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-[None, Some(110.0)]
+[None, Some(110.00000000000001)]
 ```
 
-Period 1 over `[10, 11]`: `11 / 10 · 100 = 110`. This matches the
+Period 1 over `[10, 11]`: `11 / 10 · 100 = 110`, up to rounding. This matches the
 `known_value_is_a_scaled_ratio` unit test in
 `crates/wickra-core/src/indicators/rocr100.rs`.
 
@@ -94,7 +94,7 @@ import numpy as np
 import wickra as ta
 
 r = ta.ROCR100(1)
-print(r.batch(np.array([10.0, 11.0])))
+print(np.asarray(r.batch(np.array([10.0, 11.0]))))
 ```
 
 Output:
@@ -115,7 +115,7 @@ Output:
 
 ```
 10 -> null
-11 -> 110
+11 -> 110.00000000000001
 ```
 
 ## Interpretation

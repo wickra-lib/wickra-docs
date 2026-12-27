@@ -122,7 +122,7 @@ import wickra as ta
 pb = ta.ProjectionBands(3)
 high = np.array([10.0, 12.0, 11.0])
 low  = np.array([8.0, 9.0, 10.0])
-print(pb.batch(high, low))
+print(np.array(pb.batch(high, low).tolist()))
 ```
 
 Output:

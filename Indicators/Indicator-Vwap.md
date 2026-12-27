@@ -285,20 +285,18 @@ console.log(rv.batch(high, low, close, volume));
 
 #### WASM
 
-```html
-<script type="module">
-  import init, { RollingVWAP } from './pkg/wickra_wasm.js';
-  await init();
-  const rv = new RollingVWAP(3);
-  const out = rv.batch(
-    new Float64Array([10, 20, 30, 40]),
-    new Float64Array([10, 20, 30, 40]),
-    new Float64Array([10, 20, 30, 40]),
-    new Float64Array([ 1,  3,  1,  2]),
-  );
-  console.log(Array.from(out));
-  // [ NaN, NaN, 20, 28.333333333333332 ]
-</script>
+```js
+import { RollingVWAP } from 'wickra-wasm';
+
+const rv = new RollingVWAP(3);
+const out = rv.batch(
+  new Float64Array([10, 20, 30, 40]),
+  new Float64Array([10, 20, 30, 40]),
+  new Float64Array([10, 20, 30, 40]),
+  new Float64Array([ 1,  3,  1,  2]),
+);
+console.log(Array.from(out));
+// [ NaN, NaN, 20, 28.333333333333332 ]
 ```
 
 ## Interpretation

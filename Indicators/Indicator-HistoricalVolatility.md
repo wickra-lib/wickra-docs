@@ -100,8 +100,11 @@ Output:
 
 ```
 warmup_period = 21
-last = Some(0.0)
+last = Some(1.932286160998817e-13)
 ```
+
+Zero up to rounding: the last digits of each `ln` keep the returns from being
+exactly equal.
 
 ### Python
 

@@ -83,7 +83,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .map(|i| f64::from(i) * 0.1 + (f64::from(i) * 0.3).sin() * 2.0)
         .collect();
     let mut h = HurstExponent::new(100, 4)?;
-    println!("row 150 = {:?}", h.batch(&series)[150]);  // ~0.5 - 0.7 for trending
+    println!("row 150 = {:?}", h.batch(&series)[150]);  // Some(1.0): the trend dominates
     Ok(())
 }
 ```

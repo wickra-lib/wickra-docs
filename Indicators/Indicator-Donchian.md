@@ -126,7 +126,7 @@ import wickra as ta
 d = ta.Donchian(3)
 h = np.array([11.0, 12.0, 13.0, 14.0, 15.0])
 l = np.array([ 9.0, 10.0, 11.0, 12.0, 13.0])
-print(d.batch(h, l))
+print(np.array(d.batch(h, l).tolist()))
 ```
 
 Output:

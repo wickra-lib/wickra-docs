@@ -50,11 +50,11 @@ const _: fn(&mut ElderRay, Candle) -> Option<ElderRayOutput> =
     <ElderRay as Indicator>::update;
 ```
 
-Two outputs per bar. Node: `update(open, high, low, close)` returns
-`{ bullPower, bearPower } | null`; `batch(o[], h[], l[], c[])` returns a flat
+Two outputs per bar. Node: `update(high, low, close)` returns
+`{ bullPower, bearPower } | null`; `batch(high[], low[], close[])` returns a flat
 `Array<number>` of length `n*2` (`[bull, bear, bull, bear, …]`, `NaN` for
 warmup). Python: `update(candle)` returns `(bull, bear) | None`;
-`batch(open, high, low, close)` returns an `(n, 2)` `Matrix`.
+`batch(high, low, close)` returns an `(n, 2)` `Matrix`.
 
 ## Warmup
 
@@ -113,7 +113,7 @@ op = np.array([10.0, 12.0, 14.0])
 hi = np.array([11.0, 13.0, 16.0])
 lo = np.array([9.0, 11.0, 13.0])
 cl = np.array([10.0, 12.0, 14.0])
-print(er.batch(hi, lo, cl))   # (3, 2): [bull, bear] rows, NaN for warmup
+print(np.array(er.batch(hi, lo, cl).tolist()))   # (3, 2): [bull, bear] rows, NaN for warmup
 ```
 
 Output:
@@ -141,7 +141,7 @@ Output:
 
 ```
 [ NaN, NaN, NaN, NaN, 4, 1 ]
-{ bullPower: 4, bearPower: 1 }
+{ bullPower: 3, bearPower: 0 }
 ```
 
 ### Streaming

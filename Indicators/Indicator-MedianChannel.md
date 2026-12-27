@@ -111,7 +111,7 @@ import numpy as np
 import wickra as ta
 
 mc = ta.MedianChannel(5, 2.0)
-print(mc.batch(np.array([1.0, 2.0, 3.0, 4.0, 5.0])))
+print(np.array(mc.batch(np.array([1.0, 2.0, 3.0, 4.0, 5.0])).tolist()))
 ```
 
 Output:

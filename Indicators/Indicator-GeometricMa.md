@@ -112,7 +112,7 @@ Output:
 
 ```
 warmup_period = 3
-[None, None, Some(2.0), Some(4.0), Some(8.0), Some(16.0)]
+[None, None, Some(2.0), Some(4.0), Some(7.999999999999998), Some(15.999999999999998)]
 ```
 
 On a doubling series each window is a geometric progression, so the geometric
@@ -128,7 +128,7 @@ import wickra as ta
 gma = ta.GMA(3)
 out = gma.batch(np.array([1.0, 2.0, 4.0, 8.0, 16.0, 32.0]))
 print("warmup_period =", gma.warmup_period())
-print(out)
+print(np.asarray(out))
 ```
 
 Output:
@@ -150,7 +150,7 @@ console.log('warmupPeriod:', gma.warmupPeriod());
 Output:
 
 ```
-[ NaN, NaN, 2, 4, 8, 16 ]
+[ NaN, NaN, 2, 4, 7.999999999999998, 15.999999999999998 ]
 warmupPeriod: 3
 ```
 

@@ -85,7 +85,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-[None, None, Some(0.13478635600636957)]
+[None, None, Some(0.1347889489114946)]
 ```
 
 Two equal `+10%` steps give `r = ln(1.1)` each, so `RV = √(2 · ln(1.1)²) ≈
@@ -106,7 +106,7 @@ Output:
 ```
 100.0 -> None
 110.0 -> None
-121.0 -> 0.13478635600636957
+121.0 -> 0.1347889489114946
 ```
 
 ### Node
@@ -122,7 +122,7 @@ Output:
 ```
 100 -> null
 110 -> null
-121 -> 0.13478635600636957
+121 -> 0.1347889489114946
 ```
 
 ## Interpretation

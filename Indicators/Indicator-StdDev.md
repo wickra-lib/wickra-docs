@@ -116,7 +116,7 @@ console.log(sd.batch([2, 4, 6]));
 Output:
 
 ```
-[ NaN, NaN, 1.6329931618554525 ]
+[ NaN, NaN, 1.632993161855452 ]
 ```
 
 ## Interpretation

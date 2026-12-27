@@ -105,10 +105,10 @@ Output:
 
 ```
 warmup_period = 2
-[None, Some(3.0), Some(4.0), Some(5.0), Some(6.0), Some(7.0), Some(8.0), Some(9.0), Some(10.0), Some(11.0), Some(12.0), Some(13.0), Some(14.0), Some(15.0), Some(16.0), Some(17.0), Some(18.0), Some(19.0), Some(20.0), Some(21.0)]
+[None, Some(3.0), Some(4.0), Some(5.0), Some(6.0), Some(7.000000000000001), Some(8.000000000000002), Some(9.000000000000002), Some(10.000000000000002), Some(11.000000000000002), Some(12.000000000000004), Some(13.000000000000004), Some(14.000000000000004), Some(15.000000000000004), Some(16.000000000000004), Some(17.000000000000004), Some(18.000000000000004), Some(19.000000000000004), Some(20.000000000000004), Some(21.000000000000004)]
 ```
 
-On the linear ramp the one-step forecast is the next value: the second input
+On the linear ramp the one-step forecast is, up to rounding, the next value: the second input
 (`2`) seeds a trend of `1`, so the forecast is `3`, then `4`, …, ending at `21`
 (the projection one bar beyond the data). This holds for any `α`/`β`.
 
@@ -121,7 +121,7 @@ import wickra as ta
 hw = ta.HoltWinters(0.2, 0.1)
 out = hw.batch(np.arange(1.0, 21.0))
 print("warmup_period =", hw.warmup_period())
-print(out)
+print(np.asarray(out))
 ```
 
 Output:
@@ -146,8 +146,16 @@ Output:
 
 ```
 [
-  NaN, 3, 4, 5, 6, 7, 8, 9, 10, 11,
-  12, 13, 14, 15, 16, 17, 18, 19, 20, 21
+                 NaN,                  3,
+                   4,                  5,
+                   6,  7.000000000000001,
+   8.000000000000002,  9.000000000000002,
+  10.000000000000002, 11.000000000000002,
+  12.000000000000004, 13.000000000000004,
+  14.000000000000004, 15.000000000000004,
+  16.000000000000004, 17.000000000000004,
+  18.000000000000004, 19.000000000000004,
+  20.000000000000004, 21.000000000000004
 ]
 warmupPeriod: 2
 ```

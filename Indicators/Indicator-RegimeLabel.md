@@ -93,10 +93,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
-Output (representative):
+Output (`−1`, the calm regime):
 
 ```
-Some(0.0)
+Some(-1.0)
 ```
 
 ### Python

@@ -114,7 +114,7 @@ hc = ta.HurstChannel(5, 0.5)
 high  = np.full(5, 12.0)
 low   = np.full(5, 8.0)
 close = np.full(5, 10.0)
-print(hc.batch(high, low, close))
+print(np.array(hc.batch(high, low, close).tolist()))
 ```
 
 Output:

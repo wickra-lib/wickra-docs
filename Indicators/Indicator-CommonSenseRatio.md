@@ -79,15 +79,15 @@ use wickra::{BatchExt, Indicator, CommonSenseRatio};
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut csr = CommonSenseRatio::new(5)?;
     let out = csr.batch(&[-0.04, -0.02, 0.0, 0.02, 0.04]);
-    println!("{:?}", out[4]); // Some(1.0)
+    println!("{:?}", out[4]); // 1, a symmetric window
     Ok(())
 }
 ```
 
-Output:
+Output (`1` up to rounding):
 
 ```
-Some(1.0)
+Some(0.9999999999999998)
 ```
 
 ### Python
