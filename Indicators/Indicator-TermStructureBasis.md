@@ -9,7 +9,7 @@
 | Item                | Value                                                          |
 |---------------------|----------------------------------------------------------------|
 | Family              | Derivatives                                                    |
-| Input type          | `DerivativesTick` — a perp / futures market tick               |
+| Input type          | [`DerivativesTick`](/Conventions#derivatives-tick)               |
 | Output type         | `f64` (fraction; × 10 000 for bps)                            |
 | Output range        | unbounded around zero                                          |
 | Default parameters  | none                                                           |
@@ -43,14 +43,15 @@ None. Construct with `TermStructureBasis::new()`.
 
 ## Inputs / Outputs
 
-`Indicator<Input = DerivativesTick, Output = f64>`. The bindings expose the two
+The bindings expose the two
 fields this indicator reads: `update(futures_price, index_price)`. Python / Node
 `batch` accept two equal-length arrays `(futures_price, index_price)` and return
 a 1-D array of fractions; WASM is streaming-only.
 
 ## Warmup
 
-`warmup_period() == 1`; emits on the first tick.
+`warmup_period() == 1`: the slope between spot and the dated future is known as soon as
+both prices are.
 
 ## Edge cases
 
@@ -110,4 +111,4 @@ time-to-expiry, is the implied roll yield.
 
 - [FundingBasis](/Indicators/Indicator-FundingBasis) — perpetual vs spot.
 - [CalendarSpread](/Indicators/Indicator-CalendarSpread) — dated future vs perpetual.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All derivatives indicators](/Indicators-Overview#derivatives)

@@ -9,7 +9,7 @@
 | Item                | Value                                                          |
 |---------------------|----------------------------------------------------------------|
 | Family              | Derivatives                                                    |
-| Input type          | `DerivativesTick` — a perp / futures market tick               |
+| Input type          | [`DerivativesTick`](/Conventions#derivatives-tick)               |
 | Output type         | `f64` (ratio)                                                 |
 | Output range        | `>= 0`; `0` when there is no taker sell volume                |
 | Default parameters  | none                                                           |
@@ -40,7 +40,7 @@ None. Construct with `TakerBuySellRatio::new()`.
 
 ## Inputs / Outputs
 
-`Indicator<Input = DerivativesTick, Output = f64>`. The bindings expose the two
+The bindings expose the two
 fields this indicator reads: `update(taker_buy_volume, taker_sell_volume)`.
 Python / Node `batch` accept two equal-length arrays
 `(taker_buy_volume, taker_sell_volume)` and return a 1-D array; WASM is
@@ -48,7 +48,7 @@ streaming-only.
 
 ## Warmup
 
-`warmup_period() == 1`; emits on the first tick.
+`warmup_period() == 1`: one interval's taker volumes are enough for one ratio.
 
 ## Edge cases
 
@@ -108,4 +108,4 @@ the direction of an aggressive move; a flip can precede a turn.
 
 - [TradeImbalance](/Indicators/Indicator-TradeImbalance) — the trade-tape equivalent.
 - [LongShortRatio](/Indicators/Indicator-LongShortRatio) — positioning analogue.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All derivatives indicators](/Indicators-Overview#derivatives)

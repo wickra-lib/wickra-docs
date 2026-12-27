@@ -44,8 +44,8 @@ const _: fn(&mut PerpetualPremiumIndex, DerivativesTick) -> Option<f64> =
     <PerpetualPremiumIndex as Indicator>::update;
 ```
 
-A `DerivativesTick` in, an `Option<f64>` out. Python/Node take the full tick field
-order; only `mark_price` and `index_price` are used. `index_price` is validated
+Of the [tick](/Conventions#derivatives-tick) only two prices are used, and the bindings
+take them in this order: `update(mark_price, index_price)`. `index_price` is validated
 strictly positive, so the division is always defined.
 
 ## Warmup
@@ -115,8 +115,7 @@ for tick in deriv_feed {
 }
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -145,4 +144,4 @@ Derivatives*.
 - [Indicator-FundingBasis](/Indicators/Indicator-FundingBasis) — funding-implied basis.
 - [Indicator-FundingImpliedApr](/Indicators/Indicator-FundingImpliedApr) — annualised funding.
 - [Indicator-TermStructureBasis](/Indicators/Indicator-TermStructureBasis) — futures basis.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All derivatives indicators](/Indicators-Overview#derivatives)

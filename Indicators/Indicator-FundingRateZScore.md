@@ -9,7 +9,7 @@
 | Item                | Value                                                          |
 |---------------------|----------------------------------------------------------------|
 | Family              | Derivatives                                                    |
-| Input type          | `DerivativesTick` — a perp / futures market tick               |
+| Input type          | [`DerivativesTick`](/Conventions#derivatives-tick)               |
 | Output type         | `f64` (standard deviations)                                    |
 | Output range        | unbounded around zero                                          |
 | Default parameters  | `window`                                                       |
@@ -32,12 +32,11 @@ running sum and sum-of-squares. A window with zero dispersion yields `0`. See
 |----------|--------------------------------------|------------|
 | `window` | number of ticks in the z-score window | `>= 1`    |
 
-Construct with `FundingRateZScore::new(window)`; `window == 0` is rejected.
+`FundingRateZScore::new(window)` sets how much history counts as normal; `0` is an error.
 
 ## Inputs / Outputs
 
-`Indicator<Input = DerivativesTick, Output = f64>`. The bindings expose only the
-field this indicator reads: `update(funding_rate)`. Python / Node `batch` accept
+The raw rate goes in, not a mean or a deviation: `update(funding_rate)`. Python / Node `batch` accept
 a single `funding_rate` array and return a 1-D array (`NaN` during warmup); WASM
 is streaming-only.
 
@@ -110,4 +109,4 @@ way the raw rate cannot.
 - [FundingRate](/Indicators/Indicator-FundingRate) — the raw rate.
 - [FundingRateMean](/Indicators/Indicator-FundingRateMean) — its rolling mean.
 - [ZScore](/Indicators/Indicator-ZScore) — the price-series equivalent.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All derivatives indicators](/Indicators-Overview#derivatives)

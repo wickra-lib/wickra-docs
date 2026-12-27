@@ -8,7 +8,7 @@
 | Item                | Value                                                          |
 |---------------------|----------------------------------------------------------------|
 | Family              | Derivatives                                                    |
-| Input type          | `DerivativesTick` — a perp / futures market tick               |
+| Input type          | [`DerivativesTick`](/Conventions#derivatives-tick)               |
 | Output type         | `f64` (fraction; × 10 000 for bps)                            |
 | Output range        | unbounded around zero                                          |
 | Default parameters  | none                                                           |
@@ -42,14 +42,15 @@ None. Construct with `FundingBasis::new()`.
 
 ## Inputs / Outputs
 
-`Indicator<Input = DerivativesTick, Output = f64>`. The bindings expose the two
+The bindings expose the two
 fields this indicator reads: `update(mark_price, index_price)`. Python / Node
 `batch` accept two equal-length arrays `(mark_price, index_price)` and return a
 1-D array of fractions; WASM is streaming-only.
 
 ## Warmup
 
-`warmup_period() == 1`; emits on the first tick.
+`warmup_period() == 1`: mark and index come in the same tick, and nothing older is
+needed.
 
 ## Edge cases
 
@@ -110,4 +111,4 @@ cash-and-carry trade. Multiply by `10 000` for basis points.
 - [TermStructureBasis](/Indicators/Indicator-TermStructureBasis) — dated future vs spot.
 - [CalendarSpread](/Indicators/Indicator-CalendarSpread) — dated future vs perpetual.
 - [FundingRate](/Indicators/Indicator-FundingRate) — the rate the basis drives.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All derivatives indicators](/Indicators-Overview#derivatives)

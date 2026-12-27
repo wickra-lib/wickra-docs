@@ -42,6 +42,15 @@ tick, and its flags are numbers (non-zero is true). A tick costs time in proport
 number of symbols. `CrossSection::new` rejects an empty universe, a `change` that is not
 finite and a negative volume.
 
+### Derivatives ticks {#derivatives-tick}
+
+A `DerivativesTick` is one reading of a perpetual or futures market: funding rate, mark,
+index and futures price, open interest, long and short size, taker buy and sell volume, long
+and short liquidations, and a timestamp. In Rust the whole tick goes in, and
+`DerivativesTick::new` checks it: the funding rate must be finite, the three prices positive,
+the sizes and volumes not negative. The bindings ask only for the fields the indicator reads,
+in the order its page gives.
+
 ## What comes back {#outputs}
 
 | | `update` during warmup | `batch` during warmup | one output | several outputs |

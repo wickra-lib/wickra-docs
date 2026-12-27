@@ -48,8 +48,9 @@ const _: fn(&mut OpenInterestMomentum, DerivativesTick) -> Option<f64> =
     <OpenInterestMomentum as Indicator>::update;
 ```
 
-A `DerivativesTick` in, an `Option<f64>` out. Python/Node take the full tick field
-order; only `open_interest` is used.
+Momentum is taken of `open_interest`; the rest of the
+[tick](/Conventions#derivatives-tick) is ignored, and Python and Node.js do not ask for it:
+`update(open_interest)`, `batch(open_interest)`.
 
 ## Warmup
 
@@ -125,8 +126,7 @@ for tick in deriv_feed {
 }
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -153,4 +153,4 @@ Open-interest trend analysis is standard futures practice; see Schwager, J. D.
 - [Indicator-OpenInterestDelta](/Indicators/Indicator-OpenInterestDelta) — per-tick OI change.
 - [Indicator-OIWeighted](/Indicators/Indicator-OIWeighted) — OI-weighted price.
 - [Indicator-OiToVolumeRatio](/Indicators/Indicator-OiToVolumeRatio) — OI vs. turnover.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All derivatives indicators](/Indicators-Overview#derivatives)

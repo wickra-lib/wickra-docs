@@ -8,7 +8,7 @@
 | Item                | Value                                                          |
 |---------------------|----------------------------------------------------------------|
 | Family              | Derivatives                                                    |
-| Input type          | `DerivativesTick` — a perp / futures market tick               |
+| Input type          | [`DerivativesTick`](/Conventions#derivatives-tick)               |
 | Output type         | `f64` (ratio)                                                 |
 | Output range        | `>= 0`; `0` when there are no shorts                          |
 | Default parameters  | none                                                           |
@@ -41,14 +41,13 @@ None. Construct with `LongShortRatio::new()`.
 
 ## Inputs / Outputs
 
-`Indicator<Input = DerivativesTick, Output = f64>`. The bindings expose the two
-fields this indicator reads: `update(long_size, short_size)`. Python / Node
+Long first, short second: `update(long_size, short_size)`. Python / Node
 `batch` accept two equal-length arrays `(long_size, short_size)` and return a
 1-D array; WASM is streaming-only.
 
 ## Warmup
 
-`warmup_period() == 1`; emits on the first tick.
+`warmup_period() == 1`: the ratio is taken fresh from each tick.
 
 ## Edge cases
 
@@ -109,4 +108,4 @@ venue and instrument.
 ## See also
 
 - [TakerBuySellRatio](/Indicators/Indicator-TakerBuySellRatio) — aggressive-flow analogue.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All derivatives indicators](/Indicators-Overview#derivatives)

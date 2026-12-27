@@ -8,7 +8,7 @@
 | Item                | Value                                                          |
 |---------------------|----------------------------------------------------------------|
 | Family              | Derivatives                                                    |
-| Input type          | `DerivativesTick` — a perp / futures market tick               |
+| Input type          | [`DerivativesTick`](/Conventions#derivatives-tick)               |
 | Output type         | `f64` (rate per funding interval)                              |
 | Output range        | unbounded; may be negative                                     |
 | Default parameters  | `window`                                                       |
@@ -41,12 +41,12 @@ running sum over a `VecDeque`. See
 |----------|----------------------------------|------------|
 | `window` | number of ticks in the average   | `>= 1`     |
 
-Construct with `FundingRateMean::new(window)`; `window == 0` is rejected.
+`FundingRateMean::new(window)` averages the last `window` rates; with one funding interval
+per tick, `window = 3` is a day on a venue that settles every eight hours. `0` is an error.
 
 ## Inputs / Outputs
 
-`Indicator<Input = DerivativesTick, Output = f64>`. The bindings expose only the
-field this indicator reads: `update(funding_rate)`. Python / Node `batch` accept
+Averaging happens over the rates alone: `update(funding_rate)`. Python / Node `batch` accept
 a single `funding_rate` array and return a 1-D array (`NaN` during warmup); WASM
 is streaming-only.
 
@@ -116,4 +116,4 @@ stale-funding artefact.
 
 - [FundingRate](/Indicators/Indicator-FundingRate) — the raw rate.
 - [FundingRateZScore](/Indicators/Indicator-FundingRateZScore) — the normalised extreme.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All derivatives indicators](/Indicators-Overview#derivatives)

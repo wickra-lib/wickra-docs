@@ -8,7 +8,7 @@
 | Item                | Value                                                          |
 |---------------------|----------------------------------------------------------------|
 | Family              | Derivatives                                                    |
-| Input type          | `DerivativesTick` — a perp / futures market tick               |
+| Input type          | [`DerivativesTick`](/Conventions#derivatives-tick)               |
 | Output type         | `f64` (contracts / notional)                                  |
 | Output range        | unbounded around zero                                          |
 | Default parameters  | none                                                           |
@@ -43,7 +43,7 @@ None. Construct with `OpenInterestDelta::new()`.
 
 ## Inputs / Outputs
 
-`Indicator<Input = DerivativesTick, Output = f64>`. The bindings expose only the
+The bindings expose only the
 field this indicator reads: `update(open_interest)`. Python / Node `batch`
 accept a single `open_interest` array and return a 1-D array (`NaN` on the first,
 seeding tick); WASM is streaming-only.
@@ -116,4 +116,4 @@ version.
 
 - [OIPriceDivergence](/Indicators/Indicator-OIPriceDivergence) — OI change vs price change.
 - [OIWeighted](/Indicators/Indicator-OIWeighted) — OI-weighted fair price.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All derivatives indicators](/Indicators-Overview#derivatives)

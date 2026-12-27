@@ -8,7 +8,7 @@
 | Item                | Value                                                          |
 |---------------------|----------------------------------------------------------------|
 | Family              | Derivatives                                                    |
-| Input type          | `DerivativesTick` — a perp / futures market tick               |
+| Input type          | [`DerivativesTick`](/Conventions#derivatives-tick)               |
 | Output type         | `f64` (price scale)                                           |
 | Output range        | unbounded (price scale)                                        |
 | Default parameters  | none                                                           |
@@ -44,14 +44,14 @@ None. Construct with `OIWeighted::new()`.
 
 ## Inputs / Outputs
 
-`Indicator<Input = DerivativesTick, Output = f64>`. The bindings expose the two
-fields this indicator reads: `update(mark_price, open_interest)`. Python / Node
+The price to average, then its weight: `update(mark_price, open_interest)`. Python / Node
 `batch` accept two equal-length arrays `(mark_price, open_interest)` and return a
 1-D array; WASM is streaming-only.
 
 ## Warmup
 
-`warmup_period() == 1`; emits on the first tick.
+`warmup_period() == 1`. The first value is the first mark price; the average forms from
+there on.
 
 ## Edge cases
 
@@ -117,4 +117,4 @@ crowd built.
 - [OpenInterestDelta](/Indicators/Indicator-OpenInterestDelta) — the raw OI change.
 - [OIPriceDivergence](/Indicators/Indicator-OIPriceDivergence) — OI vs price moves.
 - [Vwap](/Indicators/Indicator-Vwap) — the volume-weighted analogue.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All derivatives indicators](/Indicators-Overview#derivatives)

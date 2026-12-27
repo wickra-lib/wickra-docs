@@ -44,10 +44,9 @@ const _: fn(&mut OiToVolumeRatio, DerivativesTick) -> Option<f64> =
     <OiToVolumeRatio as Indicator>::update;
 ```
 
-A `DerivativesTick` in, an `Option<f64>` out. Python `update(funding, mark, index,
-futures, oi, long_size, short_size, taker_buy, taker_sell, long_liq, short_liq)` /
-`build_tick` + `batch`; Node mirrors the order. Uses `open_interest`,
-`taker_buy_volume`, `taker_sell_volume`.
+Three fields of the [tick](/Conventions#derivatives-tick) are read, and the bindings ask
+for these three: `update(open_interest, taker_buy_volume, taker_sell_volume)`; `batch` takes
+the same as arrays.
 
 ## Warmup
 
@@ -118,8 +117,7 @@ for tick in deriv_feed {
 }
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -147,4 +145,4 @@ OI-to-volume analysis is standard futures practice; see Schwager, J. D. (1996),
 - [Indicator-EstimatedLeverageRatio](/Indicators/Indicator-EstimatedLeverageRatio) — OI vs. the exchange's coin reserve.
 - [Indicator-OpenInterestMomentum](/Indicators/Indicator-OpenInterestMomentum) — OI rate of change.
 - [Indicator-OpenInterestDelta](/Indicators/Indicator-OpenInterestDelta) — per-tick OI change.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All derivatives indicators](/Indicators-Overview#derivatives)
