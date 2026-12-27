@@ -57,7 +57,7 @@ const _: fn(&mut wickra::TurnOfMonth, wickra::Candle) -> Option<f64> =
 
 - **Python.** `update((o,h,l,c,v,ts))` → `float | None`;
   `batch(...)` → `array.array('d')` (`NaN` until the first in-window day).
-- **Node.** `update(...)` → `number | null`; `batch(...)` → `number[]`.
+- **Node.** `null` until the first in-window day, then a `number`.
 - **WASM.** `update(...)` → `number | undefined`.
 
 ## Warmup

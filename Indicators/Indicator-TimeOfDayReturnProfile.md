@@ -45,7 +45,7 @@ See `crates/wickra-core/src/indicators/time_of_day_return_profile.rs`.
 | `buckets`            | `usize` | `24`    | `> 0`      | `time_of_day_return_profile.rs:43`| Number of intraday slices (24 = hourly). |
 | `utc_offset_minutes` | `i32`   | `0`     | none       | `time_of_day_return_profile.rs:44`| Shifts the instant before bucketing. |
 
-`TimeOfDayReturnProfile::new` returns `Error::PeriodZero` for `buckets == 0`.
+At least one slice is needed: `0` is [`PeriodZero`](/Conventions#errors).
 
 ## Inputs / Outputs
 
@@ -69,9 +69,10 @@ the second bar onward the full profile is reported each bar.
 - **Buckets by hour and means the returns** (test `buckets_by_hour_and_means_returns`).
 - **Last bucket clamped** for an end-of-day (`23:59`) bar
   (test `last_bucket_clamped_for_end_of_day`).
-- **Rejects `buckets == 0`** (test `rejects_zero_buckets`).
-- **Zero prior close** uses a `0.0` return (test `zero_prev_close_uses_zero_return`).
-- **Reset** clears all buckets (test `reset_clears_state`).
+- **A previous close of `0`** pulls the slice's mean towards zero: the bar is counted with
+  a return of `0.0` (test `zero_prev_close_uses_zero_return`).
+- **Reset** forgets the summed returns and the previous close, so one bar passes before
+  the next profile (test `reset_clears_state`).
 
 ## Examples
 

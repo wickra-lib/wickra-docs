@@ -44,7 +44,7 @@ const _: fn(&mut wickra::SeasonalZScore, wickra::Candle) -> Option<f64> =
 
 - **Python.** `update((o,h,l,c,v,ts))` → `float | None`;
   `batch(...)` → `array.array('d')` (`NaN` until a bucket has two priors).
-- **Node.** `update(...)` → `number | null`; `batch(...)` → `number[]`.
+- **Node.** `null` while the hour still lacks two priors, then a `number`.
 - **WASM.** `update(...)` → `number | undefined`.
 
 ## Warmup
@@ -57,7 +57,8 @@ only once it holds at least two prior samples.
 - **No output until a bucket has two priors** (test `no_output_until_bucket_has_two_priors`).
 - **Matches a manual Welford computation** (test `z_score_matches_manual_welford`).
 - **Zero-variance bucket reports `0.0`** (test `zero_variance_bucket_reports_zero`).
-- **Zero prior close** uses a `0.0` return (test `zero_prev_close_uses_zero_return`).
+- **A previous close of `0`** counts as a flat hour: a return of `0.0` is scored and then
+  added to the hour's history (test `zero_prev_close_uses_zero_return`).
 - **Reset** clears all 24 buckets (test `reset_clears_state`).
 
 ## Examples

@@ -35,7 +35,7 @@ value area over a longer horizon. The POC is the fairest price; the value area
 | Name             | Type    | Default | Valid range | Source | Description |
 |------------------|---------|---------|-------------|--------|-------------|
 | `period`         | `usize` | `100`   | `>= 1`      | `composite_profile.rs:73` | Composite window length. |
-| `bins`           | `usize` | `50`    | `>= 1`      | `composite_profile.rs:73` | Price buckets. `0` for either errors with `Error::PeriodZero`. |
+| `bins`           | `usize` | `50`    | `>= 1`      | `composite_profile.rs:73` | Price buckets between the window's lowest low and highest high. |
 | `value_area_pct` | `f64`   | `0.70`  | `(0, 1]`    | `composite_profile.rs:73` | Fraction of volume in the value area. Outside `(0, 1]` errors with `Error::InvalidParameter`. |
 
 `params()` returns `(period, bins, value_area_pct)`; `value` returns the current
@@ -70,8 +70,8 @@ volume)`; Node returns `{ poc, vah, val }` and a flat `Float64Array` of length
   this).
 - **Flat window.** A zero-span window collapses all three onto the price (guarded in
   the source).
-- **Finiteness.** `Candle::new` rejects non-finite fields, so no in-method guard
-  is needed.
+- **Bars without volume** can still widen the price range that is cut into buckets, but no
+  bucket gets anything from them.
 - **Reset.** `p.reset()` clears the window and the last value
   (`reset_clears_state`).
 
@@ -127,8 +127,7 @@ for candle in feed {
 }
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -156,4 +155,4 @@ Steidlmayer, J. P. — Market Profile / composite profiles; Dalton, J. F. (1993)
 - [Indicator-VolumeProfile](/Indicators/Indicator-VolumeProfile) — the full single-window profile.
 - [Indicator-ValueArea](/Indicators/Indicator-ValueArea) — the value area alone.
 - [Indicator-NakedPoc](/Indicators/Indicator-NakedPoc) — untested points of control.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All market-profile indicators](/Indicators-Overview#market-profile)

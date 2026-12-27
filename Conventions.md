@@ -154,6 +154,20 @@ and two levels count as equal within 3 %. Both numbers are constants, not parame
 pattern waits for its count of confirmed swings, and a swing needs at least one bar to
 turn: four swings cannot be confirmed before the fifth bar, five not before the sixth.
 
+## Stops that flip sides {#flipping-stops}
+
+Six [trailing stops](/Indicators-Overview#trailing-stops) follow a position that is always
+in the market and return two numbers per bar: `value`, the stop price, and `direction`, the
+side it protects. `+1.0` is a long position with the stop below price, `-1.0` a short one
+with the stop above. When the sign changes, the old side has been stopped out and the other
+one begins. Python gives a tuple and an `(n, 2)` matrix, Node.js and WASM a
+`{ value, direction }` object and a flat array with two numbers per bar. The six are
+[AtrRatchet](/Indicators/Indicator-AtrRatchet),
+[ElderSafeZone](/Indicators/Indicator-ElderSafeZone),
+[KaseDevStop](/Indicators/Indicator-KaseDevStop),
+[ModifiedMaStop](/Indicators/Indicator-ModifiedMaStop),
+[Nrtr](/Indicators/Indicator-Nrtr) and [SuperTrend](/Indicators/Indicator-SuperTrend).
+
 ## Source files {#source-files}
 
 Every indicator is one file in

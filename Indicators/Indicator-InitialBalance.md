@@ -40,8 +40,8 @@ boundary. See
 |----------|---------|---------|------------|-------------|
 | `period` | `usize` | `12`    | `> 0`      | Number of bars defining the IB window. |
 
-`InitialBalance::new` returns `Error::PeriodZero` for `period == 0`.
-`InitialBalance::classic()` returns the `12`-bar factory.
+`InitialBalance::classic()` is `new(12)`: the first hour of 5-minute bars. A balance of
+zero bars is [`PeriodZero`](/Conventions#errors).
 
 ## Inputs / Outputs
 

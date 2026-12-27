@@ -43,8 +43,8 @@ midpoint, negative below. See
 |----------|---------|---------|------------|-------------|
 | `period` | `usize` | `6`     | `> 0`      | Bars defining the OR. |
 
-`OpeningRange::new` returns `Error::PeriodZero` for `period == 0`.
-`OpeningRange::classic()` returns the `6`-bar factory.
+`OpeningRange::classic()` is `new(6)`: the first half hour of 5-minute bars. `0` is
+[`PeriodZero`](/Conventions#errors).
 
 ## Inputs / Outputs
 

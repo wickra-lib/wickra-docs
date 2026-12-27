@@ -44,7 +44,7 @@ See `crates/wickra-core/src/indicators/intraday_volatility_profile.rs`.
 | `buckets`            | `usize` | `24`    | `> 0`      | `intraday_volatility_profile.rs:43`  | Number of intraday slices. |
 | `utc_offset_minutes` | `i32`   | `0`     | none       | `intraday_volatility_profile.rs:44`  | Shifts the instant before bucketing. |
 
-`IntradayVolatilityProfile::new` returns `Error::PeriodZero` for `buckets == 0`.
+A day cut into zero slices is [`PeriodZero`](/Conventions#errors).
 
 ## Inputs / Outputs
 
@@ -67,8 +67,8 @@ samples; the profile itself emits from the second bar onward.
 
 - **Single-sample bucket has zero volatility** (test `single_sample_bucket_has_zero_vol`).
 - **Std matches a manual two-sample computation** (test `std_matches_manual_two_samples`).
-- **Rejects `buckets == 0`** (test `rejects_zero_buckets`).
-- **Reset** clears all buckets (test `reset_clears_state`).
+- **Reset** forgets each slice's count, mean and sum of squared deviations, and the
+  previous close, so the next bar is a first bar again (test `reset_clears_state`).
 
 ## Examples
 

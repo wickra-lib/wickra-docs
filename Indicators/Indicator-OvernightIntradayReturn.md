@@ -40,7 +40,7 @@ See `crates/wickra-core/src/indicators/overnight_intraday_return.rs`.
 
 | Name                 | Type  | Default | Constraint | Source                              | Description |
 |----------------------|-------|---------|------------|-------------------------------------|-------------|
-| `utc_offset_minutes` | `i32` | `0`     | none       | `overnight_intraday_return.rs:46`   | Shifts the instant before deriving the day boundary. |
+| `utc_offset_minutes` | `i32` | `0`     | none       | `overnight_intraday_return.rs:46`   | Decides where the overnight leg ends and the intraday leg begins. |
 
 `OvernightIntradayReturn::new` is infallible.
 

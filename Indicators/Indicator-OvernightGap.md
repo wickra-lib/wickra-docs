@@ -40,7 +40,7 @@ The first session yields no gap. See
 
 | Name                 | Type  | Default | Constraint | Source                | Description |
 |----------------------|-------|---------|------------|-----------------------|-------------|
-| `utc_offset_minutes` | `i32` | `0`     | none       | `overnight_gap.rs:34` | Shifts the instant before deriving the day boundary. |
+| `utc_offset_minutes` | `i32` | `0`     | none       | `overnight_gap.rs:34` | Decides which bar is the first of a day, and so which open the gap is measured from. |
 
 `OvernightGap::new` is infallible.
 
@@ -53,7 +53,7 @@ const _: fn(&mut wickra::OvernightGap, wickra::Candle) -> Option<f64> =
 
 - **Python.** `update((o,h,l,c,v,ts))` → `float | None`;
   `batch(...)` → `array.array('d')` (`NaN` warmup).
-- **Node.** `update(...)` → `number | null`; `batch(...)` → `number[]`.
+- **Node.** `null` throughout the first day, then a `number`.
 - **WASM.** `update(...)` → `number | undefined`.
 
 ## Warmup
