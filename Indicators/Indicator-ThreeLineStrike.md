@@ -41,8 +41,7 @@ Bearish (-1.0): the mirror — three falling red candles struck by a green
 
 The sign follows the three-candle run, not the strike candle: a bullish
 three-line strike (`+1.0`) is read as bullish continuation despite the red
-fourth bar. Thresholds are geometric, not TA-Lib rolling averages. See
-`crates/wickra-core/src/indicators/three_line_strike.rs`.
+fourth bar. Source: `three_line_strike.rs`.
 
 ## Parameters
 
@@ -61,11 +60,8 @@ use wickra::{Indicator, ThreeLineStrike, Candle};
 const _: fn(&mut ThreeLineStrike, Candle) -> Option<f64> = <ThreeLineStrike as Indicator>::update;
 ```
 
-- **Always emits a value.** Never `None`; warmup and no-match bars return `0.0`.
-- **Node.** `update(open, high, low, close)` → `number`; `batch(open, high, low,
-  close)` → `Array<number>`.
-- **Python.** `update(candle)` → `float`; `batch(open, high, low, close)` → 1-D
-  `array.array('d')` (`0.0` on warmup / no-match).
+- No pattern is `0.0`, never `None`.
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
@@ -80,7 +76,7 @@ const _: fn(&mut ThreeLineStrike, Candle) -> Option<f64> = <ThreeLineStrike as I
 - **Both directions.** Bullish and bearish variants are pinned by
   `bullish_three_line_strike_is_plus_one` and
   `bearish_three_line_strike_is_minus_one`.
-- **Reset.** `reset()` clears the three-bar cache (`reset_clears_state`).
+- **Reset** clears the three cached bars.
 
 ## Examples
 
@@ -172,7 +168,7 @@ for bar in candle_stream {
 
 ## References
 
-- Steve Nison, *Japanese Candlestick Charting Techniques* (1991).
+- [Nison, 1991](/Conventions#books)
 
 ## See also
 
@@ -180,4 +176,4 @@ for bar in candle_stream {
   strike acts on.
 - [RisingThreeMethods](/Indicators/Indicator-RisingThreeMethods) — a cleaner continuation
   pattern.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All candlestick patterns](/Indicators-Overview#candlestick-patterns)

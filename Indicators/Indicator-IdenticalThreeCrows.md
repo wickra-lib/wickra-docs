@@ -43,8 +43,7 @@ and `accepts_valid_tolerance`. The Python (`ta.IdenticalThreeCrows()`) and Node
 
 ## Signed ±1 encoding
 
-Single-direction shape: `−1.0` bearish, `0.0` no pattern — one feature-matrix
-dimension.
+Bearish only: [candlestick signs](/Conventions#candlestick-signs).
 
 ## Inputs / Outputs
 
@@ -54,16 +53,12 @@ use wickra::{Indicator, IdenticalThreeCrows, Candle};
 const _: fn(&mut IdenticalThreeCrows, Candle) -> Option<f64> = <IdenticalThreeCrows as Indicator>::update;
 ```
 
-- **Always emits a value.** Never `None`; warmup and no-match bars return `0.0`.
-- **Node.** `update(open, high, low, close)` → `number`; `batch(open, high, low,
-  close)` → `Array<number>`.
-- **Python.** `update(candle)` → `float`; `batch(open, high, low, close)` → 1-D
-  `array.array('d')` (`0.0` on warmup / no-match).
+- No pattern is `0.0`, never `None`.
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 3`. The first two bars return `0.0`
-(`first_two_bars_return_zero`, `accessors_and_metadata`).
+`warmup_period() == 3`; `0.0` before that.
 
 ## Edge cases
 
@@ -71,7 +66,7 @@ const _: fn(&mut IdenticalThreeCrows, Candle) -> Option<f64> = <IdenticalThreeCr
   `0.0` (`non_identical_opens_yield_zero`).
 - **Closes must keep falling.** Any non-declining close yields `0.0`
   (`rising_close_yields_zero`).
-- **Reset.** `reset()` clears the two-bar cache (`reset_clears_state`).
+- **Reset** clears the two cached bars.
 
 ## Examples
 
@@ -156,10 +151,10 @@ for bar in candle_stream {
 
 ## References
 
-- Steve Nison, *Japanese Candlestick Charting Techniques* (1991).
+- [Nison, 1991](/Conventions#books)
 
 ## See also
 
 - [ThreeSoldiersOrCrows](/Indicators/Indicator-ThreeSoldiersOrCrows) — the general
   three-crows / three-soldiers pattern.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All candlestick patterns](/Indicators-Overview#candlestick-patterns)

@@ -50,13 +50,12 @@ use wickra::{Candle, Indicator, HaramiCross};
 const _: fn(&mut HaramiCross, Candle) -> Option<f64> = <HaramiCross as Indicator>::update;
 ```
 
-A `Candle` in, an `Option<f64>` out. Python `update(candle)` / `batch(open, high,
-low, close)`; Node `update(open, high, low, close)` / `batch(...)`.
+A `Candle` in, an `Option<f64>` out.
+[Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 2`. The first candle seeds the prior bar
-(`first_bar_seeds_without_signal` pins this).
+`warmup_period() == 2`: the first candle can only be the mother bar.
 
 ## Edge cases
 
@@ -66,8 +65,7 @@ low, close)`; Node `update(open, high, low, close)` / `batch(...)`.
   (`bearish_harami_cross` pins this).
 - **Doji outside body → 0.** (`doji_outside_body_is_zero` pins this).
 - **Second not a doji → 0.** (`non_doji_second_is_zero` pins this).
-- **Finiteness.** `Candle::new` rejects non-finite fields, so no in-method guard
-  is needed.
+- **Bad bars** [never arrive](/Conventions#invalid-input).
 - **Reset.** `h.reset()` clears the prior bar and the last value
   (`reset_clears_state`).
 
@@ -125,8 +123,7 @@ for candle in feed {
 }
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -152,4 +149,4 @@ Nison, S. (1991), *Japanese Candlestick Charting Techniques*.
 - [Indicator-Harami](/Indicators/Indicator-Harami) — the small-body version.
 - [Indicator-Doji](/Indicators/Indicator-Doji) — the indecision candle.
 - [Indicator-Tristar](/Indicators/Indicator-Tristar) — three-doji reversal.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All candlestick patterns](/Indicators-Overview#candlestick-patterns)

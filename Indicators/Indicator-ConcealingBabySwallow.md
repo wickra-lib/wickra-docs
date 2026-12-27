@@ -31,8 +31,7 @@ bar4 black, engulfs bar3 incl. shadows:  open4 > high3  and  close4 < low3
 `black_marubozu(c)` requires `open > close`, `range > 0`, and both shadows
 `≤ 5 %` of range. The pattern is bullish-only (never `−1.0`): four black candles
 whose final, larger candle "swallows" the third yet fails to extend the decline
-is read as exhaustion. Thresholds are geometric, not TA-Lib rolling averages.
-See `crates/wickra-core/src/indicators/concealing_baby_swallow.rs`.
+is read as exhaustion. Source: `concealing_baby_swallow.rs`.
 
 ## Parameters
 
@@ -40,8 +39,7 @@ None. Constructed with `ConcealingBabySwallow::new()`.
 
 ## Signed ±1 encoding
 
-Single-direction shape: `+1.0` bullish, `0.0` no pattern — one feature-matrix
-dimension.
+Bullish only: [candlestick signs](/Conventions#candlestick-signs).
 
 ## Inputs / Outputs
 
@@ -51,11 +49,8 @@ use wickra::{Indicator, ConcealingBabySwallow, Candle};
 const _: fn(&mut ConcealingBabySwallow, Candle) -> Option<f64> = <ConcealingBabySwallow as Indicator>::update;
 ```
 
-- **Always emits a value.** Never `None`; warmup and no-match bars return `0.0`.
-- **Node.** `update(open, high, low, close)` → `number`; `batch(open, high, low,
-  close)` → `Array<number>`.
-- **Python.** `update(candle)` → `float`; `batch(open, high, low, close)` → 1-D
-  `array.array('d')` (`0.0` on warmup / no-match).
+- No pattern is `0.0`, never `None`.
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
@@ -74,7 +69,7 @@ const _: fn(&mut ConcealingBabySwallow, Candle) -> Option<f64> = <ConcealingBaby
 - **Fourth bar must engulf shadows.** A non-black or non-engulfing fourth candle
   yields `0.0` (`fourth_bar_not_black_yields_zero`,
   `fourth_bar_not_engulfing_yields_zero`).
-- **Reset.** `reset()` clears the three-bar cache (`reset_clears_state`).
+- **Reset** clears the three cached bars.
 
 ## Examples
 
@@ -163,7 +158,7 @@ for bar in candle_stream {
 
 ## References
 
-- Steve Nison, *Japanese Candlestick Charting Techniques* (1991).
+- [Nison, 1991](/Conventions#books)
 
 ## See also
 
@@ -171,4 +166,4 @@ for bar in candle_stream {
   bottoming pattern.
 - [ThreeStarsInSouth](/Indicators/Indicator-ThreeStarsInSouth) — three-bar bearish-looking
   bottoming setup.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All candlestick patterns](/Indicators-Overview#candlestick-patterns)

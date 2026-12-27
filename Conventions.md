@@ -1,0 +1,143 @@
+---
+title: "Conventions the indicator pages share"
+description: "What holds for every Wickra indicator: update and batch signatures per binding, warmup values, errors, reset, NaN handling, candlestick signs and sources."
+---
+
+# Conventions the indicator pages share
+
+Each page of the [indicator catalogue](Indicators-Overview) describes one
+indicator: its formula, its parameters, its edge cases and numbers it really
+returns. What is the same for all of them stands here once, and the pages link to
+it.
+
+## Update and batch signatures {#signatures}
+
+An indicator takes one input per `update` and a whole series per `batch`. How an
+input is written depends on what the indicator reads:
+
+| Input | Python `update` | Python `batch` | Node.js and WASM |
+|---|---|---|---|
+| one price or return | `update(value)` | `batch(values)` | `update(value)`, `batch(values)` |
+| candle | `update(candle)` — a tuple `(open, high, low, close, volume, timestamp)` or a mapping with those keys | one array per column the indicator reads, e.g. `batch(high, low, close)` | the same columns, as numbers or arrays |
+| a pair of series | `update(a, b)` | `batch(a, b)`, equal lengths | `update(a, b)`, `batch(a, b)` |
+| trade | `update(price, size, is_buy)` | three arrays | `update(price, size, isBuy)` |
+| trade and mid-price | `update(price, size, is_buy, mid)` | four arrays | `update(price, size, isBuy, mid)` |
+| order book | `update(bid_px, bid_sz, ask_px, ask_sz)` | a list of snapshots | four arrays per snapshot |
+| cross-section of a universe | `update(change, volume, new_high, new_low)`, one entry per symbol | a list of such ticks | the same four arrays per tick |
+| derivatives tick | only the fields the indicator reads, e.g. `update(funding_rate)` | one array per field | the same fields |
+
+C, C++, C#, Go, Java and R pass a candle as its six fields; their
+[quickstarts](Quickstart-C) show a candle call each.
+
+The columns a page names are the ones its indicator reads. The rest of the candle
+does not influence it.
+
+## What comes back {#outputs}
+
+| | `update` during warmup | `batch` during warmup | one output | several outputs |
+|---|---|---|---|---|
+| Rust | `None` | `None` (`batch`), `NaN` (`batch_nan`) | `f64` | a struct |
+| Python | `None` | `NaN` | `float`, batch an `array.array('d')` | a tuple, batch a `Matrix` with one column per output |
+| Node.js | `null` | `NaN` | `number`, batch an `Array<number>` | an object, batch a flat array, one row after the other |
+| WASM | `null` or `undefined` | `NaN` | `number`, batch a `Float64Array` | an object, batch a flat `Float64Array` |
+| C, C++, C#, Go, Java | `NaN` | `NaN` | a double | a struct or record |
+| R | `NA` | `NA` | a numeric | a named result |
+
+## Streaming equals batch {#streaming-equals-batch}
+
+`batch` over a series returns bit for bit what `update` returns value by value. The
+test is called `batch_equals_streaming` and stands in nearly every indicator's
+source file; `crates/wickra-core/tests/batch_contract.rs` checks the contract once
+more for every scalar indicator on hostile input. [Streaming vs Batch](Streaming-vs-Batch) explains the opt-in
+`batch_fast`, which gives it up for speed.
+
+The [alternative bar builders](/Indicators-Overview#alt-chart-bars) are the
+exception in shape, not in value: one candle can complete no bar, one or several, so
+`update` returns a list and `batch` returns all completed bars in order
+(`batch_concatenates_completed_bars`).
+
+## Warmup and readiness {#warmup}
+
+`warmup_period()` is the number of inputs after which the first value can appear, and
+`is_ready()` turns true with it. The [warmup table](Warmup-Periods) lists the formula
+for every indicator. Tests named `first_emission_at_warmup_period` or
+`accessors_and_metadata` pin the number.
+
+## Reset {#reset}
+
+`reset()` brings an indicator back to the state it was constructed in: windows, caches,
+running sums and the last value are gone, the parameters stay. The next value comes
+after a full warmup. The tests are called `reset_clears_state`.
+
+## Invalid input {#invalid-input}
+
+A candle is checked before any indicator sees it: `Candle::new` rejects a price or
+volume that is not finite, a negative volume, a high below the low, and an open or close
+outside the bar. Order books, trades, derivatives ticks and cross-sections have
+constructors of their own that do the same. No candle indicator needs a guard of its own
+for them.
+
+A plain `f64` has no constructor. What a scalar indicator does with `NaN` or infinity
+is therefore said on its page: most ignore the value and keep their state.
+
+## Constructor errors {#errors}
+
+| Error | Raised for |
+|---|---|
+| `Error::PeriodZero` | a window length of `0` |
+| `Error::InvalidPeriod` | a window that breaks another rule, such as a fast period not below the slow one |
+| `Error::NonPositiveMultiplier` | a multiplier that is zero, negative or not finite |
+| `Error::InvalidParameter` | another real-valued parameter outside its range |
+
+Python raises a `ValueError`, Node.js and WASM throw.
+
+## Defaults {#defaults}
+
+Rust constructors take every parameter. Python gives many of them a default, visible in
+the signature and in the parameter table of the page; Node.js and WASM constructors
+take each one explicitly.
+
+## Candlestick signs {#candlestick-signs}
+
+A pattern detector returns a number on every bar, so its column drops straight into a
+feature matrix:
+
+- `+1.0` — the pattern, bullish;
+- `-1.0` — the pattern, bearish;
+- `0.0` — no pattern on this bar.
+
+A pattern that exists in one direction only uses `+1.0` or `-1.0` and never the other. A
+neutral one (an indecision candle) reports `+1.0` for "detected". Some detectors answer
+`0.0` while they collect their first bars, others `None`; the page says which.
+
+Sizes are judged on the pattern's own bars: a body is long or short against the range of
+the same candle. TA-Lib judges them against averages over the previous 5 or 10 bars, its
+"candle settings", so the two can disagree on a borderline bar.
+
+## Chart and harmonic patterns {#swing-patterns}
+
+The [chart](/Indicators-Overview#chart-patterns) and
+[harmonic](/Indicators-Overview#harmonic-patterns) detectors and most
+[Fibonacci tools](/Indicators-Overview#fibonacci) share one swing detector,
+`pattern_swing.rs`. A swing is confirmed once price has turned by 5 % of its extreme,
+and two levels count as equal within 3 %. Both numbers are constants, not parameters. A
+pattern waits for its count of confirmed swings, and a swing needs at least one bar to
+turn: four swings cannot be confirmed before the fifth bar, five not before the sixth.
+
+## Source files {#source-files}
+
+Every indicator is one file in
+[`crates/wickra-core/src/indicators/`](https://github.com/wickra-lib/wickra/tree/main/crates/wickra-core/src/indicators),
+named after it in snake case: `Rsi` is `rsi.rs`, `LinRegSlope` is `linreg_slope.rs`. The
+unit tests a page names stand at the end of that file. Class names in the bindings follow
+[three patterns](/Indicators-Overview#naming-across-bindings).
+
+## Books the pages cite {#books}
+
+- **Nison** — Steve Nison, *Japanese Candlestick Charting Techniques*, 1991.
+- **Ehlers 2001** — John F. Ehlers, *Rocket Science for Traders*, 2001.
+- **Ehlers 2013** — John F. Ehlers, *Cycle Analytics for Traders*, Wiley, 2013.
+- **Fischer** — Robert Fischer, *Fibonacci Applications and Strategies for Traders*, 1993.
+- **DeMark** — Tom DeMark, *The New Science of Technical Analysis*, 1994.
+- **Perl** — Jason Perl, *DeMark Indicators*, Bloomberg Press, 2008.
+- **López de Prado** — Marcos López de Prado, *Advances in Financial Machine Learning*, 2018.

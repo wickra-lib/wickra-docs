@@ -29,8 +29,7 @@ bar2 closes above the in-neck zone but below the body midpoint:
 ```
 
 Bearish-only (never `+1.0`). A close *at or above* the midpoint would be a
-piercing pattern (a reversal) instead. See
-`crates/wickra-core/src/indicators/thrusting.rs`.
+piercing pattern (a reversal) instead. Source: `thrusting.rs`.
 
 ## Parameters
 
@@ -38,8 +37,7 @@ None. Constructed with `Thrusting::new()`.
 
 ## Signed ±1 encoding
 
-Single-direction shape: `−1.0` bearish, `0.0` no pattern — one feature-matrix
-dimension.
+Bearish only: [candlestick signs](/Conventions#candlestick-signs).
 
 ## Inputs / Outputs
 
@@ -49,16 +47,12 @@ use wickra::{Indicator, Thrusting, Candle};
 const _: fn(&mut Thrusting, Candle) -> Option<f64> = <Thrusting as Indicator>::update;
 ```
 
-- **Always emits a value.** Never `None`; warmup and no-match bars return `0.0`.
-- **Node.** `update(open, high, low, close)` → `number`; `batch(open, high, low,
-  close)` → `Array<number>`.
-- **Python.** `update(candle)` → `float`; `batch(open, high, low, close)` → 1-D
-  `array.array('d')` (`0.0` on warmup / no-match).
+- No pattern is `0.0`, never `None`.
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 2`. The first bar returns `0.0` (`first_bar_returns_zero`,
-`accessors_and_metadata`).
+`warmup_period() == 2`; `0.0` before that.
 
 ## Edge cases
 
@@ -67,7 +61,7 @@ const _: fn(&mut Thrusting, Candle) -> Option<f64> = <Thrusting as Indicator>::u
 - **Close past the midpoint.** A close at/above mid-body is a piercing reversal,
   not a thrust (`close_past_midpoint_yields_zero`).
 - **Second bar must be white.** Otherwise `0.0` (`second_bar_black_yields_zero`).
-- **Reset.** `reset()` clears the one-bar cache (`reset_clears_state`).
+- **Reset** forgets the prior candle.
 
 ## Examples
 
@@ -146,10 +140,10 @@ for bar in candle_stream {
 
 ## References
 
-- Steve Nison, *Japanese Candlestick Charting Techniques* (1991).
+- [Nison, 1991](/Conventions#books)
 
 ## See also
 
 - [OnNeck](/Indicators/Indicator-OnNeck) / [InNeck](/Indicators/Indicator-InNeck) — shallower bounces.
 - [PiercingDarkCloud](/Indicators/Indicator-PiercingDarkCloud) — the reversal past mid-body.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All candlestick patterns](/Indicators-Overview#candlestick-patterns)

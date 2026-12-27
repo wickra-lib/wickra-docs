@@ -34,8 +34,7 @@ None. Constructed with `MatchingLow::new()`.
 
 ## Signed ±1 encoding
 
-Single-direction shape: `+1.0` bullish, `0.0` no pattern — one feature-matrix
-dimension.
+Bullish only: [candlestick signs](/Conventions#candlestick-signs).
 
 ## Inputs / Outputs
 
@@ -45,16 +44,12 @@ use wickra::{Indicator, MatchingLow, Candle};
 const _: fn(&mut MatchingLow, Candle) -> Option<f64> = <MatchingLow as Indicator>::update;
 ```
 
-- **Always emits a value.** Never `None`; warmup and no-match bars return `0.0`.
-- **Node.** `update(open, high, low, close)` → `number`; `batch(open, high, low,
-  close)` → `Array<number>`.
-- **Python.** `update(candle)` → `float`; `batch(open, high, low, close)` → 1-D
-  `array.array('d')` (`0.0` on warmup / no-match).
+- No pattern is `0.0`, never `None`.
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 2`. The first bar returns `0.0` (`first_bar_returns_zero`,
-`accessors_and_metadata`).
+`warmup_period() == 2`; `0.0` before that.
 
 ## Edge cases
 
@@ -62,7 +57,7 @@ const _: fn(&mut MatchingLow, Candle) -> Option<f64> = <MatchingLow as Indicator
   (`different_close_yields_zero`).
 - **Both bars must be black.** A white second bar yields `0.0`
   (`second_bar_white_yields_zero`).
-- **Reset.** `reset()` clears the one-bar cache (`reset_clears_state`).
+- **Reset** forgets the prior candle.
 
 ## Examples
 
@@ -140,10 +135,10 @@ for bar in candle_stream {
 
 ## References
 
-- Steve Nison, *Japanese Candlestick Charting Techniques* (1991).
+- [Nison, 1991](/Conventions#books)
 
 ## See also
 
 - [StickSandwich](/Indicators/Indicator-StickSandwich) — the three-bar version.
 - [HomingPigeon](/Indicators/Indicator-HomingPigeon) — another soft two-bar bottoming pattern.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All candlestick patterns](/Indicators-Overview#candlestick-patterns)

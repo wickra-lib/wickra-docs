@@ -31,7 +31,7 @@ A Tristar is three indecision candles in a row with the middle one's real body
 gapping above (top) or below (bottom) the first — the body gap of the middle doji is
 the defining feature — while the third doji fails to extend past the middle one. It
 is a strong signal of exhaustion after a trend.
-Source: `crates/wickra-core/src/indicators/tristar.rs`.
+Source: `tristar.rs`.
 
 **TA-Lib parity.** On the TA-Lib reference pattern series the signals are
 identical to `CDLTRISTAR` (`±1` here, `±100` there). TA-Lib sizes bodies and
@@ -50,8 +50,6 @@ sizes them against the pattern's own bars.
 `None`).
 
 ## Inputs / Outputs
-
-From `crates/wickra-core/src/indicators/tristar.rs`:
 
 ```rust
 use wickra::{Candle, Indicator, Tristar};
@@ -79,8 +77,7 @@ low, close)` → `array.array('d')`; Node `update(open, high, low, close)` / `ba
   checked against the middle; it need not gap away from the middle.
 - **Non-doji → 0.** Any solid body breaks the pattern (`non_doji_is_zero` pins
   this).
-- **Finiteness.** `Candle::new` rejects non-finite fields, so no in-method guard
-  is needed.
+- **Bad bars** [never arrive](/Conventions#invalid-input).
 - **Reset.** `t.reset()` clears the two prior candles and the last value
   (`reset_clears_state`).
 
@@ -143,8 +140,7 @@ for candle in feed {
 }
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -174,4 +170,4 @@ the body-gap rule implemented here.
 - [Indicator-Doji](/Indicators/Indicator-Doji) — the building-block indecision candle.
 - [Indicator-MorningEveningStar](/Indicators/Indicator-MorningEveningStar) — body-star reversal.
 - [Indicator-HaramiCross](/Indicators/Indicator-HaramiCross) — doji-inside reversal.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All candlestick patterns](/Indicators-Overview#candlestick-patterns)

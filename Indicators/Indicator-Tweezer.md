@@ -29,7 +29,7 @@ both           = -> +1.0 (bottom wins by convention)
 otherwise      = 0.0
 ```
 
-See `crates/wickra-core/src/indicators/tweezer.rs`.
+Source: `tweezer.rs`.
 
 ## Parameters
 
@@ -42,16 +42,12 @@ See `crates/wickra-core/src/indicators/tweezer.rs`.
 
 ## Signed ±1 encoding
 
-This pattern already emits the uniform candlestick sign convention
-shared across the family — `+1.0` bullish, `−1.0` bearish, `0.0`
-no pattern — so it drops straight into a machine-learning feature
-matrix where the bullish and bearish variants of the pattern
-occupy a single dimension.
+Two-sided: [candlestick signs](/Conventions#candlestick-signs).
 
 ## Inputs / Outputs
 
-`Indicator<Input = Candle, Output = f64>`. Python:
-`Tweezer(tol).batch(open, high, low, close)`; Node: same.
+[Signatures](/Conventions#signatures): candle, or OHLC arrays. The tolerance is a
+constructor argument in the bindings too.
 
 ## Warmup
 
@@ -143,7 +139,7 @@ for bar in candle_stream {
 
 ## References
 
-- Steve Nison, *Japanese Candlestick Charting Techniques* (1991).
+- [Nison, 1991](/Conventions#books)
 
 ## See also
 

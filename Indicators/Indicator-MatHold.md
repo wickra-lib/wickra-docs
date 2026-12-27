@@ -38,13 +38,12 @@ first body. See `crates/wickra-core/src/indicators/mat_hold.rs`.
 |------|------|---------|-------------|--------|
 | `penetration` | `f64` | `0.5` | `[0.0, 1.0)` | `MatHold::with_penetration` (`mat_hold.rs`) |
 
-`with_penetration` outside `[0, 1)` errors (`rejects_invalid_penetration`,
-`accepts_valid_penetration`). Python/Node construct with the default.
+A penetration outside `[0, 1)` is a construction error; the bindings always use the
+default.
 
 ## Signed ±1 encoding
 
-Single-direction shape: `+1.0` bullish, `0.0` no pattern — one feature-matrix
-dimension.
+Bullish only: [candlestick signs](/Conventions#candlestick-signs).
 
 ## Inputs / Outputs
 
@@ -54,11 +53,8 @@ use wickra::{Indicator, MatHold, Candle};
 const _: fn(&mut MatHold, Candle) -> Option<f64> = <MatHold as Indicator>::update;
 ```
 
-- **Always emits a value.** Never `None`; warmup and no-match bars return `0.0`.
-- **Node.** `update(open, high, low, close)` → `number`; `batch(open, high, low,
-  close)` → `Array<number>`.
-- **Python.** `update(candle)` → `float`; `batch(open, high, low, close)` → 1-D
-  `array.array('d')` (`0.0` on warmup / no-match).
+- No pattern is `0.0`, never `None`.
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
@@ -71,7 +67,7 @@ const _: fn(&mut MatHold, Candle) -> Option<f64> = <MatHold as Indicator>::updat
   body yields `0.0` (`pullback_breaks_hold_yields_zero`).
 - **Fifth bar must break out.** Without a new high the result is `0.0`
   (`no_new_high_yields_zero`).
-- **Reset.** `reset()` clears the four-bar cache (`reset_clears_state`).
+- **Reset** clears the four cached bars.
 
 ## Examples
 
@@ -159,10 +155,10 @@ for bar in candle_stream {
 
 ## References
 
-- Steve Nison, *Japanese Candlestick Charting Techniques* (1991).
+- [Nison, 1991](/Conventions#books)
 
 ## See also
 
 - [RisingThreeMethods](/Indicators/Indicator-RisingThreeMethods) — the non-gap sibling.
 - [UpsideGapThreeMethods](/Indicators/Indicator-UpsideGapThreeMethods) — gap continuation.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All candlestick patterns](/Indicators-Overview#candlestick-patterns)

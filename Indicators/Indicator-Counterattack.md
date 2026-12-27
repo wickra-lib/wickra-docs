@@ -28,8 +28,7 @@ bearish (-1.0): bar1 white (up),   bar2 black (down), equal closes
 ```
 
 The defining feature is the matched close: the counterattack candle erases the
-session's move and stops exactly at the prior close. See
-`crates/wickra-core/src/indicators/counterattack.rs`.
+session's move and stops exactly at the prior close. Source: `counterattack.rs`.
 
 ## Parameters
 
@@ -42,8 +41,7 @@ session's move and stops exactly at the prior close. See
 
 ## Signed ±1 encoding
 
-Emits the uniform candlestick sign convention — `+1.0` bullish, `−1.0` bearish,
-`0.0` no pattern — a single feature-matrix dimension.
+Two-sided: [candlestick signs](/Conventions#candlestick-signs).
 
 ## Inputs / Outputs
 
@@ -53,16 +51,12 @@ use wickra::{Indicator, Counterattack, Candle};
 const _: fn(&mut Counterattack, Candle) -> Option<f64> = <Counterattack as Indicator>::update;
 ```
 
-- **Always emits a value.** Never `None`; warmup and no-match bars return `0.0`.
-- **Node.** `update(open, high, low, close)` → `number`; `batch(open, high, low,
-  close)` → `Array<number>`.
-- **Python.** `update(candle)` → `float`; `batch(open, high, low, close)` → 1-D
-  `array.array('d')` (`0.0` on warmup / no-match).
+- No pattern is `0.0`, never `None`.
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 2`. The first bar returns `0.0` (`first_bar_returns_zero`,
-`accessors_and_metadata`).
+`warmup_period() == 2`; `0.0` before that.
 
 ## Edge cases
 
@@ -72,7 +66,7 @@ const _: fn(&mut Counterattack, Candle) -> Option<f64> = <Counterattack as Indic
   (`same_color_yields_zero`).
 - **Both bodies must be long.** A short body yields `0.0`
   (`short_body_yields_zero`).
-- **Reset.** `reset()` clears the one-bar cache (`reset_clears_state`).
+- **Reset** forgets the prior candle.
 
 ## Examples
 
@@ -156,10 +150,10 @@ for bar in candle_stream {
 
 ## References
 
-- Steve Nison, *Japanese Candlestick Charting Techniques* (1991).
+- [Nison, 1991](/Conventions#books)
 
 ## See also
 
 - [PiercingDarkCloud](/Indicators/Indicator-PiercingDarkCloud) — stronger two-bar reversal.
 - [Engulfing](/Indicators/Indicator-Engulfing) — full-body two-bar reversal.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All candlestick patterns](/Indicators-Overview#candlestick-patterns)

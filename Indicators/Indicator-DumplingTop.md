@@ -35,8 +35,7 @@ dome, not a one-sided spike) and a close below the window's opening level. Sourc
 |----------|---------|--------------|-------------|--------|-------------|
 | `period` | `usize` | `9` (Python) | `>= 5`      | `dumpling_top.rs:48` | Window length of the rounded top. `< 5` errors with `Error::InvalidPeriod`. |
 
-The `period` getter returns the window; `value` returns the current output if
-ready.
+Getters: `period`, `value`.
 
 ## Inputs / Outputs
 
@@ -48,8 +47,8 @@ use wickra::{Candle, Indicator, DumplingTop};
 const _: fn(&mut DumplingTop, Candle) -> Option<f64> = <DumplingTop as Indicator>::update;
 ```
 
-A `Candle` in, an `Option<f64>` out (`−1`/`0`). Python `update(candle)` /
-`batch(close)`; Node `update(close)` / `batch(close[])`.
+A `Candle` in, an `Option<f64>` out (`−1`/`0`). Only closes matter, so `batch`
+takes one array: [signatures](/Conventions#signatures).
 
 ## Warmup
 
@@ -64,8 +63,7 @@ A `Candle` in, an `Option<f64>` out (`−1`/`0`). Python `update(candle)` /
   (`one_sided_rise_is_zero` pins this).
 - **No breakdown → 0.** A dome that never loses the rim does not signal
   (`no_breakdown_is_zero` pins this).
-- **Finiteness.** `Candle::new` rejects non-finite fields, so no in-method guard
-  is needed.
+- **Bad bars** [never arrive](/Conventions#invalid-input).
 - **Reset.** `d.reset()` clears the close window and the last value
   (`reset_clears_state`).
 
@@ -123,8 +121,7 @@ for candle in feed {
 }
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -150,4 +147,4 @@ Candlesticks*, and Bulkowski, T. N. (2005), *Encyclopedia of Chart Patterns*.
 - [Indicator-FryPanBottom](/Indicators/Indicator-FryPanBottom) — the rounded-bottom mirror.
 - [Indicator-TowerTopBottom](/Indicators/Indicator-TowerTopBottom) — abrupt reversal.
 - [Indicator-DoubleTopBottom](/Indicators/Indicator-DoubleTopBottom) — double-extreme reversal.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All candlestick patterns](/Indicators-Overview#candlestick-patterns)

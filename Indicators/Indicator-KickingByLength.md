@@ -37,8 +37,7 @@ None. Constructed with `KickingByLength::new()`.
 
 ## Signed ±1 encoding
 
-Emits the uniform candlestick sign convention — `+1.0` bullish, `−1.0` bearish,
-`0.0` no pattern — a single feature-matrix dimension.
+Two-sided: [candlestick signs](/Conventions#candlestick-signs).
 
 ## Inputs / Outputs
 
@@ -48,16 +47,12 @@ use wickra::{Indicator, KickingByLength, Candle};
 const _: fn(&mut KickingByLength, Candle) -> Option<f64> = <KickingByLength as Indicator>::update;
 ```
 
-- **Always emits a value.** Never `None`; warmup and no-match bars return `0.0`.
-- **Node.** `update(open, high, low, close)` → `number`; `batch(open, high, low,
-  close)` → `Array<number>`.
-- **Python.** `update(candle)` → `float`; `batch(open, high, low, close)` → 1-D
-  `array.array('d')` (`0.0` on warmup / no-match).
+- No pattern is `0.0`, never `None`.
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 2`. The first bar returns `0.0` (`first_bar_returns_zero`,
-`accessors_and_metadata`).
+`warmup_period() == 2`; `0.0` before that.
 
 ## Edge cases
 
@@ -66,7 +61,7 @@ const _: fn(&mut KickingByLength, Candle) -> Option<f64> = <KickingByLength as I
 - **Gap required.** Without a clean gap the result is `0.0` (`no_gap_yields_zero`).
 - **Longer-candle sign.** Pinned by `longer_white_is_plus_one` and
   `longer_black_is_minus_one`.
-- **Reset.** `reset()` clears the one-bar cache (`reset_clears_state`).
+- **Reset** forgets the prior candle.
 
 ## Examples
 
@@ -151,10 +146,10 @@ for bar in candle_stream {
 
 ## References
 
-- Steve Nison, *Japanese Candlestick Charting Techniques* (1991).
+- [Nison, 1991](/Conventions#books)
 
 ## See also
 
 - [Kicking](/Indicators/Indicator-Kicking) — signal from the gap direction.
 - [Marubozu](/Indicators/Indicator-Marubozu) — the shadowless candle this is built from.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All candlestick patterns](/Indicators-Overview#candlestick-patterns)

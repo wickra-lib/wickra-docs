@@ -69,6 +69,10 @@ export const sidebar = [
         "link": "/Indicator-Chaining"
       },
       {
+        "text": "Indicator page conventions",
+        "link": "/Conventions"
+      },
+      {
         "text": "Data layer",
         "link": "/Data-Layer"
       },

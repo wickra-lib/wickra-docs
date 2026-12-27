@@ -68,16 +68,12 @@ None.
 
 ## Signed ±1 encoding
 
-This pattern already emits the uniform candlestick sign convention
-shared across the family — `+1.0` bullish, `−1.0` bearish, `0.0`
-no pattern — so it drops straight into a machine-learning feature
-matrix where the bullish and bearish variants of the pattern
-occupy a single dimension.
+Two-sided: [candlestick signs](/Conventions#candlestick-signs).
 
 ## Inputs / Outputs
 
-`Indicator<Input = Candle, Output = f64>`. Python: `(n,)` array with
-`NaN` for the first 2 bars. Node: same.
+[Signatures](/Conventions#signatures): candle, or OHLC arrays. The first two bars are
+`None`, in a batch `NaN` — not `0.0` as in the doji-star detectors.
 
 ## Warmup
 

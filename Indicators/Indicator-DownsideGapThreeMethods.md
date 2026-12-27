@@ -29,8 +29,7 @@ bar3 closes within bar1's body:        close1 < close3 < open1
 Bearish-only (never `+1.0`); the bullish mirror is
 [UpsideGapThreeMethods](/Indicators/Indicator-UpsideGapThreeMethods). The white third
 candle bounces *into* the gap but only as far as the first body — the decline
-survives. Thresholds are geometric, not TA-Lib rolling averages. See
-`crates/wickra-core/src/indicators/downside_gap_three_methods.rs`.
+survives. Source: `downside_gap_three_methods.rs`.
 
 ## Parameters
 
@@ -38,8 +37,7 @@ None. Constructed with `DownsideGapThreeMethods::new()`.
 
 ## Signed ±1 encoding
 
-Single-direction shape: `−1.0` bearish, `0.0` no pattern — one feature-matrix
-dimension.
+Bearish only: [candlestick signs](/Conventions#candlestick-signs).
 
 ## Inputs / Outputs
 
@@ -49,16 +47,12 @@ use wickra::{Indicator, DownsideGapThreeMethods, Candle};
 const _: fn(&mut DownsideGapThreeMethods, Candle) -> Option<f64> = <DownsideGapThreeMethods as Indicator>::update;
 ```
 
-- **Always emits a value.** Never `None`; warmup and no-match bars return `0.0`.
-- **Node.** `update(open, high, low, close)` → `number`; `batch(open, high, low,
-  close)` → `Array<number>`.
-- **Python.** `update(candle)` → `float`; `batch(open, high, low, close)` → 1-D
-  `array.array('d')` (`0.0` on warmup / no-match).
+- No pattern is `0.0`, never `None`.
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 3`. The first two bars return `0.0`
-(`first_two_bars_return_zero`, `accessors_and_metadata`).
+`warmup_period() == 3`; `0.0` before that.
 
 ## Edge cases
 
@@ -69,7 +63,7 @@ const _: fn(&mut DownsideGapThreeMethods, Candle) -> Option<f64> = <DownsideGapT
 - **Third candle must be white and land in the bodies.** A black third candle
   (`third_bar_not_white_yields_zero`) or one closing outside the first body
   (`third_bar_outside_bodies_yields_zero`) yields `0.0`.
-- **Reset.** `reset()` clears the two-bar cache (`reset_clears_state`).
+- **Reset** clears the two cached bars.
 
 ## Examples
 
@@ -152,7 +146,7 @@ for bar in candle_stream {
 
 ## References
 
-- Steve Nison, *Japanese Candlestick Charting Techniques* (1991).
+- [Nison, 1991](/Conventions#books)
 
 ## See also
 
@@ -160,4 +154,4 @@ for bar in candle_stream {
 - [TasukiGap](/Indicators/Indicator-TasukiGap) — gap continuation that leaves the gap open.
 - [FallingThreeMethods](/Indicators/Indicator-FallingThreeMethods) — non-gap bearish
   continuation.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All candlestick patterns](/Indicators-Overview#candlestick-patterns)

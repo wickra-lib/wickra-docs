@@ -51,17 +51,13 @@ use wickra::{Indicator, ShortLine, Candle};
 const _: fn(&mut ShortLine, Candle) -> Option<f64> = <ShortLine as Indicator>::update;
 ```
 
-- **Always emits a value.** Never `None`; warmup and no-match bars return `0.0`.
-- **Node.** `update(open, high, low, close)` → `number`; `batch(open, high, low,
-  close)` → `Array<number>`.
-- **Python.** `update(candle)` → `float`; `batch(open, high, low, close)` → 1-D
-  `array.array('d')` (`0.0` while the rolling average fills).
+- No pattern is `0.0`, never `None`.
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == period` (default `5`). The first `period` candles return
-`0.0` while the rolling average fills (`warmup_returns_zero`,
-`accessors_and_metadata`).
+`warmup_period() == period`. "Short" needs a yardstick: until `period` earlier
+ranges are averaged, five by default, every candle answers `0.0`.
 
 ## Edge cases
 
@@ -69,8 +65,7 @@ const _: fn(&mut ShortLine, Candle) -> Option<f64> = <ShortLine as Indicator>::u
   (`wide_range_yields_zero`).
 - **Short range, small body.** A compact range with an indecisive body yields
   `0.0` (`short_range_small_body_yields_zero`).
-- **Reset.** `reset()` clears the rolling-range buffer and restarts warmup
-  (`reset_clears_state`).
+- **Reset** throws the averaged ranges away.
 
 ## Examples
 
@@ -156,10 +151,10 @@ for bar in candle_stream {
 
 ## References
 
-- Steve Nison, *Japanese Candlestick Charting Techniques* (1991).
+- [Nison, 1991](/Conventions#books)
 
 ## See also
 
 - [LongLine](/Indicators/Indicator-LongLine) — the high-range counterpart.
 - [SpinningTop](/Indicators/Indicator-SpinningTop) — small body, larger shadows.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All candlestick patterns](/Indicators-Overview#candlestick-patterns)

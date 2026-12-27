@@ -30,8 +30,7 @@ hammer = (lower_shadow >= 2 · body)
        AND (body > 0)
 ```
 
-Output is `+1.0` when the shape matches, `0.0` otherwise. See
-`crates/wickra-core/src/indicators/hammer.rs`.
+Output is `+1.0` when the shape matches, `0.0` otherwise. Source: `hammer.rs`.
 
 ## Parameters
 
@@ -49,9 +48,7 @@ opposite sign.
 
 ## Inputs / Outputs
 
-`Indicator<Input = Candle, Output = f64>`. Python:
-`Hammer().batch(open, high, low, close)` returns a 1-D
-`array.array('d')`. Node: `update(candle)` returns `number | null`.
+[Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
@@ -147,7 +144,7 @@ for bar in candle_stream {
 
 ## References
 
-- Steve Nison, *Japanese Candlestick Charting Techniques* (1991).
+- [Nison, 1991](/Conventions#books)
 
 ## See also
 

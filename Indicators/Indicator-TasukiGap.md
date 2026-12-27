@@ -83,7 +83,7 @@ metadata test `accessors_and_metadata`.
   (`up_no_gap_yields_zero` / `down_no_gap_yields_zero`).
 - **Mixed leading colours.** Bars 1 and 2 differing in colour yields `0.0`
   (`mixed_colours_yield_zero`).
-- **Reset.** `reset()` clears the two-bar cache (`reset_clears_state`).
+- **Reset** clears the two cached bars.
 
 ## Examples
 
@@ -177,7 +177,7 @@ for bar in candle_stream {
 
 ## References
 
-- Steve Nison, *Japanese Candlestick Charting Techniques* (1991).
+- [Nison, 1991](/Conventions#books)
 
 ## See also
 
@@ -185,4 +185,4 @@ for bar in candle_stream {
   where the third candle *does* partly fill the gap.
 - [GapSideBySideWhite](/Indicators/Indicator-GapSideBySideWhite) — twin white candles after
   an upside gap.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All candlestick patterns](/Indicators-Overview#candlestick-patterns)

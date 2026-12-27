@@ -49,16 +49,12 @@ use wickra::{Indicator, SeparatingLines, Candle};
 const _: fn(&mut SeparatingLines, Candle) -> Option<f64> = <SeparatingLines as Indicator>::update;
 ```
 
-- **Always emits a value.** Never `None`; warmup and no-match bars return `0.0`.
-- **Node.** `update(open, high, low, close)` → `number`; `batch(open, high, low,
-  close)` → `Array<number>`.
-- **Python.** `update(candle)` → `float`; `batch(open, high, low, close)` → 1-D
-  `array.array('d')` (`0.0` on warmup / no-match).
+- No pattern is `0.0`, never `None`.
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 2`. The first bar returns `0.0` (`first_bar_returns_zero`,
-`accessors_and_metadata`).
+`warmup_period() == 2`; `0.0` before that.
 
 ## Edge cases
 
@@ -68,7 +64,7 @@ const _: fn(&mut SeparatingLines, Candle) -> Option<f64> = <SeparatingLines as I
   (`different_open_yields_zero`).
 - **Opening-side shadow.** The second bar must open at its extreme (marubozu
   open); an opening shadow yields `0.0` (`opening_shadow_yields_zero`).
-- **Reset.** `reset()` clears the one-bar cache (`reset_clears_state`).
+- **Reset** forgets the prior candle.
 
 ## Examples
 
@@ -152,11 +148,11 @@ for bar in candle_stream {
 
 ## References
 
-- Steve Nison, *Japanese Candlestick Charting Techniques* (1991).
+- [Nison, 1991](/Conventions#books)
 
 ## See also
 
 - [OpeningMarubozu](/Indicators/Indicator-OpeningMarubozu) — the marubozu the second bar
   forms.
 - [GapSideBySideWhite](/Indicators/Indicator-GapSideBySideWhite) — gap-based continuation.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All candlestick patterns](/Indicators-Overview#candlestick-patterns)

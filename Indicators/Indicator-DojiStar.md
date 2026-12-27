@@ -35,8 +35,7 @@ None. Constructed with `DojiStar::new()`.
 
 ## Signed ±1 encoding
 
-Emits the uniform candlestick sign convention — `+1.0` bullish, `−1.0` bearish,
-`0.0` no pattern — a single feature-matrix dimension.
+Two-sided: [candlestick signs](/Conventions#candlestick-signs).
 
 ## Inputs / Outputs
 
@@ -46,16 +45,12 @@ use wickra::{Indicator, DojiStar, Candle};
 const _: fn(&mut DojiStar, Candle) -> Option<f64> = <DojiStar as Indicator>::update;
 ```
 
-- **Always emits a value.** Never `None`; warmup and no-match bars return `0.0`.
-- **Node.** `update(open, high, low, close)` → `number`; `batch(open, high, low,
-  close)` → `Array<number>`.
-- **Python.** `update(candle)` → `float`; `batch(open, high, low, close)` → 1-D
-  `array.array('d')` (`0.0` on warmup / no-match).
+- No pattern is `0.0`, never `None`.
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 2`. The first bar returns `0.0` (`first_bar_returns_zero`,
-`accessors_and_metadata`).
+`warmup_period() == 2`; `0.0` before that.
 
 ## Edge cases
 
@@ -65,7 +60,7 @@ const _: fn(&mut DojiStar, Candle) -> Option<f64> = <DojiStar as Indicator>::upd
   `0.0` (`no_gap_yields_zero`).
 - **First body must be long.** A short first body yields `0.0`
   (`short_first_body_yields_zero`).
-- **Reset.** `reset()` clears the one-bar cache (`reset_clears_state`).
+- **Reset** forgets the prior candle.
 
 ## Examples
 
@@ -147,11 +142,11 @@ for bar in candle_stream {
 
 ## References
 
-- Steve Nison, *Japanese Candlestick Charting Techniques* (1991).
+- [Nison, 1991](/Conventions#books)
 
 ## See also
 
 - [MorningDojiStar](/Indicators/Indicator-MorningDojiStar) /
   [EveningDojiStar](/Indicators/Indicator-EveningDojiStar) — confirmed three-bar stars.
 - [AbandonedBaby](/Indicators/Indicator-AbandonedBaby) — the full-gap island version.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All candlestick patterns](/Indicators-Overview#candlestick-patterns)
