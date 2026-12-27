@@ -9,7 +9,7 @@
 | Item                | Value                                                          |
 |---------------------|----------------------------------------------------------------|
 | Family              | Microstructure                                                 |
-| Input type          | `OrderBook` — sorted bid/ask depth snapshot                    |
+| Input type          | [`OrderBook`](/Conventions#trades-and-books)                    |
 | Output type         | `f64`                                                          |
 | Output range        | `≥ 0` for a well-formed book                                   |
 | Default parameters  | none                                                           |
@@ -34,11 +34,9 @@ None. Construct with `DepthSlope::new()`.
 
 ## Inputs / Outputs
 
-`Indicator<Input = OrderBook, Output = f64>`. The bindings take a depth snapshot
-as four arrays — `update(bid_px, bid_sz, ask_px, ask_sz)` — with bids
-best-first (descending price) and asks best-first (ascending price). Python /
-Node `batch` accept a list of such snapshots and return a 1-D array. WASM is
-streaming-only.
+The slope is fitted over all levels you pass, so pass the depth you care about: a book cut
+to ten levels gives the slope of ten levels.
+[Signatures](/Conventions#trades-and-books): four arrays per snapshot.
 
 ## Warmup
 
@@ -125,4 +123,4 @@ quickly cumulative liquidity builds as you move away from the touch.
   pressure, the *imbalance* of the book rather than its slope.
 - [Microprice](/Indicators/Indicator-Microprice) — fair value from top-of-book sizes.
 - [KylesLambda](/Indicators/Indicator-KylesLambda) — realised impact from executed flow.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All microstructure indicators](/Indicators-Overview#microstructure)

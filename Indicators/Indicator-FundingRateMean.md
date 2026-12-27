@@ -46,9 +46,8 @@ per tick, `window = 3` is a day on a venue that settles every eight hours. `0` i
 
 ## Inputs / Outputs
 
-Averaging happens over the rates alone: `update(funding_rate)`. Python / Node `batch` accept
-a single `funding_rate` array and return a 1-D array (`NaN` during warmup); WASM
-is streaming-only.
+Averaging happens over the rates alone: `update(funding_rate)`. `batch` takes an
+array of rates and returns the means, `NaN` until the first window is full.
 
 ## Warmup
 

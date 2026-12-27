@@ -8,7 +8,7 @@
 | Item                | Value                                                          |
 |---------------------|----------------------------------------------------------------|
 | Family              | Microstructure                                                 |
-| Input type          | `OrderBook` — sorted bid/ask depth snapshot                    |
+| Input type          | [`OrderBook`](/Conventions#trades-and-books)                    |
 | Output type         | `f64`                                                          |
 | Output range        | `[−1, +1]`                                                     |
 | Default parameters  | none                                                           |
@@ -32,9 +32,9 @@ None. Construct with `OrderBookImbalanceFull::new()`.
 
 ## Inputs / Outputs
 
-`Indicator<Input = OrderBook, Output = f64>`. Bindings:
-`update(bid_px, bid_sz, ask_px, ask_sz)`; Python / Node `batch` over a list of
-snapshots → 1-D array. WASM streaming-only.
+Every level counts with its full size, near or far, so two venues with different depth
+limits are not comparable.
+[Signatures](/Conventions#trades-and-books): four arrays per snapshot.
 
 ## Warmup
 
@@ -114,4 +114,4 @@ slowest, broadest member of the family.
   middle ground.
 - [DepthSlope](/Indicators/Indicator-DepthSlope) — the *shape* of the resting book, not just
   its net imbalance.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All microstructure indicators](/Indicators-Overview#microstructure)

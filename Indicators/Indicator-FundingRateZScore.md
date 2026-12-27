@@ -36,9 +36,8 @@ running sum and sum-of-squares. A window with zero dispersion yields `0`. See
 
 ## Inputs / Outputs
 
-The raw rate goes in, not a mean or a deviation: `update(funding_rate)`. Python / Node `batch` accept
-a single `funding_rate` array and return a 1-D array (`NaN` during warmup); WASM
-is streaming-only.
+The raw rate goes in, not a mean or a deviation: `update(funding_rate)`. `batch` scores a
+whole array of rates, each against the window that ends with it.
 
 ## Warmup
 

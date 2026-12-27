@@ -43,7 +43,7 @@ None. Construct with `LongShortRatio::new()`.
 
 Long first, short second: `update(long_size, short_size)`. Python / Node
 `batch` accept two equal-length arrays `(long_size, short_size)` and return a
-1-D array; WASM is streaming-only.
+1-D array.
 
 ## Warmup
 

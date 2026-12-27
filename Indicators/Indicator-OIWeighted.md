@@ -46,7 +46,7 @@ None. Construct with `OIWeighted::new()`.
 
 The price to average, then its weight: `update(mark_price, open_interest)`. Python / Node
 `batch` accept two equal-length arrays `(mark_price, open_interest)` and return a
-1-D array; WASM is streaming-only.
+1-D array.
 
 ## Warmup
 

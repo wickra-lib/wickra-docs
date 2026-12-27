@@ -43,8 +43,8 @@ None. Construct with `FundingRate::new()`.
 
 ## Inputs / Outputs
 
-A binding call is as plain as the indicator: `update(funding_rate)`. Python / Node `batch` accept
-a single `funding_rate` array and return a 1-D array; WASM is streaming-only.
+A binding call is as plain as the indicator: `update(funding_rate)`. `batch` takes the
+rates as one array and returns them as one.
 
 ## Warmup
 

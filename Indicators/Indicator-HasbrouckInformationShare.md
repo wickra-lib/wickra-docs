@@ -158,8 +158,7 @@ for (venue_a, venue_b) in price_feed {
 }
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -194,4 +193,4 @@ Price Discovery", *Journal of Finance*.
 - [Indicator-LeadLagCrossCorrelation](/Indicators/Indicator-LeadLagCrossCorrelation) — cross-correlation lead/lag.
 - [Indicator-Cointegration](/Indicators/Indicator-Cointegration) — long-run price linkage.
 - [Indicator-RollingCorrelation](/Indicators/Indicator-RollingCorrelation) — rolling return correlation.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All microstructure indicators](/Indicators-Overview#microstructure)

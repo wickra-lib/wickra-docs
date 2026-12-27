@@ -46,7 +46,7 @@ None. Construct with `TermStructureBasis::new()`.
 The bindings expose the two
 fields this indicator reads: `update(futures_price, index_price)`. Python / Node
 `batch` accept two equal-length arrays `(futures_price, index_price)` and return
-a 1-D array of fractions; WASM is streaming-only.
+a 1-D array of fractions.
 
 ## Warmup
 

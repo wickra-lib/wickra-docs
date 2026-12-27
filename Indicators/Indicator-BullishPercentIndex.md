@@ -66,8 +66,7 @@ above_ma, on_buy_signal)`.
   `batch(...)` takes five array groups per tick and returns an `array.array('d')`.
 - **Node**: `update(change, volume, newHigh, newLow, onBuySignal)`; `batch` returns
   `number[]`.
-- **WASM**: `update(change, volume, newHigh, newLow, onBuySignal)` only; every array
-  is numeric (non-zero is true).
+- **WASM**: as Node, but `onBuySignal` is numeric like the other flags.
 
 ## Warmup
 

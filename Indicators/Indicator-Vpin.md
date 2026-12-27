@@ -30,7 +30,7 @@ The aggressor `Side` of each trade classifies its volume directly. A single
 trade may span several buckets; its volume is split across boundaries. Values
 near `1` signal a strongly one-sided flow (a toxic regime).
 
-Source: `crates/wickra-core/src/indicators/vpin.rs`.
+Source: `vpin.rs`.
 
 ## Parameters
 
@@ -43,16 +43,15 @@ Source: `crates/wickra-core/src/indicators/vpin.rs`.
 
 ## Inputs / Outputs
 
-From `crates/wickra-core/src/indicators/vpin.rs`:
-
 ```rust
 use wickra::{Indicator, Trade, Vpin};
 // Vpin: Input = Trade, Output = f64
 const _: fn(&mut Vpin, Trade) -> Option<f64> = <Vpin as Indicator>::update;
 ```
 
-Node `update(price, size, isBuy)` and `batch(price[], size[], isBuy[])`; Python
-`update(price, size, is_buy)` and `batch(price, size, is_buy)` → `array.array('d')`.
+Size fills the volume buckets and the side says whether it counts as buying or selling in
+them; the price is not used.
+[Signatures](/Conventions#trades-and-books): price, size, side.
 
 ## Warmup
 
@@ -156,4 +155,4 @@ World" (2012).
 
 - [Indicator-OrderFlowImbalance](/Indicators/Indicator-OrderFlowImbalance) — quote-side pressure.
 - [Indicator-TradeImbalance](/Indicators/Indicator-TradeImbalance) — signed-volume imbalance.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All microstructure indicators](/Indicators-Overview#microstructure)

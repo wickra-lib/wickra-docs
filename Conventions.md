@@ -37,8 +37,8 @@ does not influence it.
 A market-breadth indicator reads the whole universe at one moment: a `CrossSection`, a list
 of `Member`s with a signed `change`, a `volume` and the flags `new_high` and `new_low`. The
 bindings pass it as four arrays of equal length, one entry per symbol; `batch` takes one such
-group per tick. WASM has `update` only, because the universe may change its size from tick to
-tick, and its flags are numbers (non-zero is true). A tick costs time in proportion to the
+group per tick, and the universe may change its size between ticks. In WASM the flags are
+numbers (non-zero is true). A tick costs time in proportion to the
 number of symbols. `CrossSection::new` rejects an empty universe, a `change` that is not
 finite and a negative volume.
 
@@ -50,6 +50,14 @@ and short liquidations, and a timestamp. In Rust the whole tick goes in, and
 `DerivativesTick::new` checks it: the funding rate must be finite, the three prices positive,
 the sizes and volumes not negative. The bindings ask only for the fields the indicator reads,
 in the order its page gives.
+
+### Trades and order books {#trades-and-books}
+
+A `Trade` is a price, a size and the aggressor's side; a `TradeQuote` adds the mid-price that
+stood when it was executed. The bindings pass the fields as separate values, `batch` as
+arrays of equal length. An `OrderBook` is a snapshot with both sides sorted from the best
+price outward: bids falling, asks rising. It is passed as four arrays, and `batch` takes a
+list of snapshots. `OrderBook::new` rejects a crossed or unsorted book.
 
 ## What comes back {#outputs}
 

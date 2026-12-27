@@ -42,7 +42,7 @@ multi-output indicator: the bindings expose the two fields it reads,
   array.
 - **Node** — `update` returns `{ long, short, net, total, imbalance }`;
   `batch` returns a flat `Float64Array` of length `n · 5` (row-major).
-- **WASM** — `update` returns the object with camelCase keys; streaming-only.
+- **WASM** — `update` returns the same object, `batch` the same flat array.
 
 ## Warmup
 

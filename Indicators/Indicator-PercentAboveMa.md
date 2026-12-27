@@ -52,8 +52,7 @@ on_buy_signal)`.
   takes five array groups per tick and returns an `array.array('d')`.
 - **Node**: `update(change, volume, newHigh, newLow, aboveMa)`; `batch` returns
   `number[]`.
-- **WASM**: `update(change, volume, newHigh, newLow, aboveMa)` only; every array is
-  numeric (non-zero is true).
+- **WASM**: as Node, with `aboveMa` as numbers: `1` above, `0` below.
 
 ## Warmup
 

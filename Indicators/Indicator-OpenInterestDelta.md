@@ -46,7 +46,7 @@ None. Construct with `OpenInterestDelta::new()`.
 The bindings expose only the
 field this indicator reads: `update(open_interest)`. Python / Node `batch`
 accept a single `open_interest` array and return a 1-D array (`NaN` on the first,
-seeding tick); WASM is streaming-only.
+seeding tick).
 
 ## Warmup
 

@@ -43,8 +43,7 @@ None. Construct with `TakerBuySellRatio::new()`.
 The bindings expose the two
 fields this indicator reads: `update(taker_buy_volume, taker_sell_volume)`.
 Python / Node `batch` accept two equal-length arrays
-`(taker_buy_volume, taker_sell_volume)` and return a 1-D array; WASM is
-streaming-only.
+`(taker_buy_volume, taker_sell_volume)` and return a 1-D array.
 
 ## Warmup
 

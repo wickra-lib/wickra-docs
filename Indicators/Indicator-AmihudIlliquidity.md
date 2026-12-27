@@ -47,10 +47,8 @@ const _: fn(&mut AmihudIlliquidity, Trade) -> Option<f64> =
     <AmihudIlliquidity as Indicator>::update;
 ```
 
-Node `update(price, size, isBuy)` and `batch(price[], size[], isBuy[])`; Python
-`update(price, size, is_buy)` and `batch(price, size, is_buy)` → `array.array('d')`.
-(The aggressor side is accepted for a uniform trade API but does not affect the
-value.)
+Every binding takes the [trade](/Conventions#trades-and-books) with its aggressor side,
+because all trade indicators share one signature. The side does not affect the value.
 
 ## Warmup
 
@@ -149,4 +147,4 @@ Amihud, "Illiquidity and Stock Returns: Cross-Section and Time-Series Effects"
 
 - [Indicator-RollMeasure](/Indicators/Indicator-RollMeasure) — spread from price-change covariance.
 - [Indicator-Vpin](/Indicators/Indicator-Vpin) — flow toxicity.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All microstructure indicators](/Indicators-Overview#microstructure)

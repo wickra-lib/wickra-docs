@@ -9,7 +9,7 @@
 | Item                | Value                                                          |
 |---------------------|----------------------------------------------------------------|
 | Family              | Microstructure                                                 |
-| Input type          | `TradeQuote` — a trade plus the mid prevailing at execution    |
+| Input type          | [`TradeQuote`](/Conventions#trades-and-books)    |
 | Output type         | `f64` (basis points)                                           |
 | Output range        | unbounded; positive when the aggressor pays                    |
 | Default parameters  | none                                                           |
@@ -44,10 +44,10 @@ None. Construct with `EffectiveSpread::new()`.
 
 ## Inputs / Outputs
 
-`Indicator<Input = TradeQuote, Output = f64>`. The bindings take a trade plus
+The bindings take a trade plus
 its mid as four scalars: `update(price, size, is_buy, mid)`. Python / Node
 `batch` accept four equal-length arrays `(price, size, is_buy, mid)` and return
-a 1-D array of basis points. WASM is streaming-only.
+a 1-D array of basis points.
 
 ## Warmup
 
@@ -136,4 +136,4 @@ execution-quality metric venues and brokers report.
 - [RealizedSpread](/Indicators/Indicator-RealizedSpread) — effective spread net of price
   impact (the maker's take).
 - [KylesLambda](/Indicators/Indicator-KylesLambda) — price impact per unit of signed flow.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All microstructure indicators](/Indicators-Overview#microstructure)

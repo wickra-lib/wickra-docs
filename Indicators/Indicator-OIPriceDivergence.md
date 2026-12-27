@@ -40,7 +40,7 @@ reference open interest is zero, the OI term contributes zero. See
 
 Open interest comes before the price: `update(open_interest, mark_price)`. Python / Node
 `batch` accept two equal-length arrays `(open_interest, mark_price)` and return a
-1-D array (`NaN` during warmup); WASM is streaming-only.
+1-D array (`NaN` during warmup).
 
 ## Warmup
 

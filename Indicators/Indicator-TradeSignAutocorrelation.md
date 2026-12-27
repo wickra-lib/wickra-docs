@@ -35,8 +35,7 @@ algorithmic execution); near zero is balanced flow; negative is alternating
 |----------|---------|---------------|-------------|--------|-------------|
 | `period` | `usize` | `20` (Python) | `>= 2`      | `trade_sign_autocorrelation.rs:55` | Rolling window of trades. `< 2` errors with `Error::InvalidPeriod`. |
 
-The `period` getter returns the window; `value` returns the current output if
-ready.
+Getters: `period`, `value`.
 
 ## Inputs / Outputs
 
@@ -65,7 +64,8 @@ trade signs (`first_emission_at_warmup_period` pins this).
   pins this).
 - **Alternating flow → −1.** Strictly alternating signs give `−1`
   (`alternating_flow_is_minus_one` pins this).
-- **Bounded.** The reading stays within `[−1, +1]` (`output_in_range` pins this).
+- **Bounded.** A window of buys alone reads exactly `+1`, strict alternation exactly `−1`;
+  everything else lies between (`output_in_range`).
 - **Reset.** `t.reset()` clears the sign window and the last value
   (`reset_clears_state`).
 
@@ -126,8 +126,7 @@ for trade in trade_feed {
 }
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -157,4 +156,4 @@ Bouchaud, J.-P., et al. (2004), "Fluctuations and response in financial markets"
 - [Indicator-OrderFlowImbalance](/Indicators/Indicator-OrderFlowImbalance) — signed flow imbalance.
 - [Indicator-TradeImbalance](/Indicators/Indicator-TradeImbalance) — buy/sell volume imbalance.
 - [Indicator-Vpin](/Indicators/Indicator-Vpin) — volume-synchronised informed-trading probability.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All microstructure indicators](/Indicators-Overview#microstructure)

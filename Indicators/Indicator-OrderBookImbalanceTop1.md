@@ -8,7 +8,7 @@
 | Item                | Value                                                          |
 |---------------------|----------------------------------------------------------------|
 | Family              | Microstructure                                                 |
-| Input type          | `OrderBook` — sorted bid/ask depth snapshot                    |
+| Input type          | [`OrderBook`](/Conventions#trades-and-books)                    |
 | Output type         | `f64`                                                          |
 | Output range        | `[−1, +1]`                                                     |
 | Default parameters  | none                                                           |
@@ -30,10 +30,9 @@ None. Construct with `OrderBookImbalanceTop1::new()`.
 
 ## Inputs / Outputs
 
-`Indicator<Input = OrderBook, Output = f64>`. Bindings take a snapshot as four
-arrays: `update(bid_px, bid_sz, ask_px, ask_sz)` (bids descending, asks
-ascending). Python / Node `batch` take a list of such snapshots → 1-D array.
-WASM streaming-only.
+It looks at the first entry of `bid_sz` and `ask_sz`; deeper levels may be passed and are
+ignored.
+[Signatures](/Conventions#trades-and-books): four arrays per snapshot.
 
 ## Warmup
 
@@ -115,4 +114,4 @@ the easiest to manipulate.
 - [OrderBookImbalanceFull](/Indicators/Indicator-OrderBookImbalanceFull) — whole-book
   pressure for slower bias.
 - [Microprice](/Indicators/Indicator-Microprice) — turns this imbalance into a fair value.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All microstructure indicators](/Indicators-Overview#microstructure)

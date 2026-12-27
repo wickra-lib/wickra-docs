@@ -48,9 +48,8 @@ use wickra::{Indicator, RollMeasure, Trade};
 const _: fn(&mut RollMeasure, Trade) -> Option<f64> = <RollMeasure as Indicator>::update;
 ```
 
-Node `update(price, size, isBuy)` and `batch(price[], size[], isBuy[])`; Python
-`update(price, size, is_buy)` and `batch(price, size, is_buy)` → `array.array('d')`.
-(Size and side are accepted for a uniform trade API but only the price is used.)
+Roll's estimate needs nothing but trade prices. The bindings still take the whole
+[trade](/Conventions#trades-and-books); size and side are ignored.
 
 ## Warmup
 
@@ -151,4 +150,4 @@ Market" (1984).
 - [Indicator-QuotedSpread](/Indicators/Indicator-QuotedSpread) — quote-based spread.
 - [Indicator-EffectiveSpread](/Indicators/Indicator-EffectiveSpread) — trade-vs-mid spread.
 - [Indicator-AmihudIlliquidity](/Indicators/Indicator-AmihudIlliquidity) — price-impact liquidity.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All microstructure indicators](/Indicators-Overview#microstructure)
