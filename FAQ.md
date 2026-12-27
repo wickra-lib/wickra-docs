@@ -44,12 +44,12 @@ marshalling bugs between languages.
 
 It compares with a relative tolerance, not bit by bit:
 
-- **462 indicators** use only IEEE-754 arithmetic, which gives the same bits on every
-  machine. Their bound is `1e-12`.
-- **53 indicators** call a logarithm, sine, exponential or similar from the platform's
+- **462 of the 515 indicators** use only IEEE-754 arithmetic, which gives the same bits
+  on every machine. Their bound is `1e-12`.
+- **The other 53** call a logarithm, sine, exponential or similar from the platform's
   math library, and those libraries differ in the last bit. Their bound is `1e-6`.
-- The C and C++ runner applies `1e-6` to all 515. The Python modules do so outside the
-  358 indicators with a single value per bar. In R, four indicators have `1e-9`, because
+- The C and C++ runner applies `1e-6` to all 515. The Python modules do so except for the
+  358 that return a single value per bar. In R, four indicators have `1e-9`, because
   R reads the decimal input with a parser of its own.
 
 The 53 are listed in
