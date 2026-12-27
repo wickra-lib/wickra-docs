@@ -5,7 +5,7 @@ description: "Wickra for Rust: cargo add wickra, a facade over wickra-core with 
 
 # Quickstart: Rust
 
-> **This is the reference.** The Rust core writes the golden fixtures that the nine other languages are tested against bit for bit, so what you compute here is what every binding computes ([how](FAQ#do-all-the-language-bindings-compute-the-same-values)).
+> **This is the reference.** The Rust core writes the golden fixtures that the nine other languages are tested against, and every binding calls the code you call here ([how closely they agree](FAQ#do-all-the-language-bindings-compute-the-same-values)).
 
 A five-minute tour of the Wickra Rust crate. By the end you will have run a
 batch SMA, fed an RSI tick by tick, and composed two indicators with `Chain`.

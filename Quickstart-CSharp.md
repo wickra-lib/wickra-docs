@@ -5,7 +5,7 @@ description: "Wickra for C#: dotnet add package Wickra, the native library prebu
 
 # Quickstart: C&#35;
 
-> **Same bits as Rust.** `Wickra.Tests/GoldenAllTests.g.cs`, generated from the Rust core's golden fixtures, runs all 515 indicators through this package under `dotnet test` and fails on a single differing bit ([details](FAQ#do-all-the-language-bindings-compute-the-same-values)).
+> **Compared with Rust's output.** `Wickra.Tests/GoldenAllTests.g.cs` runs all 515 indicators through this package under `dotnet test`, with `Update` and with `Batch`, against the Rust core's golden fixtures ([tolerances](FAQ#do-all-the-language-bindings-compute-the-same-values)).
 
 A five-minute tour of the Wickra C# binding — the first language shim on the
 C ABI hub. Indicators are `IDisposable` classes behind a `SafeHandle`

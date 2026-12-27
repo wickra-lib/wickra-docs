@@ -36,13 +36,26 @@ with streaming; use `batch_fast` when a backfill's speed matters more. See
 
 ## Do all the language bindings compute the same values?
 
-Yes — proven, not promised. The Rust core emits a shared golden fixture (a
-deterministic input series plus its reference output) for every one of the 515
-indicators, and **all 10 languages** — Rust, Python, Node.js, WASM, C, C++, C#,
-Go, Java and R — replay that input and are checked **bit-for-bit against the
-Rust reference in CI**. There is one implementation; every binding is verified
-to match it exactly (this check has already caught and fixed real cross-language
-marshalling bugs).
+Yes. There is one implementation, in Rust, and Python, Node.js, WASM, C, C++, C#,
+Go, Java and R call it. What the core computes for all 515 indicators over a fixed
+input series is recorded as a golden fixture, and CI replays that input through every
+language and compares the results with the record. The check has already caught real
+marshalling bugs between languages.
+
+It compares with a relative tolerance, not bit by bit:
+
+- **462 indicators** use only IEEE-754 arithmetic, which gives the same bits on every
+  machine. Their bound is `1e-12`.
+- **53 indicators** call a logarithm, sine, exponential or similar from the platform's
+  math library, and those libraries differ in the last bit. Their bound is `1e-6`.
+- The C and C++ runner applies `1e-6` to all 515. The Python modules do so outside the
+  358 indicators with a single value per bar. In R, four indicators have `1e-9`, because
+  R reads the decimal input with a parser of its own.
+
+The 53 are listed in
+[`libm_dependent.txt`](https://github.com/wickra-lib/wickra/blob/main/testdata/golden/libm_dependent.txt).
+Within one language on one machine there is no tolerance: `batch` equals `update`
+[bit for bit](Conventions#streaming-equals-batch).
 
 ## What does `warmup_period()` mean?
 

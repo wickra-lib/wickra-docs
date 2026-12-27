@@ -5,7 +5,7 @@ description: "Wickra for Go: go get github.com/wickra-lib/wickra-go/v2, a cgo mo
 
 # Quickstart: Go
 
-> **Pinned to the Rust core.** `golden_all_test.go` runs every one of the 515 indicators under `go test` and compares each output with the Rust core's golden fixture, so a drift of one bit fails CI ([how](FAQ#do-all-the-language-bindings-compute-the-same-values)).
+> **Pinned to the Rust core.** `golden_all_test.go` runs every one of the 515 indicators under `go test` and compares each output with the Rust core's golden fixture, `Update` and `Batch` alike ([how closely](FAQ#do-all-the-language-bindings-compute-the-same-values)).
 
 A five-minute tour of the Wickra Go binding — a cgo shim on the C ABI hub.
 Constructors such as `wickra.NewSma(14)` return the indicator and an `error`,

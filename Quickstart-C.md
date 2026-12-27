@@ -5,7 +5,7 @@ description: "Wickra in C and C++: link the prebuilt libwickra, include wickra.h
 
 # Quickstart: C / C++
 
-> **Checked through the shims built on it.** C#, Go, Java and R all call into this C ABI, and their golden suites replay all 515 indicators through it in CI against the Rust core's fixtures, bit for bit; the C job itself builds and runs a CMake smoke example under ctest ([how](FAQ#do-all-the-language-bindings-compute-the-same-values)).
+> **Checked directly and through the shims built on it.** `examples/c/golden_test.c` calls all 515 indicators through `wickra.h`, compiled once as C and once as C++, and ctest runs both on Linux, macOS and Windows; C#, Go, Java and R send their own golden suites through the same ABI ([tolerances](FAQ#do-all-the-language-bindings-compute-the-same-values)).
 
 A five-minute tour of the Wickra C ABI — the hub every C-capable language links
 against. Each indicator is an opaque handle from `wickra_<name>_new` that you

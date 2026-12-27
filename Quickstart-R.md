@@ -5,7 +5,7 @@ description: "Wickra for R: a .Call package over the Wickra C ABI. Build the C l
 
 # Quickstart: R
 
-> **Tested like the other nine.** testthat's `test-golden-all.R` replays the Rust fixtures through this package on every CI run and expects identical doubles ([how](FAQ#do-all-the-language-bindings-compute-the-same-values)).
+> **Tested like the other nine.** testthat's `test-golden-all.R` replays the Rust fixtures through this package in CI, `update` and `batch` both ([tolerances, four of them R's own](FAQ#do-all-the-language-bindings-compute-the-same-values)).
 
 A five-minute tour of the Wickra R binding — a `.Call` shim on the C ABI hub.
 Its handles are freed by a registered finalizer, so nothing is released by
@@ -39,7 +39,7 @@ library(wickra)
 
 sma <- Sma(14)             # stops with an error on invalid params
 w <- warmup_period(sma)    # updates until ready: 14
-v <- update(sma, 42)       # NA while warming up
+v <- update(sma, 42)       # NaN while warming up
 ready <- is_ready(sma)     # FALSE until warmed up
 reset(sma)                 # back to a fresh state
 # the native handle is freed automatically when `sma` is garbage-collected
@@ -66,14 +66,14 @@ prices <- c(
 )
 for (i in seq_along(prices)) {
   r <- update(rsi, prices[i])
-  if (!is.na(r)) {           # NA during the 15-bar warmup
+  if (!is.na(r)) {           # NaN before bar 15; is.na() is TRUE for NaN too
     cat(sprintf("tick %2d  rsi=%.4f\n", i, r))
   }
 }
 
-# 2. Batch: one SMA(3) call over five prices writes NA at warmup.
+# 2. Batch: one SMA(3) call over five prices writes NaN at warmup.
 batch(Sma(3), c(1, 2, 3, 4, 5))
-# -> NA NA 2 3 4
+# -> NaN NaN 2 3 4
 ```
 
 The first RSI value lands on tick 15. Batch output is bit-for-bit identical to

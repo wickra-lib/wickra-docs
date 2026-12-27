@@ -5,7 +5,7 @@ description: "Wickra for Python: pip install wickra, prebuilt wheels for 3.9-3.1
 
 # Quickstart: Python
 
-> **Bit for bit with Rust.** Six pytest modules (`test_golden_scalar.py`, `test_golden_multi.py` and four more) compare this package's outputs with the Rust core's golden fixtures in CI ([how](FAQ#do-all-the-language-bindings-compute-the-same-values)).
+> **Checked against Rust.** Five pytest modules (`test_golden_scalar.py`, `test_golden_multi.py` and three more) compare this package's outputs with the Rust core's golden fixtures in CI, and a sixth its indicator names ([how closely](FAQ#do-all-the-language-bindings-compute-the-same-values)).
 
 A five-minute tour of the Wickra Python binding. By the end you will have run
 a batch RSI over a list of prices, fed the same indicator one tick at a time,

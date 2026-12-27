@@ -66,9 +66,9 @@ list of snapshots. `OrderBook::new` rejects a crossed or unsorted book.
 | Rust | `None` | `None` (`batch`), `NaN` (`batch_nan`) | `f64` | a struct |
 | Python | `None` | `NaN` | `float`, batch an `array.array('d')` | a tuple, batch a `Matrix` with one column per output |
 | Node.js | `null` | `NaN` | `number`, batch an `Array<number>` | an object, batch a flat array, one row after the other |
-| WASM | `null` or `undefined` | `NaN` | `number`, batch a `Float64Array` | an object, batch a flat `Float64Array` |
+| WASM | `undefined` | `NaN` | `number`, batch a `Float64Array` | an object, batch a flat `Float64Array` |
 | C, C++, C#, Go, Java | `NaN` | `NaN` | a double | a struct or record |
-| R | `NA` | `NA` | a numeric | a named result |
+| R | `NaN`, `NA` in each field of a multi-output one | `NaN` | a numeric | a named vector, batch a matrix with named columns |
 
 ### Bands with three lines {#bands}
 

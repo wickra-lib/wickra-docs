@@ -12,10 +12,10 @@ Node.js, WASM, and Rust itself, plus a C ABI that any C-capable language
 (C, C++, C#, Go, Java, R) links against. The same `update` call you write inside
 a live trading loop also drives the historical backtest of that same
 strategy — there is no second code path that drifts behind the streaming one.
-There is also only one *implementation*: every one of the 515 indicators is
-replayed through all 10 languages and checked bit-for-bit against the Rust
-reference (golden fixtures, in CI), so the math is verifiably identical
-everywhere.
+There is also only one *implementation*: all 10 languages call the same Rust
+core, and CI compares what each of them returns for the 515 indicators with the
+core's recorded values
+([how closely](FAQ#do-all-the-language-bindings-compute-the-same-values)).
 
 The project ships 515 indicators across twenty-four families — moving averages,
 momentum oscillators, trend & directional, price oscillators, volatility &

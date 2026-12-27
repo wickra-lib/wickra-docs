@@ -5,7 +5,7 @@ description: "Wickra for Java 22+: the Foreign Function & Memory API (Panama), n
 
 # Quickstart: Java
 
-> **Asserted against Rust's outputs.** The JUnit suite `GoldenAllTest` feeds each of the 515 indicators the fixture inputs and expects the Rust core's results exactly, on every CI run ([why that holds](FAQ#do-all-the-language-bindings-compute-the-same-values)).
+> **Asserted against Rust's outputs.** The JUnit suite `GoldenAllTest` feeds each of the 515 indicators the fixture inputs in CI and compares the answers with the Rust core's ([how closely](FAQ#do-all-the-language-bindings-compute-the-same-values)).
 
 A five-minute tour of the Wickra Java binding — a language shim on the C ABI
 hub built on the Java Foreign Function & Memory API (Panama). Indicators are
