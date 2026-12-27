@@ -11,7 +11,7 @@
 | Input type         | `Candle` (uses `high`, `low`)                          |
 | Output type        | `f64` (`+1` / `-1` / `0`)                              |
 | Output range       | `{-1.0, 0.0, +1.0}`                                    |
-| Default parameters | none (swing threshold 5%, level tolerance 3%, baked)   |
+| Default parameters | none                                                   |
 | Warmup period      | `6`                                                    |
 | Interpretation     | Reversal — confirmed on the third matching extreme     |
 
@@ -40,8 +40,8 @@ See `crates/wickra-core/src/indicators/triple_top_bottom.rs`.
 
 ## Parameters
 
-None. Swing threshold `0.05` and level tolerance `0.03` are baked-in family
-constants (`pattern_swing.rs`). `TripleTopBottom::new` is infallible.
+None. All three extremes must agree within the
+[level tolerance](/Conventions#swing-patterns).
 
 ## Inputs / Outputs
 
@@ -50,24 +50,20 @@ const _: fn(&mut wickra::TripleTopBottom, wickra::Candle) -> Option<f64> =
     <wickra::TripleTopBottom as wickra::Indicator>::update;
 ```
 
-- **Python.** `update((o,h,l,c,v,ts))` → `float` (never `None`);
-  `batch(open, high, low, close)` → `array.array('d')`.
-- **Node.** `update(open, high, low, close)` → `number`;
-  `batch(open, high, low, close)` → `number[]`.
-- **WASM.** `update(open, high, low, close)` → `number`.
+- `None` until there are five swings.
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 6`. Five confirmed pivots are required; the earliest bar that
-can confirm a fifth pivot is the sixth. Pinned by test `accessors_and_metadata`.
+`warmup_period() == 6`: three extremes and the two turns between them are
+[five swings](/Conventions#swing-patterns).
 
 ## Edge cases
 
 - **Triple top reports `-1`** (test `triple_top_is_minus_one`).
 - **Triple bottom reports `+1`** (test `triple_bottom_is_plus_one`).
 - **Divergent third peak reports `0.0`** (test `unequal_third_peak_does_not_trigger`).
-- **`reset` clears state** (test `reset_clears_state`).
-- **Streaming equals batch** (test `batch_equals_streaming`).
+- **Reset** forgets every swing.
 
 ## Examples
 
@@ -88,7 +84,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut pat = TripleTopBottom::new();
     let mut last = 0.0;
     for (ts, (o, h, l, c)) in bars.iter().enumerate() {
-        last = pat.update(Candle::new(*o, *h, *l, *c, 1.0, ts as i64)?).unwrap();
+        last = pat.update(Candle::new(*o, *h, *l, *c, 1.0, ts as i64)?).unwrap_or(0.0);
     }
     println!("{last}"); // -1
     Ok(())
@@ -133,7 +129,7 @@ console.log(last); // -1
 pat = ta.TripleTopBottom()
 for o, h, l, c, v, ts in candle_feed:
     signal = pat.update((o, h, l, c, v, ts))
-    if signal != 0:
+    if signal:  # neither None nor 0.0
         pass  # triple reversal confirmed (strong: three rejections at a level)
 ```
 

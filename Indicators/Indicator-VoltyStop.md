@@ -17,7 +17,7 @@
 | Output type         | `f64` — the active stop level                                                    |
 | Output range        | unbounded (price-units)                                                          |
 | Default parameters  | `atr_period = 14`, `multiplier = 2.0` (`VoltyStop::classic()`)                  |
-| Warmup period       | `atr_period + 1` — ATR seed needs the period, then the anchor needs one close   |
+| Warmup period       | `atr_period` — anchor and first stop land on the bar that seeds the ATR         |
 | Interpretation      | ATR-buffered extreme-anchored stop; flips to opposite side on close-through      |
 
 ## Formula
@@ -63,9 +63,8 @@ and `Error::NonPositiveMultiplier` for non-finite or non-positive
 
 ## Warmup
 
-`warmup_period() == atr_period + 1`. The inner ATR needs
-`atr_period` bars to seed; on the next bar the anchor is initialised
-to the current close and the first stop is emitted.
+`warmup_period() == atr_period`. On the bar that seeds the inner ATR
+the anchor is set to that bar's close and the first stop is emitted.
 
 ## Edge cases
 
@@ -116,7 +115,7 @@ close = base + 1.0
 
 vs = ta.VoltyStop(14, 2.0)
 out = vs.batch(high, low, close)
-print('warmup:', vs.warmup_period())  # 15
+print('warmup:', vs.warmup_period())  # 14
 print('row 30:', out[30])
 ```
 
@@ -179,7 +178,7 @@ for bar in candle_stream {
   bug is "buy when the stop crosses from above price to below"
   which under-counts entries.
 - **Forgetting that the warmup matters.** With `atr_period = 14`,
-  the first 15 candles return `None`. Short backtests will look
+  the first 13 candles return `None`. Short backtests will look
   dominated by warmup.
 
 ## References

@@ -13,7 +13,7 @@
 | Output type | `f64` — `+1.0` bullish setup, `-1.0` bearish setup, `0.0` otherwise |
 | Output range | `{-1.0, 0.0, +1.0}` |
 | Default parameters | none — `Hikkake::new()` |
-| Warmup period | `3` (first two bars always `0.0`) |
+| Warmup period | `3` (`None` before) |
 | Interpretation | Failed-breakout trap; fade the false break |
 
 ## Formula
@@ -47,12 +47,11 @@ use wickra::{Indicator, Hikkake, Candle};
 const _: fn(&mut Hikkake, Candle) -> Option<f64> = <Hikkake as Indicator>::update;
 ```
 
-- No pattern is `0.0`, never `None`.
 - [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 3`; `0.0` before that.
+`warmup_period() == 3`; `None` before that.
 
 ## Edge cases
 
@@ -81,8 +80,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-Some(0.0)
-Some(0.0)
+None
+None
 Some(1.0)
 ```
 
@@ -100,7 +99,7 @@ h = np.array([15.0, 13.0, 12.0])
 l = np.array([5.0,  8.0,  6.0])
 c = np.array([12.0, 12.0, 7.0])
 
-print(ta.Hikkake().batch(o, h, l, c))  # [0. 0. 1.]
+print(ta.Hikkake().batch(o, h, l, c))  # nan, nan, 1.0
 ```
 
 ### Node

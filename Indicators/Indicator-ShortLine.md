@@ -51,13 +51,12 @@ use wickra::{Indicator, ShortLine, Candle};
 const _: fn(&mut ShortLine, Candle) -> Option<f64> = <ShortLine as Indicator>::update;
 ```
 
-- No pattern is `0.0`, never `None`.
 - [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
 `warmup_period() == period`. "Short" needs a yardstick: until `period` earlier
-ranges are averaged, five by default, every candle answers `0.0`.
+ranges are averaged, five by default, every candle answers `None`.
 
 ## Edge cases
 
@@ -89,7 +88,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-[Some(0.0), Some(0.0), Some(0.0), Some(0.0), Some(0.0), Some(1.0)]
+[None, None, None, None, None, Some(1.0)]
 ```
 
 The sixth bar's range `1.1` is below the `3.0` baseline yet its body dominates —
@@ -106,7 +105,7 @@ h = np.array([13.0]*5 + [11.0])
 l = np.array([10.0]*5 + [9.9])
 c = np.array([12.0]*5 + [10.9])
 
-print(ta.ShortLine().batch(o, h, l, c))  # [0. 0. 0. 0. 0. 1.]
+print(ta.ShortLine().batch(o, h, l, c))  # nan while the average fills, then 1.0
 ```
 
 ### Node

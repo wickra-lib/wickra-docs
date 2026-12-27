@@ -36,8 +36,8 @@ otherwise → 0
 ```
 
 Convergence is the key: in a rising wedge the lower line climbs faster than the
-upper; in a falling wedge the upper line drops faster than the lower. See
-`crates/wickra-core/src/indicators/wedge.rs`.
+upper; in a falling wedge the upper line drops faster than the lower. Source:
+`wedge.rs`.
 
 ## Parameters
 
@@ -51,16 +51,13 @@ const _: fn(&mut wickra::Wedge, wickra::Candle) -> Option<f64> =
     <wickra::Wedge as wickra::Indicator>::update;
 ```
 
-- **Python.** `update((o,h,l,c,v,ts))` → `float` (never `None`);
-  `batch(open, high, low, close)` → `array.array('d')`.
-- **Node.** `update(open, high, low, close)` → `number`;
-  `batch(open, high, low, close)` → `number[]`.
-- **WASM.** `update(open, high, low, close)` → `number`.
+- `None` until there are four swings.
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 5`. Four confirmed pivots are required; the earliest bar that
-can confirm a fourth pivot is the fifth. Pinned by test `accessors_and_metadata`.
+`warmup_period() == 5`: a slope needs two points, and there are two lines, so
+[four swings](/Conventions#swing-patterns).
 
 ## Edge cases
 
@@ -68,8 +65,7 @@ can confirm a fourth pivot is the fifth. Pinned by test `accessors_and_metadata`
 - **Falling wedge reports `+1`** (test `falling_wedge_is_plus_one`).
 - **Diverging (broadening) swings report `0.0`**
   (test `diverging_swings_are_not_a_wedge`).
-- **`reset` clears state** (test `reset_clears_state`).
-- **Streaming equals batch** (test `batch_equals_streaming`).
+- **Reset** forgets every swing.
 
 ## Examples
 
@@ -91,7 +87,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut pat = Wedge::new();
     let mut last = 0.0;
     for (ts, (o, h, l, c)) in bars.iter().enumerate() {
-        last = pat.update(Candle::new(*o, *h, *l, *c, 1.0, ts as i64)?).unwrap();
+        last = pat.update(Candle::new(*o, *h, *l, *c, 1.0, ts as i64)?).unwrap_or(0.0);
     }
     println!("{last}"); // -1
     Ok(())

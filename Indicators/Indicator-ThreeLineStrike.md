@@ -14,7 +14,7 @@
 | Output type | `f64` — `+1.0` bullish, `-1.0` bearish, `0.0` otherwise |
 | Output range | `{-1.0, 0.0, +1.0}` |
 | Default parameters | none — `ThreeLineStrike::new()` |
-| Warmup period | `4` (first three bars always `0.0`) |
+| Warmup period | `4` (`None` before) |
 | Interpretation | Classically a *continuation*; the strike is a one-bar pullback |
 
 ## When to use it
@@ -60,13 +60,11 @@ use wickra::{Indicator, ThreeLineStrike, Candle};
 const _: fn(&mut ThreeLineStrike, Candle) -> Option<f64> = <ThreeLineStrike as Indicator>::update;
 ```
 
-- No pattern is `0.0`, never `None`.
 - [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 4`. The first three bars return `0.0`
-(`first_three_bars_return_zero`, `accessors_and_metadata`).
+`warmup_period() == 4`; `None` before that.
 
 ## Edge cases
 
@@ -98,9 +96,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-Some(0.0)
-Some(0.0)
-Some(0.0)
+None
+None
+None
 Some(1.0)
 ```
 
@@ -119,7 +117,7 @@ h = np.array([11.1, 12.1, 13.1, 13.6])
 l = np.array([9.9,  10.4, 11.4, 9.4])
 c = np.array([11.0, 12.0, 13.0, 9.5])
 
-print(ta.ThreeLineStrike().batch(o, h, l, c))  # [0. 0. 0. 1.]
+print(ta.ThreeLineStrike().batch(o, h, l, c))  # nan, nan, nan, 1.0
 ```
 
 ### Node

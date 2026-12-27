@@ -42,7 +42,7 @@ Two-sided: [candlestick signs](/Conventions#candlestick-signs).
 ## Inputs / Outputs
 
 [Signatures](/Conventions#signatures): candle, or OHLC arrays. The first two bars
-return `0.0`.
+are `None`.
 
 ## Warmup
 

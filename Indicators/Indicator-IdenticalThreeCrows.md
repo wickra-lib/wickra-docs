@@ -13,7 +13,7 @@
 | Output type | `f64` — `-1.0` bearish, `0.0` otherwise (never `+1.0`) |
 | Output range | `{-1.0, 0.0}` |
 | Default parameters | `tolerance = 0.001` (10 bps); bindings use the default |
-| Warmup period | `3` (first two bars always `0.0`) |
+| Warmup period | `3` (`None` before) |
 | Interpretation | Strong, orderly bearish continuation/reversal down |
 
 ## Formula
@@ -53,12 +53,11 @@ use wickra::{Indicator, IdenticalThreeCrows, Candle};
 const _: fn(&mut IdenticalThreeCrows, Candle) -> Option<f64> = <IdenticalThreeCrows as Indicator>::update;
 ```
 
-- No pattern is `0.0`, never `None`.
 - [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 3`; `0.0` before that.
+`warmup_period() == 3`; `None` before that.
 
 ## Edge cases
 
@@ -87,8 +86,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-Some(0.0)
-Some(0.0)
+None
+None
 Some(-1.0)
 ```
 
@@ -107,7 +106,7 @@ h = np.array([13.1, 12.1, 11.1])
 l = np.array([11.9, 10.9, 9.9])
 c = np.array([12.0, 11.0, 10.0])
 
-print(ta.IdenticalThreeCrows().batch(o, h, l, c))  # [ 0.  0. -1.]
+print(ta.IdenticalThreeCrows().batch(o, h, l, c))  # nan, nan, -1.0
 ```
 
 ### Node

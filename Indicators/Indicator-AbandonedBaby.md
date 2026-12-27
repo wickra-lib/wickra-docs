@@ -13,7 +13,7 @@
 | Output type | `f64` — `+1.0` bullish, `-1.0` bearish, `0.0` otherwise |
 | Output range | `{-1.0, 0.0, +1.0}` |
 | Default parameters | `tolerance = 0.001` (doji flatness); bindings use the default |
-| Warmup period | `3` (first two bars always `0.0`) |
+| Warmup period | `3` (`None` before) |
 | Interpretation | High-conviction reversal; gap-isolated doji marks the turn |
 
 ## Formula
@@ -53,12 +53,11 @@ use wickra::{Indicator, AbandonedBaby, Candle};
 const _: fn(&mut AbandonedBaby, Candle) -> Option<f64> = <AbandonedBaby as Indicator>::update;
 ```
 
-- No pattern is `0.0`, never `None`.
 - [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 3`; `0.0` before that.
+`warmup_period() == 3`; `None` before that.
 
 ## Edge cases
 
@@ -87,8 +86,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-Some(0.0)
-Some(0.0)
+None
+None
 Some(1.0)
 ```
 
@@ -107,7 +106,7 @@ h = np.array([20.1, 13.1, 18.1])
 l = np.array([14.9, 12.9, 15.9])
 c = np.array([15.0, 13.0, 18.0])
 
-print(ta.AbandonedBaby().batch(o, h, l, c))  # [0. 0. 1.]
+print(ta.AbandonedBaby().batch(o, h, l, c))  # nan, nan, 1.0
 ```
 
 ### Node

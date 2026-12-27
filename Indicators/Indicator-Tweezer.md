@@ -51,7 +51,7 @@ constructor argument in the bindings too.
 
 ## Warmup
 
-`warmup_period() == 2`. First bar returns `0.0`.
+`warmup_period() == 2`; `None` before that.
 
 ## Edge cases
 

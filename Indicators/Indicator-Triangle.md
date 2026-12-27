@@ -12,7 +12,7 @@
 | Input type         | `Candle` (uses `high`, `low`)                          |
 | Output type        | `f64` (`+1` / `-1` / `0`)                              |
 | Output range       | `{-1.0, 0.0, +1.0}`                                    |
-| Default parameters | none (swing threshold 5%, level tolerance 3%, baked)   |
+| Default parameters | none                                                   |
 | Warmup period      | `5`                                                    |
 | Interpretation     | Continuation/bias of a converging range                |
 
@@ -28,13 +28,12 @@ otherwise → 0
 ```
 
 The symmetrical case is directionally neutral, so its sign follows the momentum
-of the most recently confirmed swing. See
-`crates/wickra-core/src/indicators/triangle.rs`.
+of the most recently confirmed swing. Source: `triangle.rs`.
 
 ## Parameters
 
-None. Swing threshold `0.05` and level tolerance `0.03` are baked-in family
-constants (`pattern_swing.rs`). `Triangle::new` is infallible.
+None. Whether a side is flat or sloping is decided by the
+[level tolerance](/Conventions#swing-patterns).
 
 ## Inputs / Outputs
 
@@ -43,16 +42,13 @@ const _: fn(&mut wickra::Triangle, wickra::Candle) -> Option<f64> =
     <wickra::Triangle as wickra::Indicator>::update;
 ```
 
-- **Python.** `update((o,h,l,c,v,ts))` → `float` (never `None`);
-  `batch(open, high, low, close)` → `array.array('d')`.
-- **Node.** `update(open, high, low, close)` → `number`;
-  `batch(open, high, low, close)` → `number[]`.
-- **WASM.** `update(open, high, low, close)` → `number`.
+- `None` until there are four swings.
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 5`. Four confirmed pivots are required; the earliest bar that
-can confirm a fourth pivot is the fifth. Pinned by test `accessors_and_metadata`.
+`warmup_period() == 5`: two highs and two lows draw the two sides, so
+[four swings](/Conventions#swing-patterns).
 
 ## Edge cases
 
@@ -64,8 +60,7 @@ can confirm a fourth pivot is the fifth. Pinned by test `accessors_and_metadata`
   (test `symmetrical_triangle_ending_high_is_minus_one`).
 - **Broadening (expanding) swings report `0.0`**
   (test `expanding_swings_are_not_a_triangle`).
-- **`reset` clears state** (test `reset_clears_state`).
-- **Streaming equals batch** (test `batch_equals_streaming`).
+- **Reset** forgets every swing.
 
 ## Examples
 
@@ -87,7 +82,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut pat = Triangle::new();
     let mut last = 0.0;
     for (ts, (o, h, l, c)) in bars.iter().enumerate() {
-        last = pat.update(Candle::new(*o, *h, *l, *c, 1.0, ts as i64)?).unwrap();
+        last = pat.update(Candle::new(*o, *h, *l, *c, 1.0, ts as i64)?).unwrap_or(0.0);
     }
     println!("{last}"); // 1
     Ok(())

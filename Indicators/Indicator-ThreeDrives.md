@@ -43,11 +43,8 @@ const _: fn(&mut wickra::ThreeDrives, wickra::Candle) -> Option<f64> =
     <wickra::ThreeDrives as wickra::Indicator>::update;
 ```
 
-- **Python.** `update((o,h,l,c,v,ts))` → `float` (never `None`);
-  `batch(open, high, low, close)` → `array.array('d')`.
-- **Node.** `update(open, high, low, close)` → `number`;
-  `batch(open, high, low, close)` → `number[]`.
-- **WASM.** `update(open, high, low, close)` → `number`.
+- `None` until there are seven swings.
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
@@ -62,8 +59,7 @@ returning `None`. Pinned by tests `accessors_and_metadata` and
 - **Three falling drives report `+1`** (test `bullish_three_drives_is_plus_one`).
 - **Asymmetric / non-extending drives report `0.0`**
   (test `asymmetric_drives_do_not_trigger`).
-- **`reset` clears state** (test `reset_clears_state`).
-- **Streaming equals batch** (test `batch_equals_streaming`).
+- **Reset** forgets every swing.
 
 ## Examples
 

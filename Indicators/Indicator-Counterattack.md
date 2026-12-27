@@ -15,7 +15,7 @@
 | Output type | `f64` — `+1.0` bullish, `-1.0` bearish, `0.0` otherwise |
 | Output range | `{-1.0, 0.0, +1.0}` |
 | Default parameters | `equal_tolerance = 0.05` (TA-Lib "equal" factor); bindings use the default |
-| Warmup period | `2` (first bar always `0.0`) |
+| Warmup period | `2` (`None` before) |
 | Interpretation | Two-bar reversal; matching closes mark the line |
 
 ## Formula
@@ -51,12 +51,11 @@ use wickra::{Indicator, Counterattack, Candle};
 const _: fn(&mut Counterattack, Candle) -> Option<f64> = <Counterattack as Indicator>::update;
 ```
 
-- No pattern is `0.0`, never `None`.
 - [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 2`; `0.0` before that.
+`warmup_period() == 2`; `None` before that.
 
 ## Edge cases
 
@@ -86,7 +85,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-Some(0.0)
+None
 Some(1.0)
 ```
 
@@ -104,7 +103,7 @@ h = np.array([20.1, 15.1])
 l = np.array([14.9, 9.9])
 c = np.array([15.0, 15.0])
 
-print(ta.Counterattack().batch(o, h, l, c))  # [0. 1.]
+print(ta.Counterattack().batch(o, h, l, c))  # nan, 1.0
 ```
 
 ### Node

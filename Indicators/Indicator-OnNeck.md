@@ -14,7 +14,7 @@
 | Output type | `f64` — `-1.0` bearish, `0.0` otherwise (never `+1.0`) |
 | Output range | `{-1.0, 0.0}` |
 | Default parameters | none — `OnNeck::new()` |
-| Warmup period | `2` (first bar always `0.0`) |
+| Warmup period | `2` (`None` before) |
 | Interpretation | Bearish continuation; the weakest of the neck-line bounces |
 
 ## Formula
@@ -48,12 +48,11 @@ use wickra::{Indicator, OnNeck, Candle};
 const _: fn(&mut OnNeck, Candle) -> Option<f64> = <OnNeck as Indicator>::update;
 ```
 
-- No pattern is `0.0`, never `None`.
 - [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 2`; `0.0` before that.
+`warmup_period() == 2`; `None` before that.
 
 ## Edge cases
 
@@ -81,7 +80,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-Some(0.0)
+None
 Some(-1.0)
 ```
 
@@ -99,7 +98,7 @@ h = np.array([15.1, 9.1])
 l = np.array([9.0,  6.9])
 c = np.array([10.0, 9.0])
 
-print(ta.OnNeck().batch(o, h, l, c))  # [ 0. -1.]
+print(ta.OnNeck().batch(o, h, l, c))  # nan, -1.0
 ```
 
 ### Node

@@ -37,13 +37,11 @@ last five pivots X-A-B-C-D (the 5-point reading of the Shark):
 direction: D a swing low → +1, a swing high → -1
 ```
 
-See `crates/wickra-core/src/indicators/shark.rs`.
+Source: `shark.rs`.
 
 ## Parameters
 
-None. Swing threshold `0.05` is a baked-in family constant (`pattern_swing.rs`);
-the Fibonacci windows are documented detector constants. `Shark::new` is
-infallible.
+None; ratios and [swing size](/Conventions#swing-patterns) are compiled in.
 
 ## Inputs / Outputs
 
@@ -52,11 +50,8 @@ const _: fn(&mut wickra::Shark, wickra::Candle) -> Option<f64> =
     <wickra::Shark as wickra::Indicator>::update;
 ```
 
-- **Python.** `update((o,h,l,c,v,ts))` → `float` (never `None`);
-  `batch(open, high, low, close)` → `array.array('d')`.
-- **Node.** `update(open, high, low, close)` → `number`;
-  `batch(open, high, low, close)` → `number[]`.
-- **WASM.** `update(open, high, low, close)` → `number`.
+- `None` until there are five swings.
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
@@ -67,9 +62,8 @@ const _: fn(&mut wickra::Shark, wickra::Candle) -> Option<f64> =
 
 - **Bullish Shark reports `+1`** (test `bullish_shark_is_plus_one`).
 - **Bearish Shark reports `-1`** (test `bearish_shark_is_minus_one`).
-- **Legs outside the windows report `0.0`** (test `out_of_ratio_does_not_trigger`).
-- **`reset` clears state** (test `reset_clears_state`).
-- **Streaming equals batch** (test `batch_equals_streaming`).
+- **A leg off its ratio** gives `0.0`.
+- **Reset** forgets every swing.
 
 ## Examples
 
@@ -91,7 +85,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut pat = Shark::new();
     let mut last = 0.0;
     for (ts, (o, h, l, c)) in bars.iter().enumerate() {
-        last = pat.update(Candle::new(*o, *h, *l, *c, 1.0, ts as i64)?).unwrap();
+        last = pat.update(Candle::new(*o, *h, *l, *c, 1.0, ts as i64)?).unwrap_or(0.0);
     }
     println!("{last}"); // 1
     Ok(())
@@ -138,7 +132,7 @@ console.log(last); // 1
 pat = ta.Shark()
 for o, h, l, c, v, ts in candle_feed:
     signal = pat.update((o, h, l, c, v, ts))
-    if signal != 0:
+    if signal:  # neither None nor 0.0
         pass  # Shark completed at D — reversal setup
 ```
 

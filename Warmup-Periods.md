@@ -204,8 +204,8 @@ ready" to "ready" together — there are no rows that have a `signal` but no
 | Indicator                | Constructor                                 | Formula          | warmup for shown args | Inputs at first emission |
 |--------------------------|---------------------------------------------|------------------|-----------------------|--------------------------|
 | `HiLoActivator`          | `HiLoActivator::new(3)`                     | `period + 1`     | 4                     | 4th                      |
-| `VoltyStop`              | `VoltyStop::classic()` (`14, 2.0`)          | `atr_period + 1` | 15                    | 15th                     |
-| `YoyoExit`               | `YoyoExit::classic()` (`14, 2.0`)           | `atr_period + 1` | 15                    | 15th                     |
+| `VoltyStop`              | `VoltyStop::classic()` (`14, 2.0`)          | `atr_period`     | 14                    | 14th                     |
+| `YoyoExit`               | `YoyoExit::classic()` (`14, 2.0`)           | `atr_period`     | 14                    | 14th                     |
 | `DonchianStop`           | `DonchianStop::classic()` (`10`)            | `period`         | 10                    | 10th                     |
 | `PercentageTrailingStop` | `PercentageTrailingStop::classic()` (`5.0`) | constant `1`     | 1                     | 1st                      |
 | `StepTrailingStop`       | `StepTrailingStop::classic()` (`1.0`)       | constant `1`     | 1                     | 1st                      |

@@ -15,7 +15,7 @@
 | Output type | `f64` — `+1.0` bullish, `-1.0` bearish, `0.0` otherwise |
 | Output range | `{-1.0, 0.0, +1.0}` |
 | Default parameters | none — `Breakaway::new()` |
-| Warmup period | `5` (first four bars always `0.0`) |
+| Warmup period | `5` (`None` before) |
 | Interpretation | Reversal that fades an over-extended, gapped run |
 
 ## Formula
@@ -52,13 +52,11 @@ use wickra::{Indicator, Breakaway, Candle};
 const _: fn(&mut Breakaway, Candle) -> Option<f64> = <Breakaway as Indicator>::update;
 ```
 
-- No pattern is `0.0`, never `None`.
 - [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 5`. The first four bars return `0.0`
-(`first_four_bars_return_zero`, `accessors_and_metadata`).
+`warmup_period() == 5`; `None` before that.
 
 ## Edge cases
 
@@ -91,10 +89,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-Some(0.0)
-Some(0.0)
-Some(0.0)
-Some(0.0)
+None
+None
+None
+None
 Some(1.0)
 ```
 
@@ -113,7 +111,7 @@ h = np.array([20.2, 14.1, 13.0, 11.5, 14.7])
 l = np.array([14.8, 11.9, 10.5, 9.0,  9.4])
 c = np.array([15.0, 12.0, 11.0, 9.5,  14.5])
 
-print(ta.Breakaway().batch(o, h, l, c))  # [0. 0. 0. 0. 1.]
+print(ta.Breakaway().batch(o, h, l, c))  # nan, nan, nan, nan, 1.0
 ```
 
 ### Node

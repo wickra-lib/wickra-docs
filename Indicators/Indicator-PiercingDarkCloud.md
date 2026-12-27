@@ -38,8 +38,7 @@ AND curr.close < (prev.open + prev.close) / 2
 AND curr.close >  prev.open
 ```
 
-Output is `0.0` for the first bar. See
-`crates/wickra-core/src/indicators/piercing_dark_cloud.rs`.
+The first bar is `None`. Source: `piercing_dark_cloud.rs`.
 
 ## Parameters
 

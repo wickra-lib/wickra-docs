@@ -13,7 +13,7 @@
 | Output type | `f64` — `-1.0` bearish, `0.0` otherwise (never `+1.0`) |
 | Output range | `{-1.0, 0.0}` |
 | Default parameters | none — `AdvanceBlock::new()` |
-| Warmup period | `3` (first two bars always `0.0`) |
+| Warmup period | `3` (`None` before) |
 | Interpretation | Bearish exhaustion warning near the top of an advance |
 
 ## Formula
@@ -45,12 +45,11 @@ use wickra::{Indicator, AdvanceBlock, Candle};
 const _: fn(&mut AdvanceBlock, Candle) -> Option<f64> = <AdvanceBlock as Indicator>::update;
 ```
 
-- No pattern is `0.0`, never `None`.
 - [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 3`; `0.0` before that.
+`warmup_period() == 3`; `None` before that.
 
 ## Edge cases
 
@@ -79,8 +78,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-Some(0.0)
-Some(0.0)
+None
+None
 Some(-1.0)
 ```
 
@@ -98,7 +97,7 @@ h = np.array([13.1, 14.3, 15.0])
 l = np.array([9.9,  11.9, 13.4])
 c = np.array([13.0, 14.0, 14.5])
 
-print(ta.AdvanceBlock().batch(o, h, l, c))  # [ 0.  0. -1.]
+print(ta.AdvanceBlock().batch(o, h, l, c))  # nan, nan, -1.0
 ```
 
 ### Node

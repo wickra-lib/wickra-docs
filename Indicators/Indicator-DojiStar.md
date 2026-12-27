@@ -13,7 +13,7 @@
 | Output type | `f64` — `+1.0` bullish, `-1.0` bearish, `0.0` otherwise |
 | Output range | `{-1.0, 0.0, +1.0}` |
 | Default parameters | none — `DojiStar::new()` |
-| Warmup period | `2` (first bar always `0.0`) |
+| Warmup period | `2` (`None` before) |
 | Interpretation | Reversal warning; the confirming bar is the morning/evening star |
 
 ## Formula
@@ -45,12 +45,11 @@ use wickra::{Indicator, DojiStar, Candle};
 const _: fn(&mut DojiStar, Candle) -> Option<f64> = <DojiStar as Indicator>::update;
 ```
 
-- No pattern is `0.0`, never `None`.
 - [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 2`; `0.0` before that.
+`warmup_period() == 2`; `None` before that.
 
 ## Edge cases
 
@@ -80,7 +79,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-Some(0.0)
+None
 Some(1.0)
 ```
 
@@ -98,7 +97,7 @@ h = np.array([20.2, 13.1])
 l = np.array([14.8, 12.9])
 c = np.array([15.0, 13.0])
 
-print(ta.DojiStar().batch(o, h, l, c))  # [0. 1.]
+print(ta.DojiStar().batch(o, h, l, c))  # nan, 1.0
 ```
 
 ### Node

@@ -14,7 +14,7 @@
 | Output type | `f64` — `+1.0` bullish, `0.0` otherwise (never `-1.0`) |
 | Output range | `{0.0, +1.0}` |
 | Default parameters | none — `StickSandwich::new()` |
-| Warmup period | `3` (first two bars always `0.0`) |
+| Warmup period | `3` (`None` before) |
 | Interpretation | Bullish reversal; the twice-tested close marks support |
 
 ## Formula
@@ -47,12 +47,11 @@ use wickra::{Indicator, StickSandwich, Candle};
 const _: fn(&mut StickSandwich, Candle) -> Option<f64> = <StickSandwich as Indicator>::update;
 ```
 
-- No pattern is `0.0`, never `None`.
 - [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 3`; `0.0` before that.
+`warmup_period() == 3`; `None` before that.
 
 ## Edge cases
 
@@ -84,8 +83,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-Some(0.0)
-Some(0.0)
+None
+None
 Some(1.0)
 ```
 
@@ -103,7 +102,7 @@ h = np.array([12.1, 11.6, 11.6])
 l = np.array([9.9,  10.4, 9.9])
 c = np.array([10.0, 11.5, 10.0])
 
-print(ta.StickSandwich().batch(o, h, l, c))  # [0. 0. 1.]
+print(ta.StickSandwich().batch(o, h, l, c))  # nan, nan, 1.0
 ```
 
 ### Node

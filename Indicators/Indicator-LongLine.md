@@ -53,14 +53,12 @@ use wickra::{Indicator, LongLine, Candle};
 const _: fn(&mut LongLine, Candle) -> Option<f64> = <LongLine as Indicator>::update;
 ```
 
-- No pattern is `0.0`, never `None`.
 - [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
 `warmup_period() == period` (default `5`). The first `period` candles return
-`0.0` while the rolling average fills (`warmup_returns_zero`,
-`accessors_and_metadata`).
+`None` while the rolling average fills (`warmup_withholds`).
 
 ## Edge cases
 
@@ -93,7 +91,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-[Some(0.0), Some(0.0), Some(0.0), Some(0.0), Some(0.0), Some(1.0)]
+[None, None, None, None, None, Some(1.0)]
 ```
 
 The sixth bar's range `3.1` beats the `1.0` baseline and its body dominates — a
@@ -110,7 +108,7 @@ h = np.array([10.5]*5 + [13.0])
 l = np.array([9.5]*5  + [9.9])
 c = np.array([10.1]*5 + [12.9])
 
-print(ta.LongLine().batch(o, h, l, c))  # [0. 0. 0. 0. 0. 1.]
+print(ta.LongLine().batch(o, h, l, c))  # five nan, then 1.0
 ```
 
 ### Node

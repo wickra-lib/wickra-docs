@@ -14,7 +14,7 @@
 | Output type | `f64` — `+1.0` gap up, `-1.0` gap down, `0.0` otherwise |
 | Output range | `{-1.0, 0.0, +1.0}` |
 | Default parameters | none — `GapSideBySideWhite::new()` |
-| Warmup period | `3` (first two bars always `0.0`) |
+| Warmup period | `3` (`None` before) |
 | Interpretation | Trend continuation in the gap direction |
 
 ## Formula
@@ -49,12 +49,11 @@ use wickra::{Indicator, GapSideBySideWhite, Candle};
 const _: fn(&mut GapSideBySideWhite, Candle) -> Option<f64> = <GapSideBySideWhite as Indicator>::update;
 ```
 
-- No pattern is `0.0`, never `None`.
 - [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 3`; `0.0` before that.
+`warmup_period() == 3`; `None` before that.
 
 ## Edge cases
 
@@ -84,8 +83,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-Some(0.0)
-Some(0.0)
+None
+None
 Some(1.0)
 ```
 
@@ -103,7 +102,7 @@ h = np.array([11.1, 14.1, 14.1])
 l = np.array([9.9,  12.9, 12.9])
 c = np.array([11.0, 14.0, 14.0])
 
-print(ta.GapSideBySideWhite().batch(o, h, l, c))  # [0. 0. 1.]
+print(ta.GapSideBySideWhite().batch(o, h, l, c))  # nan, nan, 1.0
 ```
 
 ### Node

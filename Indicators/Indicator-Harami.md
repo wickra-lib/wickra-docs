@@ -34,7 +34,7 @@ bearish (-1.0): prev green AND curr red
               AND curr_body  < prev_body
 ```
 
-Output is `0.0` for the first bar. Source: `harami.rs`.
+A lone first bar is `None`. Source: `harami.rs`.
 
 ## Parameters
 
@@ -50,7 +50,7 @@ Two-sided: [candlestick signs](/Conventions#candlestick-signs).
 
 ## Warmup
 
-`warmup_period() == 2`. First bar returns `0.0`.
+`warmup_period() == 2`; `None` before that.
 
 ## Edge cases
 

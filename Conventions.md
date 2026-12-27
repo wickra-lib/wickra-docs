@@ -99,7 +99,7 @@ take each one explicitly.
 
 ## Candlestick signs {#candlestick-signs}
 
-A pattern detector returns a number on every bar, so its column drops straight into a
+A pattern detector returns one number per bar, so its column drops straight into a
 feature matrix:
 
 - `+1.0` — the pattern, bullish;
@@ -107,8 +107,9 @@ feature matrix:
 - `0.0` — no pattern on this bar.
 
 A pattern that exists in one direction only uses `+1.0` or `-1.0` and never the other. A
-neutral one (an indecision candle) reports `+1.0` for "detected". Some detectors answer
-`0.0` while they collect their first bars, others `None`; the page says which.
+neutral one (an indecision candle) reports `+1.0` for "detected". A detector that needs
+earlier bars answers `None` until it has them: `0.0` always means "looked, and there is no
+pattern", never "could not look yet".
 
 Sizes are judged on the pattern's own bars: a body is long or short against the range of
 the same candle. TA-Lib judges them against averages over the previous 5 or 10 bars, its

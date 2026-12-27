@@ -14,7 +14,7 @@
 | Output type | `f64` — `-1.0` bearish, `0.0` otherwise (never `+1.0`) |
 | Output range | `{-1.0, 0.0}` |
 | Default parameters | none — `TwoCrows::new()` |
-| Warmup period | `3` (first two bars always `0.0`) |
+| Warmup period | `3` (`None` before) |
 | Interpretation | Bearish reversal at the top of an advance |
 
 ## Formula
@@ -45,12 +45,11 @@ use wickra::{Indicator, TwoCrows, Candle};
 const _: fn(&mut TwoCrows, Candle) -> Option<f64> = <TwoCrows as Indicator>::update;
 ```
 
-- No pattern is `0.0`, never `None`.
 - [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 3`; `0.0` before that.
+`warmup_period() == 3`; `None` before that.
 
 ## Edge cases
 
@@ -79,8 +78,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-Some(0.0)
-Some(0.0)
+None
+None
 Some(-1.0)
 ```
 
@@ -99,7 +98,7 @@ h = np.array([12.2, 14.2, 13.6])
 l = np.array([9.9,  12.9, 10.9])
 c = np.array([12.0, 13.0, 11.0])
 
-print(ta.TwoCrows().batch(o, h, l, c))  # [ 0.  0. -1.]
+print(ta.TwoCrows().batch(o, h, l, c))  # nan, nan, -1.0
 ```
 
 ### Node

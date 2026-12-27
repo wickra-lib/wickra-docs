@@ -13,7 +13,7 @@
 | Output type | `f64` — `+1.0` bullish, `0.0` otherwise (never `-1.0`) |
 | Output range | `{0.0, +1.0}` |
 | Default parameters | `tolerance = 0.001` (10 bps); bindings use the default |
-| Warmup period | `3` (first two bars always `0.0`) |
+| Warmup period | `3` (`None` before) |
 | Interpretation | Bullish exhaustion bottom after a decline |
 
 ## Formula
@@ -52,12 +52,11 @@ use wickra::{Indicator, ThreeStarsInSouth, Candle};
 const _: fn(&mut ThreeStarsInSouth, Candle) -> Option<f64> = <ThreeStarsInSouth as Indicator>::update;
 ```
 
-- No pattern is `0.0`, never `None`.
 - [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 3`; `0.0` before that.
+`warmup_period() == 3`; `None` before that.
 
 ## Edge cases
 
@@ -86,8 +85,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-Some(0.0)
-Some(0.0)
+None
+None
 Some(1.0)
 ```
 
@@ -105,7 +104,7 @@ h = np.array([20.1, 18.1, 15.0])
 l = np.array([8.0,  12.0, 14.0])
 c = np.array([15.0, 16.0, 14.0])
 
-print(ta.ThreeStarsInSouth().batch(o, h, l, c))  # [0. 0. 1.]
+print(ta.ThreeStarsInSouth().batch(o, h, l, c))  # nan, nan, 1.0
 ```
 
 ### Node

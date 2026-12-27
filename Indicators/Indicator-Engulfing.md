@@ -34,7 +34,7 @@ bearish (-1.0): prev green AND curr red
               AND curr_body > prev_body
 ```
 
-Output is `0.0` for the first bar (no previous). Source: `engulfing.rs`.
+The first bar has no previous one and gets `None`. Source: `engulfing.rs`.
 
 ## Parameters
 
@@ -46,12 +46,11 @@ Two-sided: [candlestick signs](/Conventions#candlestick-signs).
 
 ## Inputs / Outputs
 
-[Signatures](/Conventions#signatures): candle, or OHLC arrays. The first bar has
-nothing to engulf and answers `0.0`.
+[Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 2`. First bar always returns `0.0`.
+`warmup_period() == 2`; `None` before that.
 
 ## Edge cases
 
@@ -94,7 +93,7 @@ l = np.array([99.0,  99.0])
 c = np.array([99.5,  101.5])
 
 e = ta.Engulfing()
-print(e.batch(o, h, l, c))  # [0.0, 1.0]
+print(e.batch(o, h, l, c))  # nan, 1.0
 ```
 
 ### Node

@@ -16,7 +16,7 @@
 | Output type | `f64` — `+1.0` bullish, `0.0` otherwise (never `-1.0`) |
 | Output range | `{0.0, +1.0}` |
 | Default parameters | none — `ConcealingBabySwallow::new()` |
-| Warmup period | `4` (first three bars always `0.0`) |
+| Warmup period | `4` (`None` before) |
 | Interpretation | Capitulation bottom inside a steep downtrend |
 
 ## Formula
@@ -49,13 +49,11 @@ use wickra::{Indicator, ConcealingBabySwallow, Candle};
 const _: fn(&mut ConcealingBabySwallow, Candle) -> Option<f64> = <ConcealingBabySwallow as Indicator>::update;
 ```
 
-- No pattern is `0.0`, never `None`.
 - [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 4`. The first three bars return `0.0`
-(`warmup_returns_zero`, `accessors_and_metadata`).
+`warmup_period() == 4`; `None` before that.
 
 ## Edge cases
 
@@ -91,9 +89,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-Some(0.0)
-Some(0.0)
-Some(0.0)
+None
+None
+None
 Some(1.0)
 ```
 
@@ -112,7 +110,7 @@ h = np.array([20.1, 16.1, 13.0, 14.1])
 l = np.array([14.9, 11.9, 9.9,  8.9])
 c = np.array([15.0, 12.0, 10.0, 9.0])
 
-print(ta.ConcealingBabySwallow().batch(o, h, l, c))  # [0. 0. 0. 1.]
+print(ta.ConcealingBabySwallow().batch(o, h, l, c))  # nan, nan, nan, 1.0
 ```
 
 ### Node

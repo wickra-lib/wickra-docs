@@ -13,7 +13,7 @@
 | Output type | `f64` — `+1.0` bullish, `0.0` otherwise (never `-1.0`) |
 | Output range | `{0.0, +1.0}` |
 | Default parameters | none — `HomingPigeon::new()` |
-| Warmup period | `2` (first bar always `0.0`) |
+| Warmup period | `2` (`None` before) |
 | Interpretation | Bullish reversal warning after a decline |
 
 ## Formula
@@ -44,12 +44,11 @@ use wickra::{Indicator, HomingPigeon, Candle};
 const _: fn(&mut HomingPigeon, Candle) -> Option<f64> = <HomingPigeon as Indicator>::update;
 ```
 
-- No pattern is `0.0`, never `None`.
 - [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 2`; `0.0` before that.
+`warmup_period() == 2`; `None` before that.
 
 ## Edge cases
 
@@ -77,7 +76,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-Some(0.0)
+None
 Some(1.0)
 ```
 
@@ -95,7 +94,7 @@ h = np.array([15.1, 14.1])
 l = np.array([9.9,  10.9])
 c = np.array([10.0, 11.0])
 
-print(ta.HomingPigeon().batch(o, h, l, c))  # [0. 1.]
+print(ta.HomingPigeon().batch(o, h, l, c))  # nan, 1.0
 ```
 
 ### Node

@@ -14,7 +14,7 @@
 | Output type | `f64` — `-1.0` bearish, `0.0` otherwise (never `+1.0`) |
 | Output range | `{-1.0, 0.0}` |
 | Default parameters | none — `DownsideGapThreeMethods::new()` |
-| Warmup period | `3` (first two bars always `0.0`) |
+| Warmup period | `3` (`None` before) |
 | Interpretation | Downtrend continuation; the gap is defended, not closed |
 
 ## Formula
@@ -47,12 +47,11 @@ use wickra::{Indicator, DownsideGapThreeMethods, Candle};
 const _: fn(&mut DownsideGapThreeMethods, Candle) -> Option<f64> = <DownsideGapThreeMethods as Indicator>::update;
 ```
 
-- No pattern is `0.0`, never `None`.
 - [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 3`; `0.0` before that.
+`warmup_period() == 3`; `None` before that.
 
 ## Edge cases
 
@@ -84,8 +83,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-Some(0.0)
-Some(0.0)
+None
+None
 Some(-1.0)
 ```
 
@@ -104,7 +103,7 @@ h = np.array([13.2, 11.1, 12.6])
 l = np.array([11.8, 9.8,  10.4])
 c = np.array([12.0, 10.0, 12.5])
 
-print(ta.DownsideGapThreeMethods().batch(o, h, l, c))  # [ 0.  0. -1.]
+print(ta.DownsideGapThreeMethods().batch(o, h, l, c))  # nan, nan, -1.0
 ```
 
 ### Node

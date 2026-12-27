@@ -14,7 +14,7 @@
 | Output type | `f64` — `+1.0` upside, `-1.0` downside, `0.0` otherwise |
 | Output range | `{-1.0, 0.0, +1.0}` |
 | Default parameters | none — `TasukiGap::new()` |
-| Warmup period | `3` (first two bars always `0.0`) |
+| Warmup period | `3` (`None` before) |
 | Interpretation | Trend continuation; the unfilled gap confirms the prevailing move |
 
 ## Formula
@@ -57,18 +57,11 @@ use wickra::{Indicator, TasukiGap, Candle};
 const _: fn(&mut TasukiGap, Candle) -> Option<f64> = <TasukiGap as Indicator>::update;
 ```
 
-- **Always emits a value.** The detector never returns `None`: warmup bars and
-  no-match bars both return `0.0`.
-- **Node.** `update(open, high, low, close)` returns `number`; `batch(open, high,
-  low, close)` returns `Array<number>`.
-- **Python.** `update(candle)` returns `float`; `batch(open, high, low, close)`
-  returns an `array.array('d')` (`0.0` on warmup / no-match, never `NaN`).
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 3`. The first two bars return `0.0` because the three-bar
-window is not yet filled — pinned by `first_two_bars_return_zero` and the
-metadata test `accessors_and_metadata`.
+`warmup_period() == 3`; `None` before that.
 
 ## Edge cases
 
@@ -104,8 +97,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-Some(0.0)
-Some(0.0)
+None
+None
 Some(1.0)
 ```
 
@@ -124,7 +117,7 @@ h = np.array([11.2, 14.0, 13.1])
 l = np.array([9.8,  11.9, 11.4])
 c = np.array([11.0, 13.5, 11.5])
 
-print(ta.TasukiGap().batch(o, h, l, c))  # [0. 0. 1.]
+print(ta.TasukiGap().batch(o, h, l, c))  # nan, nan, 1.0
 ```
 
 ### Node

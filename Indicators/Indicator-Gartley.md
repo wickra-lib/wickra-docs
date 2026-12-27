@@ -28,7 +28,7 @@ last five pivots X-A-B-C-D, legs measured as absolute price differences:
 direction: D a swing low → +1 (bullish), D a swing high → -1 (bearish)
 ```
 
-See `crates/wickra-core/src/indicators/gartley.rs`.
+Source: `gartley.rs`.
 
 ## Parameters
 
@@ -43,24 +43,19 @@ const _: fn(&mut wickra::Gartley, wickra::Candle) -> Option<f64> =
     <wickra::Gartley as wickra::Indicator>::update;
 ```
 
-- **Python.** `update((o,h,l,c,v,ts))` → `float` (never `None`);
-  `batch(open, high, low, close)` → `array.array('d')`.
-- **Node.** `update(open, high, low, close)` → `number`;
-  `batch(open, high, low, close)` → `number[]`.
-- **WASM.** `update(open, high, low, close)` → `number`.
+- `None` until there are five swings.
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 6`. Five confirmed pivots are required; the earliest bar that
-can confirm a fifth pivot is the sixth. Pinned by test `accessors_and_metadata`.
+`warmup_period() == 6`: X, A, B, C and D are [five swings](/Conventions#swing-patterns).
 
 ## Edge cases
 
 - **Bullish Gartley reports `+1`** (test `bullish_gartley_is_plus_one`).
 - **Bearish Gartley reports `-1`** (test `bearish_gartley_is_minus_one`).
-- **Legs outside the windows report `0.0`** (test `out_of_ratio_does_not_trigger`).
-- **`reset` clears state** (test `reset_clears_state`).
-- **Streaming equals batch** (test `batch_equals_streaming`).
+- **A leg off its ratio** gives `0.0`.
+- **Reset** forgets every swing.
 
 ## Examples
 
@@ -83,7 +78,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut pat = Gartley::new();
     let mut last = 0.0;
     for (ts, (o, h, l, c)) in bars.iter().enumerate() {
-        last = pat.update(Candle::new(*o, *h, *l, *c, 1.0, ts as i64)?).unwrap();
+        last = pat.update(Candle::new(*o, *h, *l, *c, 1.0, ts as i64)?).unwrap_or(0.0);
     }
     println!("{last}"); // 1
     Ok(())
