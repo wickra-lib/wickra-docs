@@ -60,14 +60,12 @@ use wickra::{Indicator, FallingThreeMethods, Candle};
 const _: fn(&mut FallingThreeMethods, Candle) -> Option<f64> = <FallingThreeMethods as Indicator>::update;
 ```
 
-- **Warmup is `None`.** The first four bars return `None`; from bar 5 on every bar
-  returns `-1.0` or `0.0` (no match).
 - [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 5`. The first four bars return `None` while the five-bar
-window fills (`first_four_bars_return_zero`, `accessors_and_metadata`).
+`warmup_period() == 5`: no answer before a fifth candle could complete the breakdown. After
+that each bar says `-1.0` or `0.0`.
 
 ## Edge cases
 
@@ -171,10 +169,8 @@ for bar in candle_stream {
 
 ## Common pitfalls
 
-- **Resting body escapes the range.** A middle bar whose *body* lies entirely
-  beyond bar1's high or low disqualifies the setup; a shadow alone poking out
-  does not.
-- **No breakdown.** The fifth candle must close below bar1's close.
+- **Selling the pause.** Three small white bars after a black one are only a rest once the
+  fifth candle closes below bar1's close. Before that they may as well be a bottom.
 - **Wrong-coloured or flat rest.** The resting bars must be white with each close
   higher than the last; a black or sideways rest bar disqualifies the setup.
 - **Weak fifth bar.** Bar 5 must open below bar4's close and be a long black body,

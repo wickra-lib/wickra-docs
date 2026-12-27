@@ -172,9 +172,8 @@ for px in price_stream {
 
 ## Interpretation
 
-- **Signal-line crossover.** As with MACD, `macd` crossing above
-  `signal` is bullish; the symmetric crossover below is bearish. The
-  `histogram` makes this explicit — it crosses zero on the same bar.
+- **Crossovers** of `macd` and `signal` are read as with the ordinary MACD; expect more of
+  them, since less smoothing also filters less noise.
 - **Earlier than MACD.** The ZLEMA substitution removes roughly
   `(period − 1) / 2` bars of lag at each smoothing stage. For
   classic `(12, 26, 9)` parameters that means the ZeroLagMACD signal

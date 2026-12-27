@@ -201,4 +201,4 @@ through to the npm sub-package and the install just works.
   entry point, not `batch`.
 - [Warmup Periods](Warmup-Periods) — exact `warmup_period()` for every
   indicator.
-- Source: <https://github.com/wickra-lib/wickra>
+- Source: [`bindings/node`](https://github.com/wickra-lib/wickra/tree/main/bindings/node)

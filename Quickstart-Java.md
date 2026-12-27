@@ -57,12 +57,10 @@ try (Sma sma = new Sma(14)) {      // throws IllegalArgumentException on invalid
 } // freed at the end of the try-with-resources scope
 ```
 
-The alt-chart bar builders (`RenkoBars`, `KagiBars`, …) have no
-`warmupPeriod` / `isReady` — a candle can complete 0..n bars, so they have no
-warmup.
+You will not find `warmupPeriod()` or `isReady()` on `RenkoBars`, `KagiBars` and the like:
+[bar builders](Conventions#streaming-equals-batch) work from the first candle.
 
-`update` never revisits the history behind the tick. Prefer try-with-resources
-for deterministic cleanup;
+Prefer try-with-resources for deterministic cleanup;
 a `Cleaner` also frees the handle once the wrapper becomes unreachable, so a
 missed `close()` never leaks permanently.
 
@@ -93,8 +91,8 @@ try (Sma sma = new Sma(3)) {
 }
 ```
 
-The first RSI value lands on tick 15. Batch output is bit-for-bit identical to
-feeding the same inputs through `update` one at a time.
+The first RSI value lands on tick 15. `batch` crosses into native code once for the whole
+`double[]` and returns [what the loop returns](Conventions#streaming-equals-batch).
 
 ## The opt-in fast batch
 
@@ -143,8 +141,8 @@ try (MacdIndicator macd = new MacdIndicator(12, 26, 9)) {
 }
 ```
 
-Candle-input indicators (ATR, ADX, OBV, …) take the OHLCV fields plus a
-timestamp, e.g. `atr.update(open, high, low, close, volume, timestamp)`.
+There is no candle class to build. An ATR takes the values directly:
+`atr.update(open, high, low, close, volume, timestamp)`.
 
 ## A deeper example
 
@@ -163,7 +161,6 @@ mvn -f examples/java exec:exec -Dexec.mainClass=org.wickra.examples.Streaming
 ## See also
 
 - [Quickstart: C](Quickstart-C) — the C ABI hub the Java binding links against.
-- [Streaming vs Batch](Streaming-vs-Batch) — the `batch == repeated update`
-  contract that holds across every binding.
-- [Indicators overview](Indicators-Overview) — the full catalogue.
-- Source: <https://github.com/wickra-lib/wickra>
+- [Streaming vs Batch](Streaming-vs-Batch) — what each path costs and when to use it.
+- [Indicators overview](Indicators-Overview) — every class, its parameters and outputs.
+- Source: [`bindings/java`](https://github.com/wickra-lib/wickra/tree/main/bindings/java)

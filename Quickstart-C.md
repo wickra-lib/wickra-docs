@@ -50,12 +50,12 @@ wickra_sma_reset(sma);                     /* back to a fresh state    */
 wickra_sma_free(sma);                      /* exactly once per _new    */
 ```
 
-`update` never revisits the history behind the tick. There is no RAII across
+There is no RAII across
 the C boundary, so every
 `wickra_<ind>_new` must be paired with exactly one `wickra_<ind>_free`. Every
 function is NULL-safe: a NULL handle yields `NaN` (or a no-op), never a crash.
 The alt-chart bar builders (`renko_bars`, `kagi_bars`, …) omit
-`warmup_period` / `is_ready` — a candle can complete 0..n bars, so they have no
+`warmup_period` / `is_ready`: a [bar builder](Conventions#streaming-equals-batch) has no
 warmup.
 
 ## Streaming and batch side by side
@@ -91,8 +91,8 @@ int main(void) {
 ```
 
 The first RSI value lands on tick 15 (`Rsi::new(14)` needs 14 diffs to seed
-Wilder's smoothing). Batch output is bit-for-bit identical to feeding the same
-inputs through `update` one at a time.
+Wilder's smoothing). `wickra_sma_batch` writes the values the loop would have given,
+[bit for bit](Conventions#streaming-equals-batch).
 
 ## The opt-in fast batch
 
@@ -125,8 +125,8 @@ if (wickra_macd_indicator_update(macd, price, &m)) {
 wickra_macd_indicator_free(macd);
 ```
 
-Candle-input indicators (ATR, ADX, OBV, …) take the OHLCV fields plus a
-timestamp, e.g. `wickra_atr_update(h, open, high, low, close, volume, timestamp)`.
+A candle is six plain arguments in C, there is no struct to fill:
+`wickra_atr_update(h, open, high, low, close, volume, timestamp)`.
 
 ## C++ — RAII over the same library
 
@@ -159,7 +159,6 @@ ctest --test-dir examples/c/build --output-on-failure
 ## See also
 
 - [Quickstart: Rust](Quickstart-Rust) — the native core the C ABI wraps.
-- [Streaming vs Batch](Streaming-vs-Batch) — the `batch == repeated update`
-  contract that holds across every binding.
-- [Indicators overview](Indicators-Overview) — the full catalogue.
-- Source: <https://github.com/wickra-lib/wickra>
+- [Streaming vs Batch](Streaming-vs-Batch) — when a loop over `update` is the better choice.
+- [Indicators overview](Indicators-Overview) — which `wickra_<ind>_new` you need.
+- Source: [`bindings/c`](https://github.com/wickra-lib/wickra/tree/main/bindings/c)

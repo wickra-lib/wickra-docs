@@ -44,12 +44,10 @@ ready := sma.IsReady()  // false until warmed up
 sma.Reset()             // back to a fresh state
 ```
 
-The alt-chart bar builders (`RenkoBars`, `KagiBars`, …) have no
-`WarmupPeriod` / `IsReady` — a candle can complete 0..n bars, so they have no
-warmup.
+The types that build bars, `RenkoBars` or `KagiBars` for instance, lack `WarmupPeriod` and
+`IsReady` because they [do not warm up](Conventions#streaming-equals-batch).
 
-`Update` never revisits the history behind the tick. Prefer `defer x.Close()`
-for prompt cleanup; a
+Prefer `defer x.Close()` for prompt cleanup; a
 `runtime.SetFinalizer` also frees the handle, so a missed `Close` never leaks
 permanently.
 
@@ -89,8 +87,8 @@ func main() {
 }
 ```
 
-The first RSI value lands on tick 15. Batch output is bit-for-bit identical to
-feeding the same inputs through `Update` one at a time.
+The first RSI value lands on tick 15. For a whole slice at once `Batch` gives
+[identical numbers](Conventions#streaming-equals-batch) with a single cgo call.
 
 ## The opt-in fast batch
 
@@ -127,8 +125,8 @@ for _, price := range feed {
 }
 ```
 
-Candle-input indicators (ATR, ADX, OBV, …) take the OHLCV fields plus a
-timestamp, e.g. `atr.Update(open, high, low, close, volume, timestamp)`.
+Indicators that read candles get the bar unpacked, not as a struct:
+`atr.Update(open, high, low, close, volume, timestamp)`.
 
 ## A deeper example
 
@@ -147,7 +145,6 @@ cd examples/go && go run ./streaming
 ## See also
 
 - [Quickstart: C](Quickstart-C) — the C ABI hub the Go binding links against.
-- [Streaming vs Batch](Streaming-vs-Batch) — the `batch == repeated update`
-  contract that holds across every binding.
-- [Indicators overview](Indicators-Overview) — the full catalogue.
-- Source: <https://github.com/wickra-lib/wickra>
+- [Streaming vs Batch](Streaming-vs-Batch) — why live code calls `Update` and not `Batch`.
+- [Indicators overview](Indicators-Overview) — find the type for `NewXxx`.
+- Source: [`bindings/go`](https://github.com/wickra-lib/wickra/tree/main/bindings/go)

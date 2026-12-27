@@ -210,4 +210,4 @@ table of indicator values" workflows; for live workflows, see
 - [Streaming vs Batch](Streaming-vs-Batch) — why the streaming path is
   the primary one, not a convenience.
 - [Warmup Periods](Warmup-Periods) — the full table of warmup counts.
-- Source: <https://github.com/wickra-lib/wickra>
+- Source: [`bindings/python`](https://github.com/wickra-lib/wickra/tree/main/bindings/python)

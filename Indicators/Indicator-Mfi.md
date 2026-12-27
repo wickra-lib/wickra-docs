@@ -12,7 +12,7 @@
 | Output type | `f64` |
 | Output range | `[0, 100]` |
 | Default parameters | `period = 14` (Python) |
-| Warmup period | `period + 1` (15 for `period = 14`) |
+| Warmup period | `period` comparisons, so `period + 1` candles |
 | Interpretation | overbought above 80, oversold below 20 |
 
 ## Formula
@@ -62,14 +62,11 @@ Volume is consumed via `candle.volume` — it is not optional. Calling
 the indicator with a zero-volume candle is legal (every money flow on
 that bar is zero), but mass zero-volume bars will dilute the sums.
 
-Python's `MFI.batch(high, low, close, volume)` returns a 1-D `float64`
-`array.array('d')` (warmup → `NaN`). Node's `MFI.batch(high, low, close,
-volume)` returns a flat `number[]` (warmup → `NaN`); only `batch` is
-exposed on the Node binding.
+[Signatures](/Conventions#signatures): high, low, close, volume.
 
 ## Warmup
 
-`warmup_period()` returns `period + 1`. The first candle has no previous `TP` to compare
+With the default that is 15 candles. The first candle has no previous `TP` to compare
 against and is not counted. The first `Some` is emitted when the two sums contain `period`
 real comparisons, the same bar as in TA-Lib.
 

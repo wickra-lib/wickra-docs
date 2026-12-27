@@ -172,4 +172,4 @@ is the canonical example for the latter.
   contract and the benchmark numbers it buys you.
 - [Indicator Chaining](/Indicator-Chaining) — three-stage chains and the
   stacked-warmup rule.
-- Source: <https://github.com/wickra-lib/wickra>
+- Source: [`crates/wickra`](https://github.com/wickra-lib/wickra/tree/main/crates/wickra)

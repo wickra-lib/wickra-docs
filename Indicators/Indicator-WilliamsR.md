@@ -50,10 +50,7 @@ use wickra::{Indicator, WilliamsR, Candle};
 const _: fn(&mut WilliamsR, Candle) -> Option<f64> = <WilliamsR as Indicator>::update;
 ```
 
-Python's `WilliamsR.batch(high, low, close)` returns a 1-D `float64`
-`array.array('d')` (warmup → `NaN`). Node's `WilliamsR.batch(high, low, close)`
-returns a flat `number[]` (warmup → `NaN`); only `batch` is exposed on
-the Node binding.
+[Signatures](/Conventions#signatures): high, low, close.
 
 ## Warmup
 

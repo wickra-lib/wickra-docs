@@ -173,4 +173,4 @@ wasm-pack build bindings/wasm --target web --release --features panic-hook
   entry point.
 - [Indicators Overview](Indicators-Overview) — every indicator and its
   parameters.
-- Source: <https://github.com/wickra-lib/wickra>
+- Source: [`bindings/wasm`](https://github.com/wickra-lib/wickra/tree/main/bindings/wasm)

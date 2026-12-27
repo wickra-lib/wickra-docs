@@ -117,5 +117,5 @@ compile a binding yourself:
 ## See also
 
 - [Quickstart pages](Quickstart-Rust) — a five-minute tour per language.
-- [Indicators overview](Indicators-Overview) — the full catalogue.
+- [Indicators overview](Indicators-Overview) — what you get once it is installed.
 - Source and releases: <https://github.com/wickra-lib/wickra>

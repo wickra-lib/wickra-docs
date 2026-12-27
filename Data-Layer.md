@@ -250,4 +250,4 @@ cargo run -p wickra-examples --bin fetch_btcusdt
 - [Quickstart: Rust](Quickstart-Rust) — the core indicator API.
 - [Indicators Overview](Indicators-Overview) — every indicator and its
   parameters.
-- Source: <https://github.com/wickra-lib/wickra>
+- Source: [`crates/wickra-data`](https://github.com/wickra-lib/wickra/tree/main/crates/wickra-data)

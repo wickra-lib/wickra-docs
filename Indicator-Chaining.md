@@ -228,4 +228,4 @@ binding's `update` method. No information is lost.
   the RSI `period + 1` off-by-one.
 - [Streaming vs Batch](Streaming-vs-Batch) — `Chain` works with both
   paths automatically, via `BatchExt`.
-- Source: <https://github.com/wickra-lib/wickra>
+- Source: [`traits.rs`](https://github.com/wickra-lib/wickra/blob/main/crates/wickra-core/src/traits.rs), where `Chain` is defined.

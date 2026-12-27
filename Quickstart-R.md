@@ -106,8 +106,8 @@ for (price in feed) {
 }
 ```
 
-Candle-input indicators (ATR, ADX, OBV, …) take the OHLCV fields plus a
-timestamp, e.g. `update(atr, open, high, low, close, volume, timestamp)`. Bar
+An indicator over candles is updated with six numbers after the object itself:
+`update(atr, open, high, low, close, volume, timestamp)`. Bar
 builders return a matrix of completed bars; profile indicators return a list.
 
 ## A deeper example
@@ -128,7 +128,6 @@ cd examples/r && Rscript streaming.R
 ## See also
 
 - [Quickstart: C](Quickstart-C) — the C ABI hub the R binding links against.
-- [Streaming vs Batch](Streaming-vs-Batch) — the `batch == repeated update`
-  contract that holds across every binding.
-- [Indicators overview](Indicators-Overview) — the full catalogue.
-- Source: <https://github.com/wickra-lib/wickra>
+- [Streaming vs Batch](Streaming-vs-Batch) — for vectors you will nearly always want `batch`.
+- [Indicators overview](Indicators-Overview) — parameters and outputs of each constructor.
+- Source: [`bindings/r`](https://github.com/wickra-lib/wickra/tree/main/bindings/r)

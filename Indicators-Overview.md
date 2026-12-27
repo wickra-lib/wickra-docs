@@ -881,4 +881,4 @@ Swing-based Fibonacci tooling built on the same non-repainting 5% pivot tracker 
   `Chain` and the stacked-warmup rule.
 - [Quickstart: Rust](Quickstart-Rust), [Quickstart: Python](Quickstart-Python),
   [Quickstart: Node](Quickstart-Node) — language-specific API surfaces.
-- Source: <https://github.com/wickra-lib/wickra>
+- [Conventions](/Conventions) — what every indicator has in common.

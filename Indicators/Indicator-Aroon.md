@@ -69,8 +69,8 @@ with columns `[up, down]`; warmup rows are `[NaN, NaN]`. Streaming
 `update(candle)` returns a `(up, down)` tuple or `None`.
 
 Node's `Aroon.batch(high, low)` returns a flat `number[]` of length
-`n * 2`, interleaved `[up_0, down_0, up_1, down_1, …]`. Only `batch`
-is exposed on the Node binding.
+`n * 2`, interleaved `[up_0, down_0, up_1, down_1, …]`; `update(high, low)` returns
+`{ up, down }` or `null`.
 
 ## Warmup
 
