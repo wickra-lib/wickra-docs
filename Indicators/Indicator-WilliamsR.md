@@ -50,7 +50,8 @@ use wickra::{Indicator, WilliamsR, Candle};
 const _: fn(&mut WilliamsR, Candle) -> Option<f64> = <WilliamsR as Indicator>::update;
 ```
 
-[Signatures](/Conventions#signatures): high, low, close.
+Highs and lows span the range, only the newest close is placed in it.
+[Signatures](/Conventions#signatures): the same three columns.
 
 ## Warmup
 

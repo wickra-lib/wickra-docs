@@ -56,7 +56,8 @@ use wickra::{Indicator, Cci, Candle};
 const _: fn(&mut Cci, Candle) -> Option<f64> = <Cci as Indicator>::update;
 ```
 
-[Signatures](/Conventions#signatures): high, low, close.
+All three prices are merged into the typical price first; the open and the volume are not
+looked at. [Signatures](/Conventions#signatures): high, low, close.
 
 ## Warmup
 
