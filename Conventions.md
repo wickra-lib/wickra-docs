@@ -178,6 +178,17 @@ one begins. Python gives a tuple and an `(n, 2)` matrix, Node.js and WASM a
 [ModifiedMaStop](/Indicators/Indicator-ModifiedMaStop),
 [Nrtr](/Indicators/Indicator-Nrtr) and [SuperTrend](/Indicators/Indicator-SuperTrend).
 
+## The Hilbert family next to TA-Lib {#hilbert-parity}
+
+Six indicators run on Ehlers' Hilbert transform and have a counterpart in TA-Lib:
+[HilbertDominantCycle](/Indicators/Indicator-HilbertDominantCycle),
+[HtDcPhase](/Indicators/Indicator-HtDcPhase), [HtPhasor](/Indicators/Indicator-HtPhasor),
+[SineWave](/Indicators/Indicator-SineWave), [Mama](/Indicators/Indicator-Mama) and
+[Fama](/Indicators/Indicator-Fama). The two libraries start differently: TA-Lib fills its
+Hilbert state with zeros after a WMA burn-in, Wickra waits until its own buffers hold real
+values. The recursion is the same, so the difference dies out. The pages name the bar of the
+3000-bar reference series from which both agree to `1e-9`.
+
 ## Source files {#source-files}
 
 Every indicator is one file in

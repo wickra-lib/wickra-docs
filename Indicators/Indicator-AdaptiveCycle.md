@@ -38,10 +38,8 @@ estimator; `Default` is also implemented.
 
 ## Inputs / Outputs
 
-`Indicator<Input = f64, Output = f64>`. Output is integer-valued
-`f64` (e.g. `7.0`, `12.0`). Python: `AdaptiveCycle().batch(prices)`
-returns an `array.array('d')`. Node: same shape; `update(value)`
-returns `number | null`.
+The result is a whole number stored as a float (`7.0`, `12.0`), so it can be rounded into
+a period without loss. [Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -149,8 +147,7 @@ for px in price_stream {
 
 ## References
 
-- John F. Ehlers, *Cycle Analytics for Traders*, Wiley (2013),
-  ch. 11 — Adaptive Cycle and its use as a period feed.
+- [Ehlers, 2013](/Conventions#books), ch. 11 — Adaptive Cycle and its use as a period feed.
 
 ## See also
 

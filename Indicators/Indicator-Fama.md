@@ -28,8 +28,7 @@ return fama_t
 ```
 
 The internal `Mama` does all the work — `Fama` just discards the
-`mama` field of the output. See
-`crates/wickra-core/src/indicators/fama.rs`.
+`mama` field of the output.
 
 FAMA's recurrence inside `Mama`:
 
@@ -40,11 +39,8 @@ FAMA_t = 0.5 * alpha_t * MAMA_t + (1 - 0.5 * alpha_t) * FAMA_{t-1}
 Half-alpha vs MAMA → roughly twice the lag.
 
 **TA-Lib parity.** With `(0.5, 0.05)` FAMA is identical to TA-Lib `MAMA`'s
-`fama` output (to `1e-9`) from bar 316 on the 3000-bar TA-Lib reference series
-(MAMA itself from bar 152). Before that the two start-ups differ — TA-Lib primes
-its Hilbert state with zeros after a WMA burn-in, Wickra waits for its tap
-buffers to fill — and the shared recursion then converges. Half-alpha smoothing
-makes FAMA forget the start-up more slowly than MAMA.
+`fama` output from bar 316, MAMA itself from bar 152: with half the alpha FAMA forgets the
+[different start](/Conventions#hilbert-parity) more slowly.
 
 ## Parameters
 
@@ -58,9 +54,8 @@ the canonical `(0.5, 0.05)` factory.
 
 ## Inputs / Outputs
 
-`Indicator<Input = f64, Output = f64>`. Python: `FAMA(fast, slow).batch(prices)`
-returns an `array.array('d')` with `NaN` in the warmup prefix. Node:
-same shape; `update(value)` returns `number | null`.
+One line. If you need MAMA as well, use [`Mama`](/Indicators/Indicator-Mama): it returns
+both and costs no more. [Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -159,8 +154,7 @@ for px in price_stream {
 
 ## References
 
-- John F. Ehlers, *Cycle Analytics for Traders*, Wiley (2013),
-  ch. 8 — derives the MAMA/FAMA pair.
+- [Ehlers, 2013](/Conventions#books), ch. 8 — derives the MAMA/FAMA pair.
 
 ## See also
 

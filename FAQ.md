@@ -49,8 +49,9 @@ marshalling bugs).
 It's the number of inputs an indicator needs before it emits its first
 non-`None` value. For RSI(14) that's 15 (14 diffs plus the seed); for
 SMA(20) it's 20; for MACD(12, 26, 9) it's 34 (`slow + signal − 1`). After
-warmup the indicator never goes back to `None`. The complete table lives
-at [Warmup Periods](Warmup-Periods).
+warmup `None` only comes back for an input that is refused, such as `NaN`, or where a formula
+has no answer: a range divided by a volume of `0`, for example. The complete table lives at
+[Warmup Periods](Warmup-Periods).
 
 ## Why am I getting `None` / `NaN` for the first N values?
 

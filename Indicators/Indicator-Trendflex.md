@@ -31,8 +31,7 @@ Trendflex measures the deviation of the SuperSmoothed price from its own past
 values (not from a fitted line, as [`Reflex`](/Indicators/Indicator-Reflex)
 does). That makes it trend-sensitive: it stays on one side of zero through a trend
 and crosses zero in a range. The adaptive mean-square term keeps it near a `±3`
-band on any instrument. Source:
-`crates/wickra-core/src/indicators/trendflex.rs`.
+band on any instrument.
 
 ## Parameters
 
@@ -40,12 +39,9 @@ band on any instrument. Source:
 |----------|---------|---------------|-------------|--------|-------------|
 | `period` | `usize` | `20` (Python) | `>= 1`      | `trendflex.rs:61` | Lookback for the deviation average; the SuperSmoother prefilter uses half of it (`0.5·period`) as its critical period. `0` errors with `Error::PeriodZero`. |
 
-The `period` getter returns the window; `value` returns the current output if
-ready.
-
 ## Inputs / Outputs
 
-From `crates/wickra-core/src/indicators/trendflex.rs`:
+Source: `trendflex.rs`.
 
 ```rust
 use wickra::{Indicator, Trendflex};
@@ -53,9 +49,7 @@ use wickra::{Indicator, Trendflex};
 const _: fn(&mut Trendflex, f64) -> Option<f64> = <Trendflex as Indicator>::update;
 ```
 
-An `f64` in, an `Option<f64>` out. The Python binding takes a scalar for `update`
-and a 1-D numpy array for `batch` (NaN warmup); Node takes `update(value)` and
-`batch(values[])`.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -70,8 +64,7 @@ buffer before the first value (`first_emission_at_warmup_period` pins this).
   (`uptrend_is_positive` pins this).
 - **Downtrend → negative.** A steady fall keeps it below zero
   (`downtrend_is_negative` pins this).
-- **Non-finite input.** A NaN/∞ input is ignored and the last value returned
-  (`ignores_non_finite` pins this).
+- **NaN or infinity** [is skipped](/Conventions#invalid-input).
 - **Reset.** `t.reset()` clears the SuperSmoother, the buffer, the normaliser and
   the last value (`reset_clears_state`).
 
@@ -130,8 +123,7 @@ for i in 0..120 {
 println!("{last:?}");
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -163,4 +155,4 @@ Stocks & Commodities*, February 2020 (Trendflex is introduced alongside Reflex).
 - [Indicator-Reflex](/Indicators/Indicator-Reflex) — the cycle-sensitive sibling.
 - [Indicator-SuperSmoother](/Indicators/Indicator-SuperSmoother) — the prefilter.
 - [Indicator-TrendStrengthIndex](/Indicators/Indicator-TrendStrengthIndex) — OLS-based trend strength.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All Ehlers indicators](/Indicators-Overview#ehlers-cycle-dsp)

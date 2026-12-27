@@ -16,7 +16,7 @@
 | Output type         | `OpeningRangeOutput { high, low, breakout_distance }`                |
 | Output range        | unbounded (price-units, signed distance for breakout field)          |
 | Default parameters  | `period = 6` (30-min OR on 5-min bars)                               |
-| Warmup period       | `period`                                                             |
+| Warmup period       | `1` (the range locks with bar `period`)                              |
 | Interpretation      | Opening-range breakout system reference                               |
 
 ## Formula
@@ -25,12 +25,13 @@
 For the first `period` candles since reset:
   high = running max
   low  = running min
-  breakout_distance = 0 (range not yet established)
 
 After bar `period`:
   high, low locked
+
+On every bar:
   mid = (high + low) / 2
-  breakout_distance = close - mid       (per bar, updated each call)
+  breakout_distance = close - mid
 ```
 
 The breakout distance is positive when price trades above the OR
@@ -57,7 +58,8 @@ fields.
 
 ## Warmup
 
-`warmup_period() == period`. First emission lands on bar `period`.
+`warmup_period() == 1`: high, low and distance come with the first bar and refer to the range
+as far as it has formed.
 
 ## Edge cases
 
@@ -65,8 +67,8 @@ fields.
   period; breakout_distance continues updating per bar.
 - **Caller-driven reset.** Same as InitialBalance — must call
   `reset()` at session boundaries.
-- **Pre-warmup behaviour.** First `period - 1` bars return
-  `None`; bar `period` emits with `breakout_distance = 0`.
+- **Before the lock.** While the range forms no close can lie outside it, so a breakout is
+  only possible after bar `period`.
 - **Reset.** Clears running stats and the lock.
 
 ## Examples

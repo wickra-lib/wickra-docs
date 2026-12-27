@@ -68,8 +68,8 @@ prices/outputs), then the filter is live (`first_bars_are_zero` pins this).
   `0` (`constant_input_stays_zero` pins this).
 - **Cyclic input → zero-mean wave.** A sine at `period` produces a symmetric
   oscillation about `0` (`cyclic_input_oscillates_around_zero` pins this).
-- **Non-finite input.** A NaN/∞ input is ignored and the last value returned
-  (`ignores_non_finite` pins this).
+- **NaN or infinity** [is skipped](/Conventions#invalid-input); in a recursive filter it
+  would never decay.
 - **Reset.** `bp.reset()` clears the price/output history and the last value
   (`reset_clears_state`).
 
@@ -123,8 +123,7 @@ for i in 0..80 {
 println!("{last:?}");
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -152,4 +151,4 @@ and its bandwidth parameterisation.
 - [Indicator-HighpassFilter](/Indicators/Indicator-HighpassFilter) — removes the trend, keeps cycles+noise.
 - [Indicator-RoofingFilter](/Indicators/Indicator-RoofingFilter) — highpass + SuperSmoother band.
 - [Indicator-SuperSmoother](/Indicators/Indicator-SuperSmoother) — Ehlers lowpass.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All Ehlers indicators](/Indicators-Overview#ehlers-cycle-dsp)

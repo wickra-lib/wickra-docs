@@ -58,11 +58,9 @@ Only the primary `sine` is exposed via `update`; the 45° lead is
 available via the `lead()` accessor after each update. See
 `crates/wickra-core/src/indicators/sine_wave.rs`.
 
-**TA-Lib parity.** The sine and the lead sine are identical to TA-Lib `HT_SINE`
-(`sine`, `leadsine`, to `1e-9`) from bar 193 on the 3000-bar TA-Lib reference
-series. Before that the two start-ups differ — TA-Lib primes its Hilbert state
-with zeros after a WMA burn-in, Wickra waits for its tap buffers to fill — and
-the shared recursion then converges.
+**TA-Lib parity.** Sine and lead sine are those of `HT_SINE` from bar 193 on. Before that
+crossings can fall on other bars, because the two libraries
+[start differently](/Conventions#hilbert-parity).
 
 ## Parameters
 
@@ -200,7 +198,7 @@ for px in price_stream {
 
 ## References
 
-- John F. Ehlers, *Rocket Science for Traders* (2001), ch. 9 —
+- [Ehlers, 2001](/Conventions#books), ch. 9 —
   original Sine Wave indicator.
 - John F. Ehlers, *Cybernetic Analysis for Stocks and Futures*
   (2004) — refinements and practical usage.

@@ -16,7 +16,7 @@
 | Output type         | `f64`                                                                  |
 | Output range        | unbounded; centred near zero                                           |
 | Default parameters  | `period` is required (Ehlers' typical `10`)                            |
-| Warmup period       | `6`                                                                    |
+| Warmup period       | `1`                                                                    |
 | Interpretation      | Cycle oscillator; zero crossings = cycle-momentum reversals             |
 
 ## Formula
@@ -43,18 +43,18 @@ initial condition so downstream consumers stay reactive. See
 |----------|---------|---------|------------|-------------|
 | `period` | `usize` | none    | `> 0`      | Dominant cycle period (`α = 2 / (period + 1)`). |
 
-`CyberneticCycle::new` returns `Error::PeriodZero` for `period == 0`.
+`period` only sets the smoothing constant `α`, there is no window of that length. `0` is
+[`PeriodZero`](/Conventions#errors).
 
 ## Inputs / Outputs
 
-`Indicator<Input = f64, Output = f64>`. Python:
-`CyberneticCycle(period).batch(prices)` returns a 1-D
-`array.array('d')`. Node: same shape; `update(value)` returns `number`.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
-`warmup_period() == 6`. The first 6 outputs use the input directly;
-from bar 7 the recursion runs in earnest.
+`warmup_period() == 1`. The first two outputs are a quarter of the second difference of the
+raw input, a stand-in until the recursion has two values of its own; it runs from the third
+bar on.
 
 ## Edge cases
 
@@ -140,8 +140,8 @@ for px in price_stream {
   [HilbertDominantCycle](/Indicators/Indicator-HilbertDominantCycle) to
   adapt the period dynamically (or use
   [AdaptiveCycle](/Indicators/Indicator-AdaptiveCycle)).
-- **Warmup transients.** The first 6 outputs aren't smoothed —
-  consider them placeholder values, not signal.
+- **Start-up values.** The 4-tap smoother has no history before the fourth bar. Take the
+  first few outputs as placeholders, not as a signal.
 
 ## References
 

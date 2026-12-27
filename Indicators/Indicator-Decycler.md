@@ -16,7 +16,7 @@
 | Output type         | `f64`                                                                  |
 | Output range        | unbounded (price-units)                                                |
 | Default parameters  | `period` is required (typical `20`)                                    |
-| Warmup period       | `2` (uses input directly until recursion fills)                        |
+| Warmup period       | `1` (uses input directly until recursion fills)                        |
 | Interpretation      | Trend line; no group delay at low frequencies                          |
 
 ## When to use it
@@ -43,8 +43,7 @@ decycler_t = x_t - HP_t
 ```
 
 The first two outputs simply equal the input (warmup buffering),
-the conventional Ehlers initialisation. See
-`crates/wickra-core/src/indicators/decycler.rs`.
+the conventional Ehlers initialisation.
 
 ## Parameters
 
@@ -57,14 +56,12 @@ the conventional Ehlers initialisation. See
 
 ## Inputs / Outputs
 
-`Indicator<Input = f64, Output = f64>`. Python:
-`Decycler(period).batch(prices)` returns an `array.array('d')` (the
-first 2 bars pass through input unchanged). Node: same shape;
-`update(value)` returns `number`.
+The output lies on the price scale and can be drawn over the chart.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
-`warmup_period() == 2`. The first two inputs pass through unchanged;
+`warmup_period() == 1`. The first two inputs pass through unchanged;
 from input 3 onward the proper high-pass recursion runs. By input
 ~`2 · period` the initial transient has decayed.
 
@@ -168,8 +165,7 @@ for px in price_stream {
 
 ## References
 
-- John F. Ehlers, *Cycle Analytics for Traders*, Wiley (2013),
-  ch. 4 — derives the Decycler from the high-pass complement.
+- [Ehlers, 2013](/Conventions#books), ch. 4 — derives the Decycler from the high-pass complement.
 
 ## See also
 

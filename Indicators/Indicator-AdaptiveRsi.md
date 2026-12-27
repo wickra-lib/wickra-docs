@@ -39,9 +39,6 @@ lookback from the measured dominant cycle.
 |----------|---------|---------------|-------------|--------|-------------|
 | `period` | `usize` | `14` (Python) | `>= 1`      | `adaptive_rsi.rs:55` | Efficiency-ratio window (and RSI seed length). `0` errors with `Error::PeriodZero`. |
 
-The `period` getter returns the window; `value` returns the current output if
-ready.
-
 ## Inputs / Outputs
 
 From `crates/wickra-core/src/indicators/adaptive_rsi.rs`:
@@ -52,9 +49,7 @@ use wickra::{Indicator, AdaptiveRsi};
 const _: fn(&mut AdaptiveRsi, f64) -> Option<f64> = <AdaptiveRsi as Indicator>::update;
 ```
 
-An `f64` in, an `Option<f64>` out. The Python binding takes a scalar for `update`
-and a 1-D numpy array for `batch` (NaN warmup); Node takes `update(value)` and
-`batch(values[])`.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -69,8 +64,7 @@ seed the averages; the first value lands on bar `period + 1`
 - **Flat market → 50.** No gains and no losses give the neutral `50`
   (`flat_market_is_neutral` pins this).
 - **Bounded.** The reading stays within `[0, 100]` (`output_in_range` pins this).
-- **Non-finite input.** A NaN/∞ input is ignored and the last value returned
-  (`ignores_non_finite` pins this).
+- **NaN or infinity** [is skipped](/Conventions#invalid-input).
 - **Reset.** `r.reset()` clears the windows, the averages and the last value
   (`reset_clears_state`).
 
@@ -128,8 +122,7 @@ for i in 0..60 {
 println!("{last:?}");
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -159,4 +152,4 @@ Ehlers, J. F. (2013), *Cycle Analytics for Traders* (cycle-adaptive RSI).
 - [Indicator-Rsi](/Indicators/Indicator-Rsi) — the fixed-period original.
 - [Indicator-Kama](/Indicators/Indicator-Kama) — Kaufman's adaptive moving average.
 - [Indicator-AdaptiveCci](/Indicators/Indicator-AdaptiveCci) — the adaptive CCI counterpart.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All Ehlers indicators](/Indicators-Overview#ehlers-cycle-dsp)

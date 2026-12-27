@@ -69,9 +69,8 @@ const _: fn(&mut AutocorrelationPeriodogram, f64) -> Option<f64> =
     <AutocorrelationPeriodogram as Indicator>::update;
 ```
 
-An `f64` in, an `Option<f64>` out (a cycle length). The Python binding takes a
-scalar for `update` and a 1-D numpy array for `batch` (NaN warmup); Node takes
-`update(value)` and `batch(values[])`.
+The output is a cycle length in bars, always between `min_period` and `max_period`.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -149,8 +148,7 @@ for i in 0..200 {
 println!("{last:?}"); // Some(20.42…)
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -180,4 +178,4 @@ autocorrelation periodogram).
 - [Indicator-RoofingFilter](/Indicators/Indicator-RoofingFilter) — the detrend/denoise front end.
 - [Indicator-AdaptiveRsi](/Indicators/Indicator-AdaptiveRsi) — an adaptive oscillator to drive with the cycle.
 - [Indicator-HilbertDominantCycle](/Indicators/Indicator-HilbertDominantCycle) — Hilbert-transform cycle estimate.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All Ehlers indicators](/Indicators-Overview#ehlers-cycle-dsp)

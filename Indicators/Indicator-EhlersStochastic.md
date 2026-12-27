@@ -41,16 +41,13 @@ The `2 · (X − MinX) / (MaxX − MinX) - 1` rescale puts the output in
 |----------|---------|---------|------------|-------------|
 | `period` | `usize` | none    | `> 0`      | Rolling-window length for the inner stochastic. |
 
-`EhlersStochastic::new` returns `Error::PeriodZero` for `period == 0`.
-The inner Roofing Filter uses fixed `(10, 48)` periods — Ehlers'
+You choose the stochastic's own lookback, at least `1`. The inner Roofing Filter uses fixed `(10, 48)` periods — Ehlers'
 canonical defaults; not user-tunable.
 
 ## Inputs / Outputs
 
-`Indicator<Input = f64, Output = f64>`. Python:
-`EhlersStochastic(period).batch(prices)` returns a 1-D
-`array.array('d')` with `NaN` in the warmup prefix. Node: same shape;
-`update(value)` returns `number | null`.
+Prices go in; the filtering happens inside, so do not feed it a Roofing Filter's output.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -148,8 +145,7 @@ for px in price_stream {
 
 ## References
 
-- John F. Ehlers, *Cycle Analytics for Traders*, Wiley (2013),
-  ch. 7 — Adaptive Stochastic on Roofing Filter output.
+- [Ehlers, 2013](/Conventions#books), ch. 7 — Adaptive Stochastic on Roofing Filter output.
 
 ## See also
 

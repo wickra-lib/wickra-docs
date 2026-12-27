@@ -37,14 +37,11 @@ around zero for a constant input. See
 |----------|---------|---------|------------|-------------|
 | `period` | `usize` | none    | `> 0`      | Rolling window length. |
 
-`CenterOfGravity::new` returns `Error::PeriodZero` for `period == 0`.
+No language has a default for it. `0` is [`PeriodZero`](/Conventions#errors).
 
 ## Inputs / Outputs
 
-`Indicator<Input = f64, Output = f64>`. Python:
-`CenterOfGravity(period).batch(prices)` returns an `array.array('d')`
-with `NaN` in the warmup prefix. Node: same shape; `update(value)`
-returns `number | null`.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 

@@ -51,9 +51,7 @@ const _: fn(&mut UniversalOscillator, f64) -> Option<f64> =
     <UniversalOscillator as Indicator>::update;
 ```
 
-An `f64` in, an `Option<f64>` out. The Python binding takes a scalar for `update`
-and a 1-D numpy array for `batch` (NaN warmup); Node takes `update(value)` and
-`batch(values[])`.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -68,8 +66,7 @@ value lands on the third bar (`first_emission_at_warmup_period` pins this).
   this).
 - **Cyclic input → both signs.** A sine input swings across zero
   (`cyclic_input_swings_both_signs` pins this).
-- **Non-finite input.** A NaN/∞ input is ignored and the last value returned
-  (`ignores_non_finite` pins this).
+- **NaN or infinity** [is skipped](/Conventions#invalid-input).
 - **Reset.** `u.reset()` clears the smoother, the price history, the AGC peak and
   the last value (`reset_clears_state`).
 
@@ -122,8 +119,7 @@ for i in 0..80 {
 println!("{last:?}");
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -152,4 +148,4 @@ Oscillator (whitening + SuperSmoother + AGC).
 - [Indicator-EvenBetterSinewave](/Indicators/Indicator-EvenBetterSinewave) — normalised sinewave oscillator.
 - [Indicator-Reflex](/Indicators/Indicator-Reflex) — zero-lag cycle oscillator.
 - [Indicator-SuperSmoother](/Indicators/Indicator-SuperSmoother) — the smoothing core.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All Ehlers indicators](/Indicators-Overview#ehlers-cycle-dsp)

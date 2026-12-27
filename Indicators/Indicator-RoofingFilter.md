@@ -51,9 +51,8 @@ and `Error::InvalidPeriod` for `lp_period >= hp_period`.
 
 ## Inputs / Outputs
 
-`Indicator<Input = f64, Output = f64>`. Python:
-`RoofingFilter(lp, hp).batch(prices)` returns an `array.array('d')`.
-Node: same shape; `update(value)` returns `number`.
+The output swings around zero, whatever the price level.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -168,8 +167,7 @@ for px in price_stream {
 
 ## References
 
-- John F. Ehlers, *Cycle Analytics for Traders*, Wiley (2013),
-  ch. 7 — Roofing Filter as standard cycle pre-filter.
+- [Ehlers, 2013](/Conventions#books), ch. 7 — Roofing Filter as standard cycle pre-filter.
 
 ## See also
 

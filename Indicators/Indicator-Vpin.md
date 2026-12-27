@@ -12,7 +12,7 @@
 | Output type | `f64` |
 | Output range | `[0, 1]` |
 | Default parameters | `bucket_volume` (`> 0`) and `num_buckets` (`>= 1`) are required |
-| Warmup period | `num_buckets` (nominal; data-dependent) |
+| Warmup period | `1`; a value needs `num_buckets` full buckets |
 | Interpretation | Near `1` = one-sided, likely-informed (toxic) flow; near `0` = balanced. |
 
 ## Formula
@@ -55,10 +55,9 @@ them; the price is not used.
 
 ## Warmup
 
-Readiness is volume-driven, so `warmup_period() == num_buckets` is a *nominal*
-minimum (one trade per bucket); `is_ready()` reflects the true bucket count. The
-unit test `accessors_and_metadata` pins `warmup_period() == 50` for
-`num_buckets = 50`.
+Readiness depends on volume, not on the number of trades. One large trade can fill every
+bucket at once, so `warmup_period()` only promises the lower bound `1`. Ask `is_ready()`: it
+turns true with the bucket that completes the window.
 
 ## Edge cases
 
@@ -144,7 +143,7 @@ trade-cluster size and `num_buckets` to set the smoothing horizon. Pair with
   correctly (buyer-initiated = `true`). If your feed lacks side, classify it
   (e.g. tick rule) before feeding.
 - **Volume, not count.** Buckets close on cumulative *volume*, not trade count;
-  `warmup_period()` is therefore only a nominal lower bound.
+  a hundred small trades may not complete a single one.
 
 ## References
 

@@ -34,11 +34,8 @@ instantaneous phase and `√(I1² + Q1²)` the amplitude. From *Rocket Science f
 Traders* (Ehlers 2001), aligned with TA-Lib's `HT_PHASOR`. See
 `crates/wickra-core/src/indicators/ht_phasor.rs`.
 
-**TA-Lib parity.** Both `HtPhasor` outputs are identical to TA-Lib `HT_PHASOR`
-(`inphase`, `quadrature`, to `1e-9`) from bar 189 on the 3000-bar TA-Lib
-reference series. Before that the two start-ups differ — TA-Lib primes its
-Hilbert state with zeros after a WMA burn-in, Wickra waits for its tap buffers
-to fill — and the shared recursion then converges.
+**TA-Lib parity.** `inphase` and `quadrature` match `HT_PHASOR` from bar 189 on; earlier
+values carry the [start-up difference](/Conventions#hilbert-parity).
 
 ## Parameters
 
@@ -76,13 +73,9 @@ at an index `<= 21`) pin this.
 - **Components stay finite.** After warmup both `inphase` and `quadrature` are
   always finite for finite input. The unit test
   `emits_after_warmup_and_stays_finite` pins this.
-- **Non-finite input.** `NaN` / infinity inputs are ignored and return `None`
-  without advancing the engine. The unit test `ignores_non_finite_input` pins
-  this.
-- **Batch equals streaming.** `batch(xs)` is identical to feeding `xs` one at a
-  time through `update`. The unit test `batch_equals_streaming` pins this.
-- **Reset.** `ht.reset()` clears every tap buffer and the recursive state. The
-  unit test `reset_clears_state` pins this.
+- **NaN or infinity** [is skipped](/Conventions#invalid-input).
+- **Reset.** `ht.reset()` clears every tap buffer and the recursive state
+  (`reset_clears_state`).
 
 ## Examples
 
@@ -175,4 +168,4 @@ John F. Ehlers, *Rocket Science for Traders* (2001); matches TA-Lib's
 - [Indicator-HtDcPhase](/Indicators/Indicator-HtDcPhase) — the dominant-cycle phase derived from this pair.
 - [Indicator-HtTrendMode](/Indicators/Indicator-HtTrendMode) — trend/cycle classification.
 - [Indicator-HilbertDominantCycle](/Indicators/Indicator-HilbertDominantCycle) — the cycle period.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All Ehlers indicators](/Indicators-Overview#ehlers-cycle-dsp)

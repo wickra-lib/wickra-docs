@@ -32,7 +32,6 @@ an odd `period`; the line fit and the deviation average still span the full
 of the window and averages the curve's deviation from it. Using both endpoints
 gives it almost no lag, so it crosses zero right at cycle turns. The adaptive
 mean-square term rescales the output to a roughly `±3` band on any instrument.
-Source: `crates/wickra-core/src/indicators/reflex.rs`.
 
 ## Parameters
 
@@ -40,12 +39,9 @@ Source: `crates/wickra-core/src/indicators/reflex.rs`.
 |----------|---------|---------------|-------------|--------|-------------|
 | `period` | `usize` | `20` (Python) | `>= 1`      | `reflex.rs:64` | Lookback for the line fit; the SuperSmoother prefilter uses half of it (`0.5·period`) as its critical period. `0` errors with `Error::PeriodZero`. |
 
-The `period` getter returns the window; `value` returns the current output if
-ready.
-
 ## Inputs / Outputs
 
-From `crates/wickra-core/src/indicators/reflex.rs`:
+Source: `reflex.rs`.
 
 ```rust
 use wickra::{Indicator, Reflex};
@@ -53,9 +49,7 @@ use wickra::{Indicator, Reflex};
 const _: fn(&mut Reflex, f64) -> Option<f64> = <Reflex as Indicator>::update;
 ```
 
-An `f64` in, an `Option<f64>` out. The Python binding takes a scalar for `update`
-and a 1-D numpy array for `batch` (NaN warmup); Node takes `update(value)` and
-`batch(values[])`.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -68,8 +62,7 @@ buffer before the first value (`first_emission_at_warmup_period` pins this).
   output — is `0` (`constant_input_is_zero` pins this).
 - **Cyclic input → zero-mean swing.** A sine produces a symmetric oscillation
   (`cyclic_input_oscillates_around_zero` pins this).
-- **Non-finite input.** A NaN/∞ input is ignored and the last value returned
-  (`ignores_non_finite` pins this).
+- **NaN or infinity** [is skipped](/Conventions#invalid-input).
 - **Reset.** `r.reset()` clears the SuperSmoother, the filter buffer, the
   normaliser and the last value (`reset_clears_state`).
 
@@ -122,8 +115,7 @@ for i in 0..120 {
 println!("{last:?}");
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -155,5 +147,5 @@ Stocks & Commodities*, February 2020.
 
 - [Indicator-Trendflex](/Indicators/Indicator-Trendflex) — the trend-sensitive sibling.
 - [Indicator-SuperSmoother](/Indicators/Indicator-SuperSmoother) — the prefilter.
-- [Indicator-BandpassFilter](/Indicators/Indicator-BandpassFilter) — single-band cycle isolator.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [Indicator-BandpassFilter](/Indicators/Indicator-BandpassFilter) — needs a cycle length to be tuned to; this does not.
+- [All Ehlers indicators](/Indicators-Overview#ehlers-cycle-dsp)

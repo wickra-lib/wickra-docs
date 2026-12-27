@@ -13,8 +13,8 @@
 | Input type | `Candle` (uses `high` and `low` for the median price) |
 | Output type | `f64` |
 | Output range | unbounded around zero |
-| Default parameters | `fast = 5`, `slow = 34`, `lookback = 1` (`classic()`) |
-| Warmup period | `slow + lookback` (`35` for the defaults) |
+| Default parameters | `fast = 5`, `slow = 34`, `lookback = 1` (`classic()`); Python has `lookback = 5` |
+| Warmup period | `slow + lookback` (`35` for `classic()`, `39` for Python's defaults) |
 | Interpretation | Positive: `AO` rising; negative: `AO` falling |
 
 ## Formula
@@ -47,9 +47,9 @@ update is at `awesome_oscillator_histogram.rs:89`).
 
 Any zero period returns `Error::PeriodZero`; `fast >= slow` returns
 `Error::InvalidPeriod`. `AwesomeOscillatorHistogram::classic()` is `(5, 34, 1)`
-(`awesome_oscillator_histogram.rs:75`). The Node/WASM constructor's third
-argument is named `smaPeriod` for backward compatibility, but it is this momentum
-`lookback`.
+(`awesome_oscillator_histogram.rs:75`). The third argument is called `sma_period` in Python
+(default `5`) and `smaPeriod` in Node/WASM for backward compatibility, but it is this
+momentum `lookback`; pass `1` for the usual one-bar histogram.
 
 ## Inputs / Outputs
 
