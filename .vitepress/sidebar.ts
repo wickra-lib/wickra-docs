@@ -77,6 +77,10 @@ export const sidebar = [
         "link": "/Data-Layer"
       },
       {
+        "text": "Releases and supply chain",
+        "link": "/Releases-and-Supply-Chain"
+      },
+      {
         "text": "Security",
         "link": "https://wickra.org/security"
       }

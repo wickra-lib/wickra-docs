@@ -69,7 +69,7 @@ Release notes and tagged builds:
   building with `wasm-pack`, and running indicators client-side in a
   browser or bundler.
 - [Quickstart: C](Quickstart-C) — link the generated `wickra.h` + library,
-  the five-function opaque-handle shape, multi-output structs, and the
+  the opaque-handle shape, multi-output structs, and the
   `wickra.hpp` C++ RAII wrapper.
 - [Quickstart: C#](Quickstart-CSharp) — `dotnet add package Wickra`, idiomatic
   `IDisposable` indicator classes, and nullable `record struct` multi-output.
@@ -82,6 +82,9 @@ Release notes and tagged builds:
 - [Data Layer](Data-Layer) — the `wickra-data` crate: the CSV reader,
   the tick-to-candle aggregator, the multi-timeframe resampler, and the
   Binance live feed.
+- [Releases and supply chain](Releases-and-Supply-Chain) — check a downloaded
+  file's provenance and the signed tag, and how dependencies are chosen and
+  audited.
 - [Streaming vs Batch](Streaming-vs-Batch) — the conceptual difference
   between Wickra's incremental `update` and the recompute-everything loops in
   batch-only libraries, with the benchmark numbers from the project README.
