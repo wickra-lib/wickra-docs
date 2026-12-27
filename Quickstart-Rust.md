@@ -141,14 +141,13 @@ Output:
 ```
 chain emitted at input #21: 100
 chain emitted at input #22: 100
-chain.warmup_period() = 22
+chain.warmup_period() = 21
 ```
 
-`Ema::new(14)` needs 14 inputs to seed and `Rsi::new(7)` needs 8 more once
-the EMA starts flowing, so the chain emits its first value at input 21. The
-`warmup_period()` reported by `Chain` is a conservative `first + second` sum
-(here `14 + 8 = 22`); see [Indicator Chaining](/Indicator-Chaining) for the
-exact contract.
+`Ema::new(14)` needs 14 inputs to seed and `Rsi::new(7)` needs 8 EMA values, the
+first of which is the one that fell on input 14. The chain emits from input
+`14 + 8 - 1 = 21` on, and `warmup_period()` says so
+([the rule](/Indicator-Chaining#why-the-first-emission-is-at-input-21)).
 
 ## A deeper example
 
@@ -167,7 +166,8 @@ is the canonical example for the latter.
 
 ## See also
 
-- [Quickstart: Python](Quickstart-Python) — same engine, NumPy-flavoured.
+- [Quickstart: Python](Quickstart-Python) — the same engine, results as
+  `array.array`, NumPy optional.
 - [Streaming vs Batch](Streaming-vs-Batch) — the `batch == repeated update`
   contract and the benchmark numbers it buys you.
 - [Indicator Chaining](/Indicator-Chaining) — three-stage chains and the

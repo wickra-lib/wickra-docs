@@ -14,8 +14,8 @@ In Rust it lives in `wickra-data`, a separate crate — depend on it explicitly:
 
 ```toml
 [dependencies]
-wickra = "0.1"
-wickra-data = "0.1"
+wickra = "2"
+wickra-data = "2"
 ```
 
 It provides five pieces:
@@ -146,7 +146,7 @@ With the `live-binance` feature enabled, `BinanceKlineStream` connects to the
 Binance Spot WebSocket and yields closed klines as candles.
 
 ```toml
-wickra-data = { version = "0.2", features = ["live-binance"] }
+wickra-data = { version = "2", features = ["live-binance"] }
 ```
 
 ```rust
@@ -186,7 +186,7 @@ use wickra_data::live::binance::{BinanceConfig, BinanceKlineStream, Interval};
 
 async fn run() -> Result<(), Box<dyn std::error::Error>> {
     let cfg = BinanceConfig {
-        base_url: "wss://testnet.binance.vision".to_string(),
+        base_url: "wss://stream.testnet.binance.vision".to_string(),
         read_timeout: Duration::from_secs(60),
         ..BinanceConfig::default()
     };

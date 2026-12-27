@@ -144,8 +144,8 @@ For a long backfill before the first chart frame `batchFast` pays off; a chart t
 
 ## Errors
 
-Unlike the Node binding (whose constructors clamp pathological values), the
-WASM binding's constructors throw a JavaScript error for invalid parameters:
+A constructor throws a JavaScript `Error` for an invalid parameter, with the
+message of the Rust core:
 
 ```javascript
 try {

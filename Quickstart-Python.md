@@ -17,8 +17,8 @@ and read a multi-column MACD result correctly during warmup.
 pip install wickra
 ```
 
-The published wheels target Python 3.9 – 3.13 on Linux x86_64, macOS
-(Intel + Apple Silicon), and Windows x86_64. Wickra has **zero third-party
+One `abi3` wheel per platform serves every CPython from 3.9: Linux (glibc and
+musl), macOS and Windows, x86_64 and arm64 each. Wickra has **zero third-party
 dependencies** — `pip install wickra` pulls nothing else, not even NumPy. No
 system compiler, no C headers, no Rust toolchain are needed to install; Wickra
 ships pre-built native wheels.
@@ -73,7 +73,7 @@ Running this prints:
 ```
 d 20
 warmup count: 14
-first value : 70.46413502109705
+first value : 70.46413502109704
 last value  : 57.91502067008556
 ```
 

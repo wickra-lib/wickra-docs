@@ -155,6 +155,7 @@ ABI once, install the binding, then run any of them:
 ```bash
 cargo build -p wickra-c --release
 mvn -f bindings/java install -DskipTests
+mvn -f examples/java compile
 mvn -f examples/java exec:exec -Dexec.mainClass=org.wickra.examples.Streaming
 ```
 

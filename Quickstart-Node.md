@@ -17,16 +17,10 @@ slow JS reimplementation.
 npm install wickra
 ```
 
-> **Windows install (0.2.1+ x64, 0.2.7+ arm64).** Earlier patch releases
-> were blocked on Windows because the platform-specific sub-packages
-> (`wickra-win32-x64-msvc`, `wickra-win32-arm64-msvc`) were held back by
-> npm's automated spam filter, so `require('wickra')` threw
-> `Error: Cannot find module 'wickra-win32-<arch>-msvc'` after a successful
-> `npm install`. npm Support released the x64 name on 2026-05-22 (first
-> usable from `0.2.1`) and the arm64 name on 2026-05-24 (first usable from
-> `0.2.7`). Burned version numbers cannot be republished — see the npm
-> registry pages for the two sub-packages. Linux x64, Linux arm64 and
-> macOS (x64 + arm64) were unaffected throughout.
+It needs Node 22 or newer. npm picks the prebuilt addon for your platform from
+the package's optional dependencies: Linux with glibc, macOS and Windows, x64 and
+arm64 each. On Windows that holds from `0.2.1` (x64) and `0.2.7` (arm64) on;
+older versions fail there with `Cannot find module 'wickra-win32-<arch>-msvc'`.
 
 ## A first run
 
@@ -46,12 +40,10 @@ Two things to notice:
 1. The `batch` return type is a regular JavaScript `Array<number>`. Warmup
    slots are `NaN`, not `null` or `undefined`, so the array is
    `Number.isFinite`-checkable in one pass.
-2. `new wickra.SMA(0)` does **not** throw. Constructors in the Node binding
-   currently cannot raise errors from JS (a napi-rs 2.16 limitation), so
-   pathological values like `period = 0` are clamped to the smallest valid
-   window. This is exactly the behaviour pinned by
-   `bindings/node/__tests__/smoke.test.js` ("zero period is clamped to a
-   valid window").
+2. An invalid parameter throws at construction: `new wickra.SMA(0)` raises
+   `period must be greater than zero`, the Rust core's own message.
+   `bindings/node/__tests__/smoke.test.js` pins it ("zero period is rejected at
+   construction").
 
 ## Streaming
 
@@ -160,26 +152,20 @@ The complete TypeScript definitions live at
 
 | Member                    | Notes                                                                 |
 |---------------------------|------------------------------------------------------------------------|
-| `constructor(...)`        | Pathological values are clamped, not thrown.                          |
+| `constructor(...)`        | Throws an `Error` on an invalid parameter.                             |
 | `update(...)`             | Returns the indicator output or `null` during warmup.                  |
 | `batch(...)`              | Single-output: flat `Array<number>` with `NaN` warmup.<br>Multi-output: flat interleaved `Array<number>`. |
 | `reset()`                 | Returns to a freshly-constructed state.                                |
 | `isReady()`               | `true` once the first value has been emitted.                          |
 | `warmupPeriod()`          | Present on every indicator class (single- and multi-output, scalar- and candle-input) since `0.2.1`. |
 
-A complete reference run lives in `bindings/node/__tests__/smoke.test.js`:
+A complete reference run lives in `bindings/node/__tests__/smoke.test.js`; the
+next section runs it.
 
-```bash
-cd bindings/node
-npm install
-npm run build       # only needed if you cloned the repo (Windows: see above)
-npm test
-```
+## Building from source
 
-## Building from source (Windows workaround)
-
-If you are on Windows x64 and want to use Wickra today, build the binding
-locally from the repository:
+To work on the binding, or to run it where no prebuilt package fits, build it
+from the repository:
 
 ```bash
 git clone https://github.com/wickra-lib/wickra
@@ -189,9 +175,9 @@ npm run build       # requires a Rust toolchain (rustup) on PATH
 npm test
 ```
 
-`npm run build` produces `wickra.win32-x64-msvc.node` in the binding
-directory; the platform loader in `index.js` then picks it up before falling
-through to the npm sub-package and the install just works.
+`npm run build` writes the addon for your platform, `wickra.win32-x64-msvc.node`
+for example, into the binding directory, where the loader in `index.js` looks
+before it tries the npm sub-package.
 
 ## See also
 

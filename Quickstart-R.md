@@ -14,10 +14,18 @@ MACD returned as an n x 3 matrix.
 
 ## Install
 
-The package compiles a thin `.Call` glue layer against the prebuilt Wickra C ABI
-library, so a C toolchain (Rtools on Windows) is required, plus the C ABI header
-and library. Build the library from the workspace, then install the package
-pointing at it:
+The package is on r-universe:
+
+```r
+install.packages("wickra", repos = "https://wickra-lib.r-universe.dev")
+```
+
+Where R takes a binary package, as on Windows, nothing is compiled. From source
+the package builds a thin `.Call` glue layer, which needs a C toolchain (Rtools
+on Windows); its `configure` script downloads the release's C ABI library and
+bundles it into the installed package.
+
+To build against a C ABI of your own, from a checkout of the workspace:
 
 ```bash
 cargo build -p wickra-c --release
@@ -25,9 +33,6 @@ WICKRA_INCLUDE_DIR="$PWD/bindings/c/include" \
 WICKRA_LIB_DIR="$PWD/target/release" \
 R CMD INSTALL bindings/r
 ```
-
-On Windows the C ABI DLL is bundled into the package and put on the load path
-automatically; on Linux and macOS the library path is baked in via rpath.
 
 ## The object shape
 

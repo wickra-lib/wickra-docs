@@ -138,7 +138,8 @@ Build and stage the C ABI once, then run any of them:
 
 ```bash
 cargo build -p wickra-c --release
-cp target/release/libwickra.so bindings/go/lib/   # .dylib on macOS, wickra.dll on Windows
+mkdir -p bindings/go/lib/linux_amd64                       # your GOOS_GOARCH
+cp target/release/libwickra.so bindings/go/lib/linux_amd64/ # .dylib on macOS, wickra.dll on Windows
 cd examples/go && go run ./streaming
 ```
 
