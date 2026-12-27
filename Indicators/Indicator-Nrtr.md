@@ -11,7 +11,7 @@
 | Family | Trailing Stops |
 | Input type | `Candle` (close) |
 | Output type | `NrtrOutput { value, direction }` |
-| Output range | `value` in price units; `direction` ∈ {−1, +1} |
+| Output range | [stop price and side](/Conventions#flipping-stops) |
 | Default parameters | `(pct = 2.0)` (Python) |
 | Warmup period | `1` |
 | Interpretation | `direction > 0` up (line below price); flip = reverse. |
@@ -31,8 +31,7 @@ NRTR uses a pure **percentage** retracement rather than a volatility band. In an
 up-leg the line trails the highest close at a fixed `pct` below it; a close that
 gives back that percentage reverses the trend and the line jumps to track the new
 low-water mark. Because the rule is multiplicative it is scale-free — the same
-`pct` behaves identically at any price level. Source:
-`crates/wickra-core/src/indicators/nrtr.rs`.
+`pct` behaves identically at any price level.
 
 ## Parameters
 
@@ -45,7 +44,7 @@ ready.
 
 ## Inputs / Outputs
 
-From `crates/wickra-core/src/indicators/nrtr.rs`:
+Source: `nrtr.rs`.
 
 ```rust
 use wickra::{Candle, Indicator, Nrtr, NrtrOutput};
@@ -53,11 +52,8 @@ use wickra::{Candle, Indicator, Nrtr, NrtrOutput};
 const _: fn(&mut Nrtr, Candle) -> Option<NrtrOutput> = <Nrtr as Indicator>::update;
 ```
 
-A `Candle` in, an `Option<NrtrOutput>` out. The Python binding returns a `(value,
-direction)` tuple from `update` and an `(n, 2)` array from `batch(close)`; Node
-returns `{ value, direction }` and a flat `Float64Array` of length `n*2`; WASM
-mirrors the object with camelCase keys. With `warmup_period == 1` there is no NaN
-prefix.
+Highs and lows never move the line, it follows closes. With a warmup of one bar a batch
+result has no `NaN` rows. [Signatures](/Conventions#signatures): high, low, close.
 
 ## Warmup
 
@@ -74,8 +70,6 @@ immediately (`first_bar_emits_up_line` pins this).
   direction (`reverses_on_retracement` pins this).
 - **Downtrend → line above price.** A falling close keeps the line above price
   (`downtrend_keeps_line_above_price` pins this).
-- **Finiteness.** `Candle::new` rejects non-finite fields, so no in-method guard
-  is needed.
 - **Reset.** `n.reset()` clears the trend state, the water mark and the last value
   (`reset_clears_state`).
 
@@ -137,8 +131,7 @@ for i in 0..40 {
 println!("{last:?}");
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -165,6 +158,6 @@ method widely published on trading forums and platforms.
 ## See also
 
 - [Indicator-PercentageTrailingStop](/Indicators/Indicator-PercentageTrailingStop) — fixed-percent exit (no reverse).
-- [Indicator-SuperTrend](/Indicators/Indicator-SuperTrend) — ATR-banded flipping stop.
+- [Indicator-SuperTrend](/Indicators/Indicator-SuperTrend) — the distance follows volatility, not a percentage.
 - [Indicator-Psar](/Indicators/Indicator-Psar) — parabolic stop and reverse.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All trailing stops](/Indicators-Overview#trailing-stops)

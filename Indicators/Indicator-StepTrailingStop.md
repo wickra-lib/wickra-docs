@@ -62,10 +62,8 @@ non-finite or non-positive `step_size`.
 
 ## Inputs / Outputs
 
-`Indicator<Input = f64, Output = f64>`. Python:
-`StepTrailingStop(step).batch(close)` returns an `array.array('d')`
-without warmup `NaN`s. Node: same shape; `update(close)` returns
-`number`.
+The input is a close, the output the current rung of the ladder as a price.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 

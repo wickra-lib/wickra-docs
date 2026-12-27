@@ -51,10 +51,9 @@ use wickra::{Indicator, AtrTrailingStop, Candle};
 const _: fn(&mut AtrTrailingStop, Candle) -> Option<f64> = <AtrTrailingStop as Indicator>::update;
 ```
 
-`AtrTrailingStop` is a **candle-input** indicator (it reads `high`, `low`,
-`close`). In Python the streaming `update` accepts a 6-tuple or a dict; the
-batch helper takes `high`, `low`, `close` numpy arrays. Node and WASM expose
-`update(high, low, close)` and the matching `batch`.
+The output is one line without a side: compare it with the close to see whether it is
+trailing a long (line below) or a short (line above).
+[Signatures](/Conventions#signatures): high, low, close.
 
 ## Warmup
 
@@ -163,5 +162,5 @@ here matches the common Sylvain Vervoort formulation.
   with band ratcheting and an explicit direction flag.
 - [Indicator-ChandelierExit](/Indicators/Indicator-ChandelierExit) — an ATR stop hung
   off the window's extreme instead of the close.
-- [Indicator-Atr](/Indicators/Indicator-Atr) — the volatility measure underneath.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [Indicator-Atr](/Indicators/Indicator-Atr) — sets the distance `multiplier · ATR` between close and stop.
+- [All trailing stops](/Indicators-Overview#trailing-stops)

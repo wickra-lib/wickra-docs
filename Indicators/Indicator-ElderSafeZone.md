@@ -11,10 +11,10 @@
 | Family | Trailing Stops |
 | Input type | `Candle` (high / low / close) |
 | Output type | `ElderSafeZoneOutput { value, direction }` |
-| Output range | `value` in price units; `direction` ∈ {−1, +1} |
+| Output range | [stop price and side](/Conventions#flipping-stops) |
 | Default parameters | `(period = 14, coeff = 2.0)` |
 | Warmup period | `period + 1` |
-| Interpretation | `direction > 0` long (stop below price); flip = exit/reverse. |
+| Interpretation | A flip says the pullback went deeper than the usual noise. |
 
 ## Formula
 
@@ -38,7 +38,7 @@ breaks it. Source: `crates/wickra-core/src/indicators/elder_safezone.rs`.
 | Name     | Type    | Default | Valid range | Source | Description |
 |----------|---------|---------|-------------|--------|-------------|
 | `period` | `usize` | `14`    | `>= 1`      | `elder_safezone.rs:74` | Lookback for the noise (penetration) average. `0` errors with `Error::PeriodZero`. |
-| `coeff`  | `f64`   | `2.0`   | `> 0`, finite | `elder_safezone.rs:74` | How many average penetrations the stop sits beyond price. Elder suggests `2`–`3`. Non-positive errors with `Error::NonPositiveMultiplier`. |
+| `coeff`  | `f64`   | `2.0`   | `> 0`, finite | `elder_safezone.rs:74` | How many average penetrations the stop sits beyond price. Elder suggests `2`–`3`; a [positive multiplier](/Conventions#errors) is required. |
 
 `params()` returns `(period, coeff)`; `value` returns the current output if ready.
 
@@ -53,10 +53,8 @@ const _: fn(&mut ElderSafeZone, Candle) -> Option<ElderSafeZoneOutput> =
     <ElderSafeZone as Indicator>::update;
 ```
 
-A `Candle` in, an `Option<ElderSafeZoneOutput>` out. The Python binding returns a
-`(value, direction)` tuple from `update` and an `(n, 2)` array from `batch(high,
-low, close)`; Node returns `{ value, direction }` and a flat `Float64Array` of
-length `n*2`; WASM mirrors the object with camelCase keys.
+High and low measure the penetrations and place the stop; the close alone decides whether it
+was hit. [Signatures](/Conventions#signatures): high, low, close.
 
 ## Warmup
 
@@ -73,8 +71,6 @@ length `n*2`; WASM mirrors the object with camelCase keys.
   this).
 - **Reversal.** A sustained decline flips the direction to short
   (`flips_on_reversal` pins this).
-- **Finiteness.** `Candle::new` rejects non-finite fields, so no in-method guard
-  is needed.
 - **Reset.** `e.reset()` clears the prior candle, both penetration windows, the
   trend state and the last value (`reset_clears_state`).
 
@@ -142,8 +138,7 @@ for i in 0..60 {
 println!("{last:?}");
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -172,4 +167,4 @@ definition are described there.
 - [Indicator-Chandelier Exit](/Indicators/Indicator-ChandelierExit) — ATR stop off the recent extreme.
 - [Indicator-KaseDevStop](/Indicators/Indicator-KaseDevStop) — σ-of-two-bar-range stop.
 - [Indicator-Psar](/Indicators/Indicator-Psar) — parabolic trailing stop.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All trailing stops](/Indicators-Overview#trailing-stops)

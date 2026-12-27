@@ -63,8 +63,6 @@ the object with camelCase keys.
 - **Uptrend.** Fast leads slow (`fast_leads_slow_in_uptrend` pins this).
 - **Downtrend.** Fast trails slow (`fast_below_slow_in_downtrend` pins this).
 - **Flat series.** Both lines equal the price (`flat_series_equal_lines` pins this).
-- **Finiteness.** `Candle::new` rejects non-finite fields, so no in-method guard
-  is needed.
 - **Reset.** `td.reset()` clears both averages and the last value
   (`reset_clears_state`).
 
@@ -128,8 +126,7 @@ for candle in feed {
 }
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -149,12 +146,11 @@ Streaming `update` and `batch` are equivalent tick-for-tick
 
 ## References
 
-DeMark, T. R. (1994), *The New Science of Technical Analysis*; Perl, J. (2008),
-*DeMark Indicators*, Bloomberg Press.
+[DeMark, 1994; Perl, 2008](/Conventions#books).
 
 ## See also
 
 - [Indicator-Sma](/Indicators/Indicator-Sma) — the simple moving average building block.
 - [Indicator-MedianPrice](/Indicators/Indicator-MedianPrice) — the `(high+low)/2` input.
 - [Indicator-MacdIndicator](/Indicators/Indicator-MacdIndicator) — momentum of an MA difference.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All DeMark indicators](/Indicators-Overview#demark)

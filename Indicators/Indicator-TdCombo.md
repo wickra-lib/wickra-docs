@@ -16,7 +16,7 @@
 | Output type         | `f64` — signed combo count                                           |
 | Output range        | `[-target, +target]` (classic `±13`)                                 |
 | Default parameters  | `(4, 9, 2, 13)` — same as TdSequential                               |
-| Warmup period       | `max(setup_lookback, countdown_lookback) + 1`                         |
+| Warmup period       | `5` with the classic `(4, 9, 2, 13)`                         |
 | Interpretation      | `+13` = buy combo complete; `−13` = sell combo complete              |
 
 ## When to use it

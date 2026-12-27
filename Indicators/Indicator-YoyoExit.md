@@ -52,9 +52,7 @@ and `Error::NonPositiveMultiplier` for non-finite or non-positive
 
 ## Inputs / Outputs
 
-`Indicator<Input = Candle, Output = f64>`. Python: returns a 1-D
-`array.array('d')` with `NaN` in the warmup prefix. Node: same shape;
-`update(candle)` returns `number | null`.
+[Signatures](/Conventions#signatures): high, low, close.
 
 The output is the *trail level*. The active "in vs out" position
 state is internal — callers infer it by comparing the close to the

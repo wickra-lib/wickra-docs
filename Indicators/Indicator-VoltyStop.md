@@ -56,10 +56,9 @@ and `Error::NonPositiveMultiplier` for non-finite or non-positive
 
 ## Inputs / Outputs
 
-`Indicator<Input = Candle, Output = f64>`. Python:
-`VoltyStop(period, mult).batch(high, low, close)` returns a 1-D
-`array.array('d')` with `NaN` in the warmup prefix. Node: same shape;
-`update(candle)` returns `number | null`.
+The output is the stop price alone. It hangs `multiplier · ATR` from the best close since
+the last flip, and because the ATR is the current one, the distance changes from bar to bar.
+[Signatures](/Conventions#signatures): high, low, close.
 
 ## Warmup
 

@@ -124,8 +124,7 @@ for _ in 0..5 {
 }
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -155,4 +154,4 @@ Optimization of Trading Strategies*.
 
 - [Indicator-AtrRatchet](/Indicators/Indicator-AtrRatchet) — a time-tightening price stop.
 - [Indicator-PercentageTrailingStop](/Indicators/Indicator-PercentageTrailingStop) — fixed-percent exit.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All trailing stops](/Indicators-Overview#trailing-stops)

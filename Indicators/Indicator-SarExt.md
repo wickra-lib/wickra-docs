@@ -105,11 +105,9 @@ use wickra::{Indicator, SarExt, Candle};
 const _: fn(&mut SarExt, Candle) -> Option<f64> = <SarExt as Indicator>::update;
 ```
 
-`SarExt` is a **candle-input** indicator that reads `high` and `low`. In Python
-the constructor takes the eight parameters with defaults (so `wickra.SarExt()`
-gives the Wilder configuration); `update` accepts a candle and `batch` the
-`high`/`low`/`close` columns. Node and WASM expose `update(high, low, close)` and
-the matching `batch`.
+In Python all eight constructor parameters have defaults, so `wickra.SarExt()` gives the
+Wilder configuration. The stop is computed from high and low; a close is passed as well but
+has no influence. [Signatures](/Conventions#signatures): high, low, close.
 
 ## Warmup
 
@@ -231,4 +229,4 @@ base SAR; the extended controls match TA-Lib's `SAREXT`.
 
 - [Indicator-Psar](/Indicators/Indicator-Psar) — the classic unsigned Parabolic SAR.
 - [Indicator-SuperTrend](/Indicators/Indicator-SuperTrend) — an ATR-based trailing stop.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All trailing stops](/Indicators-Overview#trailing-stops)

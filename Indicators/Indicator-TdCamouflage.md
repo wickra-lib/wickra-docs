@@ -64,10 +64,8 @@ lands on the second (`first_bar_seeds_without_signal` pins this).
   (`bullish_camouflage_buy` pins this).
 - **Bearish sell.** The mirror fires `−1` (`bearish_camouflage_sell` pins this).
 - **No pattern → 0.** Otherwise `0.0` (`no_pattern_is_zero` pins this).
-- **Finiteness.** `Candle::new` rejects non-finite fields, so no in-method guard
-  is needed.
-- **Reset.** `td.reset()` clears the prior bar and the last value
-  (`reset_clears_state`).
+- **Reset.** `td.reset()` forgets the bar whose close was to be hidden, so the next candle
+  gives no signal (`reset_clears_state`).
 
 ## Examples
 
@@ -127,8 +125,7 @@ for candle in feed {
 }
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -156,4 +153,4 @@ New Science of Technical Analysis*.
 - [Indicator-TdDifferential](/Indicators/Indicator-TdDifferential) — pressure-shift reversal.
 - [Indicator-TdClop](/Indicators/Indicator-TdClop) — open/close reversal pattern.
 - [Indicator-TdSequential](/Indicators/Indicator-TdSequential) — the exhaustion count.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All DeMark indicators](/Indicators-Overview#demark)

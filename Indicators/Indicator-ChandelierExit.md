@@ -48,8 +48,8 @@ use wickra::{Indicator, ChandelierExit, Candle, ChandelierExitOutput};
 const _: fn(&mut ChandelierExit, Candle) -> Option<ChandelierExitOutput> = <ChandelierExit as Indicator>::update;
 ```
 
-`ChandelierExit` is a **candle-input** indicator (it reads `high`, `low`,
-`close`). Python's streaming `update` returns a `(long_stop, short_stop)`
+Both exits come on every bar, whichever side you hold: the indicator keeps no position.
+Python's streaming `update` returns a `(long_stop, short_stop)`
 tuple; the batch helper returns an `(n, 2)` array with columns
 `[long_stop, short_stop]`. Node's `update` returns `{ longStop, shortStop }`
 and `batch` a flat `[l0, s0, l1, s1, …]` array; WASM matches Node.
@@ -159,5 +159,5 @@ matches the standard definition.
   with explicit flip logic and a single line.
 - [Indicator-ChandeKrollStop](/Indicators/Indicator-ChandeKrollStop) — a two-stage
   ATR stop that smooths the preliminary level.
-- [Indicator-Atr](/Indicators/Indicator-Atr) — the volatility measure underneath.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [Indicator-Atr](/Indicators/Indicator-Atr) — how far the exit hangs from the highest high, in multiples.
+- [All trailing stops](/Indicators-Overview#trailing-stops)

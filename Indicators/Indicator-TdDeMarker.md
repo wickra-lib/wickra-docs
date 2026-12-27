@@ -39,15 +39,12 @@ new-low streak; `0.5` = balanced. See
 |----------|---------|---------|------------|-------------|
 | `period` | `usize` | `14`    | `> 0`      | Rolling-sum window. |
 
-`TdDeMarker::new` returns `Error::PeriodZero` for `period == 0`.
-`TdDeMarker::classic()` returns the `14` factory.
+`TdDeMarker::classic()` is `new(14)`; `new(0)` is [`PeriodZero`](/Conventions#errors).
 
 ## Inputs / Outputs
 
-`Indicator<Input = Candle, Output = f64>`. Python:
-`TdDeMarker(period).batch(high, low)` returns an `array.array('d')`
-with `NaN` in the warmup prefix. Node: same shape;
-`update(candle)` returns `number | null`.
+Closes play no part, so Node's `update(high, low)` and every `batch(high, low)` leave them
+out. [Signatures](/Conventions#signatures): high, low.
 
 ## Warmup
 
@@ -146,8 +143,7 @@ for bar in candle_stream {
 
 ## References
 
-- Tom DeMark, *The New Science of Technical Analysis* (1994),
-  ch. 4 — DeMarker derivation.
+- [DeMark, 1994](/Conventions#books), ch. 4 — DeMarker derivation.
 
 ## See also
 

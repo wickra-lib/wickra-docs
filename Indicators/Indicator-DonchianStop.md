@@ -34,10 +34,9 @@ stops. See `crates/wickra-core/src/indicators/donchian_stop.rs`.
 |----------|---------|---------|------------|-------------|
 | `period` | `usize` | `10`    | `> 0`      | Rolling window length in bars. |
 
-`DonchianStop::new` returns `Error::PeriodZero` for `period == 0`.
-`DonchianStop::classic()` returns the `10`-bar factory — the original
-Turtle exit window. Dennis' entry channel was `20`-bar; feed the
-exit window here.
+`DonchianStop::classic()` is `new(10)`, the original Turtle exit window. Dennis' entry
+channel was `20`-bar; feed the exit window here. `0` is
+[`PeriodZero`](/Conventions#errors).
 
 ## Inputs / Outputs
 

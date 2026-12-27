@@ -18,7 +18,7 @@
 | Output type         | `f64` — signed countdown count                                       |
 | Output range        | `[-countdown_target, +countdown_target]`                             |
 | Default parameters  | `(4, 9, 2, 13)` — Setup `(4, 9)`, Countdown `(2, 13)`                 |
-| Warmup period       | `max(setup_lookback, countdown_lookback) + 1`                         |
+| Warmup period       | the longer lookback `+ 1`: `5` for the defaults                         |
 | Interpretation      | `+13` = buy countdown complete; `−13` = sell countdown complete       |
 
 ## Formula
@@ -69,11 +69,9 @@ argument. `TdCountdown::classic()` returns `(4, 9, 2, 13)`.
 
 ## Inputs / Outputs
 
-`Indicator<Input = Candle, Output = f64>`. Python:
-`TDCountdown(...).batch(high, low, close)` returns a 1-D
-`array.array('d')` with `NaN` for warmup; `update(candle)` returns
-`float | None`. Node: `TDCountdown`, same batch shape;
-`update(high, low, close)` returns `number | null`.
+One signed count per bar: positive for a buy countdown, negative for a sell countdown, `0`
+until a setup has completed. The class is called `TDCountdown` in the bindings.
+[Signatures](/Conventions#signatures): high, low, close.
 
 ## Warmup
 

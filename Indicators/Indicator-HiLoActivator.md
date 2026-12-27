@@ -46,15 +46,13 @@ The first input that fills the SMA window seeds a long. See
 |----------|---------|---------|------------|-------------|
 | `period` | `usize` | none    | `> 0`      | SMA window for both the high and low SMAs. |
 
-`HiLoActivator::new` returns `Error::PeriodZero` for `period == 0`.
+One `period` serves both averages; `0` is [`PeriodZero`](/Conventions#errors).
 
 ## Inputs / Outputs
 
-`Indicator<Input = Candle, Output = f64>`. Python:
-`HiLoActivator(period).batch(high, low, close)` returns a 1-D
-`array.array('d')` with `NaN` for the warmup prefix. Node:
-`HiLoActivator(period).batch(...)` returns `Array<number>`;
-`update(candle)` returns `number | null`.
+The close is compared with the averages of the bar before, and the returned level is that
+previous average too: the low one while long, the high one while short.
+[Signatures](/Conventions#signatures): high, low, close.
 
 ## Warmup
 

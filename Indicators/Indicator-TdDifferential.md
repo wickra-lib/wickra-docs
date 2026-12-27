@@ -66,12 +66,8 @@ None — `TdDifferential::new()` takes no arguments.
 
 ## Inputs / Outputs
 
-`Indicator<Input = Candle, Output = f64>`. Python:
-`TdDifferential().batch(high, low, close)` returns a 1-D
-`array.array('d')` (first two bars are `NaN`). Node:
-`batch(high, low, close)` returns `number[]` (first two bars `NaN`);
-`update(high, low, close)` returns `number | null` (first two bars
-`null`).
+Each bar gives `+1.0`, `-1.0` or `0.0`; the first two give nothing yet.
+[Signatures](/Conventions#signatures): high, low, close.
 
 ## Warmup
 
