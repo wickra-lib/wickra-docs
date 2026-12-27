@@ -49,9 +49,7 @@ use wickra::{Indicator, HistoricalVolatility};
 const _: fn(&mut HistoricalVolatility, f64) -> Option<f64> = <HistoricalVolatility as Indicator>::update;
 ```
 
-A single `f64` close in, an `Option<f64>` out. Python maps this to
-`float | None` / `array.array('d')` (NaN warmup); Node to `number | null` /
-`Array<number>` (NaN warmup).
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -165,4 +163,4 @@ conventional choice for volatility estimation.
   raw prices.
 - [Indicator-Natr](/Indicators/Indicator-Natr) — range-based volatility as a
   percentage.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All volatility indicators](/Indicators-Overview#volatility-bands)

@@ -53,9 +53,7 @@ use wickra::{Indicator, VolatilityOfVolatility};
 const _: fn(&mut VolatilityOfVolatility, f64) -> Option<f64> = <VolatilityOfVolatility as Indicator>::update;
 ```
 
-A single `f64` close in, an `Option<f64>` out. Python maps this to
-`float | None` / `array.array('d')` (NaN warmup); Node to `number | null` /
-`Array<number>` (NaN warmup).
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -78,8 +76,7 @@ lands on input `vol_window + vov_window`
   re-anchors (`skips_non_positive_prices`).
 - **Non-negative.** A standard deviation is never negative
   (`output_is_non_negative` pins this).
-- **NaN / infinity inputs.** Non-finite inputs are silently dropped
-  (`ignores_non_finite_input`).
+- **NaN or infinity** [is skipped](/Conventions#invalid-input).
 - **Reset.** `vov.reset()` clears both windows, both running-moment pairs, the
   previous price and the last value (`reset_clears_state`).
 
@@ -151,8 +148,7 @@ for i in 0..120 {
 println!("{last:?}");
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -193,4 +189,4 @@ the dispersion of a rolling realized-volatility series.
 - [Indicator-HistoricalVolatility](/Indicators/Indicator-HistoricalVolatility) — the stage-one annualised volatility.
 - [Indicator-Garch11](/Indicators/Indicator-Garch11) — a parametric model whose `α` captures volatility clustering.
 - [Indicator-RealizedVolatility](/Indicators/Indicator-RealizedVolatility) — un-centred quadratic-variation volatility.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All volatility indicators](/Indicators-Overview#volatility-bands)

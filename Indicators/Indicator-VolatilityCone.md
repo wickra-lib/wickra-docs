@@ -161,8 +161,7 @@ for i in 0..120 {
 println!("{:?}", last.map(|o| o.percentile));
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -205,4 +204,4 @@ Portfolio Management* 16(2), 72–78 — the volatility-cone construction.
 - [Indicator-HistoricalVolatility](/Indicators/Indicator-HistoricalVolatility) — the annualised realized-volatility level.
 - [Indicator-VolatilityOfVolatility](/Indicators/Indicator-VolatilityOfVolatility) — dispersion of the volatility series.
 - [Indicator-BollingerBandwidth](/Indicators/Indicator-BollingerBandwidth) — a related volatility-compression gauge.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All volatility indicators](/Indicators-Overview#volatility-bands)

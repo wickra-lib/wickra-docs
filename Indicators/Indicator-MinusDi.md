@@ -148,8 +148,8 @@ position, a falling `−DI` is the earlier warning, the cross back the later one
 
 ## References
 
-J. Welles Wilder Jr., *New Concepts in Technical Trading Systems* (1978). The
-output follows TA-Lib's `MINUS_DI`.
+Part of Wilder's directional system of 1978, see [`Adx`](/Indicators/Indicator-Adx) for the
+book. TA-Lib has the same line as `MINUS_DI`.
 
 ## See also
 

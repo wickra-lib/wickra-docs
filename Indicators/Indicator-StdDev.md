@@ -49,13 +49,11 @@ use wickra::{Indicator, StdDev};
 const _: fn(&mut StdDev, f64) -> Option<f64> = <StdDev as Indicator>::update;
 ```
 
-A single `f64` close in, an `Option<f64>` out. Python maps this to
-`float | None` / `array.array('d')` (NaN warmup); Node to `number | null` /
-`Array<number>` (NaN warmup).
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
-`StdDev::new(period).warmup_period() == period`. The first non-`None`
+`warmup_period()` is `period`. The first non-`None`
 value is emitted once the window holds `period` prices.
 
 ## Edge cases
@@ -150,4 +148,4 @@ Bands and pandas' `rolling(period).std(ddof=0)`.
   from this dispersion measure.
 - [Indicator-HistoricalVolatility](/Indicators/Indicator-HistoricalVolatility) —
   annualised volatility of log returns.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All volatility indicators](/Indicators-Overview#volatility-bands)

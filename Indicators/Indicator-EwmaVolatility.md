@@ -72,9 +72,7 @@ use wickra::{Indicator, EwmaVolatility};
 const _: fn(&mut EwmaVolatility, f64) -> Option<f64> = <EwmaVolatility as Indicator>::update;
 ```
 
-A single `f64` close in, an `Option<f64>` out. Python maps this to
-`float | None` / `array.array('d')` (NaN warmup); Node to `number | null` /
-`Array<number>` (NaN warmup).
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -94,8 +92,7 @@ output lands on the second input (`first_emission_at_warmup_period` pins this).
   `skips_non_positive_before_first_price`).
 - **Non-negative.** The output is `√` of a convex combination of squared
   returns and is never negative (`output_is_non_negative` pins this).
-- **NaN / infinity inputs.** Non-finite inputs are silently dropped
-  (`ignores_non_finite_input`).
+- **NaN or infinity** [is skipped](/Conventions#invalid-input).
 - **Reset.** `ewma.reset()` clears the previous price, the variance and the last
   value (`reset_clears_state`).
 
@@ -169,8 +166,7 @@ for p in [100.0, 110.0, 99.0, 105.0] {
 println!("{last:?}"); // Some(0.09413...) — the shock from the 99 tick decaying
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -212,4 +208,4 @@ exponentially-weighted moving-average variance with `λ = 0.94` (daily) and
 - [Indicator-HistoricalVolatility](/Indicators/Indicator-HistoricalVolatility) — equally weighted, annualised sample volatility.
 - [Indicator-RealizedVolatility](/Indicators/Indicator-RealizedVolatility) — un-centred quadratic-variation volatility.
 - [Indicator-Garch11](/Indicators/Indicator-Garch11) — adds a long-run-variance anchor (`ω`) to the EWMA recursion.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All volatility indicators](/Indicators-Overview#volatility-bands)

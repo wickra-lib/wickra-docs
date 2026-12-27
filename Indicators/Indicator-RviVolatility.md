@@ -90,8 +90,7 @@ bar, so the first ready value lands at index `2·period − 2`. For the default
   `pure_uptrend_saturates_to_one_hundred` / `pure_downtrend_saturates_to_zero`).
 - **Bounded.** The output is always within `[0, 100]` (test
   `output_is_bounded`).
-- **Non-finite input.** `NaN` and `±∞` are ignored — state is left untouched
-  and the previous value is returned (test `ignores_non_finite_input`).
+- **NaN or infinity** [is skipped](/Conventions#invalid-input).
 - **Reset.** `reset()` clears the stddev window, direction state and both
   Wilder accumulators.
 

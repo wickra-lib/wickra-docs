@@ -53,8 +53,7 @@ use wickra::{Indicator, JumpIndicator};
 const _: fn(&mut JumpIndicator, f64) -> Option<f64> = <JumpIndicator as Indicator>::update;
 ```
 
-Python streams as `float | None`, batches as an `array.array('d')`. Node streams
-as `number | null`, batches as `Array<number>`.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -164,4 +163,4 @@ Barndorff-Nielsen & Shephard bipower-variation jump literature.
 
 - [Indicator-RealizedVolatility](/Indicators/Indicator-RealizedVolatility) — continuous variation.
 - [Indicator-RegimeLabel](/Indicators/Indicator-RegimeLabel) — volatility regime context.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All volatility indicators](/Indicators-Overview#volatility-bands)

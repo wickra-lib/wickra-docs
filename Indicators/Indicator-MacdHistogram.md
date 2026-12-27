@@ -38,11 +38,9 @@ field, for pipelines that want a plain `f64` stream rather than the full
 | `slow`   | `usize` | `26`    | `> 0`             | `MacdHistogram::new` (`macd_histogram.rs:51`) |
 | `signal` | `usize` | `9`     | `> 0`             | `MacdHistogram::new` (`macd_histogram.rs:51`) |
 
-Any zero period returns [`Error::PeriodZero`]; `fast >= slow` returns
-[`Error::InvalidPeriod`] (test `rejects_invalid_periods`). Python defaults
-come from `#[pyo3(signature = (fast=12, slow=26, signal=9))]`; the Node
-constructor takes the three periods explicitly. The public class is
-`MacdHistogram` in both bindings.
+Python fills in Appel's `(12, 26, 9)`. The rules are those of the
+[`MacdIndicator`](/Indicators/Indicator-MacdIndicator) inside: `fast` below `slow`, nothing
+`0` (`rejects_invalid_periods`).
 
 ## Inputs / Outputs
 
@@ -52,9 +50,7 @@ use wickra::{Indicator, MacdHistogram};
 const _: fn(&mut MacdHistogram, f64) -> Option<f64> = <MacdHistogram as Indicator>::update;
 ```
 
-A single `f64` close in, an `Option<f64>` out (price-unit histogram). Python
-maps this to `float | None` / an `array.array('d')` with `NaN` warmup;
-Node to `number | null` / `Array<number>` with `NaN` warmup.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -75,8 +71,7 @@ at input 8).
 - **Steady linear trend.** On a constant-slope ramp the MACD line becomes
   flat once seeded, so the histogram collapses to `0` — momentum is constant
   (shown in the example below).
-- **Non-finite inputs.** Inherited from `MacdIndicator`: a `NaN`/`inf` input
-  returns the last value without advancing the EMAs.
+- **NaN or infinity** [is skipped](/Conventions#invalid-input).
 - **Reset.** `reset()` clears all three EMAs and the cached output
   (test `reset_clears_state`).
 

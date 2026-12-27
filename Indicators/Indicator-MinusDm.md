@@ -160,8 +160,8 @@ true range, which is what [`MinusDi`](/Indicators/Indicator-MinusDi) does.
 
 ## References
 
-J. Welles Wilder Jr., *New Concepts in Technical Trading Systems* (1978). The
-output follows TA-Lib's `MINUS_DM`.
+Wilder defined the count in 1978; [`Adx`](/Indicators/Indicator-Adx) names the book. The
+seed and the decay are those of TA-Lib's `MINUS_DM`.
 
 ## See also
 

@@ -30,8 +30,7 @@ value per bar.
 
 ## Parameters
 
-`TrueRange` takes **no parameters** — `TrueRange::new()` in Rust,
-`wickra.TrueRange()` in Python, `new ta.TrueRange()` in Node.
+None: the smoothing length belongs to [`Atr`](/Indicators/Indicator-Atr).
 
 ## Inputs / Outputs
 
@@ -43,11 +42,8 @@ use wickra::{Indicator, TrueRange, Candle};
 const _: fn(&mut TrueRange, Candle) -> Option<f64> = <TrueRange as Indicator>::update;
 ```
 
-`TrueRange` is a **candle-input** indicator that reads `high`, `low` and
-`close` (the close drives the gap terms). Python's streaming `update` accepts
-a 6-tuple or a dict; the batch helper takes `high`, `low`, `close` numpy
-arrays. Node and WASM expose `update(high, low, close)` and the matching
-`batch`.
+The close of a bar matters only for the next one, where it drives the gap terms.
+[Signatures](/Conventions#signatures): high, low, close.
 
 ## Warmup
 
@@ -142,4 +138,4 @@ Systems* (1978).
   True Range.
 - [Indicator-ChaikinVolatility](/Indicators/Indicator-ChaikinVolatility) — a
   rate-of-change volatility measure.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All volatility indicators](/Indicators-Overview#volatility-bands)

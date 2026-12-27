@@ -45,10 +45,8 @@ use wickra::{Indicator, AcceleratorOscillator, Candle};
 const _: fn(&mut AcceleratorOscillator, Candle) -> Option<f64> = <AcceleratorOscillator as Indicator>::update;
 ```
 
-It is a **candle-input** indicator — the inner Awesome Oscillator reads the
-median price `(high + low) / 2`. Python's streaming `update` accepts a 6-tuple
-or a dict; the batch helper takes `high`, `low` numpy arrays. Node and WASM
-expose `update(high, low)` and the matching `batch`.
+The inner Awesome Oscillator reads the median price `(high + low) / 2`; a close would change
+nothing. [Signatures](/Conventions#signatures): high, low.
 
 ## Warmup
 
@@ -139,4 +137,4 @@ Bill Williams' Accelerator Oscillator, from *Trading Chaos*.
 
 - [Indicator-AwesomeOscillator](/Indicators/Indicator-AwesomeOscillator) — the
   momentum oscillator the Accelerator is built on.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All price oscillators](/Indicators-Overview#price-oscillators)

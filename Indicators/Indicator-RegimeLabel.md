@@ -53,8 +53,7 @@ use wickra::{Indicator, RegimeLabel};
 const _: fn(&mut RegimeLabel, f64) -> Option<f64> = <RegimeLabel as Indicator>::update;
 ```
 
-Python streams as `float | None`, batches as an `array.array('d')`. Node streams
-as `number | null`, batches as `Array<number>`.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -164,4 +163,4 @@ feature; cf. realised-volatility regime models (Andersen et al.).
 - [Indicator-JumpIndicator](/Indicators/Indicator-JumpIndicator) — discrete return shocks.
 - [Indicator-RealizedVolatility](/Indicators/Indicator-RealizedVolatility) — the volatility graded here.
 - [Indicator-RollingQuantile](/Indicators/Indicator-RollingQuantile) — the quantile primitive used.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All volatility indicators](/Indicators-Overview#volatility-bands)

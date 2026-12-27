@@ -43,7 +43,7 @@ returns `(fast, slow)`.
 
 ## Inputs / Outputs
 
-From `crates/wickra-core/src/indicators/ppo.rs`:
+Source: `ppo.rs`.
 
 ```rust
 use wickra::{Indicator, Ppo};
@@ -51,9 +51,7 @@ use wickra::{Indicator, Ppo};
 const _: fn(&mut Ppo, f64) -> Option<f64> = <Ppo as Indicator>::update;
 ```
 
-A single `f64` close in, an `Option<f64>` out. Python maps this to
-`float | None` / `array.array('d')` (NaN warmup); Node to `number | null` /
-`Array<number>` (NaN warmup).
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -149,4 +147,4 @@ follows the standard PPO definition and matches TA-Lib's `PPO`.
 - [Indicator-MacdIndicator](/Indicators/Indicator-MacdIndicator) — the price-unit
   original, with a bundled signal line and histogram.
 - [Indicator-Ema](/Indicators/Indicator-Ema) — the underlying average.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All price oscillators](/Indicators-Overview#price-oscillators)

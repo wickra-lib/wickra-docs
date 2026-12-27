@@ -33,9 +33,8 @@ perfectly linear input the regression fits exactly and CFO is `0`.
 |----------|---------|---------|------------|--------|
 | `period` | `usize` | `14`    | `>= 1`     | `Cfo::new` (`cfo.rs:41`) |
 
-`period == 0` returns [`Error::PeriodZero`]. Python default comes from
-`#[pyo3(signature = (period=14))]`; the Node constructor takes `period`
-explicitly. The public class is `CFO` in both bindings.
+Python's `CFO()` fits the regression line over 14 closes. A window of `0` is
+[`PeriodZero`](/Conventions#errors).
 
 ## Inputs / Outputs
 
@@ -45,9 +44,7 @@ use wickra::{Indicator, Cfo};
 const _: fn(&mut Cfo, f64) -> Option<f64> = <Cfo as Indicator>::update;
 ```
 
-A single `f64` close in, an `Option<f64>` out (a percentage). Python maps
-this to `float | None` / an `array.array('d')` with `NaN` warmup; Node to
-`number | null` / `Array<number>` with `NaN` warmup.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 

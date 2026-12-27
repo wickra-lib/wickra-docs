@@ -85,9 +85,8 @@ the first non-`None` value appears on the 5th input (index 4).
 - **Flat range / squeeze.** Real markets never give exactly `0.0`, but very
   low-volatility windows produce visibly narrow bands; the upper and lower
   bands collapse onto the middle band (the "Bollinger squeeze").
-- **NaN / infinity input.** The implementation skips non-finite inputs:
-  `if !input.is_finite() { return self.current(); }`. The window is not
-  advanced and the previous `BollingerOutput` (or `None`) is returned.
+- **NaN or infinity** [is skipped](/Conventions#invalid-input). The window is not advanced,
+  so the bands do not narrow because a price is missing.
 - **Multiplier validation.** `multiplier <= 0` or non-finite returns
   `Error::NonPositiveMultiplier`. `period == 0` returns `Error::PeriodZero`.
 - **Reset.** `reset()` clears the window and both running sums, returning the

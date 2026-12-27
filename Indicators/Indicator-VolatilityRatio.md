@@ -52,9 +52,9 @@ use wickra::{Candle, Indicator, VolatilityRatio};
 const _: fn(&mut VolatilityRatio, Candle) -> Option<f64> = <VolatilityRatio as Indicator>::update;
 ```
 
-A `Candle` in, an `Option<f64>` out. The Python binding takes a candle for
-`update` and three numpy columns `(high, low, close)` for `batch`; Node takes
-`update(high, low, close)` and `batch(high[], low[], close[])` (NaN warmup).
+Today's true range is divided by the average *before* it is added to that average, so a
+spike cannot hide in its own yardstick.
+[Signatures](/Conventions#signatures): high, low, close.
 
 ## Warmup
 
@@ -74,8 +74,6 @@ A `Candle` in, an `Option<f64>` out. The Python binding takes a candle for
   (`flat_market_yields_zero` pins this).
 - **Non-negative.** True range and its EMA are non-negative, so `VR >= 0`
   (`output_is_non_negative` pins this).
-- **Finiteness.** `Candle::new` rejects non-finite fields, so no in-method
-  guard is needed.
 - **Reset.** `vr.reset()` clears the previous close, the seed accumulator, the
   EMA and the last value (`reset_clears_state`).
 
@@ -162,8 +160,7 @@ for i in 0..40 {
 println!("{last:?}");
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -204,4 +201,4 @@ form, wide-ranging-day threshold `2.0`).
 - [Indicator-Atr](/Indicators/Indicator-Atr) — Wilder-smoothed true range (the absolute level).
 - [Indicator-Natr](/Indicators/Indicator-Natr) — normalized ATR as a percentage of price.
 - [Indicator-TrueRange](/Indicators/Indicator-TrueRange) — the raw per-bar true range.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All volatility indicators](/Indicators-Overview#volatility-bands)

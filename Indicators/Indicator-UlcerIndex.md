@@ -61,9 +61,7 @@ use wickra::{Indicator, UlcerIndex};
 const _: fn(&mut UlcerIndex, f64) -> Option<f64> = <UlcerIndex as Indicator>::update;
 ```
 
-A single `f64` close in, an `Option<f64>` out. Python maps this to
-`float | None` / `array.array('d')` (NaN warmup); Node to `number | null` /
-`Array<number>` (NaN warmup).
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -167,4 +165,4 @@ drawdown RMS here follows that definition.
 
 - [Indicator-StdDev](/Indicators/Indicator-StdDev) — two-sided dispersion.
 - [Indicator-Atr](/Indicators/Indicator-Atr) — per-bar range volatility.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All volatility indicators](/Indicators-Overview#volatility-bands)

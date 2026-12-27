@@ -33,11 +33,8 @@ matters.
 | `fast` | `usize` | `12`    | `>= 1`, `< slow` | `Apo::new` (`apo.rs:42`) |
 | `slow` | `usize` | `26`    | `>= 1`, `> fast` | `apo.rs:42` |
 
-`fast == 0` or `slow == 0` returns [`Error::PeriodZero`]; `fast >= slow`
-returns [`Error::InvalidPeriod`]. `Apo::classic()` returns `(12, 26)`.
-Python defaults come from `#[pyo3(signature = (fast=12, slow=26))]`; the
-Node constructor takes both arguments explicitly. The public class is
-`APO` in both bindings.
+`Apo::classic()` returns `(12, 26)`, which `APO()` in Python uses too. Swapped lengths are
+an [`InvalidPeriod`](/Conventions#errors): `fast` has to be the smaller one.
 
 ## Inputs / Outputs
 
@@ -47,10 +44,7 @@ use wickra::{Indicator, Apo};
 const _: fn(&mut Apo, f64) -> Option<f64> = <Apo as Indicator>::update;
 ```
 
-A single `f64` close in, an `Option<f64>` out. The Python binding maps this
-to `float | None` (streaming) or an `array.array('d')` with `NaN` warmup
-rows (batch). The Node binding maps it to `number | null` /
-`Array<number>` with `NaN` warmup.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 

@@ -107,9 +107,7 @@ Pinned by the unit test `warmup_period_matches_zlema_chain`
   parameters from a config file.
 - **Reset.** `reset()` resets all three inner ZLEMAs; the next
   `warmup_period()` updates return `None` again.
-- **Non-finite input.** Delegated to the underlying ZLEMA; the EMA
-  branch of ZLEMA preserves the previous value rather than poisoning
-  the recursion with `NaN`.
+- **NaN or infinity** [is skipped](/Conventions#invalid-input) by the underlying ZLEMAs.
 
 ## Examples
 

@@ -38,7 +38,7 @@ The Python binding defaults `period` to `14`.
 
 ## Inputs / Outputs
 
-From `crates/wickra-core/src/indicators/natr.rs`:
+Source: `natr.rs`.
 
 ```rust
 use wickra::{Indicator, Natr, Candle};
@@ -46,10 +46,8 @@ use wickra::{Indicator, Natr, Candle};
 const _: fn(&mut Natr, Candle) -> Option<f64> = <Natr as Indicator>::update;
 ```
 
-`NATR` is a **candle-input** indicator: it reads `high`, `low` and
-`close`. In Python the streaming `update` accepts a 6-tuple or a dict; the
-batch helper takes `high`, `low`, `close` numpy arrays. Node and WASM
-expose `update(high, low, close)` and `batch(high, low, close)`.
+The close has two jobs: it is part of the true range and, on the current bar, the divisor.
+[Signatures](/Conventions#signatures): high, low, close.
 
 ## Warmup
 
@@ -138,4 +136,4 @@ Systems* (1978).
 - [Indicator-Atr](/Indicators/Indicator-Atr) — the price-unit original.
 - [Indicator-HistoricalVolatility](/Indicators/Indicator-HistoricalVolatility) —
   return-based annualised volatility.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All volatility indicators](/Indicators-Overview#volatility-bands)
