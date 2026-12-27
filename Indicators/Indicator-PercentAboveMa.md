@@ -8,7 +8,7 @@
 | Item                | Value                                                       |
 |---------------------|-------------------------------------------------------------|
 | Family              | Market Breadth                                              |
-| Input type          | `CrossSection` — the per-symbol state of the whole universe |
+| Input type          | [`CrossSection`](/Conventions#cross-section) |
 | Output type         | `f64` (a percentage in `0..=100`)                         |
 | Output range        | `0..=100`                                                 |
 | Default parameters  | none                                                        |
@@ -23,8 +23,7 @@ pct = 100 * above_ma_count / universe_size   # per tick
 
 where `above_ma_count` is the number of members whose `above_ma` flag is set (the
 caller decides which MA — 50-day, 200-day — when it builds the tick). The universe is
-non-empty by construction, so the share is always defined. Stateless per tick and
-O(universe size). See `crates/wickra-core/src/indicators/percent_above_ma.rs`.
+never empty, so the division is always safe. Source: `percent_above_ma.rs`.
 
 ## Parameters
 
@@ -36,8 +35,6 @@ property of the caller-supplied `above_ma` flag, not of this indicator.)
 | —         | —    | —       | None.  |
 
 ## Inputs / Outputs
-
-`Indicator<Input = CrossSection, Output = f64>`:
 
 ```rust
 use wickra::{CrossSection, Indicator, PercentAboveMa};
@@ -67,9 +64,7 @@ on_buy_signal)`.
 
 - **All above / none above.** Returns `100.0` / `0.0` (tests `all_above_is_one_hundred`,
   `none_above_is_zero`).
-- **Reset.** `reset()` returns the indicator to not-ready (test
-  `reset_clears_state`).
-- **Invalid / empty universe.** Rejected at construction by `CrossSection::new`.
+- **Reset** only clears readiness.
 - **Ragged arrays.** The bindings reject a tick whose `above_ma` array length differs
   from the others.
 
@@ -146,8 +141,8 @@ print(pct.update([1.0, 1.0, -1.0, -1.0], vol, flags, flags, [True, False, False,
   to keep consistent.
 - **Fifth array.** Unlike most breadth indicators, the bindings require the extra
   `above_ma` array — a four-array call will not type-check.
-- **Universe must be stable.** Changing membership makes the percentages
-  incomparable.
+- **Universe must be stable.** A symbol younger than the average has no
+  `above_ma` to report; leave it out until it has.
 
 ## References
 
@@ -158,4 +153,4 @@ print(pct.update([1.0, 1.0, -1.0, -1.0], vol, flags, flags, [True, False, False,
 
 - [Indicator-BullishPercentIndex](/Indicators/Indicator-BullishPercentIndex) — the analogous
   point-and-figure participation gauge.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All breadth indicators](/Indicators-Overview#market-breadth)

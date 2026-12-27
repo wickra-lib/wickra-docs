@@ -9,7 +9,7 @@
 | Item                | Value                                                       |
 |---------------------|-------------------------------------------------------------|
 | Family              | Market Breadth                                              |
-| Input type          | `CrossSection` — the per-symbol state of the whole universe |
+| Input type          | [`CrossSection`](/Conventions#cross-section) |
 | Output type         | `f64` (≥ 0; ~1 is balanced)                                |
 | Output range        | `0..` (unbounded above)                                     |
 | Default parameters  | none                                                        |
@@ -28,8 +28,7 @@ TRIN asks whether volume is concentrated in the issues that are moving. A value
 near `1.0` means issues and volume are in balance; below `1.0` is bullish (advancing
 issues are absorbing proportionally more volume); above `1.0` is bearish. To stay
 finite on degenerate ticks the decliner count is floored to one and both volume sums
-to `1.0`. Stateless per tick and O(universe size). See
-`crates/wickra-core/src/indicators/trin.rs`.
+to `1.0`. Source: `trin.rs`.
 
 ## Parameters
 
@@ -41,20 +40,14 @@ None. Construct with `Trin::new()`.
 
 ## Inputs / Outputs
 
-`Indicator<Input = CrossSection, Output = f64>`:
-
 ```rust
 use wickra::{CrossSection, Indicator, Trin};
 
 const _: fn(&mut Trin, CrossSection) -> Option<f64> = <Trin as Indicator>::update;
 ```
 
-The bindings pass a tick as four equal-length parallel arrays:
-
-- **Python**: `update(change, volume, new_high, new_low)`; `batch(...)` returns a
-  `array.array('d')`.
-- **Node**: `update(change, volume, newHigh, newLow)`; `batch` returns `number[]`.
-- **WASM**: `update(change, volume, newHigh, newLow)` only; flag arrays are numeric.
+Both `change` and `volume` have to be real here.
+[Signatures](/Conventions#cross-section): four arrays per tick.
 
 ## Warmup
 
@@ -69,9 +62,7 @@ The bindings pass a tick as four equal-length parallel arrays:
   `heavy_declining_volume_pushes_above_one`).
 - **Zero decliners / volume.** Counts and volume sums are floored, so the reading
   stays finite (test `zero_decliners_and_volume_are_floored`).
-- **Reset.** `reset()` returns the indicator to not-ready (test
-  `reset_clears_state`).
-- **Invalid / empty universe.** Rejected at construction by `CrossSection::new`.
+- **Reset** only clears readiness.
 
 ## Examples
 
@@ -154,4 +145,4 @@ inverted scale: **low is bullish**.
 
 - [Indicator-AdvanceDeclineRatio](/Indicators/Indicator-AdvanceDeclineRatio) — the numerator.
 - [Indicator-UpDownVolumeRatio](/Indicators/Indicator-UpDownVolumeRatio) — the denominator.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All breadth indicators](/Indicators-Overview#market-breadth)

@@ -32,6 +32,16 @@ C, C++, C#, Go, Java and R pass a candle as its six fields; their
 The columns a page names are the ones its indicator reads. The rest of the candle
 does not influence it.
 
+### Cross-sections {#cross-section}
+
+A market-breadth indicator reads the whole universe at one moment: a `CrossSection`, a list
+of `Member`s with a signed `change`, a `volume` and the flags `new_high` and `new_low`. The
+bindings pass it as four arrays of equal length, one entry per symbol; `batch` takes one such
+group per tick. WASM has `update` only, because the universe may change its size from tick to
+tick, and its flags are numbers (non-zero is true). A tick costs time in proportion to the
+number of symbols. `CrossSection::new` rejects an empty universe, a `change` that is not
+finite and a negative volume.
+
 ## What comes back {#outputs}
 
 | | `update` during warmup | `batch` during warmup | one output | several outputs |

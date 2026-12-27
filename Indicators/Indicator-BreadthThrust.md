@@ -10,7 +10,7 @@
 | Item                | Value                                                       |
 |---------------------|-------------------------------------------------------------|
 | Family              | Market Breadth                                              |
-| Input type          | `CrossSection` — the per-symbol state of the whole universe |
+| Input type          | [`CrossSection`](/Conventions#cross-section) |
 | Output type         | `f64` (a share in `0..=1`)                                 |
 | Output range        | `0..=1`                                                    |
 | Default parameters  | `period = 10` (Zweig's classic window)                    |
@@ -57,8 +57,6 @@ Backed by an internal `Ema`, so each tick is O(1). See
 
 ## Inputs / Outputs
 
-`Indicator<Input = CrossSection, Output = f64>`:
-
 ```rust
 use wickra::{BreadthThrust, CrossSection, Indicator};
 
@@ -66,14 +64,8 @@ const _: fn(&mut BreadthThrust, CrossSection) -> Option<f64> =
     <BreadthThrust as Indicator>::update;
 ```
 
-The bindings pass a tick as four equal-length parallel arrays; the constructor
-takes the window length:
-
-- **Python**: `BreadthThrust(period)`, `update(change, volume, new_high, new_low)`;
-  `batch(...)` returns an `array.array('d')` with `NaN` during warmup.
-- **Node**: `new BreadthThrust(period)`, `update(change, volume, newHigh, newLow)`;
-  `batch` returns `number[]` with `NaN` during warmup.
-- **WASM**: `new BreadthThrust(period)`, `update(...)` only; flag arrays are numeric.
+The constructor takes the smoothing window.
+[Signatures](/Conventions#cross-section): four arrays per tick.
 
 ## Warmup
 
@@ -173,5 +165,5 @@ The breadth thrust catches the rare, explosive starts of major advances.
 
 - [Indicator-AdvanceDeclineRatio](/Indicators/Indicator-AdvanceDeclineRatio) — the unsmoothed
   advance/decline reading.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All breadth indicators](/Indicators-Overview#market-breadth)
 - [Warmup-Periods](/Warmup-Periods) — verified warmup table.

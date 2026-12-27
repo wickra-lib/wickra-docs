@@ -8,7 +8,7 @@
 | Item                | Value                                                       |
 |---------------------|-------------------------------------------------------------|
 | Family              | Market Breadth                                              |
-| Input type          | `CrossSection` — the per-symbol state of the whole universe |
+| Input type          | [`CrossSection`](/Conventions#cross-section) |
 | Output type         | `f64` (a ratio, ≥ 0)                                       |
 | Output range        | `0..` (unbounded above)                                     |
 | Default parameters  | none                                                        |
@@ -24,8 +24,7 @@ ratio = advancing_volume / max(declining_volume, 1.0)   # per tick
 where `advancing_volume` is the total `volume` of symbols with a positive `change`
 and `declining_volume` the total `volume` of symbols with a negative `change`. When
 a tick has no declining volume the divisor is floored to `1.0`, so the ratio stays
-finite. Stateless per tick and O(universe size). See
-`crates/wickra-core/src/indicators/up_down_volume_ratio.rs`.
+finite. Source: `up_down_volume_ratio.rs`.
 
 ## Parameters
 
@@ -37,8 +36,6 @@ None. Construct with `UpDownVolumeRatio::new()`.
 
 ## Inputs / Outputs
 
-`Indicator<Input = CrossSection, Output = f64>`:
-
 ```rust
 use wickra::{CrossSection, Indicator, UpDownVolumeRatio};
 
@@ -46,12 +43,8 @@ const _: fn(&mut UpDownVolumeRatio, CrossSection) -> Option<f64> =
     <UpDownVolumeRatio as Indicator>::update;
 ```
 
-The bindings pass a tick as four equal-length parallel arrays:
-
-- **Python**: `update(change, volume, new_high, new_low)`; `batch(...)` returns a
-  `array.array('d')`.
-- **Node**: `update(change, volume, newHigh, newLow)`; `batch` returns `number[]`.
-- **WASM**: `update(change, volume, newHigh, newLow)` only; flag arrays are numeric.
+An unchanged symbol's volume counts for neither side.
+[Signatures](/Conventions#cross-section): four arrays per tick.
 
 ## Warmup
 
@@ -63,9 +56,7 @@ The bindings pass a tick as four equal-length parallel arrays:
 - **No declining volume.** The divisor is floored to `1.0`, so the ratio degrades
   to the advancing-volume total instead of dividing by zero (test
   `zero_declining_volume_floors_denominator`).
-- **Reset.** `reset()` returns the indicator to not-ready (test
-  `reset_clears_state`).
-- **Invalid / empty universe.** Rejected at construction by `CrossSection::new`.
+- **Reset** only clears readiness.
 
 ## Examples
 
@@ -142,4 +133,4 @@ The Up/Down Volume Ratio measures where the money is going.
 
 - [Indicator-Trin](/Indicators/Indicator-Trin) — combines this with the advance/decline ratio.
 - [Indicator-AdVolumeLine](/Indicators/Indicator-AdVolumeLine) — the cumulative net-volume line.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All breadth indicators](/Indicators-Overview#market-breadth)

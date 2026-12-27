@@ -9,7 +9,7 @@
 | Item                | Value                                                       |
 |---------------------|-------------------------------------------------------------|
 | Family              | Market Breadth                                              |
-| Input type          | `CrossSection` — the per-symbol state of the whole universe |
+| Input type          | [`CrossSection`](/Conventions#cross-section) |
 | Output type         | `f64` (oscillates around 0; may be negative)              |
 | Output range        | unbounded; centred on 0                                    |
 | Default parameters  | none (fixed 19/39 smoothing)                              |
@@ -44,8 +44,6 @@ None — the 19/39 smoothing is fixed (classic McClellan). Construct with
 
 ## Inputs / Outputs
 
-`Indicator<Input = CrossSection, Output = f64>`:
-
 ```rust
 use wickra::{CrossSection, Indicator, McClellanOscillator};
 
@@ -53,12 +51,8 @@ const _: fn(&mut McClellanOscillator, CrossSection) -> Option<f64> =
     <McClellanOscillator as Indicator>::update;
 ```
 
-The bindings pass a tick as four equal-length parallel arrays:
-
-- **Python**: `update(change, volume, new_high, new_low)`; `batch(...)` returns a
-  `array.array('d')`.
-- **Node**: `update(change, volume, newHigh, newLow)`; `batch` returns `number[]`.
-- **WASM**: `update(change, volume, newHigh, newLow)` only; flag arrays are numeric.
+Advances and declines are counted from `change`.
+[Signatures](/Conventions#cross-section): four arrays per tick.
 
 ## Warmup
 
@@ -77,7 +71,7 @@ The bindings pass a tick as four equal-length parallel arrays:
   `0.0` (test `empty_participation_yields_zero_rana`).
 - **Reset.** `reset()` clears both EMAs and re-seeds on the next tick (test
   `reset_clears_state`).
-- **Invalid / empty universe.** Rejected at construction by `CrossSection::new`.
+- **An empty universe** is an error.
 
 ## Examples
 
@@ -163,4 +157,4 @@ The McClellan Oscillator is the breadth equivalent of a MACD on net advances.
 
 - [Indicator-McClellanSummationIndex](/Indicators/Indicator-McClellanSummationIndex) — the
   running total of this oscillator.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All breadth indicators](/Indicators-Overview#market-breadth)

@@ -9,7 +9,7 @@
 | Item                | Value                                                       |
 |---------------------|-------------------------------------------------------------|
 | Family              | Market Breadth                                              |
-| Input type          | `CrossSection` — the per-symbol state of the whole universe |
+| Input type          | [`CrossSection`](/Conventions#cross-section) |
 | Output type         | `f64` (net count; may be negative)                         |
 | Output range        | `-N..=N` for a universe of `N` symbols                     |
 | Default parameters  | none                                                        |
@@ -23,8 +23,7 @@ nhnl = new_highs - new_lows   # per tick, from each member's new_high / new_low 
 ```
 
 where `new_highs` counts members whose `new_high` flag is set and `new_lows` counts
-members whose `new_low` flag is set. Stateless per tick and O(universe size). See
-`crates/wickra-core/src/indicators/new_highs_new_lows.rs`.
+members whose `new_low` flag is set. Source: `new_highs_new_lows.rs`.
 
 ## Parameters
 
@@ -36,8 +35,6 @@ None. Construct with `NewHighsNewLows::new()`.
 
 ## Inputs / Outputs
 
-`Indicator<Input = CrossSection, Output = f64>`:
-
 ```rust
 use wickra::{CrossSection, Indicator, NewHighsNewLows};
 
@@ -46,13 +43,7 @@ const _: fn(&mut NewHighsNewLows, CrossSection) -> Option<f64> =
 ```
 
 This indicator reads the `new_high` / `new_low` flags (not `change` or `volume`).
-The bindings pass a tick as four equal-length parallel arrays:
-
-- **Python**: `update(change, volume, new_high, new_low)`; `batch(...)` returns a
-  `array.array('d')`.
-- **Node**: `update(change, volume, newHigh, newLow)`; `batch` returns `number[]`.
-- **WASM**: `update(change, volume, newHigh, newLow)` only; the flag arrays are
-  numeric (non-zero is true).
+[Signatures](/Conventions#cross-section): four arrays per tick.
 
 ## Warmup
 
@@ -65,9 +56,7 @@ The bindings pass a tick as four equal-length parallel arrays:
   `more_lows_than_highs_is_negative`).
 - **No extremes.** A tick with no new highs or lows returns `0.0` (test
   `no_extremes_yields_zero`).
-- **Reset.** `reset()` returns the indicator to not-ready (test
-  `reset_clears_state`).
-- **Invalid / empty universe.** Rejected at construction by `CrossSection::new`.
+- **Reset** only clears readiness.
 
 ## Examples
 
@@ -150,4 +139,4 @@ New Highs − New Lows captures whether fresh leadership is broadening or narrow
 
 - [Indicator-HighLowIndex](/Indicators/Indicator-HighLowIndex) — the smoothed record-high
   percent built on these counts.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All breadth indicators](/Indicators-Overview#market-breadth)

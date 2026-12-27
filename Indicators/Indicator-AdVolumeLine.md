@@ -9,7 +9,7 @@
 | Item                | Value                                                       |
 |---------------------|-------------------------------------------------------------|
 | Family              | Market Breadth                                              |
-| Input type          | `CrossSection` — the per-symbol state of the whole universe |
+| Input type          | [`CrossSection`](/Conventions#cross-section) |
 | Output type         | `f64` (cumulative net-volume line)                         |
 | Output range        | unbounded; may be negative                                 |
 | Default parameters  | none                                                        |
@@ -26,9 +26,8 @@ line = line + net                            # cumulative
 where `advancing_volume` is the total `volume` of symbols with a positive `change`
 and `declining_volume` the total `volume` of symbols with a negative `change`
 (unchanged symbols contribute to neither). The line is a running total, so only its
-slope and divergences against price matter, not its absolute level. Stateless per
-tick and O(universe size). See
-`crates/wickra-core/src/indicators/ad_volume_line.rs`.
+slope and divergences against price matter, not its absolute level. Source:
+`ad_volume_line.rs`.
 
 ## Parameters
 
@@ -40,8 +39,6 @@ None. Construct with `AdVolumeLine::new()`.
 
 ## Inputs / Outputs
 
-`Indicator<Input = CrossSection, Output = f64>`:
-
 ```rust
 use wickra::{AdVolumeLine, CrossSection, Indicator};
 
@@ -49,14 +46,8 @@ const _: fn(&mut AdVolumeLine, CrossSection) -> Option<f64> =
     <AdVolumeLine as Indicator>::update;
 ```
 
-A `CrossSection` is one tick carrying the universe as a list of `Member`s. The
-bindings pass a tick as four equal-length parallel arrays:
-
-- **Python**: `update(change, volume, new_high, new_low)`; `batch(...)` takes one
-  array group per tick and returns an `array.array('d')`.
-- **Node**: `update(change, volume, newHigh, newLow)`; `batch` returns `number[]`.
-- **WASM**: `update(change, volume, newHigh, newLow)` only; the flag arrays are
-  numeric (non-zero is true).
+`change` decides the side, `volume` the amount.
+[Signatures](/Conventions#cross-section): four arrays per tick.
 
 ## Warmup
 
@@ -171,4 +162,4 @@ its divergences against an index are what it is read for.
 - [Indicator-CumulativeVolumeIndex](/Indicators/Indicator-CumulativeVolumeIndex) — the
   volume-normalised variant.
 - [Indicator-AdvanceDecline](/Indicators/Indicator-AdvanceDecline) — the issue-count A/D Line.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All breadth indicators](/Indicators-Overview#market-breadth)

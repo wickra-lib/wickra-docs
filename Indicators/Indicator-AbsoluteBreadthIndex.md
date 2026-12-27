@@ -9,7 +9,7 @@
 | Item                | Value                                                       |
 |---------------------|-------------------------------------------------------------|
 | Family              | Market Breadth                                              |
-| Input type          | `CrossSection` — the per-symbol state of the whole universe |
+| Input type          | [`CrossSection`](/Conventions#cross-section) |
 | Output type         | `f64` (≥ 0)                                                |
 | Output range        | `0..=N` for a universe of `N` symbols                      |
 | Default parameters  | none                                                        |
@@ -25,8 +25,8 @@ abi = |advancers - decliners|   # per tick, by sign of each member's change
 The ABI discards the sign of net breadth and keeps only its magnitude: a high
 reading means the universe moved decisively one way or the other (high internal
 activity), a low reading means advances and declines were nearly balanced (a quiet,
-directionless market). Stateless per tick and O(universe size). See
-`crates/wickra-core/src/indicators/absolute_breadth_index.rs`.
+directionless market). No tick remembers the one before it. Source:
+`absolute_breadth_index.rs`.
 
 ## Parameters
 
@@ -38,8 +38,6 @@ None. Construct with `AbsoluteBreadthIndex::new()`.
 
 ## Inputs / Outputs
 
-`Indicator<Input = CrossSection, Output = f64>`:
-
 ```rust
 use wickra::{AbsoluteBreadthIndex, CrossSection, Indicator};
 
@@ -47,12 +45,8 @@ const _: fn(&mut AbsoluteBreadthIndex, CrossSection) -> Option<f64> =
     <AbsoluteBreadthIndex as Indicator>::update;
 ```
 
-The bindings pass a tick as four equal-length parallel arrays:
-
-- **Python**: `update(change, volume, new_high, new_low)`; `batch(...)` returns a
-  `array.array('d')`.
-- **Node**: `update(change, volume, newHigh, newLow)`; `batch` returns `number[]`.
-- **WASM**: `update(change, volume, newHigh, newLow)` only; flag arrays are numeric.
+Only the signs of `change` count.
+[Signatures](/Conventions#cross-section): four arrays per tick.
 
 ## Warmup
 
@@ -65,9 +59,8 @@ The bindings pass a tick as four equal-length parallel arrays:
   (test `magnitude_ignores_direction`).
 - **Balanced universe.** Equal advancers and decliners yield `0.0` (test
   `balanced_universe_yields_zero`).
-- **Reset.** `reset()` returns the indicator to not-ready (test
-  `reset_clears_state`).
-- **Invalid / empty universe.** Rejected at construction by `CrossSection::new`.
+- **Reset** only clears readiness.
+- **An empty universe** is an error.
 
 ## Examples
 
@@ -149,4 +142,4 @@ The ABI is read as a volatility/activity gauge rather than a directional one.
 ## See also
 
 - [Indicator-TickIndex](/Indicators/Indicator-TickIndex) — the signed net of the same counts.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All breadth indicators](/Indicators-Overview#market-breadth)
