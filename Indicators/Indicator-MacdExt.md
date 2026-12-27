@@ -179,4 +179,4 @@ Gerald Appel's MACD (1979); the selectable-MA generalisation matches TA-Lib's
 
 - [Indicator-MacdIndicator](/Indicators/Indicator-MacdIndicator) — the fully configurable EMA MACD.
 - [Indicator-MacdFix](/Indicators/Indicator-MacdFix) — the fixed 12/26 MACD.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All trend indicators](/Indicators-Overview#trend-directional)

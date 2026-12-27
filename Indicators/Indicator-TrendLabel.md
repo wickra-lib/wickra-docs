@@ -46,8 +46,7 @@ use wickra::{Indicator, TrendLabel};
 const _: fn(&mut TrendLabel, f64) -> Option<f64> = <TrendLabel as Indicator>::update;
 ```
 
-Python streams as `float | None`, batches as an `array.array('d')`. Node streams
-as `number | null`, batches as `Array<number>`.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -144,4 +143,4 @@ feature-engineering primitive.
 
 - [Indicator-LinRegSlope](/Indicators/Indicator-LinRegSlope) — the continuous slope.
 - [Indicator-LinRegAngle](/Indicators/Indicator-LinRegAngle) — slope as an angle.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All trend indicators](/Indicators-Overview#trend-directional)

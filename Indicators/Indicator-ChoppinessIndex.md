@@ -42,11 +42,8 @@ use wickra::{Indicator, ChoppinessIndex, Candle};
 const _: fn(&mut ChoppinessIndex, Candle) -> Option<f64> = <ChoppinessIndex as Indicator>::update;
 ```
 
-`ChoppinessIndex` is a **candle-input** indicator that reads `high`, `low` and
-`close` (the close drives the true range across bar gaps). Python's streaming
-`update` accepts a 6-tuple or a dict; the batch helper takes `high`, `low`,
-`close` numpy arrays. Node and WASM expose `update(high, low, close)` and the
-matching `batch`.
+The close only drives the true range across bar gaps; the span it is compared with comes
+from highs and lows alone. [Signatures](/Conventions#signatures): high, low, close.
 
 ## Warmup
 
@@ -141,4 +138,4 @@ standard one.
 
 - [Indicator-VerticalHorizontalFilter](/Indicators/Indicator-VerticalHorizontalFilter)
   — the same trending-vs-ranging question on an inverted scale.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All trend indicators](/Indicators-Overview#trend-directional)

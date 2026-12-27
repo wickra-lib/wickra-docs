@@ -73,7 +73,7 @@ For the default `(9, 25)` that is `41` bars.
   `0`; the `0 / 0` is guarded with the neutral ratio `1`, so the Mass
   Index again equals `sum_period`
   (`zero_range_market_sums_to_sum_period` pins this).
-- **Candle validation.** `Candle::new` rejects invalid bars upstream.
+- **Bad bars** [never arrive](/Conventions#invalid-input).
 - **Reset.** `mi.reset()` clears both EMAs, the window and the sum.
 
 ## Examples
@@ -167,4 +167,4 @@ Commodities* (1992). The double-EMA-of-range construction and the `(9,
   volatility in price units.
 - [Indicator-BollingerBands](/Indicators/Indicator-BollingerBands)
   — another range-expansion lens.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All trend indicators](/Indicators-Overview#trend-directional)

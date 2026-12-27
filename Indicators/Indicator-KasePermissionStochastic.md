@@ -85,7 +85,7 @@ returns a flat `Array<number>` of length `n*2` (`[fast, slow, fast, slow, …]`,
 - **Flat window.** `flat_window_defaults_to_neutral`: constant high/low/close →
   `HH == LL` → `raw%K = 50` → both lines converge to `50`.
 - **Reset.** `reset_clears_state` clears the window and both EMAs.
-- **Streaming/batch:** `batch_equals_streaming`.
+- [Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Examples
 
@@ -194,4 +194,4 @@ filter.
 
 - [Indicator-Stochastic](/Indicators/Indicator-Stochastic) — the raw `%K`/`%D` this smooths twice.
 - [Indicator-Ema](/Indicators/Indicator-Ema) — the smoothing applied to the fast and slow lines.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All trend indicators](/Indicators-Overview#trend-directional)

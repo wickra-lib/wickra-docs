@@ -41,10 +41,8 @@ motionless market reports `(0, 0)`.
 | `average_period` | `usize` | `21`    | `>= 1`     | `wave_trend.rs:77` |
 | `signal_period`  | `usize` | `4`     | `>= 1`     | `wave_trend.rs:77` |
 
-Any zero period returns [`Error::PeriodZero`]. `WaveTrend::classic()` returns
-`(10, 21, 4)` (as a `Result`). Python defaults come from the pyo3 signature;
-the Node constructor takes all three explicitly. The public class is
-`WaveTrend` in both bindings.
+`WaveTrend::classic()` returns `(10, 21, 4)` (as a `Result`), the lengths Python fills in
+by itself. All three must be positive.
 
 ## Inputs / Outputs
 
@@ -66,8 +64,7 @@ const _: fn(&mut WaveTrend, Candle) -> Option<WaveTrendOutput> = <WaveTrend as I
 `warmup_period()` returns `2 · channel + average + signal − 3`. `esa` emits at
 `channel` inputs; the deviation EMA needs `channel` of its own values
 (ready at `2·channel − 1`); `wt1`'s EMA adds `average − 1`; the `wt2` SMA adds
-`signal − 1`. For the classic config that is `2·10 + 21 + 4 − 3 = 42`. Pinned
-by `first_emission_at_warmup_period`.
+`signal − 1`. For the classic config that is `2·10 + 21 + 4 − 3 = 42`.
 
 ## Edge cases
 

@@ -35,10 +35,8 @@ was wanted.
 |----------|---------|---------|------------|--------|
 | `period` | `usize` | `14`    | `>= 1`     | `Adxr::new` (`adxr.rs:61`) |
 
-`period == 0` returns [`Error::PeriodZero`]; the same `period` feeds both the
-underlying ADX and the lookback ring. Python default comes from
-`#[pyo3(signature = (period=14))]`; the Node constructor takes `period`
-explicitly. The public class is `ADXR` in both bindings.
+The same `period` feeds both the underlying ADX and the lookback ring; Python's `ADXR()`
+sets it to 14. `0` is [`PeriodZero`](/Conventions#errors).
 
 ## Inputs / Outputs
 
@@ -59,8 +57,7 @@ const _: fn(&mut Adxr, Candle) -> Option<f64> = <Adxr as Indicator>::update;
 `warmup_period()` returns `3 · period − 1`. ADX itself needs `2 · period`
 candles before its first emission; the ADXR lookback ring then needs another
 `period − 1` candles to fill, so the first ADXR lands at input
-`3 · period − 1` (`41` for `period = 14`). Pinned by
-`first_emission_at_warmup_period`.
+`3 · period − 1` (`41` for `period = 14`).
 
 ## Edge cases
 

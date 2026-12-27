@@ -60,9 +60,7 @@ use wickra::{Indicator, WavePm};
 const _: fn(&mut WavePm, f64) -> Option<f64> = <WavePm as Indicator>::update;
 ```
 
-Scalar in, scalar out. Python returns `float | None` (streaming) /
-`array.array('d')` (batch, `NaN` for warmup). Node returns `number | null` /
-`Array<number>` with `NaN`.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -83,7 +81,7 @@ the output EMA seeds over `smoothing` raw values. Pinned by
   momentum outrunning its lagged energy, so the reading sits above the baseline
   while staying `<= 100`.
 - **Reset.** `reset_clears_state` clears the close buffer and both EMAs.
-- **Streaming/batch:** `batch_equals_streaming`.
+- [Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Examples
 
@@ -192,4 +190,4 @@ concept; this is Wickra's variance-normalised reconstruction.
 
 - [Indicator-Ema](/Indicators/Indicator-Ema) — the smoothing used for the energy and output.
 - [Indicator-PolarizedFractalEfficiency](/Indicators/Indicator-PolarizedFractalEfficiency) — a complementary trend-efficiency gauge.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All trend indicators](/Indicators-Overview#trend-directional)

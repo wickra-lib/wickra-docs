@@ -72,9 +72,7 @@ const _: fn(&mut TrendStrengthIndex, f64) -> Option<f64> =
     <TrendStrengthIndex as Indicator>::update;
 ```
 
-Scalar in, scalar out. Python returns `float | None` (streaming) /
-`array.array('d')` (batch, `NaN` for warmup). Node returns `number | null` /
-`Array<number>` with `NaN`.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -93,7 +91,7 @@ the first reading (bar `period`, index `period − 1`). Pinned by
 - **Noisy trend.** `noisy_trend_is_between`: an upward drift with a sawtooth
   gives a positive reading strictly inside `(0, 1)`.
 - **Reset.** `reset_clears_state` empties the window buffer.
-- **Streaming/batch:** `batch_equals_streaming`.
+- [Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Examples
 
@@ -200,4 +198,4 @@ gauge.
 
 - [Indicator-LinearRegression](/Indicators/Indicator-LinearRegression) — the fitted regression line itself.
 - [Indicator-ChoppinessIndex](/Indicators/Indicator-ChoppinessIndex) — a complementary trend-vs-range gauge.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All trend indicators](/Indicators-Overview#trend-directional)

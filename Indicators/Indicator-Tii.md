@@ -50,9 +50,8 @@ rolling subtractions. Pee's canonical setup uses `dev_period = sma_period / 2`.
 | `sma_period` | `usize` | `60`    | `>= 1`     | `Tii::new` (`tii.rs:66`) |
 | `dev_period` | `usize` | `30`    | `>= 1`     | `tii.rs:66` |
 
-Either parameter `== 0` returns [`Error::PeriodZero`]. Python defaults come
-from `#[pyo3(signature = (sma_period=60, dev_period=30))]`; the Node
-constructor takes both explicitly. The public class is `TII` in both bindings.
+`TII()` in Python means `(60, 30)`: the deviation window is half the average, as the
+original has it. Neither may be [`0`](/Conventions#errors).
 
 ## Inputs / Outputs
 
@@ -62,16 +61,14 @@ use wickra::{Indicator, Tii};
 const _: fn(&mut Tii, f64) -> Option<f64> = <Tii as Indicator>::update;
 ```
 
-A single `f64` close in, an `Option<f64>` out in `[0, 100]`. Python maps this
-to `float | None` / an `array.array('d')` with `NaN` warmup; Node to
-`number | null` / `Array<number>`.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
 `warmup_period()` returns `sma_period + dev_period − 1`. The SMA emits at
 input `sma_period`; the deviation ring then needs `dev_period − 1` more
 inputs to fill, so the first TII lands at `sma_period + dev_period − 1` (`89`
-for the defaults). Pinned by `first_emission_at_warmup_period`.
+for the defaults).
 
 ## Edge cases
 

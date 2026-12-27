@@ -33,7 +33,7 @@ negative is the mirror image; near zero means neither extreme is recent.
 |----------|---------|---------------|-------------|-------------|
 | `period` | `usize` | `14` (Python) | `>= 1`      | Aroon lookback window. `0` errors with `Error::PeriodZero`. |
 
-The Python binding defaults `period` to `14`.
+Python defaults to `period = 14`.
 
 ## Inputs / Outputs
 
@@ -153,4 +153,4 @@ Tushar Chande's Aroon system (1995); the oscillator is the standard
 - [Indicator-Aroon](/Indicators/Indicator-Aroon) — the two-line indicator this
   collapses.
 - [Indicator-Adx](/Indicators/Indicator-Adx) — another trend-strength gauge.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All trend indicators](/Indicators-Overview#trend-directional)

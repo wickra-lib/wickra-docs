@@ -59,9 +59,7 @@ const _: fn(&mut PolarizedFractalEfficiency, f64) -> Option<f64> =
     <PolarizedFractalEfficiency as Indicator>::update;
 ```
 
-Scalar in, scalar out. Python returns `float | None` (streaming) /
-`array.array('d')` (batch, `NaN` for warmup). Node returns `number | null` /
-`Array<number>` with `NaN`.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -83,7 +81,7 @@ Scalar in, scalar out. Python returns `float | None` (streaming) /
   below the `±100` saturation of a clean trend.
 - **Reset.** `reset_clears_state` clears the close buffer, the segment sum and
   the EMA, preserving the configured periods.
-- **Streaming/batch:** `batch_equals_streaming`.
+- [Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Examples
 
@@ -192,4 +190,4 @@ Commodities*, 1994.
 
 - [Indicator-Ema](/Indicators/Indicator-Ema) — the smoothing applied to the raw efficiency.
 - [Indicator-ChoppinessIndex](/Indicators/Indicator-ChoppinessIndex) — a complementary trend-vs-range gauge.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All trend indicators](/Indicators-Overview#trend-directional)
