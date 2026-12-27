@@ -11,7 +11,7 @@
 | Input type | `f64` (single close) |
 | Output type | `f64` |
 | Output range | unbounded; tracks the input price scale |
-| Default parameters | `period` is required (no default in either binding) |
+| Default parameters | none, `period` is required |
 | Warmup period | `lag + period` where `lag = (period − 1) / 2` |
 | Interpretation | Low-lag trend line; crossings of price react far sooner than a plain EMA. |
 
@@ -32,15 +32,13 @@ smooths that de-lagged series with the usual `α = 2 / (period + 1)`.
 
 | Name     | Type    | Default | Valid range | Description |
 |----------|---------|---------|-------------|-------------|
-| `period` | `usize` | none    | `>= 1`      | EMA length. `period = 0` errors with `Error::PeriodZero`. The lag offset is derived as `(period − 1) / 2`. |
+| `period` | `usize` | none    | `>= 1`      | EMA length. The lag offset is derived as `(period − 1) / 2`. |
 
-There is no Python `#[pyo3(signature = …)]` default for `ZLEMA`, so
-`wickra.ZLEMA(period)` requires the period explicitly. The derived `lag`
-is exposed as a read-only property.
+The derived `lag` is exposed as a read-only property.
 
 ## Inputs / Outputs
 
-From `crates/wickra-core/src/indicators/zlema.rs`:
+Source: `zlema.rs`.
 
 ```rust
 use wickra::{Indicator, Zlema};
@@ -48,9 +46,7 @@ use wickra::{Indicator, Zlema};
 const _: fn(&mut Zlema, f64) -> Option<f64> = <Zlema as Indicator>::update;
 ```
 
-A single `f64` close in, an `Option<f64>` out. Python maps this to
-`float | None` / `array.array('d')` (NaN warmup); Node to `number | null` /
-`Array<number>` (NaN warmup).
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -65,9 +61,8 @@ values to seed. The first non-`None` output therefore lands on input
 - **Constant series.** De-lagging a constant gives the same constant
   (`2c − c = c`), so `ZLEMA` of a flat series is flat
   (`constant_series_yields_the_constant` pins this).
-- **NaN / infinity inputs.** Non-finite inputs are silently dropped: the
-  rolling lag buffer is not advanced and the inner EMA is not fed, so the
-  previous valid value (if any) is returned.
+- **NaN or infinity** [is skipped](/Conventions#invalid-input): it enters neither the lag
+  buffer nor the EMA, so no later bar is de-lagged against it.
 - **`period = 1`.** `lag = 0`, the de-lagged series equals the raw price,
   and `ZLEMA(1)` degenerates to a pass-through.
 - **Reset.** `zlema.reset()` clears the lag buffer and the inner EMA.
@@ -97,8 +92,7 @@ lag = 1, warmup_period = 4
 
 `ZLEMA(3)` has `lag = 1`. The de-lagged series of `[1,2,3,4,5]` is
 `[_, 3, 4, 5, 6]`; `EMA(3)` of that seeds at `mean(3,4,5) = 4.0`, then
-`0.5·6 + 0.5·4 = 5.0`. This matches the `reference_values` test in
-`crates/wickra-core/src/indicators/zlema.rs`.
+`0.5·6 + 0.5·4 = 5.0`, as in the `reference_values` test.
 
 ### Python
 
@@ -161,4 +155,4 @@ of Stocks & Commodities* (2010). The implementation here uses the standard
 - [Indicator-Ema](/Indicators/Indicator-Ema) — the inner average ZLEMA de-lags.
 - [Indicator-Hma](/Indicators/Indicator-Hma) — another low-lag average, via WMAs.
 - [Indicator-T3](/Indicators/Indicator-T3) — low-lag average via a six-EMA cascade.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All moving averages](/Indicators-Overview#moving-averages)

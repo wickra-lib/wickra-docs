@@ -59,9 +59,8 @@ const _: fn(&mut HoltWinters, f64) -> Option<f64> =
     <HoltWinters as Indicator>::update;
 ```
 
-Python returns `float | None` (streaming) / `array.array('d')` (batch, `NaN` for
-warmup). Node returns `number | null` / `Array<number>` with `NaN`. The
-`level()` and `trend()` accessors expose the two internal states.
+The output is a forecast, so it belongs to the next bar. The `level()` and `trend()`
+accessors expose its two parts. [Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -80,9 +79,8 @@ the second input produces the first forecast. Pinned by `accessors_and_metadata`
   `42.0` (trend collapses to `0`).
 - **Invalid constants.** `rejects_invalid_alpha` / `rejects_invalid_beta` pin
   the `Error::InvalidPeriod` path for `0`, `> 1`, and non-finite values.
-- **NaN / infinity inputs.** Non-finite inputs are ignored: before seeding they
-  return `None`, after seeding they return the current forecast unchanged —
-  pinned by `ignores_non_finite_input`.
+- **NaN or infinity** [is skipped](/Conventions#invalid-input): level and trend do not move
+  on, so a gap of bad ticks does not extrapolate the trend further.
 - **Reset.** `reset_clears_state` clears both the seeded state and the held
   first price.
 
@@ -212,4 +210,4 @@ original double-exponential (linear-trend) smoothing method.
 - [Indicator-Ema](/Indicators/Indicator-Ema) — single exponential smoothing (level only).
 - [Indicator-Dema](/Indicators/Indicator-Dema) — EMA-cascade lag reduction.
 - [Indicator-GeneralizedDema](/Indicators/Indicator-GeneralizedDema) — tunable EMA-cascade lag reduction.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All moving averages](/Indicators-Overview#moving-averages)

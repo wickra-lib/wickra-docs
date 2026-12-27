@@ -36,9 +36,8 @@ internally; the streaming and batch paths share the same state machine.
 | `period`     | `usize` | `14`    | `>= 1`     | `Vidya::new` (`vidya.rs:50`) |
 | `cmo_period` | `usize` | `9`     | `>= 1`     | `vidya.rs:50` |
 
-Either parameter `== 0` returns [`Error::PeriodZero`]. Python defaults come
-from `#[pyo3(signature = (period=14, cmo_period=9))]`; the Node constructor
-takes both arguments explicitly. The public class is `VIDYA` in both bindings.
+In the bindings the class is `VIDYA`; Python fills in `(14, 9)`. Neither length may be
+[`0`](/Conventions#errors).
 
 ## Inputs / Outputs
 
@@ -48,9 +47,7 @@ use wickra::{Indicator, Vidya};
 const _: fn(&mut Vidya, f64) -> Option<f64> = <Vidya as Indicator>::update;
 ```
 
-A single `f64` close in, an `Option<f64>` out. Python maps this to
-`float | None` / an `array.array('d')` with `NaN` warmup; Node to
-`number | null` / `Array<number>`.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -66,8 +63,8 @@ emits. Pinned by `warmup_emits_first_value_at_cmo_period_plus_one`
   `constant_series_yields_the_constant`).
 - **Pure trend.** `|CMO|` saturates at `100`, so `alpha = alpha_base` and
   VIDYA behaves as a plain `EMA(period)` (test `pure_uptrend_alpha_equals_base`).
-- **Non-finite input.** `NaN` / `±∞` are ignored; the previous value is
-  returned (test `ignores_non_finite_input`).
+- **NaN or infinity** [is skipped](/Conventions#invalid-input) by the CMO and the average
+  alike.
 - **Reset.** `reset()` resets the inner CMO and clears the running value.
 
 ## Examples

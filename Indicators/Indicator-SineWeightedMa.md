@@ -12,8 +12,8 @@
 | Input type | `f64` (single price) |
 | Output type | `f64` |
 | Output range | unbounded; tracks the input price scale |
-| Default parameters | `period` is required (no default in either binding) |
-| Warmup period (`warmup_period()`) | `period` — first emission lands on input `period` |
+| Default parameters | `period = 14` in Python (`SWMA`) |
+| Warmup period (`warmup_period()`) | `period` |
 | Interpretation | Smooth, symmetric, low-noise trend line with no end-weight bias. |
 
 ## Formula
@@ -39,7 +39,7 @@ Source: `crates/wickra-core/src/indicators/sine_weighted_ma.rs`.
 
 | Name     | Type    | Default | Valid range | Source | Description |
 |----------|---------|---------|-------------|--------|-------------|
-| `period` | `usize` | none    | `>= 1`      | `sine_weighted_ma.rs:55` | Window length. `period = 0` errors with `Error::PeriodZero`. `period = 1` collapses to a pass-through (`w_0 = sin(π/2) = 1`). |
+| `period` | `usize` | none    | `>= 1`      | `sine_weighted_ma.rs:55` | Window length; the heaviest weight sits in its middle. `period = 1` collapses to a pass-through (`w_0 = sin(π/2) = 1`). |
 
 (Python class `wickra.SWMA(period)` has no `#[pyo3(signature)]` default; pass
 `period` explicitly.)
@@ -55,8 +55,7 @@ const _: fn(&mut SineWeightedMa, f64) -> Option<f64> =
     <SineWeightedMa as Indicator>::update;
 ```
 
-Python returns `float | None` (streaming) / `array.array('d')` (batch, `NaN` for
-warmup). Node returns `number | null` / `Array<number>` with `NaN`.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -75,9 +74,8 @@ test (`warmup_period() == 7` for `SineWeightedMa::new(7)`) and by
   `SWMA(5)` over `[1,2,3,4,5]` to exactly `3.0`.
 - **`period = 1` pass-through.** With one weight `sin(π/2) = 1`, SWMA(1) returns
   the input unchanged — pinned by `period_one_is_pass_through`.
-- **NaN / infinity inputs.** Non-finite inputs are ignored: the window is left
-  unchanged and the current value is returned, pinned by
-  `ignores_non_finite_input_but_keeps_state`.
+- **NaN or infinity** [is skipped](/Conventions#invalid-input), so no price in the window
+  changes its place and thereby its weight.
 - **Reset.** `swma.reset()` clears the window; the next `update` restarts the
   warmup countdown — pinned by `reset_clears_state`.
 - **Equivalence to a from-scratch fit.** `matches_naive_over_inputs` and the
@@ -217,4 +215,4 @@ formulation used by charting platforms (e.g. the "Sine Weighted MA" study).
 - [Indicator-Wma](/Indicators/Indicator-Wma) — linear (front-loaded) weights, the asymmetric counterpart.
 - [Indicator-Sma](/Indicators/Indicator-Sma) — flat weights; the SWMA sits between SMA and WMA in smoothness.
 - [Indicator-Alma](/Indicators/Indicator-Alma) — Gaussian-weighted window with an adjustable offset.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All moving averages](/Indicators-Overview#moving-averages)

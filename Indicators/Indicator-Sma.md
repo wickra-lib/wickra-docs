@@ -11,7 +11,7 @@
 | Input type | `f64` (single close) |
 | Output type | `f64` |
 | Output range | unbounded; tracks the input price scale |
-| Default parameters | `period` is required (no default in either binding) |
+| Default parameters | none, `period` is required |
 | Warmup period | `period` |
 | Interpretation | Smoothed price level; price-vs-SMA crossings flag direction changes. |
 
@@ -34,14 +34,14 @@ drift to begin with.
 
 | Name     | Type     | Default | Valid range | Description |
 |----------|----------|---------|-------------|-------------|
-| `period` | `usize`  | none    | `>= 1`      | Length of the rolling window. `period = 0` errors with `Error::PeriodZero`. `period = 1` is a pass-through. |
+| `period` | `usize`  | none    | `>= 1`      | Length of the rolling window. `period = 1` is a pass-through. |
 
 (There is no Python `#[pyo3(signature = …)]` default for `SMA`, so
 `wickra.SMA(period)` requires the period explicitly.)
 
 ## Inputs / Outputs
 
-From `crates/wickra-core/src/indicators/sma.rs`:
+Source: `sma.rs`.
 
 ```rust
 use wickra::{Indicator, Sma};
@@ -49,30 +49,22 @@ use wickra::{Indicator, Sma};
 const _: fn(&mut Sma, f64) -> Option<f64> = <Sma as Indicator>::update;
 ```
 
-A single `f64` close in, an `Option<f64>` out. The Python binding maps
-this to `float | None` (streaming) or an `array.array('d')` with `NaN` for
-warmup rows (batch). The Node binding maps it to
-`number | null` / `Array<number>` with `NaN` for warmup.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
-`Sma::new(period).warmup_period() == period`. The first non-empty value
-is emitted on the `period`-th `update()` call, because the window needs to
-hold exactly `period` values before the mean is defined. There is no
-seeding step beyond filling the window — `Sma` only ever stores its
-running sum and the `VecDeque` of values, so its readiness condition is
-literally `window.len() == period`.
+`warmup_period()` is `period`. The first non-empty value is emitted on the `period`-th
+`update()` call, because the window needs to hold exactly `period` values before the mean is
+defined. `Sma` stores a running sum and a ring buffer of the window; readiness means that
+the buffer is full, there is no separate seed.
 
 ## Edge cases
 
 - **Constant series.** Feeding `[7.0; n]` returns `Some(7.0)` from input
   `period` onward; the running-sum bookkeeping is exact for constants
   (the unit test `constant_series_yields_constant_sma` pins this).
-- **NaN / infinity inputs.** The first line of `update` is
-  `if !input.is_finite() { return self.value(); }`. Non-finite inputs are
-  **silently dropped** — they do not advance the window, do not corrupt
-  the sum, and the previous valid value (if any) is returned. The unit
-  test `ignores_non_finite_input_but_keeps_state` pins this behaviour.
+- **NaN or infinity** [is skipped](/Conventions#invalid-input). It does not count towards
+  the window: an SMA(20) that met three bad ticks still averages 20 good prices.
 - **Reset.** `sma.reset()` clears the window and the sum, returning the
   indicator to a fresh `is_ready() == false` state. The next `update`
   starts a new warmup countdown.
@@ -183,4 +175,4 @@ and pandas (`rolling(period).mean()`).
 - [Indicator-Wma](/Indicators/Indicator-Wma) — linear weights instead of equal.
 - [Indicator-Hma](/Indicators/Indicator-Hma) — built on three WMAs for near-zero
   lag.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All moving averages](/Indicators-Overview#moving-averages)

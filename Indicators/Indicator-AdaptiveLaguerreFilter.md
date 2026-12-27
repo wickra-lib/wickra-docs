@@ -12,7 +12,7 @@
 | Input type | `f64` (single price) |
 | Output type | `f64` (smoothed price) |
 | Output range | same scale as price; stays inside the recent price range once settled |
-| Default parameters | `period` (error-window length) is required |
+| Default parameters | `period = 13` (error-window length) in Python |
 | Warmup period (`warmup_period()`) | `period` — first emission once the error window is full |
 | Interpretation | Self-tuning smoother: speeds up when it falls behind price, smooths heavily while it tracks well. |
 
@@ -53,7 +53,7 @@ Source: `crates/wickra-core/src/indicators/adaptive_laguerre_filter.rs`.
 
 | Name     | Type    | Default | Valid range | Source | Description |
 |----------|---------|---------|-------------|--------|-------------|
-| `period` | `usize` | none    | `>= 1`      | `adaptive_laguerre_filter.rs:83` | Length of the error window whose high/low (`HH`, `LL`) normalise the newest tracking error. `period = 0` errors with `Error::PeriodZero`. The median length (5) is fixed. |
+| `period` | `usize` | none    | `>= 1`      | `adaptive_laguerre_filter.rs:83` | Length of the error window whose high/low (`HH`, `LL`) normalise the newest tracking error. Python defaults to `13`. The median length (5) is fixed. |
 
 (Python class `wickra.AdaptiveLaguerre(period)` has no `#[pyo3(signature)]`
 default; pass `period` explicitly.)
@@ -69,8 +69,7 @@ const _: fn(&mut AdaptiveLaguerreFilter, f64) -> Option<f64> =
     <AdaptiveLaguerreFilter as Indicator>::update;
 ```
 
-Python returns `float | None` (streaming) / `array.array('d')` (batch, `NaN` for
-warmup). Node returns `number | null` / `Array<number>` with `NaN`.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -228,4 +227,4 @@ Futures*, 2004, for the underlying Laguerre filter.
 - [Indicator-LaguerreRsi](/Indicators/Indicator-LaguerreRsi) — the fixed-`gamma` Laguerre cascade in an RSI wrapper.
 - [Indicator-Kama](/Indicators/Indicator-Kama) — Kaufman's adaptive moving average (efficiency-ratio damping).
 - [Indicator-Frama](/Indicators/Indicator-Frama) — fractal-adaptive moving average.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All moving averages](/Indicators-Overview#moving-averages)

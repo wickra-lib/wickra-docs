@@ -11,8 +11,8 @@
 | Input type | `f64` (single price, strictly positive) |
 | Output type | `f64` |
 | Output range | `(0, ∞)`; tracks the input price scale, always ≤ the arithmetic mean |
-| Default parameters | `period` is required (no default in either binding) |
-| Warmup period (`warmup_period()`) | `period` — first emission lands on input `period` |
+| Default parameters | `period = 14` in Python (`GMA`) |
+| Warmup period (`warmup_period()`) | `period` positive prices |
 | Interpretation | Compounding-aware average; symmetric to percentage moves. |
 
 ## When to use it
@@ -47,7 +47,7 @@ the windowed average. Source:
 
 | Name     | Type    | Default | Valid range | Source | Description |
 |----------|---------|---------|-------------|--------|-------------|
-| `period` | `usize` | none    | `>= 1`      | `geometric_ma.rs:59` | Window length. `period = 0` errors with `Error::PeriodZero`. `period = 1` is a pass-through (`exp(ln x) = x`). |
+| `period` | `usize` | none    | `>= 1`      | `geometric_ma.rs:59` | Window length. `period = 1` is a pass-through (`exp(ln x) = x`). |
 
 (Python class `wickra.GMA(period)` has no `#[pyo3(signature)]` default; pass
 `period` explicitly.)
@@ -63,8 +63,7 @@ const _: fn(&mut GeometricMa, f64) -> Option<f64> =
     <GeometricMa as Indicator>::update;
 ```
 
-Python returns `float | None` (streaming) / `array.array('d')` (batch, `NaN` for
-warmup). Node returns `number | null` / `Array<number>` with `NaN`.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -78,10 +77,9 @@ by `warmup_returns_none`, which checks the first two inputs of a GMA(3) are
 ## Edge cases
 
 - **Strictly positive inputs only.** The geometric mean is undefined for
-  non-positive values. A non-finite **or** non-positive input is ignored — the
-  window is left unchanged and the current value is returned. Pinned by
-  `ignores_non_finite_and_non_positive_input`, which feeds `NaN`, `0.0`, and
-  `-3.0` and asserts the value is unchanged.
+  non-positive values, so a price of `0` or below is [skipped like
+  `NaN`](/Conventions#invalid-input): the call returns `None` and the window stays as it was.
+  `ignores_non_finite_and_non_positive_input` feeds `NaN`, `0.0`, and `-3.0`.
 - **Constant series.** `[42.0; n]` returns `Some(42.0)` once warm — pinned by
   `constant_series_returns_the_constant`.
 - **Below the arithmetic mean.** `below_or_equal_arithmetic_mean` pins that on a
@@ -211,4 +209,4 @@ finance.
 
 - [Indicator-Sma](/Indicators/Indicator-Sma) — the arithmetic counterpart; GMA ≤ SMA always.
 - [Indicator-LogReturn](/Indicators/Indicator-LogReturn) — log-space transform the GMA is built on.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All moving averages](/Indicators-Overview#moving-averages)

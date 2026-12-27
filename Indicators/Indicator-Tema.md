@@ -12,7 +12,7 @@
 | Input type | `f64` (single close) |
 | Output type | `f64` |
 | Output range | unbounded; tracks the input price scale |
-| Default parameters | `period` is required (no default in either binding) |
+| Default parameters | none, `period` is required |
 | Warmup period | `3·period − 2` |
 | Interpretation | Even less lag than `Dema`, at the cost of more noise sensitivity. |
 
@@ -35,14 +35,11 @@ first-order and second-order EMA lag terms — they come from expanding
 
 | Name     | Type    | Default | Valid range | Description |
 |----------|---------|---------|-------------|-------------|
-| `period` | `usize` | none    | `>= 1`      | Period shared by all three internal EMAs. `period = 0` errors with `Error::PeriodZero`. |
-
-(Python class `wickra.TEMA(period)` has no `#[pyo3(signature)]` default;
-pass `period` explicitly.)
+| `period` | `usize` | none    | `>= 1`      | Period shared by all three internal EMAs. |
 
 ## Inputs / Outputs
 
-From `crates/wickra-core/src/indicators/tema.rs`:
+Source: `tema.rs`.
 
 ```rust
 use wickra::{Indicator, Tema};
@@ -202,4 +199,4 @@ in the same article.
 - [Indicator-Ema](/Indicators/Indicator-Ema) — the building block.
 - [Indicator-Dema](/Indicators/Indicator-Dema) — second-order's sibling.
 - [Indicator-Hma](/Indicators/Indicator-Hma) — similar lag profile, built on WMAs.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All moving averages](/Indicators-Overview#moving-averages)

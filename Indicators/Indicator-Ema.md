@@ -50,7 +50,7 @@ indicator family.
 
 | Name     | Type     | Default | Valid range | Description |
 |----------|----------|---------|-------------|-------------|
-| `period` | `usize`  | none    | `>= 1`      | Window length used to derive `α`. `period = 0` errors with `Error::PeriodZero`. |
+| `period` | `usize`  | none    | `>= 1`      | Window length used to derive `α`. |
 | `α` (alternative constructor `Ema::with_alpha`) | `f64` | none | `(0.0, 1.0]` and finite | Custom smoothing factor; bypasses the period-derived α. Reported `period` is 1, `warmup_period() == 1`. Invalid `α` errors with `Error::InvalidPeriod`. |
 
 (The Python class `wickra.EMA(period)` does not set a `#[pyo3(signature)]`
@@ -58,7 +58,7 @@ default; the period must be passed explicitly. `with_alpha` is Rust-only.)
 
 ## Inputs / Outputs
 
-From `crates/wickra-core/src/indicators/ema.rs`:
+Source: `ema.rs`.
 
 ```rust
 use wickra::{Indicator, Ema};
@@ -66,13 +66,11 @@ use wickra::{Indicator, Ema};
 const _: fn(&mut Ema, f64) -> Option<f64> = <Ema as Indicator>::update;
 ```
 
-Python streams as `float | None`, batches as an `array.array('d')`
-(`NaN` for warmup). Node streams as `number | null`, batches as
-`Array<number>` with `NaN` placeholders.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
-`Ema::new(period).warmup_period() == period`. The first non-empty value
+`warmup_period()` is `period`. The first non-empty value
 is the SMA of the first `period` inputs (the "seed"); from there each
 new input contributes `α * input + (1 − α) * previous`. The unit test
 `warmup_returns_none_until_seed` and the test
@@ -87,11 +85,8 @@ more reactive afterwards".
 - **Constant series.** Feeding `[42.0; n]` returns `Some(42.0)` from input
   `period` onward; the seed is `42.0`, and `α · 42 + (1 − α) · 42 = 42`.
   The unit test `constant_series_converges_to_constant` pins this.
-- **NaN / infinity inputs.** The first line of `update` is
-  `if !input.is_finite() { return self.state; }`. Non-finite inputs are
-  silently dropped: they do not advance warmup, do not corrupt the
-  state, and the previously emitted value (if any) is returned. The unit
-  test `ignores_non_finite_input` pins this.
+- **NaN or infinity** [is skipped](/Conventions#invalid-input). For a recursive average that
+  matters more than for a windowed one: a `NaN` let into `state` would never leave it again.
 - **Reset.** `ema.reset()` clears both the smoothed state and the warmup
   buffer; the next `update` starts a new warmup countdown.
 
@@ -206,4 +201,4 @@ smoothing identity attributed to Robert Brown (1956).
 - [Indicator-Sma](/Indicators/Indicator-Sma) — equal weights, identical seed.
 - [Indicator-Dema](/Indicators/Indicator-Dema) — `2·EMA − EMA(EMA)`.
 - [Indicator-Tema](/Indicators/Indicator-Tema) — `3·EMA − 3·EMA(EMA) + EMA(EMA(EMA))`.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All moving averages](/Indicators-Overview#moving-averages)

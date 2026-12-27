@@ -12,7 +12,7 @@
 | Input type | `f64` (single close) |
 | Output type | `f64` |
 | Output range | unbounded; tracks the input price scale |
-| Default parameters | `period` is required (no default in either binding) |
+| Default parameters | none, `period` is required |
 | Warmup period | `2·period − 1` |
 | Interpretation | EMA-style smoothing with less lag; sits ahead of `Ema` on a sustained trend. |
 
@@ -34,14 +34,11 @@ so `2·EMA − EMA(EMA)` cancels most of the first-order error.
 
 | Name     | Type    | Default | Valid range | Description |
 |----------|---------|---------|-------------|-------------|
-| `period` | `usize` | none    | `>= 1`      | Period shared by both internal EMAs. `period = 0` errors with `Error::PeriodZero`. |
-
-(Python class `wickra.DEMA(period)` has no `#[pyo3(signature)]` default;
-pass `period` explicitly.)
+| `period` | `usize` | none    | `>= 1`      | Period shared by both internal EMAs. `0` is [`PeriodZero`](/Conventions#errors). |
 
 ## Inputs / Outputs
 
-From `crates/wickra-core/src/indicators/dema.rs`:
+Source: `dema.rs`.
 
 ```rust
 use wickra::{Indicator, Dema};
@@ -80,10 +77,8 @@ what the warmup arithmetic above models.
   `Some(100.0)`: once both EMAs converge to `100.0`, the output is
   `2 · 100 − 100 = 100`. The unit test `constant_series_yields_constant_dema`
   pins this with `Dema::new(5)` over 60 constants.
-- **NaN / infinity inputs.** Inherited from the inner `Ema`: non-finite
-  inputs are silently dropped and the previously emitted value (if any)
-  is preserved. Inputs that fail to pass `is_finite()` never reach the
-  `2·EMA1 − EMA2` arithmetic.
+- **NaN or infinity** [is skipped](/Conventions#invalid-input) by the first EMA already
+  and never reaches the `2·EMA1 − EMA2` arithmetic.
 - **Reset.** `dema.reset()` resets both internal EMAs. The next `update`
   starts a full `2·period − 1` warmup countdown.
 
@@ -208,4 +203,4 @@ Commodities**, February 1994 (TEMA).
 - [Indicator-Ema](/Indicators/Indicator-Ema) — the building block.
 - [Indicator-Tema](/Indicators/Indicator-Tema) — three-EMA version, less lag still.
 - [Indicator-Hma](/Indicators/Indicator-Hma) — same lag-reduction goal, built on WMAs.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All moving averages](/Indicators-Overview#moving-averages)

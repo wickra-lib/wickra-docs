@@ -34,9 +34,8 @@ indicator (so it catches up faster) and inflates it when price runs above
 |----------|---------|---------|------------|--------|
 | `period` | `usize` | `10`    | `>= 1`     | `McGinleyDynamic::new` (`mcginley_dynamic.rs:52`) |
 
-`period == 0` returns [`Error::PeriodZero`]. Python default comes from
-`#[pyo3(signature = (period=10))]`; the Node constructor takes `period`
-explicitly. The public class is `McGinleyDynamic` in both bindings.
+Python uses `period = 10` unless told otherwise. `0` is
+[`PeriodZero`](/Conventions#errors).
 
 ## Inputs / Outputs
 
@@ -46,9 +45,7 @@ use wickra::{Indicator, McGinleyDynamic};
 const _: fn(&mut McGinleyDynamic, f64) -> Option<f64> = <McGinleyDynamic as Indicator>::update;
 ```
 
-A single `f64` close in, an `Option<f64>` out. Python maps this to
-`float | None` / an `array.array('d')` with `NaN` warmup; Node to
-`number | null` / `Array<number>`.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -65,8 +62,8 @@ Pinned by `warmup_emits_first_value_at_period` (period 3: first two updates
 - **Non-positive price.** A zero or negative price makes the `(price/MD)⁴`
   divisor ill-conditioned; the indicator holds its previous value and resumes
   on the next positive price (test `holds_value_when_input_is_non_positive`).
-- **Non-finite input.** `NaN` / `±∞` are ignored (test
-  `ignores_non_finite_input`).
+- **NaN or infinity** [is skipped](/Conventions#invalid-input) with `None`; that is the
+  difference to a non-positive price, which repeats the held value.
 - **Reset.** `reset()` clears the SMA seed and the running value.
 
 ## Examples

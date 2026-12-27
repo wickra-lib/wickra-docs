@@ -12,7 +12,7 @@
 | Input type | `f64` (single close) |
 | Output type | `f64` |
 | Output range | unbounded; tracks the input price scale |
-| Default parameters | `period` is required (no default in either binding) |
+| Default parameters | `period = 9` in Python |
 | Warmup period (`warmup_period()`) | `period + round(√period).max(1) − 1` — exact first-emission index |
 | Interpretation | Near-zero-lag trend line, smoother than WMA-based HMA. |
 
@@ -38,20 +38,15 @@ Versus the WMA-based [`Hma`](/Indicators/Indicator-Hma): the EMA components have
 (exponentially decaying) memory and a strictly recursive O(1) update, which
 makes the EHMA marginally smoother but a touch laggier than the windowed HMA.
 
-Source: `crates/wickra-core/src/indicators/ehma.rs`.
+Source: `ehma.rs`.
 
 ## Parameters
 
 | Name     | Type    | Default | Valid range | Source | Description |
 |----------|---------|---------|-------------|--------|-------------|
-| `period` | `usize` | none    | `>= 1`      | `ehma.rs:43` | Top-level lookback. The inner EMA periods (`half`, `period`, `smooth`) are derived from it. `period = 0` errors with `Error::PeriodZero`. |
-
-(Python class `wickra.EHMA(period)` has no `#[pyo3(signature)]` default; pass
-`period` explicitly.)
+| `period` | `usize` | none    | `>= 1`      | `ehma.rs:43` | Top-level lookback. The inner EMA periods (`half`, `period`, `smooth`) are derived from it. Python's `EHMA()` uses `9`. |
 
 ## Inputs / Outputs
-
-From `crates/wickra-core/src/indicators/ehma.rs`:
 
 ```rust
 use wickra::{Ehma, Indicator};
@@ -59,8 +54,7 @@ use wickra::{Ehma, Indicator};
 const _: fn(&mut Ehma, f64) -> Option<f64> = <Ehma as Indicator>::update;
 ```
 
-Python returns `float | None` (streaming) / `array.array('d')` (batch, `NaN` for
-warmup). Node returns `number | null` / `Array<number>` with `NaN`.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -222,4 +216,4 @@ The exponential variant substitutes EMAs for the WMAs of the canonical HMA.
 - [Indicator-Hma](/Indicators/Indicator-Hma) — the canonical WMA-based Hull average.
 - [Indicator-Ema](/Indicators/Indicator-Ema) — the building block.
 - [Indicator-Tema](/Indicators/Indicator-Tema) — triple-EMA lag reduction without the Hull diff.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All moving averages](/Indicators-Overview#moving-averages)

@@ -11,7 +11,7 @@
 | Input type | `f64` (single close) |
 | Output type | `f64` |
 | Output range | unbounded; tracks the input price scale |
-| Default parameters | `period` is required (no default in either binding) |
+| Default parameters | none, `period` is required |
 | Warmup period | `period` |
 | Interpretation | Very smooth price level; the triangular weighting suppresses edge bars. |
 
@@ -34,14 +34,11 @@ stacked SMAs are O(1), so `update` is O(1) regardless of `period`.
 
 | Name     | Type    | Default | Valid range | Description |
 |----------|---------|---------|-------------|-------------|
-| `period` | `usize` | none    | `>= 1`      | Window length. `period = 0` errors with `Error::PeriodZero`. `period = 1` and `period = 2` degenerate to short SMAs. |
-
-There is no Python `#[pyo3(signature = …)]` default for `TRIMA`, so
-`wickra.TRIMA(period)` requires the period explicitly.
+| `period` | `usize` | none    | `>= 1`      | Window length. `period = 1` and `period = 2` degenerate to short SMAs. |
 
 ## Inputs / Outputs
 
-From `crates/wickra-core/src/indicators/trima.rs`:
+Source: `trima.rs`.
 
 ```rust
 use wickra::{Indicator, Trima};
@@ -49,13 +46,11 @@ use wickra::{Indicator, Trima};
 const _: fn(&mut Trima, f64) -> Option<f64> = <Trima as Indicator>::update;
 ```
 
-A single `f64` close in, an `Option<f64>` out. Python maps this to
-`float | None` / `array.array('d')` (NaN warmup); Node to `number | null` /
-`Array<number>` (NaN warmup).
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
-`Trima::new(period).warmup_period() == period`. The inner SMA emits after
+`warmup_period()` is `period`. The inner SMA emits after
 `n1` inputs; the outer SMA then needs `n2 − 1` more, and `n1 + n2 − 1 = n`
 for both the odd and even splits. So the first non-`None` output lands on
 exactly the `period`-th `update()`.
@@ -65,10 +60,8 @@ exactly the `period`-th `update()`.
 - **Constant series.** `[42.0; n]` returns `Some(42.0)` from input
   `period` onward — both SMAs are exact for constants
   (`constant_series_yields_the_constant` pins this).
-- **NaN / infinity inputs.** `update` returns `self.outer.value()` for a
-  non-finite input *without* feeding either SMA, so the inner SMA's stale
-  value is never double-counted into the outer SMA. State is left
-  untouched.
+- **NaN or infinity** [is skipped](/Conventions#invalid-input) by both SMAs, so the inner
+  one's last value is never counted twice in the outer one.
 - **Reset.** `trima.reset()` resets both inner and outer SMAs, restarting
   the warmup countdown.
 
@@ -161,4 +154,4 @@ odd/even split used here (`n1`, `n2`) matches TA-Lib's `TRIMA`.
 - [Indicator-Sma](/Indicators/Indicator-Sma) — the building block applied twice.
 - [Indicator-Wma](/Indicators/Indicator-Wma) — linear (not triangular) weights.
 - [Indicator-Smma](/Indicators/Indicator-Smma) — the other F1 average.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All moving averages](/Indicators-Overview#moving-averages)

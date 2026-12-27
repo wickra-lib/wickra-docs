@@ -55,7 +55,7 @@ The Python defaults come from
 
 ## Inputs / Outputs
 
-From `crates/wickra-core/src/indicators/kama.rs`:
+Source: `kama.rs`.
 
 ```rust
 use wickra::{Indicator, Kama};
@@ -63,11 +63,7 @@ use wickra::{Indicator, Kama};
 const _: fn(&mut Kama, f64) -> Option<f64> = <Kama as Indicator>::update;
 ```
 
-Python returns `float | None` (streaming) / `array.array('d')` (batch,
-`NaN` for warmup). Node returns `number | null` (streaming) /
-`Array<number>` with `NaN` (batch). `warmup_period()` is exposed in
-Rust and Python but **not** on the Node `KAMA` class (consult
-`bindings/node/index.d.ts` for the surface).
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -101,10 +97,8 @@ example output below.
   `100 + 0.00416 · (100 − 100) = 100`. The unit test
   `constant_series_yields_constant_kama` pins this with
   `Kama::classic()`.
-- **NaN / infinity inputs.** The first line of `update` is
-  `if !input.is_finite() { return self.state; }`. Non-finite inputs are
-  silently dropped; the window is not advanced, the previously emitted
-  value is preserved.
+- **NaN or infinity** [is skipped](/Conventions#invalid-input), so the efficiency ratio is
+  always taken over `er_period` real price changes.
 - **Reset.** `kama.reset()` clears both the window and the smoothed
   state. The next `update` starts a fresh `er_period + 1` warmup
   countdown.
@@ -189,9 +183,6 @@ Output:
 ]
 ```
 
-(The Node `KAMA` class does not expose `warmupPeriod()`; use the Rust
-or Python binding if you need that getter from your application.)
-
 ## Interpretation
 
 KAMA's defining property is that it **changes its own behaviour with the
@@ -245,4 +236,4 @@ empirically.
   `slow`) KAMA interpolates between.
 - [Indicator-Hma](/Indicators/Indicator-Hma) — the other "smart" trend filter in
   Wickra.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All moving averages](/Indicators-Overview#moving-averages)

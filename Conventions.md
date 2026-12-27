@@ -106,8 +106,11 @@ outside the bar. Order books, trades, derivatives ticks and cross-sections have
 constructors of their own that do the same. No candle indicator needs a guard of its own
 for them.
 
-A plain `f64` has no constructor. What a scalar indicator does with `NaN` or infinity
-is therefore said on its page: most ignore the value and keep their state.
+A plain `f64` has no constructor, so `update` checks it. `NaN` or an infinity is skipped:
+the call returns `None` (or what the [table above](#outputs) shows for your language), never
+the last value a second time, and the indicator stays exactly as it was. The next good input
+continues the series as if the bad one had not been there. In a `batch` its row is `NaN`.
+The tests are called `ignores_non_finite_input`.
 
 ## Constructor errors {#errors}
 

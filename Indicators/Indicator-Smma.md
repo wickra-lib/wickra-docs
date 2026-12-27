@@ -11,7 +11,7 @@
 | Input type | `f64` (single close) |
 | Output type | `f64` |
 | Output range | unbounded; tracks the input price scale |
-| Default parameters | `period` is required (no default in either binding) |
+| Default parameters | none, `period` is required |
 | Warmup period | `period` |
 | Interpretation | Heavily smoothed price level; the average underlying Wilder's RSI and ATR. |
 
@@ -31,14 +31,11 @@ This is algebraically an exponential moving average with smoothing factor
 
 | Name     | Type    | Default | Valid range | Description |
 |----------|---------|---------|-------------|-------------|
-| `period` | `usize` | none    | `>= 1`      | Smoothing length. `period = 0` errors with `Error::PeriodZero`. `period = 1` is a pass-through. |
-
-There is no Python `#[pyo3(signature = …)]` default for `SMMA`, so
-`wickra.SMMA(period)` requires the period explicitly.
+| `period` | `usize` | none    | `>= 1`      | Smoothing length. `period = 1` is a pass-through. |
 
 ## Inputs / Outputs
 
-From `crates/wickra-core/src/indicators/smma.rs`:
+Source: `smma.rs`.
 
 ```rust
 use wickra::{Indicator, Smma};
@@ -46,14 +43,11 @@ use wickra::{Indicator, Smma};
 const _: fn(&mut Smma, f64) -> Option<f64> = <Smma as Indicator>::update;
 ```
 
-A single `f64` close in, an `Option<f64>` out. Python maps this to
-`float | None` (streaming) or an `array.array('d')` with `NaN` warmup rows
-(batch); Node maps it to `number | null` / `Array<number>` with `NaN`
-warmup.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
-`Smma::new(period).warmup_period() == period`. The first `period - 1`
+`warmup_period()` is `period`. The first `period - 1`
 inputs are buffered while the seed accumulates; the `period`-th `update()`
 emits the simple average of those inputs as `SMMA_period`. Every later
 input applies the `(prev·(n−1)+x)/n` recurrence.
@@ -63,10 +57,8 @@ input applies the `(prev·(n−1)+x)/n` recurrence.
 - **Constant series.** Feeding `[7.0; n]` returns `Some(7.0)` from input
   `period` onward — the recurrence is a fixed point for constants
   (`constant_series_yields_the_constant` pins this).
-- **NaN / infinity inputs.** The first line of `update` is
-  `if !input.is_finite() { return self.current; }`. Non-finite inputs are
-  **silently dropped** — they neither advance the seed nor perturb the
-  recurrence, and the previous valid value (if any) is returned.
+- **NaN or infinity** [is skipped](/Conventions#invalid-input), in the seed as well as in
+  the recurrence.
 - **Reset.** `smma.reset()` clears the seed buffer and the current value,
   restarting the warmup countdown.
 
@@ -165,4 +157,4 @@ the standard SMA-seeded formulation, matching TA-Lib's `RMA`.
 - [Indicator-Sma](/Indicators/Indicator-Sma) — the equal-weighted mean used as
   the SMMA seed.
 - [Indicator-Trima](/Indicators/Indicator-Trima) — the other F1 average.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All moving averages](/Indicators-Overview#moving-averages)

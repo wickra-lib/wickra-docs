@@ -11,8 +11,8 @@
 | Input type | `f64` (single price) |
 | Output type | `f64` |
 | Output range | unbounded; always a value within the window's min/max |
-| Default parameters | `period` is required (no default in either binding) |
-| Warmup period (`warmup_period()`) | `period` — first emission lands on input `period` |
+| Default parameters | `period = 14` in Python |
+| Warmup period (`warmup_period()`) | `period` |
 | Interpretation | Robust central line; ignores lone spikes. |
 
 ## What is a median moving average?
@@ -49,10 +49,7 @@ Source: `crates/wickra-core/src/indicators/median_ma.rs`.
 
 | Name     | Type    | Default | Valid range | Source | Description |
 |----------|---------|---------|-------------|--------|-------------|
-| `period` | `usize` | none    | `>= 1`      | `median_ma.rs:51` | Window length. `period = 0` errors with `Error::PeriodZero`. `period = 1` is a pass-through (median of one value). |
-
-(Python class `wickra.MedianMA(period)` has no `#[pyo3(signature)]` default;
-pass `period` explicitly.)
+| `period` | `usize` | none    | `>= 1`      | `median_ma.rs:51` | Window length; an odd one always returns a price that occurred. `period = 1` is a pass-through (median of one value). |
 
 ## Inputs / Outputs
 
@@ -64,8 +61,7 @@ use wickra::{Indicator, MedianMa};
 const _: fn(&mut MedianMa, f64) -> Option<f64> = <MedianMa as Indicator>::update;
 ```
 
-Python returns `float | None` (streaming) / `array.array('d')` (batch, `NaN` for
-warmup). Node returns `number | null` / `Array<number>` with `NaN`.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -86,10 +82,8 @@ MedianMA(3) return `None` and the third returns the middle value.
 - **Window sliding.** `slides_window_correctly` checks the median tracks
   correctly as the window advances across `[1,2,3,4,5]`.
 - **`period = 1` pass-through.** Pinned by `period_one_is_pass_through`.
-- **NaN / infinity inputs.** Non-finite inputs are ignored: the window is left
-  unchanged and the current value is returned, pinned by
-  `ignores_non_finite_input_but_keeps_state` (the internal sort can therefore
-  rely on a total order over finite values).
+- **NaN or infinity** [is skipped](/Conventions#invalid-input), which is what lets the
+  sorted copy of the window rely on a total order.
 - **Reset.** `mma.reset()` clears the window — pinned by `reset_clears_state`.
 
 ## Examples
@@ -214,4 +208,4 @@ a moving average is standard in signal processing and technical analysis.
 - [Indicator-Sma](/Indicators/Indicator-Sma) — the sum-based mean the median MA is robust against.
 - [Indicator-MedianPrice](/Indicators/Indicator-MedianPrice) — `(high + low) / 2`, a different "median".
 - [Indicator-MedianAbsoluteDeviation](/Indicators/Indicator-MedianAbsoluteDeviation) — robust dispersion companion.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All moving averages](/Indicators-Overview#moving-averages)

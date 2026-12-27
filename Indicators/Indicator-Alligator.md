@@ -39,10 +39,8 @@ consumer.
 | `teeth_period` | `usize` | `8`     | `>= 1`     | `alligator.rs:59` |
 | `lips_period`  | `usize` | `5`     | `>= 1`     | `alligator.rs:59` |
 
-Any zero period returns [`Error::PeriodZero`]. `Alligator::classic()` returns
-`(13, 8, 5)`. Python defaults come from
-`#[pyo3(signature = (jaw=13, teeth=8, lips=5))]`; the Node constructor takes
-all three explicitly. The public class is `Alligator` in both bindings.
+`Alligator::classic()` is Williams' own `(13, 8, 5)`, which Python also takes as its
+defaults. No line may have a length of `0`.
 
 ## Inputs / Outputs
 

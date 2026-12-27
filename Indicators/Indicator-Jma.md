@@ -41,11 +41,8 @@ docstring documents this lineage.
 | `phase`  | `f64`   | `0`     | finite; clamped to `[-100, 100]` | `jma.rs:70` |
 | `power`  | `u32`   | `2`     | `1..=4`                 | `jma.rs:75` |
 
-`period == 0` returns [`Error::PeriodZero`]; a non-finite `phase` or a
-`power` outside `1..=4` returns [`Error::InvalidPeriod`]. `Jma::classic()`
-returns `(14, 0.0, 2)`. Python defaults come from
-`#[pyo3(signature = (period=14, phase=0.0, power=2))]`; the Node constructor
-takes all three explicitly. The public class is `JMA` in both bindings.
+`Jma::classic()` returns `(14, 0.0, 2)`, and Python's `JMA()` does the same. A `phase` that
+is not finite or a `power` outside `1..=4` returns [`InvalidPeriod`](/Conventions#errors).
 
 ## Inputs / Outputs
 
@@ -55,15 +52,13 @@ use wickra::{Indicator, Jma};
 const _: fn(&mut Jma, f64) -> Option<f64> = <Jma as Indicator>::update;
 ```
 
-A single `f64` close in, an `Option<f64>` out. Python maps this to
-`float | None` / an `array.array('d')` with `NaN` warmup; Node to
-`number | null` / `Array<number>`.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
 `warmup_period()` returns `1`. The state is seeded by setting
 `e0 = JMA = first input`, so JMA emits a value on the *very first* `update()`
-and never returns `None` after that. There is no fill-the-window phase.
+and for every finite price after it. There is no fill-the-window phase.
 
 ## Edge cases
 
@@ -75,7 +70,7 @@ and never returns `None` after that. There is no fill-the-window phase.
   `extreme_phase_is_clamped`).
 - **`period = 1`.** `beta = alpha = 0`, so the recurrence reduces to a
   pass-through `JMA_t = input` (test `period_one_is_pass_through`).
-- **Non-finite input.** `NaN` / `±∞` are ignored (test `ignores_non_finite_input`).
+- **NaN or infinity** [is skipped](/Conventions#invalid-input).
 - **Reset.** `reset()` zeroes the three filter stages and the output.
 
 ## Examples

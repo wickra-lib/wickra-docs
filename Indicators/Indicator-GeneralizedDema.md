@@ -40,7 +40,7 @@ Source: `crates/wickra-core/src/indicators/generalized_dema.rs`.
 
 | Name     | Type    | Default | Valid range | Source | Description |
 |----------|---------|---------|-------------|--------|-------------|
-| `period` | `usize` | none    | `>= 1`        | `generalized_dema.rs:48` | Shared EMA period. `period = 0` errors with `Error::PeriodZero`. |
+| `period` | `usize` | none    | `>= 1`        | `generalized_dema.rs:48` | Length of both EMAs. |
 | `v`      | `f64`   | `0.7` (binding) | `[0.0, 1.0]` | `generalized_dema.rs:52` | Volume factor. Non-finite or out-of-range errors with `Error::InvalidPeriod`. |
 
 (Python class `wickra.GD(period, v=0.7)`; Node `new ta.GD(period, v)`.)
@@ -56,8 +56,7 @@ const _: fn(&mut GeneralizedDema, f64) -> Option<f64> =
     <GeneralizedDema as Indicator>::update;
 ```
 
-Python returns `float | None` (streaming) / `array.array('d')` (batch, `NaN` for
-warmup). Node returns `number | null` / `Array<number>` with `NaN`.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -195,4 +194,4 @@ application (T3).
 - [Indicator-Dema](/Indicators/Indicator-Dema) — GD at `v = 1`.
 - [Indicator-Ema](/Indicators/Indicator-Ema) — GD at `v = 0`, the building block.
 - [Indicator-T3](/Indicators/Indicator-T3) — GD applied three times with the binomial volume factor.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All moving averages](/Indicators-Overview#moving-averages)
