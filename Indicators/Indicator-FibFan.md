@@ -61,21 +61,19 @@ const _: fn(&mut wickra::FibFan, wickra::Candle) -> Option<wickra::FibFanOutput>
   `batch(high, low)` → `(n, 3)` `Matrix` (`NaN` warmup).
 - **Node.** `update(high, low)` → `{ fan382, fan500, fan618 }` or `null`;
   `batch(high, low)` → flat `number[]` length `n*3`.
-- **WASM.** `update(high, low)` → object (same camelCase keys) or `null`.
+- WASM returns the object Node returns.
 
 ## Warmup
 
-`warmup_period() == 2`. Two confirmed pivots define the leg; before that `update`
-returns `None`. Pinned by tests `accessors_and_metadata` and
-`no_output_before_two_pivots`.
+`warmup_period()` reports `2`: the rays leave the first pivot and are aimed with the second.
+That second pivot is confirmed on bar three at the earliest, and the rays begin there.
 
 ## Edge cases
 
 - **Fan lines open with elapsed time** — one bar past the end of a two-bar leg
   (`progress = 1.5`) each line sits at `start + (1 − r)·(end − start)·1.5`, wider
   than at the end bar (test `fan_lines_open_with_elapsed_time`).
-- **`reset` clears all state** (test `reset_clears_state`).
-- **Streaming equals batch** (test `batch_equals_streaming`).
+- **Reset** drops the leg and the elapsed-time count the rays run on.
 
 ## Examples
 
@@ -159,7 +157,7 @@ for o, h, l, c, v, ts in candle_feed:
 
 ## References
 
-- Fischer, R. *Fibonacci Applications and Strategies for Traders* (1993).
+- [Fischer, 1993](/Conventions#books)
 
 ## See also
 

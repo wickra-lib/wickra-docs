@@ -49,16 +49,15 @@ const _: fn(&mut wickra::FibConfluence, wickra::Candle) -> Option<wickra::FibCon
 
 ## Warmup
 
-`warmup_period() == 3`. At least two legs (three pivots) are needed for levels to
-cluster; before that `update` returns `None`. Pinned by tests
-`accessors_and_metadata` and `no_output_before_two_legs`.
+`warmup_period()` reports `3`: levels of one leg cannot confirm each other, so two legs,
+three pivots, have to exist. The first cluster can appear on the fourth bar
+(`no_output_before_two_legs` pins the `None` before it).
 
 ## Edge cases
 
 - **Picks the densest cluster** when levels from two legs overlap within
   tolerance (test `picks_the_densest_cluster`).
-- **`reset` clears all state** (test `reset_clears_state`).
-- **Streaming equals batch** (test `batch_equals_streaming`).
+- **Reset** drops all legs, so two new ones have to form before a cluster shows again.
 
 ## Examples
 
@@ -139,8 +138,7 @@ for o, h, l, c, v, ts in candle_feed:
 
 ## References
 
-- Fischer, R. *Fibonacci Applications and Strategies for Traders* (1993);
-  Bulkowski, T. *Encyclopedia of Chart Patterns* (2005).
+- [Fischer, 1993](/Conventions#books); Bulkowski, T. *Encyclopedia of Chart Patterns* (2005).
 
 ## See also
 

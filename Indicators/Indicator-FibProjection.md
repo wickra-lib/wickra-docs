@@ -44,20 +44,18 @@ const _: fn(&mut wickra::FibProjection, wickra::Candle) -> Option<wickra::FibPro
   level_2618)` or `None`; `batch(high, low)` → `(n, 4)` `Matrix` (`NaN` warmup).
 - **Node.** `update(high, low)` → `{ level618, level1000, level1618, level2618 }`
   or `null`; `batch(high, low)` → flat `number[]` length `n*4`.
-- **WASM.** `update(high, low)` → object (same camelCase keys) or `null`.
+- WASM returns the object Node returns.
 
 ## Warmup
 
-`warmup_period() == 3`. Three confirmed pivots (A, B, C) are required; before
-that `update` returns `None`. Pinned by tests `accessors_and_metadata` and
-`no_output_before_three_pivots`.
+`warmup_period()` reports `3`, the points A, B and C: the length of AB is projected from C.
+C can be confirmed on the fourth bar at the earliest, and there is no projection before it.
 
 ## Edge cases
 
 - **Measured move from three pivots** is exact (test
   `measured_move_from_three_pivots`).
-- **`reset` clears all state** (test `reset_clears_state`).
-- **Streaming equals batch** (test `batch_equals_streaming`).
+- **Reset** drops A, B and C; a new projection needs three new swings.
 
 ## Examples
 

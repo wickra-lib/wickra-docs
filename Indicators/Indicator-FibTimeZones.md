@@ -57,8 +57,7 @@ const _: fn(&mut wickra::FibTimeZones, wickra::Candle) -> Option<wickra::FibTime
 - **Flags zones and counts to the next** — `on_zone` is `1` at distances 1/2/3/5,
   `0` at 4, with `bars_to_next` decrementing toward each zone (test
   `flags_zones_and_counts_to_next`).
-- **`reset` clears all state** (test `reset_clears_state`).
-- **Streaming equals batch** (test `batch_equals_streaming`).
+- **Reset** drops the anchor; the count starts anew at the next confirmed pivot.
 
 ## Examples
 
@@ -135,7 +134,7 @@ for o, h, l, c, v, ts in candle_feed:
 
 ## References
 
-- Fischer, R. *Fibonacci Applications and Strategies for Traders* (1993).
+- [Fischer, 1993](/Conventions#books)
 
 ## See also
 

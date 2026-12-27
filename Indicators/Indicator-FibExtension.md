@@ -46,20 +46,18 @@ const _: fn(&mut wickra::FibExtension, wickra::Candle) -> Option<wickra::FibExte
   (`NaN` warmup rows).
 - **Node.** `update(high, low)` → `{ level1272, level1414, level1618, level2000,
   level2618 }` or `null`; `batch(high, low)` → flat `number[]` length `n*5`.
-- **WASM.** `update(high, low)` → object (same camelCase keys) or `null`.
+- WASM returns the object Node returns.
 
 ## Warmup
 
-`warmup_period() == 2`. Two confirmed pivots define the leg; before that `update`
-returns `None`. Pinned by tests `accessors_and_metadata` and
-`no_output_before_two_pivots`.
+`warmup_period()` reports `2`, start and end of the leg that is extended. The end is only
+known once price has turned away from it, which the third bar can do at the earliest.
 
 ## Edge cases
 
 - **Extension levels of a confirmed down leg** are exact, including the 200%
   level landing on `0` for a 200→100 leg (test `extension_levels_of_a_down_leg`).
-- **`reset` clears all state** (test `reset_clears_state`).
-- **Streaming equals batch** (test `batch_equals_streaming`).
+- **Reset** drops the leg; targets return with the next confirmed one.
 
 ## Examples
 
@@ -139,7 +137,7 @@ for o, h, l, c, v, ts in candle_feed:
 
 ## References
 
-- Fischer, R. *Fibonacci Applications and Strategies for Traders* (1993).
+- [Fischer, 1993](/Conventions#books)
 
 ## See also
 
