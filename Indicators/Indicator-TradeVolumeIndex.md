@@ -10,7 +10,7 @@
 | Family | Volume |
 | Input type | `Candle` (close / volume) |
 | Output type | `f64` |
-| Output range | `(−∞, +∞)` (a cumulative line; only slope/divergence matters) |
+| Output range | unbounded running sum of volume; read its slope |
 | Default parameters | `(min_tick = 0.5)` (Python) |
 | Warmup period | `2` |
 | Interpretation | Rising = net buying; falling = net selling; watch divergence vs price. |
@@ -72,8 +72,6 @@ this).
   (`downtrend_distributes_volume` pins this).
 - **`min_tick = 0` allowed.** A zero dead-band makes every non-zero move flip the
   direction (`rejects_invalid_min_tick` pins the accepted `0` case).
-- **Finiteness.** `Candle::new` rejects non-finite fields, so no in-method guard
-  is needed.
 - **Reset.** `tvi.reset()` clears the reference close, the direction, the running
   total and the last value (`reset_clears_state`).
 
@@ -146,8 +144,7 @@ for i in 0..20 {
 println!("{last:?}");
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -179,4 +176,4 @@ rule is the defining feature.
 - [Indicator-Obv](/Indicators/Indicator-Obv) — cumulative signed volume without a dead-band.
 - [Indicator-Pvi](/Indicators/Indicator-Pvi) — the positive volume index.
 - [Indicator-Nvi](/Indicators/Indicator-Nvi) — the negative volume index.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All volume indicators](/Indicators-Overview#volume)

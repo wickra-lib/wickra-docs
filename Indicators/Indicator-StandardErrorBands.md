@@ -58,13 +58,8 @@ use wickra::{Indicator, StandardErrorBands, StandardErrorBandsOutput};
 const _: fn(&mut StandardErrorBands, f64) -> Option<StandardErrorBandsOutput> = <StandardErrorBands as Indicator>::update;
 ```
 
-- **Python streaming.** `update(value)` returns `(upper, middle, lower)` or `None`.
-- **Python batch.** `StandardErrorBands.batch(prices)` returns an `(n, 3)`
-  `Matrix` with columns `[upper, middle, lower]`; warmup rows are `NaN`.
-- **Node streaming.** `update(value)` returns a `{ upper, middle, lower }`
-  object or `null`.
-- **Node batch.** `batch(prices)` returns a flat `Array<number>` of length
-  `n * 3`.
+[Signatures](/Conventions#signatures): one price.
+Output: [three bands](/Conventions#bands).
 
 ## Warmup
 

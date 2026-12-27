@@ -43,12 +43,12 @@ use wickra::{Candle, Indicator, WickRatio};
 const _: fn(&mut WickRatio, Candle) -> Option<f64> = <WickRatio as Indicator>::update;
 ```
 
-Node `update(open, high, low, close)` / `batch(open[], high[], low[], close[])`;
-Python `update(candle)` / `batch(open, high, low, close)` → `array.array('d')`.
+[Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 1`; the unit test `emits_from_first_candle` pins it.
+`warmup_period()` is `1`. Shadows are compared with each other, not with those of earlier
+bars.
 
 ## Edge cases
 
@@ -57,7 +57,7 @@ Python `update(candle)` / `batch(open, high, low, close)` → `array.array('d')`
 - **Lower-shadow dominance.** A hammer gives a negative reading; pinned by
   `lower_shadow_dominates_is_negative`.
 - **Symmetric wicks.** Equal shadows give `0`; pinned by `symmetric_wicks_are_zero`.
-- **Zero-range bar.** `high == low` yields `0`; pinned by `zero_range_bar_yields_zero`.
+- **Zero-range bar.** No shadows, so `0` instead of a division by zero.
 - **Bounds.** Output is always in `[−1, 1]` (since `|upper − lower| <= range`);
   pinned by `stays_within_unit_range`.
 
@@ -65,14 +65,25 @@ Python `update(candle)` / `batch(open, high, low, close)` → `array.array('d')`
 
 ### Rust
 
+Four bars that all run from 100 to 110; only open and close move:
+
+| Shape | Open | Close | Upper shadow | Lower shadow | WickRatio |
+|---|---|---|---|---|---|
+| hammer | 108 | 109 | 1 | 8 | `−0.7` |
+| shooting star | 102 | 101 | 8 | 1 | `+0.7` |
+| long-legged doji | 105 | 105 | 5 | 5 | `0` |
+| marubozu | 100 | 110 | 0 | 0 | `0` |
+
 ```rust
-use wickra::{Candle, Indicator, WickRatio};
+use wickra::{BatchExt, Candle, WickRatio};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let mut wr = WickRatio::new();
-    // upper 13 - 10.5 = 2.5, lower 10 - 10 = 0, range 3 -> +0.8333.
-    let c = Candle::new(10.0, 13.0, 10.0, 10.5, 10.0, 0)?;
-    println!("{:?}", wr.update(c));
+    let shapes = [(108.0, 109.0), (102.0, 101.0), (105.0, 105.0), (100.0, 110.0)];
+    let bars: Vec<Candle> = shapes
+        .iter()
+        .map(|&(o, c)| Candle::new(o, 110.0, 100.0, c, 1.0, 0).unwrap())
+        .collect();
+    println!("{:?}", WickRatio::new().batch(&bars));
     Ok(())
 }
 ```
@@ -80,36 +91,36 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-Some(0.8333333333333334)
+[Some(-0.7), Some(0.7), Some(0.0), Some(0.0)]
 ```
 
 ### Python
 
 ```python
+import numpy as np
 import wickra as ta
 
-wr = ta.WickRatio()
-print(wr.batch([10.0], [13.0], [10.0], [10.5]))
+o, c = [108.0, 102.0, 105.0, 100.0], [109.0, 101.0, 105.0, 110.0]
+print(np.round(ta.WickRatio().batch(o, [110.0] * 4, [100.0] * 4, c), 2))
 ```
 
 Output:
 
 ```
-[0.83333333]
+[-0.7  0.7  0.   0. ]
 ```
 
 ### Node
 
 ```javascript
 const ta = require('wickra');
-const wr = new ta.WickRatio();
-console.log(wr.update(10, 13, 10, 10.5));
+console.log(new ta.WickRatio().update(108, 110, 100, 109));
 ```
 
 Output:
 
 ```
-0.8333333333333334
+-0.7
 ```
 
 ## Interpretation
@@ -130,30 +141,17 @@ body plus a one-sided wick is the canonical pin-bar) to build reversal filters.
 
 Candlestick shadow / rejection geometry; Nison (1991).
 
-## How it differs from BodySizePct and Balance of Power
+## What a zero means
 
-Take one bar, `open 100, high 110, low 95, close 108` (range 15), and its
-mirror image with open and close swapped (`open 108, close 100`):
+The doji and the marubozu in the example both read `0`, for opposite reasons: one was
+rejected equally on both sides, the other on neither. The ratio alone cannot tell them
+apart; the body's share of the bar can, it is `0` for the doji and `1` for the marubozu.
 
-| Indicator | Formula | Up bar | Mirrored down bar |
-|---|---|---|---|
-| [BodySizePct](/Indicators/Indicator-BodySizePct) | `\|close − open\| / (high − low)` | `0.533` | `0.533` |
-| [BalanceOfPower](/Indicators/Indicator-BalanceOfPower) | `(close − open) / (high − low)` | `+0.533` | `−0.533` |
-| [WickRatio](/Indicators/Indicator-WickRatio) | `(upper wick − lower wick) / (high − low)` | `−0.200` | `−0.200` |
-
-WickRatio is the only one of the three that reads the shadows. A long lower
-shadow — price pushed down and bought back — drives it negative, a long upper
-shadow positive, and the body's colour plays no part: both bars above score
-`−0.2`. BodySizePct measures the body's share of the range (unsigned, `0.533`
-on both bars) and Balance of Power the same share with the direction kept.
-
-A hammer and a hanging man have the same WickRatio; a strong trend bar with no
-shadows scores `0` here and close to `1` on BodySizePct. Combine the two to tell
-a rejection bar (large |WickRatio|, small body) from a conviction bar (small
-|WickRatio|, large body).
+The colour of the body plays no part either. A hammer and a hanging man are the same shape
+in different trends and get the same value, so the trend has to come from another indicator.
 
 ## See also
 
 - [Indicator-BodySizePct](/Indicators/Indicator-BodySizePct) — body fill.
 - [Indicator-Hammer](/Indicators/Indicator-Hammer) — a dedicated lower-shadow pattern.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All price statistics](/Indicators-Overview#price-statistics)

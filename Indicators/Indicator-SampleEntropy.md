@@ -54,14 +54,12 @@ use wickra::{Indicator, SampleEntropy};
 const _: fn(&mut SampleEntropy, f64) -> Option<f64> = <SampleEntropy as Indicator>::update;
 ```
 
-An `f64` in, an `Option<f64>` out. The Python binding takes a scalar for `update`
-and a 1-D numpy array for `batch` (NaN warmup); Node takes `update(value)` and
-`batch(values[])`.
+[Signatures](/Conventions#signatures): one value.
 
 ## Warmup
 
-`warmup_period() == period`. The first value lands once the window is full
-(`first_emission_at_warmup_period` pins this).
+`warmup_period() == period`. Matches are counted between all templates of the window, and a
+short window has too few of them.
 
 ## Edge cases
 
@@ -73,9 +71,8 @@ and a 1-D numpy array for `batch` (NaN warmup); Node takes `update(value)` and
   (`regular_below_irregular` pins this).
 - **Undefined counts.** No length-`m` matches → `0`; matches that never extend →
   the `−ln(1/B)` fallback (documented in the source).
-- **Non-finite input.** A NaN/∞ input is ignored and the last value returned
-  (`ignores_non_finite` pins this).
-- **Reset.** `s.reset()` clears the window and the last value
+- **NaN or infinity** [is skipped](/Conventions#invalid-input).
+- **Reset.** `s.reset()` starts the window over
   (`reset_clears_state`).
 
 ## Examples
@@ -133,8 +130,7 @@ for i in 0..80 {
 println!("{last:?}");
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -165,4 +161,4 @@ approximate and sample entropy", *American Journal of Physiology*. Pincus, S. M.
 - [Indicator-ShannonEntropy](/Indicators/Indicator-ShannonEntropy) — distributional entropy.
 - [Indicator-HurstExponent](/Indicators/Indicator-HurstExponent) — long-memory / persistence.
 - [Indicator-Autocorrelation](/Indicators/Indicator-Autocorrelation) — linear serial dependence.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All price statistics](/Indicators-Overview#price-statistics)

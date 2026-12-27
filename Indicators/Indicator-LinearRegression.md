@@ -33,9 +33,8 @@ TA-Lib's `LINEARREG`.
 
 ## Parameters
 
-`period` — the regression window. Must be at least `2` (a line needs two
-points). The Python binding defaults it to `14`; the Rust and Node
-constructors require it explicitly.
+`period` — the regression window, from `2` upwards because a line needs two points. Only
+Python has a default for it (`14`).
 
 ## Inputs / Outputs
 
@@ -47,8 +46,9 @@ use wickra::{Indicator, LinearRegression};
 const _: fn(&mut LinearRegression, f64) -> Option<f64> = <LinearRegression as Indicator>::update;
 ```
 
-`LinearRegression` is a **scalar** indicator: it consumes one `f64` price per
-step. Because `Input = f64` it can sit inside a [`Chain`](/Indicator-Chaining).
+The result is on the scale of the input, so it can replace a moving average anywhere, in a
+[`Chain`](/Indicator-Chaining) too.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -67,8 +67,6 @@ and `Σy += new_value`). The same applies to
 
 ## Edge cases
 
-- **`period < 2`.** Rejected at construction — a regression line is undefined
-  for fewer than two points.
 - **Perfect line.** Fed a perfectly linear series, the fit *is* that line, so
   the endpoint equals the current value (`perfect_line_returns_current_value`
   pins this).
@@ -157,4 +155,4 @@ the endpoint formulation matches TA-Lib's `LINEARREG`.
   rolling fit.
 - [Indicator-Sma](/Indicators/Indicator-Sma) — the centred average it is
   often compared against.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All price statistics](/Indicators-Overview#price-statistics)

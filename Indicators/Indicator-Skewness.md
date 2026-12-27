@@ -37,8 +37,7 @@ m3   = (1/n) · Σ (x - mean)³        (third central moment)
 Skew = m3 / m2^(3/2)
 ```
 
-Population formula with divisor `n`. See
-`crates/wickra-core/src/indicators/skewness.rs`.
+Population formula with divisor `n`.
 
 ## Parameters
 

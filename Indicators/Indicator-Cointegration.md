@@ -28,8 +28,7 @@ ADF    = t-statistic of ρ in   Δeₜ = ρ·eₜ₋₁ + Σ γᵢ·Δeₜ₋ᵢ
 
 The hedge ratio is maintained from running sums; the spread series and the
 small augmented regression (solved by Gaussian elimination) are recomputed
-over the window each step — `O(period + adf_lags³)`. See
-`crates/wickra-core/src/indicators/cointegration.rs`.
+over the window each step — `O(period + adf_lags³)`.
 
 ## Parameters
 

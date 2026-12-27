@@ -62,8 +62,8 @@ then `period` returns to fill the window.
 
 - **Flat benchmark returns.** `var(r_b) = 0`; the indicator returns `0.0`
   rather than NaN.
-- **Bad tick.** A non-positive or non-finite price breaks the return chain:
-  that sample is dropped and the next valid price re-seeds the reference.
+- **Bad tick.** If either price is not finite or not positive the pair is skipped. The next
+  good pair is measured from the last good one, so its return spans the gap.
 - **Reset.** Clears the previous-price reference and all running sums.
 
 ## Examples

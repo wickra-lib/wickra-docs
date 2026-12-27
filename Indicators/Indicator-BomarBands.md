@@ -13,7 +13,7 @@
 | Output type | `BomarBandsOutput { upper, middle, lower }` |
 | Output range | unbounded; `lower ≤ middle ≤ upper` |
 | Default parameters | `period = 20`, `coverage = 0.85` |
-| Warmup period | `period` (exact — first emission on bar `period`) |
+| Warmup period | `period` |
 | Interpretation | Self-tuning percentage envelope: widens in turbulent regimes, tightens in quiet ones, with no volatility input. |
 
 ## Formula
@@ -55,13 +55,8 @@ const _: fn(&mut BomarBands, f64) -> Option<BomarBandsOutput> =
     <BomarBands as Indicator>::update;
 ```
 
-- **Python streaming.** `update(value)` returns `(upper, middle, lower)` or `None`.
-- **Python batch.** `BomarBands.batch(prices)` returns an `(n, 3)` `Matrix`
-  with columns `[upper, middle, lower]`; warmup rows are `NaN`.
-- **Node streaming.** `update(value)` returns a `{ upper, middle, lower }`
-  object or `null`.
-- **Node batch.** `batch(prices)` returns a flat `Array<number>` of length
-  `n * 3` interleaved per row `[u0, m0, l0, …]`.
+[Signatures](/Conventions#signatures): one price.
+Output: [three bands](/Conventions#bands).
 
 ## Warmup
 

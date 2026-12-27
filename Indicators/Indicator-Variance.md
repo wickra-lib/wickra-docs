@@ -36,8 +36,7 @@ mean     = (1/n) · Σ price
 Variance = (1/n) · Σ price² - mean²
 ```
 
-Population variance (denominator `n`), not sample variance. See
-`crates/wickra-core/src/indicators/variance.rs`.
+Population variance (denominator `n`), not sample variance.
 
 ## Parameters
 

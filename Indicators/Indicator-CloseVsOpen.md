@@ -43,8 +43,8 @@ use wickra::{Candle, CloseVsOpen, Indicator};
 const _: fn(&mut CloseVsOpen, Candle) -> Option<f64> = <CloseVsOpen as Indicator>::update;
 ```
 
-Node `update(open, high, low, close)` / `batch(open[], high[], low[], close[])`;
-Python `update(candle)` / `batch(open, high, low, close)` → `array.array('d')`.
+High and low are passed along but have no influence.
+[Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
@@ -132,4 +132,4 @@ Techniques* (1991), for body interpretation.
 
 - [Indicator-BalanceOfPower](/Indicators/Indicator-BalanceOfPower) — body normalised by range.
 - [Indicator-BodySizePct](/Indicators/Indicator-BodySizePct) — unsigned body magnitude.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All price statistics](/Indicators-Overview#price-statistics)

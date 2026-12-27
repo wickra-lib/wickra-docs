@@ -12,7 +12,7 @@
 | Output type | `f64` |
 | Output range | `0..100` (≈) — `0` on the lower band, `100` on the upper, `50` at the midline |
 | Default parameters | `period = 14` |
-| Warmup period | `period` (exact — first emission on bar `period`) |
+| Warmup period | `period` |
 | Interpretation | A trend-relative %-position oscillator; extremes flag overbought/oversold against the tilted channel. |
 
 ## Formula

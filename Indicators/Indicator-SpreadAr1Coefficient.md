@@ -49,8 +49,8 @@ const _: fn(&mut SpreadAr1Coefficient, (f64, f64)) -> Option<f64> =
     <SpreadAr1Coefficient as Indicator>::update;
 ```
 
-Python streams as `update(a, b) -> float | None` and batches over two equal-length
-arrays. Node streams as `update(a, b)` and batches over `a[]`, `b[]`.
+Each spread value `a − b` is regressed on the one before it.
+[Signatures](/Conventions#signatures): a pair of series.
 
 ## Warmup
 
@@ -165,6 +165,6 @@ half-life columns agree as `ρ` approaches 1, where pairs trading lives.
 
 ## See also
 
-- [Indicator-Cointegration](/Indicators/Indicator-Cointegration) — ADF-style cointegration test.
+- [Indicator-Cointegration](/Indicators/Indicator-Cointegration) — judges the same persistence as a test statistic.
 - [Indicator-PairSpreadZScore](/Indicators/Indicator-PairSpreadZScore) — spread entry timing.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All price statistics](/Indicators-Overview#price-statistics)

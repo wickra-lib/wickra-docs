@@ -59,10 +59,8 @@ use wickra::{Indicator, ChaikinOscillator, Candle};
 const _: fn(&mut ChaikinOscillator, Candle) -> Option<f64> = <ChaikinOscillator as Indicator>::update;
 ```
 
-It is a **candle-input** indicator (the ADL inside it needs `high`, `low`,
-`close`, `volume`). Python's streaming `update` accepts a 6-tuple or a dict;
-the batch helper takes `high`, `low`, `close`, `volume` numpy arrays. Node and
-WASM expose `update(high, low, close, volume)` and the matching `batch`.
+The ADL is built inside, from the raw bars; do not feed it an ADL series.
+[Signatures](/Conventions#signatures): high, low, close, volume.
 
 ## Warmup
 
@@ -174,4 +172,4 @@ construction as `ADOSC` (Chaikin A/D Oscillator).
   Williams A/D Oscillator (volume-free, `WAD − SMA(WAD, 13)`).
 - [Indicator-MacdIndicator](/Indicators/Indicator-MacdIndicator) — the
   same fast/slow EMA-difference construction on price.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All volume indicators](/Indicators-Overview#volume)

@@ -30,9 +30,8 @@ the trend" comparable at a glance and across instruments. This is TA-Lib's
 
 ## Parameters
 
-`period` — the regression window. Must be at least `2` (a line needs two
-points). The Python binding defaults it to `14`; the Rust and Node
-constructors require it explicitly.
+`period`, the number of prices the line is laid through, at least `2`. In Python it is `14`
+if you leave it out.
 
 ## Inputs / Outputs
 
@@ -44,8 +43,9 @@ use wickra::{Indicator, LinRegAngle};
 const _: fn(&mut LinRegAngle, f64) -> Option<f64> = <LinRegAngle as Indicator>::update;
 ```
 
-`LinRegAngle` is a **scalar** indicator: it consumes one `f64` price per step.
-Because `Input = f64` it can sit inside a [`Chain`](/Indicator-Chaining).
+The angle depends on the unit of the input. Behind a
+[`Chain`](/Indicator-Chaining) that delivers percent changes, 45° means one percentage
+point per bar on every instrument. [Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -54,8 +54,7 @@ window holds a full `period` prices.
 
 ## Edge cases
 
-- **`period < 2`.** Rejected at construction — a regression line is undefined
-  for fewer than two points.
+- **`period < 2`.** An [`InvalidPeriod`](/Conventions#errors): one point has no angle.
 - **Unit slope.** A series rising by exactly `1` per step has slope `1`, and
   `atan(1) = 45°`.
 - **Flat series.** A constant input has slope `0` and therefore angle `0`.
@@ -138,4 +137,4 @@ TA-Lib's `LINEARREG_ANGLE`.
   in raw price-per-bar units.
 - [Indicator-LinearRegression](/Indicators/Indicator-LinearRegression) — the
   endpoint of the same rolling fit.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All price statistics](/Indicators-Overview#price-statistics)

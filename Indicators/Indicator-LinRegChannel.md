@@ -53,13 +53,8 @@ use wickra::{Indicator, LinRegChannel, LinRegChannelOutput};
 const _: fn(&mut LinRegChannel, f64) -> Option<LinRegChannelOutput> = <LinRegChannel as Indicator>::update;
 ```
 
-- **Python streaming.** `update(value)` returns `(upper, middle, lower)` or `None`.
-- **Python batch.** `LinRegChannel.batch(prices)` returns an `(n, 3)`
-  `Matrix` with columns `[upper, middle, lower]`; warmup rows are `NaN`.
-- **Node streaming.** `update(value)` returns a `{ upper, middle, lower }`
-  object or `null`.
-- **Node batch.** `batch(prices)` returns a flat `Array<number>` of length
-  `n * 3`.
+[Signatures](/Conventions#signatures): one price.
+Output: [three bands](/Conventions#bands), each the end point of its line at the newest bar.
 
 ## Warmup
 

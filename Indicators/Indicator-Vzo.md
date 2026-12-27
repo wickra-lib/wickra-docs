@@ -40,7 +40,7 @@ VZO_t = 100 · VP_t / TV_t
 ```
 
 VZO is bounded in `[-100, +100]` by construction (`|VP| ≤ TV`).
-See `crates/wickra-core/src/indicators/vzo.rs`.
+Source: `vzo.rs`.
 
 ## Parameters
 
@@ -50,8 +50,7 @@ See `crates/wickra-core/src/indicators/vzo.rs`.
 
 ## Inputs / Outputs
 
-`Indicator<Input = Candle, Output = f64>`. Python / Node:
-standard binding shapes.
+[Signatures](/Conventions#signatures): close, volume.
 
 ## Warmup
 

@@ -13,7 +13,7 @@
 | Output type | `ProjectionBandsOutput { upper, middle, lower }` |
 | Output range | unbounded; `lower ≤ middle ≤ upper` |
 | Default parameters | `period = 14` |
-| Warmup period | `period` (exact — first emission on bar `period`) |
+| Warmup period | `period` |
 | Interpretation | Trend-tilted channel that by construction contains every projected high and low in the window. |
 
 ## Formula
@@ -54,13 +54,9 @@ const _: fn(&mut ProjectionBands, Candle) -> Option<ProjectionBandsOutput> =
     <ProjectionBands as Indicator>::update;
 ```
 
-- **Python streaming.** `update(candle)` returns `(upper, middle, lower)` or `None`.
-- **Python batch.** `ProjectionBands.batch(high, low)` returns an `(n, 3)`
-  `Matrix` with columns `[upper, middle, lower]`; warmup rows are `NaN`.
-- **Node streaming.** `update(high, low)` returns a `{ upper, middle, lower }`
-  object or `null`.
-- **Node batch.** `batch(high, low)` returns a flat `Array<number>` of length
-  `n * 3` interleaved per row `[u0, m0, l0, u1, m1, l1, …]`.
+Two regressions, one through the highs and one through the lows; the close is not asked for.
+[Signatures](/Conventions#signatures): high, low.
+Output: [three bands](/Conventions#bands).
 
 ## Warmup
 

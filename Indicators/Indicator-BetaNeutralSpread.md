@@ -55,15 +55,13 @@ const _: fn(&mut BetaNeutralSpread, (f64, f64)) -> Option<f64> =
     <BetaNeutralSpread as Indicator>::update;
 ```
 
-Python streams as `update(a, b) -> float | None` and batches over two
-equal-length arrays. Node streams as `update(a, b)` and batches over `a[]`,
-`b[]`.
+`b` is the hedge: beta says how much of it to hold against one unit of `a`.
+[Signatures](/Conventions#signatures): a pair of series.
 
 ## Warmup
 
-`warmup_period() == period`. The unit test `accessors_and_metadata` pins
-`warmup_period() == 20` for `period = 20`; `warmup_returns_none` pins the first
-`Some` at the `period`-th pair.
+`warmup_period() == period`: beta and intercept are fitted over a full window of pairs, and
+the first residual belongs to the pair that completes it.
 
 ## Edge cases
 
@@ -160,4 +158,4 @@ the OLS-residual spread is the Engle–Granger first-stage residual.
 
 - [Indicator-PairSpreadZScore](/Indicators/Indicator-PairSpreadZScore) — standardised entry/exit timing.
 - [Indicator-Cointegration](/Indicators/Indicator-Cointegration) — hedge ratio + ADF stationarity test.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All price statistics](/Indicators-Overview#price-statistics)

@@ -27,8 +27,8 @@ and a useful close substitute when the close is noisy relative to the range.
 
 ## Parameters
 
-`MedianPrice` takes **no parameters** — `MedianPrice::new()` in Rust,
-`wickra.MedianPrice()` in Python, `new ta.MedianPrice()` in Node.
+None. For the middle of a longer stretch use
+[`MidPrice`](/Indicators/Indicator-MidPrice), which has a window.
 
 ## Inputs / Outputs
 
@@ -40,19 +40,14 @@ use wickra::{Indicator, MedianPrice, Candle};
 const _: fn(&mut MedianPrice, Candle) -> Option<f64> = <MedianPrice as Indicator>::update;
 ```
 
-`MedianPrice` is a **candle-input** indicator that reads `high` and `low`. In
-Python the streaming `update` accepts a 6-tuple or a dict; the batch helper
-takes `high`, `low` numpy arrays. Node and WASM expose `update(high, low)` and
-the matching `batch`.
+[Signatures](/Conventions#signatures): high, low.
 
 ## Warmup
 
-`MedianPrice::new().warmup_period() == 1`. It is a stateless per-bar transform
-— it emits a value from the very first candle.
+`warmup_period()` is `1`. Every bar has a high and a low, so every bar has a midpoint.
 
 ## Edge cases
 
-- **No warmup.** Every candle produces a value immediately.
 - **Reset.** `mp.reset()` only clears the `is_ready` flag; there is no
   rolling state to discard.
 
@@ -129,5 +124,5 @@ The Median Price; the `(H + L) / 2` definition is standard (TA-Lib's
 ## See also
 
 - [Indicator-TypicalPrice](/Indicators/Indicator-TypicalPrice) — `(H + L + C) / 3`.
-- [Indicator-WeightedClose](/Indicators/Indicator-WeightedClose) — `(H + L + 2C) / 4`.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [Indicator-WeightedClose](/Indicators/Indicator-WeightedClose) — this midpoint, pulled halfway to the close.
+- [All price statistics](/Indicators-Overview#price-statistics)

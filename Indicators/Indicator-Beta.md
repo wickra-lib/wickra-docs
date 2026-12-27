@@ -37,8 +37,7 @@ var_b  = (1/n) · Σ b² - b̄²
 Beta   = cov_ab / var_b
 ```
 
-Population formulas (not sample). Each `update` is O(1). See
-`crates/wickra-core/src/indicators/beta.rs`.
+Population formulas (not sample). Each `update` is O(1).
 
 ## Parameters
 

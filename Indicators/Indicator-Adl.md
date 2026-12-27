@@ -32,12 +32,11 @@ positional information and contributes `0`.
 
 ## Parameters
 
-`ADL` takes **no parameters** — `Adl::new()` in Rust, `wickra.ADL()` in
-Python, `new ta.ADL()` in Node.
+None. The line has no memory length: it adds up from the first candle you feed.
 
 ## Inputs / Outputs
 
-From `crates/wickra-core/src/indicators/adl.rs`:
+Source: `adl.rs`.
 
 ```rust
 use wickra::{Indicator, Adl, Candle};
@@ -45,11 +44,7 @@ use wickra::{Indicator, Adl, Candle};
 const _: fn(&mut Adl, Candle) -> Option<f64> = <Adl as Indicator>::update;
 ```
 
-`ADL` is a **candle-input** indicator: it reads `high`, `low`, `close` and
-`volume`. In Python the streaming `update` accepts a 6-tuple or a dict;
-the batch helper takes `high`, `low`, `close`, `volume` numpy arrays. Node
-and WASM expose `update(high, low, close, volume)` and the matching
-`batch`.
+[Signatures](/Conventions#signatures): high, low, close, volume.
 
 ## Warmup
 
@@ -63,7 +58,7 @@ from the very first candle.
 - **Close at the high.** Every bar closing on its high has `MFM = +1`, so
   ADL grows by exactly `volume` each bar
   (`close_at_high_accumulates_full_volume` pins this).
-- **Candle validation.** `Candle::new` rejects invalid bars upstream.
+- **Bad bars** [never arrive](/Conventions#invalid-input).
 - **Reset.** `adl.reset()` returns the running total to `0`.
 
 ## Examples
@@ -152,7 +147,7 @@ formulation here matches the standard definition (StockCharts, TA-Lib's
 
 ## See also
 
-- [Indicator-Obv](/Indicators/Indicator-Obv) — cumulative *signed* volume.
+- [Indicator-Obv](/Indicators/Indicator-Obv) — all of a bar's volume on one side, by the close alone.
 - [Indicator-ChaikinOscillator](/Indicators/Indicator-ChaikinOscillator) — an
   oscillator built on the ADL.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All volume indicators](/Indicators-Overview#volume)

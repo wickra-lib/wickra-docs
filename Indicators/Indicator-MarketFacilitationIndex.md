@@ -45,10 +45,8 @@ None.
 
 ## Inputs / Outputs
 
-`Indicator<Input = Candle, Output = f64>`. Python:
-`MarketFacilitationIndex().batch(high, low, volume)` returns a 1-D
-`array.array('d')` with `NaN` for zero-volume bars. Node: same;
-`update(candle)` returns `number | null`.
+A bar without volume has no value: `NaN` in a batch, `None` or `null` from `update`.
+[Signatures](/Conventions#signatures): high, low, volume.
 
 ## Warmup
 

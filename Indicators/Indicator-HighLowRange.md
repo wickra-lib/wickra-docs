@@ -43,17 +43,16 @@ use wickra::{Candle, HighLowRange, Indicator};
 const _: fn(&mut HighLowRange, Candle) -> Option<f64> = <HighLowRange as Indicator>::update;
 ```
 
-Node `update(open, high, low, close)` / `batch(open[], high[], low[], close[])`;
-Python `update(candle)` / `batch(open, high, low, close)` → `array.array('d')`.
+[Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 1`; the unit test `emits_from_first_candle` pins it.
+`warmup_period()` is `1`. The bar's own close is the scale, not the previous one.
 
 ## Edge cases
 
 - **Reference value.** `(104 − 98) / 100 = 0.06`; pinned by `reference_value`.
-- **Zero-range bar.** `high == low` yields `0`; pinned by `zero_range_bar_yields_zero`.
+- **Zero-range bar.** `0`, here the plain result of the formula and not a guard.
 - **Zero close.** A zero close yields `0` (no scale); pinned by `zero_close_yields_zero`.
 - **Non-negativity.** Output is `>= 0` for positive prices; pinned by
   `output_is_non_negative`.
@@ -131,4 +130,4 @@ gap-aware version.
 
 - [Indicator-Natr](/Indicators/Indicator-Natr) — normalised average true range.
 - [Indicator-RealizedVolatility](/Indicators/Indicator-RealizedVolatility) — path volatility.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All price statistics](/Indicators-Overview#price-statistics)

@@ -55,9 +55,8 @@ const _: fn(&mut SpreadHurst, (f64, f64)) -> Option<f64> =
     <SpreadHurst as Indicator>::update;
 ```
 
-Python streams as `update(a, b) -> float | None` and batches over two
-equal-length arrays. Node streams as `update(a, b)` and batches over `a[]`,
-`b[]`.
+Only `a − b` is analysed; for a single series pass zeros as `b`.
+[Signatures](/Conventions#signatures): a pair of series.
 
 ## Warmup
 
@@ -165,4 +164,4 @@ estimator follows the structure-function approach to `H`.
 
 - [Indicator-OuHalfLife](/Indicators/Indicator-OuHalfLife) — reversion time scale once `H < 0.5`.
 - [Indicator-VarianceRatio](/Indicators/Indicator-VarianceRatio) — a complementary mean-reversion test.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All price statistics](/Indicators-Overview#price-statistics)

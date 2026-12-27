@@ -73,8 +73,6 @@ the signal EMA needs `signal − 1` further MACD values
   (`histogram_is_macd_minus_signal` pins this).
 - **Constant volume.** With flat volume each VWMA reduces to an SMA; the series
   stays finite and well-defined (`equal_volume_matches_plain_macd` pins this).
-- **Finiteness.** `Candle::new` rejects non-finite fields, so no in-method guard
-  is needed.
 - **Reset.** `vwmacd.reset()` clears both VWMAs, the signal EMA and the last value
   (`reset_clears_state`).
 
@@ -142,8 +140,7 @@ for i in 0..80 {
 println!("{last:?}");
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -176,4 +173,4 @@ is a common construction substituting VWMA for EMA in Appel's MACD (Appel, G.,
 - [Indicator-MacdIndicator](/Indicators/Indicator-MacdIndicator) — the EMA-based original.
 - [Indicator-Vwma](/Indicators/Indicator-Vwma) — the volume-weighted moving average building block.
 - [Indicator-MacdHistogram](/Indicators/Indicator-MacdHistogram) — the standalone histogram.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All volume indicators](/Indicators-Overview#volume)

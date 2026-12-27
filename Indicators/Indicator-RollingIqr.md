@@ -44,13 +44,11 @@ use wickra::{Indicator, RollingIqr};
 const _: fn(&mut RollingIqr, f64) -> Option<f64> = <RollingIqr as Indicator>::update;
 ```
 
-Python streams as `float | None`, batches as an `array.array('d')`. Node streams
-as `number | null`, batches as `Array<number>`.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
-`warmup_period() == period`. The unit test `accessors_and_metadata` pins
-`warmup_period() == 14` for `period = 14`.
+`warmup_period() == period`: quartiles are cut from the full, sorted window.
 
 ## Edge cases
 
@@ -148,4 +146,4 @@ fence; the type-7 quartile definition follows Hyndman & Fan (1996).
 
 - [Indicator-RollingQuantile](/Indicators/Indicator-RollingQuantile) — the quartiles this differences.
 - [Indicator-StdDev](/Indicators/Indicator-StdDev) — non-robust dispersion.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All price statistics](/Indicators-Overview#price-statistics)

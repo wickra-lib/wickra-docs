@@ -39,7 +39,7 @@ ACF(lag) = Σ ((y_i - ȳ)(y_{i+lag} - ȳ))
          / Σ (y_i - ȳ)²
 ```
 
-See `crates/wickra-core/src/indicators/autocorrelation.rs`.
+Source: `autocorrelation.rs`.
 
 ## Parameters
 

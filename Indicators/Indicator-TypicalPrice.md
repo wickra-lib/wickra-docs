@@ -29,8 +29,8 @@ want the bar's range reflected in the value.
 
 ## Parameters
 
-`TypicalPrice` takes **no parameters** — `TypicalPrice::new()` in Rust,
-`wickra.TypicalPrice()` in Python, `new ta.TypicalPrice()` in Node.
+None. [`Cci`](/Indicators/Indicator-Cci), [`Mfi`](/Indicators/Indicator-Mfi) and the VWAPs
+compute this price themselves; you only need the class for a series of your own.
 
 ## Inputs / Outputs
 
@@ -42,19 +42,14 @@ use wickra::{Indicator, TypicalPrice, Candle};
 const _: fn(&mut TypicalPrice, Candle) -> Option<f64> = <TypicalPrice as Indicator>::update;
 ```
 
-`TypicalPrice` is a **candle-input** indicator that reads `high`, `low` and
-`close`. In Python the streaming `update` accepts a 6-tuple or a dict; the
-batch helper takes `high`, `low`, `close` numpy arrays. Node and WASM expose
-`update(high, low, close)` and the matching `batch`.
+[Signatures](/Conventions#signatures): high, low, close.
 
 ## Warmup
 
-`TypicalPrice::new().warmup_period() == 1`. It is a stateless per-bar
-transform — it emits a value from the very first candle.
+`warmup_period()` is `1`: three prices of one bar, no history.
 
 ## Edge cases
 
-- **No warmup.** Every candle produces a value immediately.
 - **Reset.** `tp.reset()` only clears the `is_ready` flag; there is no
   rolling state to discard.
 
@@ -130,5 +125,5 @@ standard (StockCharts, TA-Lib's `TYPPRICE`).
 ## See also
 
 - [Indicator-MedianPrice](/Indicators/Indicator-MedianPrice) — `(H + L) / 2`.
-- [Indicator-WeightedClose](/Indicators/Indicator-WeightedClose) — `(H + L + 2C) / 4`.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [Indicator-WeightedClose](/Indicators/Indicator-WeightedClose) — gives the close half of the weight, not a third.
+- [All price statistics](/Indicators-Overview#price-statistics)

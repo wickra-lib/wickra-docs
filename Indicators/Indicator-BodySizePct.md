@@ -42,12 +42,11 @@ use wickra::{BodySizePct, Candle, Indicator};
 const _: fn(&mut BodySizePct, Candle) -> Option<f64> = <BodySizePct as Indicator>::update;
 ```
 
-Node `update(open, high, low, close)` / `batch(open[], high[], low[], close[])`;
-Python `update(candle)` / `batch(open, high, low, close)` → `array.array('d')`.
+[Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 1`; the unit test `emits_from_first_candle` pins it.
+None to speak of: `warmup_period()` is `1`, body and range belong to the same bar.
 
 ## Edge cases
 
@@ -57,7 +56,7 @@ Python `update(candle)` / `batch(open, high, low, close)` → `array.array('d')`
 - **Doji.** Open == close gives body `0`; pinned by `doji_is_zero`.
 - **Direction-independence.** A red and green bar of equal body read identically;
   pinned by `unsigned_regardless_of_direction`.
-- **Zero-range bar.** `high == low` yields `0`; pinned by `zero_range_bar_yields_zero`.
+- **Zero-range bar.** `0`, the same as a doji: a bar that never moved has no body either.
 - **Bounds.** Output is always in `[0, 1]`; pinned by `stays_within_unit_range`.
 
 ## Examples
@@ -127,29 +126,21 @@ geometric description of a bar.
 
 A standard candlestick body/range ratio; Nison (1991) for body interpretation.
 
-## How it differs from WickRatio and Balance of Power
+## With or without the sign
 
-Take one bar, `open 100, high 110, low 95, close 108` (range 15), and its
-mirror image with open and close swapped (`open 108, close 100`):
+Take one bar, `open 100, high 110, low 95, close 108` (range 15), and swap open and close:
 
-| Indicator | Formula | Up bar | Mirrored down bar |
-|---|---|---|---|
-| [BodySizePct](/Indicators/Indicator-BodySizePct) | `\|close − open\| / (high − low)` | `0.533` | `0.533` |
-| [BalanceOfPower](/Indicators/Indicator-BalanceOfPower) | `(close − open) / (high − low)` | `+0.533` | `−0.533` |
-| [WickRatio](/Indicators/Indicator-WickRatio) | `(upper wick − lower wick) / (high − low)` | `−0.200` | `−0.200` |
+| Indicator | Up bar | Swapped, a down bar |
+|---|---|---|
+| BodySizePct | `0.533` | `0.533` |
+| [BalanceOfPower](/Indicators/Indicator-BalanceOfPower) | `+0.533` | `−0.533` |
 
-BodySizePct answers *how much of the bar is body*, and nothing else: both bars
-score the same `0.533`, because the sign of the move is dropped on purpose.
-Balance of Power keeps exactly that sign. WickRatio looks at the part BodySizePct
-ignores — the shadows — and asks on which side they fall: here the longer lower
-shadow (`5` against `2`) gives `−0.2` on both bars, whatever the body's colour.
-
-Use BodySizePct as a conviction filter ("only take bars whose body fills more
-than 60 % of the range"), Balance of Power when the direction of that conviction
-matters, and WickRatio when the question is where price was rejected.
+Both divide the body by the range; only the absolute value separates them. Take
+BodySizePct as a filter ("only bars whose body fills more than 60 % of the range"), and
+Balance of Power when the direction of that conviction matters.
 
 ## See also
 
 - [Indicator-BalanceOfPower](/Indicators/Indicator-BalanceOfPower) — the signed version.
 - [Indicator-WickRatio](/Indicators/Indicator-WickRatio) — shadow imbalance.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All price statistics](/Indicators-Overview#price-statistics)

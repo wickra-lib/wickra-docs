@@ -33,9 +33,10 @@ TA-Lib parity. See `crates/wickra-core/src/indicators/mid_price.rs`.
 
 | Name | Type | Default | Valid range | Description | Source |
 |------|------|---------|-------------|-------------|--------|
-| `period` | `usize` | none | `>= 1` | Number of candles over which the highest high and lowest low are taken. `period = 0` errors with `Error::PeriodZero`. | `mid_price.rs:47` |
+| `period` | `usize` | `14` (Python) | `>= 1` | Number of candles over which the highest high and lowest low are taken. | `mid_price.rs:47` |
 
-(The Python class `wickra.MidPrice(period)` requires the period explicitly.)
+In the bindings: `MIDPRICE`. With `period = 1` it is the
+[`MedianPrice`](/Indicators/Indicator-MedianPrice).
 
 ## Inputs / Outputs
 
@@ -47,29 +48,21 @@ use wickra::{Indicator, MidPrice, Candle};
 const _: fn(&mut MidPrice, Candle) -> Option<f64> = <MidPrice as Indicator>::update;
 ```
 
-`MidPrice` is a **candle-input** indicator that reads `high` and `low`. In
-Python the streaming `update` accepts a candle (dict or tuple); the batch helper
-takes `high`, `low`, `close` numpy arrays and returns an `array.array('d')`
-(`NaN` for warmup). Node and WASM expose `update(open, high, low, close)` and the
-matching `batch`.
+A close is passed with each bar and ignored: only extremes count here.
+[Signatures](/Conventions#signatures): high, low, close.
 
 ## Warmup
 
-`MidPrice::new(period).warmup_period() == period`. The first value is emitted
-once `period` candles have filled the rolling window. The unit tests
-`accessors_report_config` (pins `warmup_period() == 7`) and
-`averages_window_extremes` (first two of three candles return `None`) pin this
-contract.
+`warmup_period()` is `period`, counted in candles: the channel has to have its full length
+before its middle is reported.
 
 ## Edge cases
 
 - **Sliding window drops old extremes.** Once a spike candle leaves the trailing
   window the midprice falls back to the remaining range. The unit test
   `window_slides_and_drops_old_extremes` pins this.
-- **Zero period.** `MidPrice::new(0)` returns `Err(Error::PeriodZero)`. The unit
-  test `rejects_zero_period` pins this.
-- **Reset.** `mp.reset()` clears the candle window; the next `update` starts a
-  fresh warmup countdown. The unit test `reset_clears_state` pins this.
+- **Reset.** `mp.reset()` empties the candle window, for a new session or symbol
+  (`reset_clears_state`).
 
 ## Examples
 
@@ -164,4 +157,4 @@ function and the standard Donchian channel centre line.
 - [Indicator-MidPoint](/Indicators/Indicator-MidPoint) — the scalar-input twin.
 - [Indicator-MedianPrice](/Indicators/Indicator-MedianPrice) — per-bar `(H + L) / 2`.
 - [Indicator-Donchian](/Indicators/Indicator-Donchian) — the channel whose centre line this is.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All price statistics](/Indicators-Overview#price-statistics)

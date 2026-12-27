@@ -50,13 +50,8 @@ use wickra::{Indicator, MaEnvelope, MaEnvelopeOutput};
 const _: fn(&mut MaEnvelope, f64) -> Option<MaEnvelopeOutput> = <MaEnvelope as Indicator>::update;
 ```
 
-- **Python streaming.** `update(value)` returns `(upper, middle, lower)` or `None`.
-- **Python batch.** `MaEnvelope.batch(prices)` returns an `(n, 3)` `Matrix`
-  with columns `[upper, middle, lower]`; warmup rows are `NaN`.
-- **Node streaming.** `update(value)` returns a `{ upper, middle, lower }`
-  object or `null`.
-- **Node batch.** `batch(prices)` returns a flat `Array<number>` of length
-  `n * 3`, interleaved `[u0, m0, l0, …]`.
+[Signatures](/Conventions#signatures): one price.
+Output: [three bands](/Conventions#bands).
 
 ## Warmup
 

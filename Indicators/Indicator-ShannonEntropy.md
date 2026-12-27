@@ -50,14 +50,12 @@ use wickra::{Indicator, ShannonEntropy};
 const _: fn(&mut ShannonEntropy, f64) -> Option<f64> = <ShannonEntropy as Indicator>::update;
 ```
 
-An `f64` in, an `Option<f64>` out. The Python binding takes a scalar for `update`
-and a 1-D numpy array for `batch` (NaN warmup); Node takes `update(value)` and
-`batch(values[])`.
+[Signatures](/Conventions#signatures): one value.
 
 ## Warmup
 
-`warmup_period() == period`. The first value lands once the window is full
-(`first_emission_at_warmup_period` pins this).
+`warmup_period() == period`. The histogram is built anew for every value, over the full
+window and between its own minimum and maximum.
 
 ## Edge cases
 
@@ -67,8 +65,7 @@ and a 1-D numpy array for `batch` (NaN warmup); Node takes `update(value)` and
   (`uniform_window_is_max_entropy` pins this; `bins = 4` → `2.0`).
 - **Bounded.** The reading stays within `[0, log2(bins)]` (`output_in_range` pins
   this).
-- **Non-finite input.** A NaN/∞ input is ignored and the last value returned
-  (`ignores_non_finite` pins this).
+- **NaN or infinity** [is skipped](/Conventions#invalid-input).
 - **Reset.** `e.reset()` clears the window and the last value
   (`reset_clears_state`).
 
@@ -127,8 +124,7 @@ for i in 0..64 {
 println!("{last:?}");
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -159,4 +155,4 @@ quantitative finance.
 - [Indicator-Skewness](/Indicators/Indicator-Skewness) — third-moment asymmetry.
 - [Indicator-Kurtosis](/Indicators/Indicator-Kurtosis) — fourth-moment tailedness.
 - [Indicator-SampleEntropy](/Indicators/Indicator-SampleEntropy) — regularity of the sequence.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All price statistics](/Indicators-Overview#price-statistics)

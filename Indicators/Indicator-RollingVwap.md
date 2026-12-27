@@ -35,13 +35,12 @@ is O(1). See
 |----------|---------|---------|------------|-------------|
 | `period` | `usize` | none    | `> 0`      | Rolling window length. |
 
-`RollingVwap::new` returns `Error::PeriodZero` for `period == 0`.
+There is no default in any language; `0` is [`PeriodZero`](/Conventions#errors).
 
 ## Inputs / Outputs
 
-`Indicator<Input = Candle, Output = f64>`. Python: `RollingVWAP(period).batch(high, low, close, volume)`
-returns an `array.array('d')` with `NaN` warmup. Node: same; `update(candle)`
-returns `number | null`.
+The bindings write the class `RollingVWAP`.
+[Signatures](/Conventions#signatures): high, low, close, volume.
 
 ## Warmup
 

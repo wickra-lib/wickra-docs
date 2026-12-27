@@ -85,8 +85,6 @@ first classification (`first_emission_at_warmup_period` pins this for
   pins this).
 - **Zero-range bars.** `volume / range` is undefined, so they never churn
   (`zero_range_bars_never_churn` pins a run of flat, zero-volume bars to `0`).
-- **Finiteness.** `Candle::new` rejects non-finite fields, so no in-method guard
-  is needed.
 - **Reset.** `bv.reset()` clears the lookback window and the last value
   (`reset_clears_state`).
 
@@ -161,8 +159,7 @@ for i in 0..60 {
 println!("{last:?}"); // Some(0.0): constant volume and range never set a new extreme
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -200,4 +197,4 @@ R. D. — the original effort-versus-result principle.
 - [Indicator-EaseOfMovement](/Indicators/Indicator-EaseOfMovement) — Arms' range/volume mover.
 - [Indicator-ForceIndex](/Indicators/Indicator-ForceIndex) — price change times volume.
 - [Indicator-MarketFacilitationIndex](/Indicators/Indicator-MarketFacilitationIndex) — range per unit volume.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All volume indicators](/Indicators-Overview#volume)

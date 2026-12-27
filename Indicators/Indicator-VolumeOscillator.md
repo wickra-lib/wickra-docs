@@ -49,8 +49,9 @@ See `crates/wickra-core/src/indicators/volume_oscillator.rs`.
 
 ## Inputs / Outputs
 
-`Indicator<Input = Candle, Output = f64>`. Python / Node:
-standard binding shapes.
+Volume is all it reads, so `batch(volume)` and Node's `update(volume)` take one column.
+Python's `update` wants the candle, and `VolumeOscillator()` there means `(14, 28)`.
+[Signatures](/Conventions#signatures): volume.
 
 ## Warmup
 

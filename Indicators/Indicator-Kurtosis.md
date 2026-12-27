@@ -29,8 +29,7 @@ Kurtosis = m4 / m2² - 3
 
 The unshifted kurtosis `m4/m2²` equals `3` for the normal
 distribution; subtracting `3` gives **excess** kurtosis so that
-`0` is Gaussian baseline. See
-`crates/wickra-core/src/indicators/kurtosis.rs`.
+`0` is Gaussian baseline.
 
 ## Parameters
 

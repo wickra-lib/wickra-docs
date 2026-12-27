@@ -52,15 +52,13 @@ const _: fn(&mut DistanceSsd, (f64, f64)) -> Option<f64> =
     <DistanceSsd as Indicator>::update;
 ```
 
-Python streams as `update(a, b) -> float | None` and batches over two
-equal-length arrays. Node streams as `update(a, b)` and batches over `a[]`,
-`b[]`.
+The order of the two series does not matter; swapping them gives the same distance.
+[Signatures](/Conventions#signatures): a pair of series.
 
 ## Warmup
 
-`warmup_period() == period`. The unit test `accessors_and_metadata` pins
-`warmup_period() == 20` for `period = 20`; `warmup_returns_none` pins the first
-`Some` at the `period`-th pair.
+`warmup_period() == period`. A shorter window would sum fewer gaps and look closer than it
+is, so nothing is returned before it is full.
 
 ## Edge cases
 
@@ -156,5 +154,5 @@ Performance of a Relative-Value Arbitrage Rule*, Review of Financial Studies.
 ## See also
 
 - [Indicator-BetaNeutralSpread](/Indicators/Indicator-BetaNeutralSpread) — the residual once a pair is chosen.
-- [Indicator-Cointegration](/Indicators/Indicator-Cointegration) — ADF-style cointegration test.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [Indicator-Cointegration](/Indicators/Indicator-Cointegration) — tests for a stable relation instead of measuring a distance.
+- [All price statistics](/Indicators-Overview#price-statistics)

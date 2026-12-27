@@ -35,7 +35,7 @@ flow_t = (close_t - close_{t-1}) · volume_t     (signed money flow)
 TSV_t  = Σ_{i=t-period+1..t} flow_i              (rolling window sum)
 ```
 
-See `crates/wickra-core/src/indicators/tsv.rs`.
+Source: `tsv.rs`.
 
 ## Parameters
 
@@ -45,9 +45,7 @@ See `crates/wickra-core/src/indicators/tsv.rs`.
 
 ## Inputs / Outputs
 
-`Indicator<Input = Candle, Output = f64>`. Python:
-`Tsv(period).batch(close, volume)` returns an `array.array('d')` with
-`NaN` warmup. Node: same shape.
+[Signatures](/Conventions#signatures): close, volume.
 
 ## Warmup
 

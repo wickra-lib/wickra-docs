@@ -39,9 +39,6 @@ do not depress the score. Source:
 |----------|---------|---------------|-------------|--------|-------------|
 | `period` | `usize` | `20` (Python) | `>= 2`      | `kendall_tau.rs:60` | Rolling window of pairs. `< 2` errors with `Error::InvalidPeriod`. |
 
-The `period` getter returns the window; `value` returns the current output if
-ready.
-
 ## Inputs / Outputs
 
 From `crates/wickra-core/src/indicators/kendall_tau.rs`:
@@ -130,8 +127,7 @@ for i in 0..40 {
 println!("{last:?}"); // Some(1.0)
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -161,4 +157,4 @@ tau-b tie correction is the standard form for data with ties.
 - [Indicator-PearsonCorrelation](/Indicators/Indicator-PearsonCorrelation) — linear correlation.
 - [Indicator-SpearmanCorrelation](/Indicators/Indicator-SpearmanCorrelation) — rank-difference correlation.
 - [Indicator-RollingCorrelation](/Indicators/Indicator-RollingCorrelation) — rolling correlation of returns.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All price statistics](/Indicators-Overview#price-statistics)

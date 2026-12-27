@@ -70,6 +70,13 @@ list of snapshots. `OrderBook::new` rejects a crossed or unsorted book.
 | C, C++, C#, Go, Java | `NaN` | `NaN` | a double | a struct or record |
 | R | `NA` | `NA` | a numeric | a named result |
 
+### Bands with three lines {#bands}
+
+Most [bands and channels](/Indicators-Overview#bands-channels) name their lines from top to
+bottom: `upper`, `middle`, `lower`. Python streams a tuple in that order and batches a
+`Matrix` with one column per line. Node.js and WASM stream `{ upper, middle, lower }` and
+batch a flat array, row after row: `[u0, m0, l0, u1, m1, l1, …]`.
+
 ## Streaming equals batch {#streaming-equals-batch}
 
 `batch` over a series returns bit for bit what `update` returns value by value. The

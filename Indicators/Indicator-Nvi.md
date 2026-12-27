@@ -15,7 +15,7 @@
 | Output type         | `f64`                                                                |
 | Output range        | unbounded (anchored at `1000.0`)                                     |
 | Default parameters  | none                                                                 |
-| Warmup period       | `2`                                                                  |
+| Warmup period       | `1`                                                                  |
 | Interpretation      | "Smart money" trend on quiet days                                     |
 
 ## Formula
@@ -30,22 +30,20 @@ NVI_t = NVI_{t-1}    otherwise
 ```
 
 The starting value `1000` matches Fosback's textbook convention.
-See `crates/wickra-core/src/indicators/nvi.rs`.
 
 ## Parameters
 
-None — `Nvi::new()` takes no arguments.
+None is required. Another starting value goes in as `Nvi::with_baseline(100.0)` in Rust and
+as the optional `baseline` in Python and Node.js.
 
 ## Inputs / Outputs
 
-`Indicator<Input = Candle, Output = f64>`. Python:
-`Nvi().batch(close, volume)` returns an `array.array('d')`. Node:
-same.
+[Signatures](/Conventions#signatures): close, volume.
 
 ## Warmup
 
-`warmup_period() == 2`. First bar seeds; bar 2 emits the first
-non-trivial value.
+`warmup_period() == 1`: the first bar returns the starting value itself. The earliest bar
+that can move the index is the second.
 
 ## Edge cases
 

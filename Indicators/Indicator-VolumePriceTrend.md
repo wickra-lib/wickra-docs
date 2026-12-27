@@ -29,9 +29,7 @@ conviction behind a move. The first bar establishes the baseline at `0`.
 
 ## Parameters
 
-`VolumePriceTrend` takes **no parameters** — `VolumePriceTrend::new()` in
-Rust, `wickra.VolumePriceTrend()` in Python, `new ta.VolumePriceTrend()`
-in Node.
+None. Where the line starts depends on your first bar only, so compare slopes, not levels.
 
 ## Inputs / Outputs
 
@@ -155,4 +153,4 @@ common definition.
 - [Indicator-Obv](/Indicators/Indicator-Obv) — cumulative signed volume, the
   closest relative.
 - [Indicator-Adl](/Indicators/Indicator-Adl) — cumulative range-weighted volume.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All volume indicators](/Indicators-Overview#volume)

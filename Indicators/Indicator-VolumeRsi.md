@@ -74,8 +74,6 @@ A `Candle` in, an `Option<f64>` out. The Python binding takes a candle for
   (`flat_volume_is_neutral` pins this).
 - **Bounded.** The reading always lies in `[0, 100]` (`output_in_range` pins
   this).
-- **Finiteness.** `Candle::new` rejects non-finite fields, so no in-method guard
-  is needed.
 - **Reset.** `vrsi.reset()` clears the previous volume, the seed accumulators,
   the Wilder averages and the last value (`reset_clears_state`).
 
@@ -154,8 +152,7 @@ for i in 0..40 {
 println!("{last:?}");
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -192,5 +189,5 @@ platforms as "Volume RSI" / "VRSI".
 
 - [Indicator-Rsi](/Indicators/Indicator-Rsi) — the price-based original.
 - [Indicator-Mfi](/Indicators/Indicator-Mfi) — the volume-weighted RSI of typical price.
-- [Indicator-Obv](/Indicators/Indicator-Obv) — cumulative signed volume.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [Indicator-Obv](/Indicators/Indicator-Obv) — asks which way the volume went, not whether it grew.
+- [All volume indicators](/Indicators-Overview#volume)

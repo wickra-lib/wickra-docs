@@ -56,7 +56,7 @@ Source: `crates/wickra-core/src/indicators/kalman_hedge_ratio.rs`.
 | Name              | Type  | Default | Valid range     | Source | Description |
 |-------------------|-------|---------|-----------------|--------|-------------|
 | `delta`           | `f64` | none    | `0 < delta < 1` | `kalman_hedge_ratio.rs:80` | State-drift speed. Larger adapts faster, noisier. |
-| `observation_var` | `f64` | none    | `> 0`           | `kalman_hedge_ratio.rs:80` | Measurement-noise variance. Bad parameters error with `Error::InvalidPeriod`. |
+| `observation_var` | `f64` | none    | `> 0`           | `kalman_hedge_ratio.rs:80` | Measurement-noise variance; the larger, the slower the ratio adapts. |
 
 ## Inputs / Outputs
 
@@ -186,4 +186,4 @@ Problems*; the dynamic-hedge formulation follows Chan, E. (2013),
 
 - [Indicator-BetaNeutralSpread](/Indicators/Indicator-BetaNeutralSpread) — fixed-window OLS hedge residual.
 - [Indicator-Cointegration](/Indicators/Indicator-Cointegration) — static hedge ratio + ADF test.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All price statistics](/Indicators-Overview#price-statistics)
