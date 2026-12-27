@@ -67,7 +67,7 @@ use wickra::{Indicator, RviVolatility};
 const _: fn(&mut RviVolatility, f64) -> Option<f64> = <RviVolatility as Indicator>::update;
 ```
 
-A single `f64` close in, an `Option<f64>` out in `[0, 100]`. Python maps this
+Closes in, a reading in `[0, 100]` out. Python maps this
 to `float | None` (`RVIVolatility.update`) / an `array.array('d')` with
 `NaN` warmup; Node to `number | null` / `Array<number>`.
 

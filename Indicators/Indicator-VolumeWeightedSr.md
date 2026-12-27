@@ -78,8 +78,6 @@ a `(support, resistance)` tuple from `update` and an `(n, 2)` array from
   (`weights_toward_high_volume_bars` pins this).
 - **Zero volume.** A volume-free window falls back to equal-weighted means
   (`zero_volume_falls_back_to_equal_weight` pins this).
-- **Finiteness.** `Candle::new` rejects non-finite fields, so no in-method guard
-  is needed.
 - **Reset.** `v.reset()` clears the windows, the running sums and the last value
   (`reset_clears_state`).
 
@@ -141,8 +139,7 @@ for i in 0..40 {
 println!("{last:?}");
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -171,4 +168,4 @@ Logue & Noser, 1988); the high/low band form is a common practitioner constructi
 - [Indicator-Donchian](/Indicators/Indicator-Donchian) — equal-weighted high/low channel.
 - [Indicator-Vwap](/Indicators/Indicator-Vwap) — volume-weighted average price.
 - [Indicator-VolumeProfile](/Indicators/Indicator-VolumeProfile) — full volume-at-price profile.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All pivot indicators](/Indicators-Overview#pivots-s-r)

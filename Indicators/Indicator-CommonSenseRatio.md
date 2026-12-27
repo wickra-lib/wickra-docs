@@ -51,13 +51,13 @@ const _: fn(&mut CommonSenseRatio, f64) -> Option<f64> =
     <CommonSenseRatio as Indicator>::update;
 ```
 
-An `f64` return in, an `Option<f64>` out. Python `update(ret)` / `batch(returns)`
-(NaN warmup); Node `update(ret)` / `batch(returns[])` (null warmup).
+The unit of the returns cancels out: fractions, percent or money give the same ratio.
+[Signatures](/Conventions#signatures): one return.
 
 ## Warmup
 
-`warmup_period() == period`. The first value lands once `period` returns are seen
-(`reference_value` exercises the emission at index `period − 1`).
+`warmup_period() == period`. The tails are the 5th and 95th percentile, so a window much
+shorter than 20 returns judges them by its single worst and best value.
 
 ## Edge cases
 
@@ -66,7 +66,7 @@ An `f64` return in, an `Option<f64>` out. Python `update(ret)` / `batch(returns)
 - **No losses.** A loss-free window reports `0.0` (`no_losses_is_zero` pins this).
 - **Flat window.** An all-zero window trips the losses guard and reports `0.0`
   (`flat_window_is_zero` pins this).
-- **Non-finite input.** A NaN/∞ return is skipped (`ignores_non_finite_input`).
+- **NaN or infinity** [is skipped](/Conventions#invalid-input).
 - **Reset.** `csr.reset()` clears the window (`reset_clears_state` pins this).
 
 ## Examples
@@ -123,8 +123,7 @@ for r in daily_returns {
 }
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -155,4 +154,4 @@ Common Sense Ratio.
 - [Indicator-ProfitFactor](/Indicators/Indicator-ProfitFactor) — the body factor.
 - [Indicator-TailRatio](/Indicators/Indicator-TailRatio) — the tail factor.
 - [Indicator-GainToPainRatio](/Indicators/Indicator-GainToPainRatio) — net return over total loss.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All risk indicators](/Indicators-Overview#risk-performance)

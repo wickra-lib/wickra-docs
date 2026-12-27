@@ -71,8 +71,6 @@ takes `update(high, low, close)` and `batch(high[], low[], close[])` (NaN warmup
 - **Breakdown → −1.** A close below the confirmed pivot low fires `−1`
   (`breakdown_below_pivot_low_signals_minus_one` pins this).
 - **No break → 0.** Otherwise the signal is `0` (`no_break_is_zero` pins this).
-- **Finiteness.** `Candle::new` rejects non-finite fields, so no in-method guard
-  is needed.
 - **Reset.** `p.reset()` clears the window, the pivots and the last value
   (`reset_clears_state`).
 
@@ -134,8 +132,7 @@ for candle in feed {
 }
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -166,4 +163,4 @@ library; the swing-pivot definition follows Bill Williams' fractal geometry
 - [Indicator-WilliamsFractals](/Indicators/Indicator-WilliamsFractals) — raw swing-point marks.
 - [Indicator-ZigZag](/Indicators/Indicator-ZigZag) — connected swing pivots.
 - [Indicator-Donchian](/Indicators/Indicator-Donchian) — channel breakout levels.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All pivot indicators](/Indicators-Overview#pivots-s-r)

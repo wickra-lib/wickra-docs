@@ -69,8 +69,6 @@ pins index 1 for a monotone rise).
   (`small_pullback_does_not_reverse` pins this).
 - **Reversal.** A close past the 3-line extreme flips the direction
   (`break_of_three_line_extreme_reverses` pins this).
-- **Finiteness.** `Candle::new` rejects non-finite fields, so no in-method guard
-  is needed.
 - **Reset.** `t.reset()` clears the lines, the direction and the last value
   (`reset_clears_state`).
 
@@ -132,8 +130,7 @@ for candle in feed {
 }
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -161,4 +158,4 @@ Candlesticks* (1994).
 - [Indicator-ThreeLineStrike](/Indicators/Indicator-ThreeLineStrike) — the candlestick pattern.
 - [Indicator-Renko Bars](/Indicators/Indicator-RenkoBars) — fixed-brick alt chart.
 - [Indicator-ZigZag](/Indicators/Indicator-ZigZag) — swing filter.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [Ichimoku and chart styles](/Indicators-Overview#ichimoku-charts)

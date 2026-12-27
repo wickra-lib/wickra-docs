@@ -65,8 +65,6 @@ WASM mirrors the object with camelCase keys.
   pins this).
 - **Heavy bar wide.** Above-average volume gives `width > 1` (`heavy_bar_is_wide`
   pins this).
-- **Finiteness.** `Candle::new` rejects non-finite fields, so no in-method guard
-  is needed.
 - **Reset.** `cv.reset()` clears the volume SMA and the last value
   (`reset_clears_state`).
 
@@ -120,8 +118,7 @@ for candle in feed {
 }
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -150,4 +147,4 @@ on many platforms as "CandleVolume".
 - [Indicator-Equivolume](/Indicators/Indicator-Equivolume) — the range-based variant.
 - [Indicator-BetterVolume](/Indicators/Indicator-BetterVolume) — VSA effort-vs-result.
 - [Indicator-ForceIndex](/Indicators/Indicator-ForceIndex) — body move × volume.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [Ichimoku and chart styles](/Indicators-Overview#ichimoku-charts)

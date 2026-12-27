@@ -65,8 +65,6 @@ seeds over `period` bars (`first_emission_at_warmup_period` pins this).
   (`downtrend_is_negative` pins this).
 - **Flat market → 0.** A balanced bar yields a zero body
   (`flat_market_near_zero` pins this).
-- **Finiteness.** `Candle::new` rejects non-finite fields, so no in-method guard
-  is needed.
 - **Reset.** `h.reset()` clears the HA state, the EMA and the last value
   (`reset_clears_state`).
 
@@ -127,8 +125,7 @@ for candle in feed {
 }
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -155,4 +152,4 @@ is a common derivation.
 - [Indicator-HeikinAshi](/Indicators/Indicator-HeikinAshi) — the candle transform.
 - [Indicator-SmoothedHeikinAshi](/Indicators/Indicator-SmoothedHeikinAshi) — EMA-smoothed HA.
 - [Indicator-ElderImpulse](/Indicators/Indicator-ElderImpulse) — bar-colour trend/momentum system.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [Ichimoku and chart styles](/Indicators-Overview#ichimoku-charts)

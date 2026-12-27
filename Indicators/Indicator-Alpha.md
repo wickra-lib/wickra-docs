@@ -13,7 +13,7 @@
 | Input type          | `(f64, f64)` — (asset return, benchmark return) pair                 |
 | Output type         | `f64`                                                                |
 | Output range        | unbounded                                                            |
-| Default parameters  | `period`, `risk_free_per_period` both required                       |
+| Default parameters  | `risk_free = 0.0` in Python; `period` has none                       |
 | Warmup period       | `period`                                                             |
 | Interpretation      | Skill alpha after removing market-risk contribution                   |
 
@@ -29,8 +29,7 @@ implementations in pandas-ta / quantstats). If the benchmark is
 flat (`var(bench) = 0`) the indicator falls back to `alpha =
 mean(asset) - risk_free` — the asset's mean excess return, with no
 market-risk adjustment (since regression slope is undefined). Each
-`update` is O(1). See
-`crates/wickra-core/src/indicators/alpha.rs`.
+`update` is O(1).
 
 ## Parameters
 

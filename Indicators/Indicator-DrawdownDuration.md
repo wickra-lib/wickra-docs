@@ -10,7 +10,7 @@
 | Item                | Value                                                                |
 |---------------------|----------------------------------------------------------------------|
 | Family              | Risk / Performance                                                   |
-| Input type          | `f64` — one equity-curve sample per update                           |
+| Input type          | `f64`, account equity                                                |
 | Output type         | `u32` — bars under water                                             |
 | Output range        | `[0, ∞)`                                                             |
 | Default parameters  | none — `DrawdownDuration::new()`                                     |

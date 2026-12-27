@@ -51,13 +51,13 @@ const _: fn(&mut UpsidePotentialRatio, f64) -> Option<f64> =
     <UpsidePotentialRatio as Indicator>::update;
 ```
 
-An `f64` return in, an `Option<f64>` out. Python `update(ret)` / `batch(returns)`
-(NaN warmup); Node `update(ret)` / `batch(returns[])` (null warmup).
+`mar` is in the unit of the returns: `0.001` asks for a tenth of a percent per period.
+[Signatures](/Conventions#signatures): one return.
 
 ## Warmup
 
-`warmup_period() == period`. The first value lands once `period` returns are seen
-(`reference_value` exercises the emission at index `period − 1`).
+`warmup_period() == period`. Both parts are divided by the full `period`, also when only a few
+returns lie on their side of `mar`.
 
 ## Edge cases
 
@@ -65,7 +65,7 @@ An `f64` return in, an `Option<f64>` out. Python `update(ret)` / `batch(returns)
   `0.0125 / sqrt(0.000125)` (`reference_value` pins this).
 - **No downside.** A window entirely above `mar` reports `0.0`
   (`no_downside_is_zero` pins this).
-- **Non-finite input.** A NaN/∞ return is skipped (`ignores_non_finite_input`).
+- **NaN or infinity** [is skipped](/Conventions#invalid-input).
 - **Non-finite `mar`.** Construction rejects it (`rejects_non_finite_mar`).
 - **Reset.** `upr.reset()` clears the window and running sums (`reset_clears_state`).
 
@@ -123,8 +123,7 @@ for r in monthly_returns {
 }
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -152,7 +151,7 @@ the Upside Potential Ratio.
 
 ## See also
 
-- [Indicator-SharpeRatio](/Indicators/Indicator-SharpeRatio) — mean over total volatility.
+- [Indicator-SharpeRatio](/Indicators/Indicator-SharpeRatio) — does not tell good surprises from bad ones.
 - [Indicator-GainToPainRatio](/Indicators/Indicator-GainToPainRatio) — net return over total loss.
-- [Indicator-MartinRatio](/Indicators/Indicator-MartinRatio) — return over the Ulcer Index.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [Indicator-MartinRatio](/Indicators/Indicator-MartinRatio) — risk as time and depth below the last high.
+- [All risk indicators](/Indicators-Overview#risk-performance)

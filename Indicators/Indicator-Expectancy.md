@@ -35,11 +35,9 @@ Source: `crates/wickra-core/src/indicators/expectancy.rs`.
 
 | Name     | Type    | Default | Valid range | Source | Description |
 |----------|---------|---------|-------------|--------|-------------|
-| `period` | `usize` | none    | `>= 1`      | `expectancy.rs:54` | Window of returns. `0` errors with `Error::PeriodZero`. |
+| `period` | `usize` | `20` (Python) | `>= 1`      | `expectancy.rs:54` | Number of trades or periods looked back on. |
 
 ## Inputs / Outputs
-
-From `crates/wickra-core/src/indicators/expectancy.rs`:
 
 ```rust
 use wickra::{Indicator, Expectancy};
@@ -47,13 +45,12 @@ use wickra::{Indicator, Expectancy};
 const _: fn(&mut Expectancy, f64) -> Option<f64> = <Expectancy as Indicator>::update;
 ```
 
-Python streams as `float | None`, batches as an `array.array('d')`. Node streams
-as `number | null`, batches as `Array<number>`.
+Feed it one result per trade to get the expectancy per trade, or one return per bar for a
+rolling reading. [Signatures](/Conventions#signatures): one return.
 
 ## Warmup
 
-`warmup_period() == period`. The unit test `accessors_and_metadata` pins
-`warmup_period() == 20` for `period = 20`.
+`warmup_period() == period`: with per-trade input that is a number of trades, not of bars.
 
 ## Edge cases
 
@@ -149,4 +146,4 @@ Van Tharp's expectancy (`E ≈ mean(R)`, with `R` = return / initial risk),
 - [Indicator-WinRate](/Indicators/Indicator-WinRate) — the hit-rate companion.
 - [Indicator-KellyCriterion](/Indicators/Indicator-KellyCriterion) — edge-based bet sizing.
 - [Indicator-ProfitFactor](/Indicators/Indicator-ProfitFactor) — gross profit / gross loss.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All risk indicators](/Indicators-Overview#risk-performance)

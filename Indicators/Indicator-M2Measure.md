@@ -51,13 +51,14 @@ use wickra::{Indicator, M2Measure};
 const _: fn(&mut M2Measure, f64) -> Option<f64> = <M2Measure as Indicator>::update;
 ```
 
-An `f64` return in, an `Option<f64>` out. Python `update(ret)` / `batch(returns)`
-(NaN warmup); Node `update(ret)` / `batch(returns[])` (null warmup).
+Returns, risk-free rate and `benchmark_stddev` must belong to the same period length: daily
+returns need a daily benchmark volatility.
+[Signatures](/Conventions#signatures): one return.
 
 ## Warmup
 
-`warmup_period() == period`. The first value lands once `period` returns are seen
-(`reference_value` exercises the emission at index `period − 1`).
+`warmup_period() == period`. The benchmark needs none, because its volatility is a constant
+you pass in.
 
 ## Edge cases
 
@@ -65,7 +66,7 @@ An `f64` return in, an `Option<f64>` out. Python `update(ret)` / `batch(returns)
   → `Sharpe · 0.02` (`reference_value` pins this).
 - **Constant returns.** A flat window has zero volatility and reports `0.0`
   (`constant_returns_yield_zero` pins this).
-- **Non-finite input.** A NaN/∞ return is skipped (`ignores_non_finite_input`).
+- **NaN or infinity** [is skipped](/Conventions#invalid-input).
 - **Invalid `benchmark_stddev`.** Negative or non-finite errors at construction
   (`rejects_invalid_benchmark_stddev` pins this).
 - **Reset.** `m2.reset()` clears the window and running sums (`reset_clears_state`).
@@ -124,8 +125,7 @@ for r in monthly_returns {
 }
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -154,4 +154,4 @@ Portfolio Management — the M² measure.
 
 - [Indicator-SharpeRatio](/Indicators/Indicator-SharpeRatio) — the underlying ratio.
 - [Indicator-KRatio](/Indicators/Indicator-KRatio) — equity-curve consistency.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All risk indicators](/Indicators-Overview#risk-performance)

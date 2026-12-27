@@ -17,7 +17,7 @@
 | Output type         | `f64`                                                                  |
 | Output range        | `[-1, +1]`                                                             |
 | Default parameters  | `period` is required (Ehlers' typical `20`)                            |
-| Warmup period       | `period + roofing_warmup` (~`period + 50`)                             |
+| Warmup period       | `period`                                                               |
 | Interpretation      | `> 0.5` overbought; `< -0.5` oversold; near-zero-lag at cycle band     |
 
 ## Formula
@@ -51,9 +51,9 @@ Prices go in; the filtering happens inside, so do not feed it a Roofing Filter's
 
 ## Warmup
 
-`warmup_period()` accounts for Roofing-Filter warmup (~50 bars) plus
-the rolling window (`period`). For `period = 20`, expect ~70 bars
-before stable output.
+`warmup_period()` is `period`: the Roofing Filter answers from its first input, so only the
+rolling window has to fill. The filter itself settles more slowly, over about its 48-bar
+high-pass length; give it that time before you trust the reading.
 
 ## Edge cases
 
@@ -91,7 +91,7 @@ import wickra as ta
 
 prices = 100 + np.sin(np.linspace(0, 60, 200)) * 5
 es = ta.EhlersStochastic(20)
-print('warmup:', es.warmup_period())  # ~70
+print('warmup:', es.warmup_period())  # 20
 print('row 100:', es.batch(prices)[100])
 ```
 
@@ -137,8 +137,8 @@ for px in price_stream {
 - **Treating it as a regular Stochastic.** The output range is
   `[-1, +1]`, not `[0, 100]`. Direct threshold comparisons against
   classical Stochastic levels (`80`, `20`) won't work.
-- **Short warmup expectations.** ~70 bars before stable on
-  `period = 20`. Backtests on short data will underperform.
+- **Trading the first value.** It arrives after 20 bars with `period = 20`, while the filter
+  still remembers its start. Leave out some 50 bars more in a backtest.
 - **Trend masking.** Strong trends do leak into the cycle band;
   Ehlers Stochastic does *not* completely eliminate trend bias.
   Pair with a trend filter.

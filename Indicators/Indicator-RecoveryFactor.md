@@ -11,7 +11,7 @@
 | Item                | Value                                                                |
 |---------------------|----------------------------------------------------------------------|
 | Family              | Risk / Performance                                                   |
-| Input type          | `f64` — one equity-curve sample per update                           |
+| Input type          | `f64`, account equity                                                |
 | Output type         | `f64`                                                                |
 | Output range        | unbounded; `0.0` when no drawdown                                     |
 | Default parameters  | none — `RecoveryFactor::new()`                                       |

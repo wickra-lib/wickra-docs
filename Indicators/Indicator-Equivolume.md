@@ -32,13 +32,13 @@ read. Source: `crates/wickra-core/src/indicators/equivolume.rs`.
 
 | Name     | Type    | Default       | Valid range | Source | Description |
 |----------|---------|---------------|-------------|--------|-------------|
-| `period` | `usize` | `14` (Python) | `>= 1`      | `equivolume.rs:56` | Volume-averaging window for the box width. `0` errors with `Error::PeriodZero`. |
+| `period` | `usize` | `20` (Python) | `>= 1`      | `equivolume.rs:56` | Volume-averaging window for the box width. `0` errors with `Error::PeriodZero`. |
 
 The `period` getter returns the window; `value` returns the current box if ready.
 
 ## Inputs / Outputs
 
-From `crates/wickra-core/src/indicators/equivolume.rs`:
+Source: `equivolume.rs`.
 
 ```rust
 use wickra::{Candle, Indicator, Equivolume, EquivolumeOutput};
@@ -64,8 +64,6 @@ volume)`; Node returns `{ height, width }` and a flat `Float64Array` of length
   pins this).
 - **Heavy bar wide.** Above-average volume gives `width > 1` (`heavy_bar_is_wide`
   pins this).
-- **Finiteness.** `Candle::new` rejects non-finite fields, so no in-method guard
-  is needed.
 - **Reset.** `e.reset()` clears the volume SMA and the last value
   (`reset_clears_state`).
 
@@ -119,8 +117,7 @@ for candle in feed {
 }
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -148,4 +145,4 @@ Arms, R. W. (1971), *Profits in Volume: Equivolume Charting*.
 - [Indicator-CandleVolume](/Indicators/Indicator-CandleVolume) — the candlestick (body) variant.
 - [Indicator-EaseOfMovement](/Indicators/Indicator-EaseOfMovement) — Arms' EMV oscillator.
 - [Indicator-BetterVolume](/Indicators/Indicator-BetterVolume) — VSA effort-vs-result.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [Ichimoku and chart styles](/Indicators-Overview#ichimoku-charts)

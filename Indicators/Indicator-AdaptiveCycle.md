@@ -16,7 +16,7 @@
 | Output type         | `f64` (integer-valued, half the Hilbert cycle period)                  |
 | Output range        | `[3, 25]`                                                              |
 | Default parameters  | none — `AdaptiveCycle::new()`                                          |
-| Warmup period       | ~50 bars (inherited from HilbertDominantCycle)                         |
+| Warmup period       | 50 bars (inherited from HilbertDominantCycle)                          |
 | Interpretation      | Use as `period` argument for adaptive oscillators                      |
 
 ## Formula

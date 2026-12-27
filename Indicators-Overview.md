@@ -177,9 +177,9 @@ Measure the *rate* of price change. Several are bounded by construction
 | [`LaguerreRsi`](/Indicators/Indicator-LaguerreRsi) | Ehlers' 4-stage Laguerre filter with RSI up/down accumulator. | `f64` | `f64` | `[0, 100]` (clamped) | `gamma = 0.5` | `1` |
 | [`ConnorsRsi`](/Indicators/Indicator-ConnorsRsi) | Average of `RSI(close)`, `RSI(streak)`, percentile-rank of returns. | `f64` | `f64` | `[0, 100]` | `(3, 2, 100)` | `max(period_rsi+1, period_streak+2, period_rank+1)` |
 | [`Inertia`](/Indicators/Indicator-Inertia) | `LinearRegression(RelativeVolatilityIndex(close, rvi_period), linreg_period)` (Dorsey). | `Candle` | `f64` | ≈ `[0, 100]` (centred on 50; the regression endpoint can overshoot) | `(rvi=14, linreg=20)` | `RVI warmup + linreg_period − 1` |
-| [`Rocp`](/Indicators/Indicator-Rocp) | Rate of Change Percentage; `(close − close[period]) / close[period]`. | `f64` | `f64` | unbounded around zero | `period` required | `period` |
-| [`Rocr`](/Indicators/Indicator-Rocr) | Rate of Change Ratio; `close / close[period]`. | `f64` | `f64` | `> 0` around `1` | `period` required | `period` |
-| [`Rocr100`](/Indicators/Indicator-Rocr100) | Rate of Change Ratio ×100; `close / close[period] · 100`. | `f64` | `f64` | `> 0` around `100` | `period` required | `period` |
+| [`Rocp`](/Indicators/Indicator-Rocp) | Rate of Change Percentage; `(close − close[period]) / close[period]`. | `f64` | `f64` | unbounded around zero | `period = 10` (Python) | `period + 1` |
+| [`Rocr`](/Indicators/Indicator-Rocr) | Rate of Change Ratio; `close / close[period]`. | `f64` | `f64` | `> 0` around `1` | `period = 10` (Python) | `period + 1` |
+| [`Rocr100`](/Indicators/Indicator-Rocr100) | Rate of Change Ratio ×100; `close / close[period] · 100`. | `f64` | `f64` | `> 0` around `100` | `period = 10` (Python) | `period + 1` |
 | [`DerivativeOscillator`](/Indicators/Indicator-DerivativeOscillator) | Brown's double-EMA-smoothed RSI minus an SMA signal; zero-centered histogram. | `f64` | `f64` | unbounded (around `0`) | `(14, 5, 3, 9)` | `rsi_period + smooth1 + smooth2 + signal − 2` |
 | [`DisparityIndex`](/Indicators/Indicator-DisparityIndex) | Percentage gap between price and its SMA (the Japanese *kairi*). | `f64` | `f64` | unbounded (around `0`) | `period` | `period` |
 | [`DynamicMomentumIndex`](/Indicators/Indicator-DynamicMomentumIndex) | Chande RSI whose lookback shortens as volatility rises. | `f64` | `f64` | `[0, 100]` | `period` (14) | `31` |
@@ -213,11 +213,11 @@ crossover packages and trend-versus-range filters.
 | [`VerticalHorizontalFilter`](/Indicators/Indicator-VerticalHorizontalFilter) | Net price move divided by total move over `period`. | `f64` | `f64` | `[0, 1]` | `period = 28` (Python) | `period + 1` |
 | [`MacdFix`](/Indicators/Indicator-MacdFix) | TA-Lib MACDFIX — fast/slow EMAs with fixed constants 0.15 / 0.075; only the signal period is tunable. | `f64` | `(macd, signal, histogram)` | unbounded | `signal` required | `26 + signal − 1` |
 | [`MacdExt`](/Indicators/Indicator-MacdExt) | MACD with a selectable MA type (SMA/EMA/WMA/DEMA/TEMA/TRIMA) per line. | `f64` | `(macd, signal, histogram)` | unbounded | `(fast, fast_type, slow, slow_type, signal, signal_type)` | `slow + signal − 1` for SMA, EMA, WMA |
-| [`PlusDm`](/Indicators/Indicator-PlusDm) | Wilder-smoothed plus directional movement (`+DM`). | `Candle` | `f64` | `>= 0` | `period` required | `period` |
-| [`MinusDm`](/Indicators/Indicator-MinusDm) | Wilder-smoothed minus directional movement (`−DM`). | `Candle` | `f64` | `>= 0` | `period` required | `period` |
-| [`PlusDi`](/Indicators/Indicator-PlusDi) | Plus Directional Indicator; `100·smoothed(+DM)/smoothed(TR)`. | `Candle` | `f64` | `[0, 100]` | `period` required | `period` |
-| [`MinusDi`](/Indicators/Indicator-MinusDi) | Minus Directional Indicator; `100·smoothed(−DM)/smoothed(TR)`. | `Candle` | `f64` | `[0, 100]` | `period` required | `period` |
-| [`Dx`](/Indicators/Indicator-Dx) | Directional Movement Index; `100·abs(+DI − −DI)/(+DI + −DI)`. | `Candle` | `f64` | `[0, 100]` | `period` required | `period` |
+| [`PlusDm`](/Indicators/Indicator-PlusDm) | Wilder-smoothed plus directional movement (`+DM`). | `Candle` | `f64` | `>= 0` | `period = 14` (Python) | `period + 1` |
+| [`MinusDm`](/Indicators/Indicator-MinusDm) | Wilder-smoothed minus directional movement (`−DM`). | `Candle` | `f64` | `>= 0` | `period = 14` (Python) | `period + 1` |
+| [`PlusDi`](/Indicators/Indicator-PlusDi) | Plus Directional Indicator; `100·smoothed(+DM)/smoothed(TR)`. | `Candle` | `f64` | `[0, 100]` | `period = 14` (Python) | `period + 1` |
+| [`MinusDi`](/Indicators/Indicator-MinusDi) | Minus Directional Indicator; `100·smoothed(−DM)/smoothed(TR)`. | `Candle` | `f64` | `[0, 100]` | `period = 14` (Python) | `period + 1` |
+| [`Dx`](/Indicators/Indicator-Dx) | Directional Movement Index; `100·abs(+DI − −DI)/(+DI + −DI)`. | `Candle` | `f64` | `[0, 100]` | `period = 14` (Python) | `period + 1` |
 | [`TrendLabel`](/Indicators/Indicator-TrendLabel) | Discrete trend state from the sign of the rolling OLS slope. | `f64` | `f64` | `{−1, 0, 1}` | `period >= 2` | `period` |
 | [`GatorOscillator`](/Indicators/Indicator-GatorOscillator) | Alligator convergence/divergence as a two-sided histogram. | `Candle` | `GatorOscillatorOutput` (2) | `upper ≥ 0`, `lower ≤ 0` | `(13, 8, 5)` | `max(jaw, teeth, lips)` |
 | [`KasePermissionStochastic`](/Indicators/Indicator-KasePermissionStochastic) | Double-smoothed stochastic fast/slow permission filter. | `Candle` | `KasePermissionStochasticOutput` (2) | `[0, 100]` per line | `(length=9, smooth=3)` | `length + 2·smooth − 2` |
@@ -241,7 +241,7 @@ Difference-of-averages and intrabar oscillators that swing around a zero line.
 | [`Apo`](/Indicators/Indicator-Apo) | Absolute Price Oscillator; raw `EMA_fast − EMA_slow`. | `f64` | `f64` | unbounded around zero | `(fast=12, slow=26)` (Python) | `slow` |
 | [`AwesomeOscillatorHistogram`](/Indicators/Indicator-AwesomeOscillatorHistogram) | `AO − AO_{t−lookback}`; differenced Awesome Oscillator. | `Candle` | `f64` | unbounded around zero | `(fast=5, slow=34, lookback=5)` (Python) | `slow + lookback` |
 | [`Cfo`](/Indicators/Indicator-Cfo) | Chande Forecast Oscillator; `100·(close − linreg_endpoint)/close`. | `f64` | `f64` | unbounded around zero (percent) | `period = 14` (Python) | `period` |
-| [`ZeroLagMacd`](/Indicators/Indicator-ZeroLagMacd) | MACD with ZLEMA in place of EMA; faster, slightly noisier. | `f64` | `(macd, signal, histogram)` | unbounded around zero | `(fast=12, slow=26, signal=9)` | `~50` |
+| [`ZeroLagMacd`](/Indicators/Indicator-ZeroLagMacd) | MACD with ZLEMA in place of EMA; faster, slightly noisier. | `f64` | `(macd, signal, histogram)` | unbounded around zero | `(fast=12, slow=26, signal=9)` | `50` for the defaults |
 | [`ElderImpulse`](/Indicators/Indicator-ElderImpulse) | Alexander Elder's `(EMA-slope, MACD-hist-slope)` regime classifier. | `f64` | `f64` (-1, 0, +1) | `{-1, 0, +1}` | `(ema_period=13, macd...)` (Python) | `max(ema, slow + signal − 1) + 1` |
 | [`Stc`](/Indicators/Indicator-Stc) | Schaff Trend Cycle; double-stochastic of MACD. | `f64` | `f64` | `[0, 100]` | `(fast=23, slow=50, cycle=10)` (Python) | `slow + 2 · (cycle − 1)` |
 | [`TsfOscillator`](/Indicators/Indicator-TsfOscillator) | Time Series Forecast Oscillator; `100·(close − TSF)/close` (one bar ahead). | `f64` | `f64` | unbounded around zero (percent) | `period = 14` (Python) | `period` |
@@ -302,11 +302,11 @@ swings, or volume-weighted stddev.
 | [`TtmSqueeze`](/Indicators/Indicator-TtmSqueeze) | BB-inside-KC squeeze flag + detrended-close momentum (LinReg). | `Candle` | `(squeeze, momentum)` | `squeeze ∈ {0,1}`; `momentum` unbounded | `(period=20, bb_mult=2.0, kc_mult=1.5)` (Python) | `2·period − 1` |
 | [`FractalChaosBands`](/Indicators/Indicator-FractalChaosBands) | Step-function envelope of the latest Bill Williams 5-bar fractals. | `Candle` | `(upper, lower)` | unbounded (price scale) | `k = 2` (Python) | `2k + 1` plus first fractal of each kind |
 | [`VwapStdDevBands`](/Indicators/Indicator-VwapStdDevBands) | Cumulative VWAP `± k·σ` (volume-weighted standard deviation). | `Candle` | `(upper, middle, lower, stddev)` | unbounded (price scale) | `multiplier = 2.0` (Python) | `1` |
-| [`BomarBands`](/Indicators/Indicator-BomarBands) | Adaptive percentage bands around a moving average, sized so that a fixed `coverage` fraction of recent closes falls inside them. | `f64` | `BomarBandsOutput { upper, middle, lower }` | unbounded; `lower ≤ middle ≤ upper` | `period = 20`, `coverage = 0.85` | `period` (exact — first emission on bar `period`) |
-| [`MedianChannel`](/Indicators/Indicator-MedianChannel) | A robust analogue of Bollinger Bands: centre on the rolling median, size by the median absolute deviation (MAD). | `f64` | `MedianChannelOutput { upper, middle, lower }` | unbounded; `lower ≤ middle ≤ upper` | `period = 20`, `multiplier = 2.0` | `period` (exact — first emission on bar `period`) |
-| [`ProjectionBands`](/Indicators/Indicator-ProjectionBands) | Mel Widner's forward-projected high/low envelope: fit a separate regression to the highs and to the lows, slide every bar forward along its slope, and take the running max / min. | `Candle` | `ProjectionBandsOutput { upper, middle, lower }` | unbounded; `lower ≤ middle ≤ upper` | `period = 14` | `period` (exact — first emission on bar `period`) |
-| [`ProjectionOscillator`](/Indicators/Indicator-ProjectionOscillator) | Mel Widner's companion to the projection bands: where the close sits inside the `[lower, upper]` projection envelope, scaled to `0..100`. | `Candle` | `f64` | `0..100` (≈) — `0` on the lower band, `100` on the upper, `50` at the midline | `period = 14` | `period` (exact — first emission on bar `period`) |
-| [`QuartileBands`](/Indicators/Indicator-QuartileBands) | A non-parametric envelope drawn at the rolling 25th / 50th / 75th percentiles — order statistics instead of mean ± sigma. | `f64` | `QuartileBandsOutput { upper, middle, lower }` | unbounded; `lower ≤ middle ≤ upper` | `period = 20` | `period` (exact — first emission on bar `period`) |
+| [`BomarBands`](/Indicators/Indicator-BomarBands) | Adaptive percentage bands around a moving average, sized so that a fixed `coverage` fraction of recent closes falls inside them. | `f64` | `BomarBandsOutput { upper, middle, lower }` | unbounded; `lower ≤ middle ≤ upper` | `period = 20`, `coverage = 0.85` | `period` |
+| [`MedianChannel`](/Indicators/Indicator-MedianChannel) | A robust analogue of Bollinger Bands: centre on the rolling median, size by the median absolute deviation (MAD). | `f64` | `MedianChannelOutput { upper, middle, lower }` | unbounded; `lower ≤ middle ≤ upper` | `period = 20`, `multiplier = 2.0` | `period` |
+| [`ProjectionBands`](/Indicators/Indicator-ProjectionBands) | Mel Widner's forward-projected high/low envelope: fit a separate regression to the highs and to the lows, slide every bar forward along its slope, and take the running max / min. | `Candle` | `ProjectionBandsOutput { upper, middle, lower }` | unbounded; `lower ≤ middle ≤ upper` | `period = 14` | `period` |
+| [`ProjectionOscillator`](/Indicators/Indicator-ProjectionOscillator) | Mel Widner's companion to the projection bands: where the close sits inside the `[lower, upper]` projection envelope, scaled to `0..100`. | `Candle` | `f64` | `0..100` (≈) — `0` on the lower band, `100` on the upper, `50` at the midline | `period = 14` | `period` |
+| [`QuartileBands`](/Indicators/Indicator-QuartileBands) | A non-parametric envelope drawn at the rolling 25th / 50th / 75th percentiles — order statistics instead of mean ± sigma. | `f64` | `QuartileBandsOutput { upper, middle, lower }` | unbounded; `lower ≤ middle ≤ upper` | `period = 20` | `period` |
 
 ## Trailing Stops
 
@@ -436,21 +436,21 @@ adaptive smoothers. All take `f64` price input.
 
 | Indicator | One-liner | Input | Output | Range | Defaults | Warmup |
 |-----------|-----------|-------|--------|-------|----------|--------|
-| [`Mama`](/Indicators/Indicator-Mama) | MESA Adaptive MA — adaptive alpha from Hilbert phase. | `f64` | `(mama, fama)` | unbounded (price scale) | `(0.5, 0.05)` | ~30 |
-| [`Fama`](/Indicators/Indicator-Fama) | Scalar wrapper exposing only MAMA's slow follower line. | `f64` | `f64` | unbounded (price scale) | `(0.5, 0.05)` | ~30 |
+| [`Mama`](/Indicators/Indicator-Mama) | MESA Adaptive MA — adaptive alpha from Hilbert phase. | `f64` | `(mama, fama)` | unbounded (price scale) | `(0.5, 0.05)` | `33` |
+| [`Fama`](/Indicators/Indicator-Fama) | Scalar wrapper exposing only MAMA's slow follower line. | `f64` | `f64` | unbounded (price scale) | `(0.5, 0.05)` | `33` |
 | [`FisherTransform`](/Indicators/Indicator-FisherTransform) | Ehlers: recursively smoothed min/max position `x`, then `0.5·ln((1+x)/(1-x)) + 0.5·prev`. | `f64` | `f64` | unbounded; mostly `[-2, +2]` | `period` | `period` |
 | [`InverseFisherTransform`](/Indicators/Indicator-InverseFisherTransform) | `tanh(scale · input)`; bounded squash. | `f64` | `f64` | `[-1, +1]` | `scale` | `1` |
 | [`SuperSmoother`](/Indicators/Indicator-SuperSmoother) | Ehlers' 2-pole Butterworth lowpass filter. | `f64` | `f64` | unbounded (price scale) | `period` | `1` |
-| [`HilbertDominantCycle`](/Indicators/Indicator-HilbertDominantCycle) | Truncated-Hilbert phase-derived dominant cycle period. | `f64` | `f64` | `[6, 50]` once settled (first values can sit just below 6) | (no parameters) | ~50 |
-| [`SineWave`](/Indicators/Indicator-SineWave) | `sin(phase)` from Hilbert phase; pair with `lead()` for cross. | `f64` | `f64` | `[-1, +1]` | (no parameters) | ~50 |
+| [`HilbertDominantCycle`](/Indicators/Indicator-HilbertDominantCycle) | Truncated-Hilbert phase-derived dominant cycle period. | `f64` | `f64` | `[6, 50]` once settled (first values can sit just below 6) | (no parameters) | `50` |
+| [`SineWave`](/Indicators/Indicator-SineWave) | `sin(phase)` from Hilbert phase; pair with `lead()` for cross. | `f64` | `f64` | `[-1, +1]` | (no parameters) | `50` |
 | [`Decycler`](/Indicators/Indicator-Decycler) | `price − HighPass(price)` — low-lag trend extractor. | `f64` | `f64` | unbounded (price scale) | `period` | `1` |
 | [`DecyclerOscillator`](/Indicators/Indicator-DecyclerOscillator) | Difference of fast and slow `Decycler`s — MACD-shape. | `f64` | `f64` | unbounded around zero | `(fast, slow)` | `1` |
 | [`RoofingFilter`](/Indicators/Indicator-RoofingFilter) | High-pass + SuperSmoother = cycle-band bandpass. | `f64` | `f64` | unbounded around zero | `(lp, hp)` (default `10, 48`) | `1` |
 | [`CenterOfGravity`](/Indicators/Indicator-CenterOfGravity) | Linear-weighted price barycenter, near-zero-lag. | `f64` | `f64` | unbounded around zero | `period` | `period` |
 | [`CyberneticCycle`](/Indicators/Indicator-CyberneticCycle) | 4-tap pre-smoother + 2nd-order high-pass cycle extractor. | `f64` | `f64` | unbounded around zero | `period` | `1` |
-| [`AdaptiveCycle`](/Indicators/Indicator-AdaptiveCycle) | Half-period wrapper over `HilbertDominantCycle` for adaptive oscillators. | `f64` | `f64` | `[3, 25]` (integer) | (no parameters) | ~50 |
+| [`AdaptiveCycle`](/Indicators/Indicator-AdaptiveCycle) | Half-period wrapper over `HilbertDominantCycle` for adaptive oscillators. | `f64` | `f64` | `[3, 25]` (integer) | (no parameters) | `50` |
 | [`EmpiricalModeDecomposition`](/Indicators/Indicator-EmpiricalModeDecomposition) | Ehlers: trend = SMA(bandpass, 2·period); peak/valley envelopes `fraction · avg(peaks/valleys, 50)`; regime classifier. | `f64` | `f64` (+ `upper`/`lower`) | unbounded around zero | `(period, fraction = 0.1)` | `max(2·period, 50)` |
-| [`EhlersStochastic`](/Indicators/Indicator-EhlersStochastic) | Stochastic on Roofing-Filter output (`[-1, +1]` scale). | `f64` | `f64` | `[-1, +1]` | `period` | `period + ~50` |
+| [`EhlersStochastic`](/Indicators/Indicator-EhlersStochastic) | Stochastic on Roofing-Filter output (`[-1, +1]` scale). | `f64` | `f64` | `[-1, +1]` | `period` | `period` |
 | [`InstantaneousTrendline`](/Indicators/Indicator-InstantaneousTrendline) | Near-zero-lag tuned recurrence — fast trend line. | `f64` | `f64` | unbounded (price scale) | `period` | `1` |
 | [`HtPhasor`](/Indicators/Indicator-HtPhasor) | Hilbert-transform in-phase / quadrature components of the analytic signal. | `f64` | `(inphase, quadrature)` | unbounded | none | `22` |
 | [`HtDcPhase`](/Indicators/Indicator-HtDcPhase) | Hilbert-transform dominant-cycle phase, in degrees. | `f64` | `f64` | bounded phase band (deg) | none | `50` |
@@ -854,7 +854,7 @@ Fibonacci-ratio harmonic patterns read from the last four or five confirmed swin
 | [`Crab`](/Indicators/Indicator-Crab) | Five-point harmonic with the deepest (1.618 XA) D. | `Candle` | `f64` | `{-1, 0, +1}` | none | 6 |
 | [`Shark`](/Indicators/Indicator-Shark) | Five-point harmonic with an expansion leg and 0.886-1.13 D. | `Candle` | `f64` | `{-1, 0, +1}` | none | 6 |
 | [`Cypher`](/Indicators/Indicator-Cypher) | Five-point harmonic whose D retraces XC by 0.786. | `Candle` | `f64` | `{-1, 0, +1}` | none | 6 |
-| [`ThreeDrives`](/Indicators/Indicator-ThreeDrives) | Three symmetric drives with extension legs. | `Candle` | `f64` | `{-1, 0, +1}` | none | 6 |
+| [`ThreeDrives`](/Indicators/Indicator-ThreeDrives) | Three symmetric drives with extension legs. | `Candle` | `f64` | `{-1, 0, +1}` | none | 8 |
 
 ## Fibonacci
 

@@ -15,7 +15,7 @@
 | Input type          | `f64` — one period return per update                                 |
 | Output type         | `f64`                                                                |
 | Output range        | unbounded                                                            |
-| Default parameters  | `period`, `risk_free_per_period` both required                       |
+| Default parameters  | a risk-free rate of `0.0` in Python, no `period`                     |
 | Warmup period       | `period`                                                             |
 | Interpretation      | `> 1` good, `> 2` great, `> 3` exceptional (period-frequency aware)  |
 

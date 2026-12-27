@@ -10,7 +10,7 @@
 | Field | Value |
 |-------|-------|
 | Family | Risk / Performance |
-| Input type | `f64` — one equity-curve sample per update |
+| Input type | `f64`, account equity |
 | Output type | `f64` — non-negative fraction of peak |
 | Output range | `[0, 1)` (`0.05` ≈ 5 % mean episode depth) |
 | Default parameters | `period` required |
@@ -204,4 +204,4 @@ for equity in equity_feed {
 - [MaxDrawdown](/Indicators/Indicator-MaxDrawdown) — single worst depth.
 - [UlcerIndex](/Indicators/Indicator-UlcerIndex) — RMS of the under-water series.
 - [DrawdownDuration](/Indicators/Indicator-DrawdownDuration) — time spent under water.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All risk indicators](/Indicators-Overview#risk-performance)

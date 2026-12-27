@@ -239,9 +239,9 @@ cycle-period and phase studies.
 | `RoofingFilter`              | `RoofingFilter::new(10, 48)`               | constant `1`                       | 1              | 1st                      |
 | `CenterOfGravity`            | `CenterOfGravity::new(10)`                 | `period`                           | 10             | 10th                     |
 | `CyberneticCycle`            | `CyberneticCycle::new(10)`                 | constant `1`                       | 1              | 1st                      |
-| `AdaptiveCycle`              | `AdaptiveCycle::new()`                     | inherits HilbertDominantCycle      | ~50            | ~50th                    |
+| `AdaptiveCycle`              | `AdaptiveCycle::new()`                     | inherits HilbertDominantCycle      | 50             | 50th                     |
 | `EmpiricalModeDecomposition` | `EmpiricalModeDecomposition::new(20, 0.1)` | `max(2·period, 50)`                | 50             | 50th                     |
-| `EhlersStochastic`           | `EhlersStochastic::new(20)`                | `period` + RoofingFilter warmup    | ~70            | ~70th                    |
+| `EhlersStochastic`           | `EhlersStochastic::new(20)`                | `period` (the filter starts at bar 1) | 20          | 20th                     |
 | `InstantaneousTrendline`     | `InstantaneousTrendline::new(20)`          | constant `1`                       | 1              | 1st                      |
 | `HtPhasor`                   | `HtPhasor::new()`                          | Hilbert-chain warmup               | 22             | 22nd                     |
 | `HtDcPhase`                  | `HtDcPhase::new()`                         | Hilbert-chain warmup               | 50             | 50th                     |

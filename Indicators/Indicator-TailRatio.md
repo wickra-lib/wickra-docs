@@ -48,13 +48,12 @@ use wickra::{Indicator, TailRatio};
 const _: fn(&mut TailRatio, f64) -> Option<f64> = <TailRatio as Indicator>::update;
 ```
 
-An `f64` return in, an `Option<f64>` out. Python `update(ret)` / `batch(returns)`
-(NaN warmup); Node `update(ret)` / `batch(returns[])` (null warmup).
+[Signatures](/Conventions#signatures): one return.
 
 ## Warmup
 
-`warmup_period() == period`. The first value lands once `period` returns are seen;
-the test `reference_value` exercises the first emission at index `period − 1`.
+`warmup_period() == period`. Percentiles are interpolated between the sorted returns, so they
+exist for any window length; whether they describe a tail depends on it.
 
 ## Edge cases
 
@@ -64,8 +63,7 @@ the test `reference_value` exercises the first emission at index `period − 1`.
   (`fatter_right_tail_exceeds_one` pins this).
 - **Flat window.** An all-zero window has no left tail and reports `0.0`
   (`flat_window_is_zero` pins this).
-- **Non-finite input.** A NaN/∞ return is skipped, not buffered
-  (`ignores_non_finite_input` pins this).
+- **NaN or infinity** [is skipped](/Conventions#invalid-input).
 - **Reset.** `tr.reset()` clears the window (`reset_clears_state` pins this).
 
 ## Examples
@@ -122,8 +120,7 @@ for r in daily_returns {
 }
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -153,6 +150,6 @@ method used by NumPy `percentile`.
 ## See also
 
 - [Indicator-CommonSenseRatio](/Indicators/Indicator-CommonSenseRatio) — profit factor × tail ratio.
-- [Indicator-SharpeRatio](/Indicators/Indicator-SharpeRatio) — mean over total volatility.
+- [Indicator-SharpeRatio](/Indicators/Indicator-SharpeRatio) — uses all returns; this looks only at the outer ones.
 - [Indicator-JarqueBera](/Indicators/Indicator-JarqueBera) — distribution non-normality.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All risk indicators](/Indicators-Overview#risk-performance)

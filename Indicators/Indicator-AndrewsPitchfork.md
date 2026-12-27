@@ -69,8 +69,6 @@ nothing).
 - **Insufficient swings → None.** Fewer than three alternating pivots yields no
   output (`none_before_three_pivots` pins this).
 - **Ordering.** `upper >= lower` always (`upper_at_or_above_lower` pins this).
-- **Finiteness.** `Candle::new` rejects non-finite fields, so no in-method guard
-  is needed.
 - **Reset.** `p.reset()` clears the window, the pivots, the bar counter and the
   last value (`reset_clears_state`).
 
@@ -128,8 +126,7 @@ for candle in feed {
 }
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -159,4 +156,4 @@ Best Trendline Methods of Alan Andrews* (1998).
 - [Indicator-ZigZag](/Indicators/Indicator-ZigZag) — the swing pivots underlying the fork.
 - [Indicator-LinRegChannel](/Indicators/Indicator-LinRegChannel) — regression channel.
 - [Indicator-FibChannel](/Indicators/Indicator-FibChannel) — parallel Fibonacci channel.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All pivot indicators](/Indicators-Overview#pivots-s-r)

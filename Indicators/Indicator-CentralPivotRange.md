@@ -65,8 +65,6 @@ low, close)`; Node returns `{ pivot, tc, bc }` and a flat `Float64Array` of leng
 - **Ordering.** `TC >= BC` always (`tc_never_below_bc` pins this).
 - **Constant bar.** `H = L = C` collapses every level to the price
   (`constant_bar_collapses_range` pins this).
-- **Finiteness.** `Candle::new` rejects non-finite fields, so no in-method guard
-  is needed.
 - **Reset.** `cpr.reset()` clears readiness (`reset_clears_state`).
 
 ## Examples
@@ -125,8 +123,7 @@ for day in completed_daily_bars {
 }
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -156,4 +153,4 @@ Boss* (2010).
 - [Indicator-ClassicPivots](/Indicators/Indicator-ClassicPivots) — the R/S pivot ladder.
 - [Indicator-Camarilla](/Indicators/Indicator-Camarilla) — Camarilla levels.
 - [Indicator-WoodiePivots](/Indicators/Indicator-WoodiePivots) — Woodie's pivots.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All pivot indicators](/Indicators-Overview#pivots-s-r)

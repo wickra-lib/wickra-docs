@@ -68,8 +68,6 @@ length `n*9`; WASM mirrors the object with camelCase keys.
 - **Ordering.** `mm0_8 <= mm4_8 <= mm8_8` always (`levels_are_ordered` pins this).
 - **Flat frame.** `HH == LL` collapses every line onto the price
   (`flat_frame_collapses` pins this).
-- **Finiteness.** `Candle::new` rejects non-finite fields, so no in-method guard
-  is needed.
 - **Reset.** `m.reset()` clears the high/low windows and the last value
   (`reset_clears_state`).
 
@@ -132,8 +130,7 @@ for i in 0..120 {
 println!("{last:?}");
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -161,4 +158,4 @@ Murrey, T. H. (1995), *The Murrey Math Trading System* — the eighths framework
 - [Indicator-ClassicPivots](/Indicators/Indicator-ClassicPivots) — pivot R/S ladder.
 - [Indicator-Donchian](/Indicators/Indicator-Donchian) — the raw high-low channel.
 - [Indicator-CentralPivotRange](/Indicators/Indicator-CentralPivotRange) — pivot central range.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All pivot indicators](/Indicators-Overview#pivots-s-r)

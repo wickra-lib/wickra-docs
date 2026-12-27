@@ -33,7 +33,7 @@ Source: `crates/wickra-core/src/indicators/win_rate.rs`.
 
 | Name     | Type    | Default | Valid range | Source | Description |
 |----------|---------|---------|-------------|--------|-------------|
-| `period` | `usize` | none    | `>= 1`      | `win_rate.rs:46` | Window of returns. `0` errors with `Error::PeriodZero`. |
+| `period` | `usize` | `20` (Python) | `>= 1`      | `win_rate.rs:46` | Window of returns; the rate moves in steps of `1 / period`. |
 
 ## Inputs / Outputs
 
@@ -45,13 +45,11 @@ use wickra::{Indicator, WinRate};
 const _: fn(&mut WinRate, f64) -> Option<f64> = <WinRate as Indicator>::update;
 ```
 
-Python streams as `float | None`, batches as an `array.array('d')`. Node streams
-as `number | null`, batches as `Array<number>`.
+Only the sign of a return is looked at. [Signatures](/Conventions#signatures): one return.
 
 ## Warmup
 
-`warmup_period() == period`. The unit test `accessors_and_metadata` pins
-`warmup_period() == 20` for `period = 20`.
+`warmup_period() == period`. The share is always taken of `period` returns, never of fewer.
 
 ## Edge cases
 
@@ -147,4 +145,4 @@ A standard trade statistic; see Van Tharp, *Trade Your Way to Financial Freedom*
 
 - [Indicator-Expectancy](/Indicators/Indicator-Expectancy) — per-trade edge in risk units.
 - [Indicator-ProfitFactor](/Indicators/Indicator-ProfitFactor) — gross profit / gross loss.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All risk indicators](/Indicators-Overview#risk-performance)
