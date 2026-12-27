@@ -46,7 +46,7 @@ deterministic.
 
 | Name       | Type    | Valid range | Description |
 |------------|---------|-------------|-------------|
-| `box_size` | `f64`   | finite, `> 0` | Price height of one box. Non-finite or non-positive errors with `Error::InvalidPeriod`. |
+| `box_size` | `f64`   | finite, `> 0` | Price height of one box. |
 | `reversal` | `usize` | `>= 1` | Boxes of opposite movement needed to start a new column (classically 3). `0` errors with `Error::PeriodZero`. |
 
 ## Inputs / Outputs
@@ -172,5 +172,5 @@ late 19th century); the box-and-reversal method is detailed in Thomas Dorsey's
 ## See also
 
 - [Indicator-RenkoBars](/Indicators/Indicator-RenkoBars) — fixed box-size bricks.
-- [Indicator-KagiBars](/Indicators/Indicator-KagiBars) — reversal-amount line segments.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [KagiBars](/Indicators/Indicator-KagiBars) — also turns on a reversal amount, but without a box grid.
+- [All bar builders](/Indicators-Overview#alt-chart-bars)

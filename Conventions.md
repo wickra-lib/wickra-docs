@@ -80,8 +80,10 @@ more for every scalar indicator on hostile input. [Streaming vs Batch](Streaming
 
 The [alternative bar builders](/Indicators-Overview#alt-chart-bars) are the
 exception in shape, not in value: one candle can complete no bar, one or several, so
-`update` returns a list and `batch` returns all completed bars in order
-(`batch_concatenates_completed_bars`).
+`update` returns a list and `batch` returns all completed bars in order, which is what
+calling `update` candle by candle and joining the lists gives
+(`batch_concatenates_completed_bars`). They implement `BarBuilder`, not `Indicator`: they
+have no warmup and cannot be a link of a [chain](Indicator-Chaining).
 
 ## Warmup and readiness {#warmup}
 
@@ -112,7 +114,7 @@ is therefore said on its page: most ignore the value and keep their state.
 | Error | Raised for |
 |---|---|
 | `Error::PeriodZero` | a window length of `0` |
-| `Error::InvalidPeriod` | a window that breaks another rule, such as a fast period not below the slow one |
+| `Error::InvalidPeriod` | a window that breaks another rule, such as a fast period not below the slow one; a bar builder's size that is not finite and positive |
 | `Error::NonPositiveMultiplier` | a multiplier that is zero, negative or not finite |
 | `Error::InvalidParameter` | another real-valued parameter outside its range |
 

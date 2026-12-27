@@ -87,8 +87,8 @@ the close (equal to `run_length`).
 - **Flat tick.** An unchanged close extends the current run
   (`flat_tick_extends_run` pins this).
 - **Reset.** `reset()` clears the run and previous close (`reset_clears_state`).
-- **Batch.** `batch` concatenates completed bars; length is data-dependent
-  (`batch_concatenates_completed_bars` pins this).
+- **Batch.** The list is short in chop and long in a trend, because only same-direction runs
+  close a bar.
 
 ## Examples
 
@@ -149,8 +149,7 @@ for candle in feed {
 }
 ```
 
-`batch` is equivalent to replaying `update` candle-by-candle and concatenating
-(`batch_concatenates_completed_bars` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch), bar for bar.
 
 ## Interpretation
 
@@ -167,15 +166,15 @@ for candle in feed {
   EWMA estimator for stationary bar frequency.
 - **Flat handling.** Unchanged closes extend the run here — for strict tick rules,
   pre-filter flat candles.
-- **Not an `Indicator`.** No warmup, emits a `Vec`, cannot join a `Chain`.
+- **Expecting one value per candle.** Most candles only lengthen the run and return an empty
+  list.
 
 ## References
 
-López de Prado, M. (2018), *Advances in Financial Machine Learning*, ch. 2 —
-run bars and the EWMA run-length estimator.
+[López de Prado, 2018](/Conventions#books), ch. 2 — run bars and the EWMA run-length estimator.
 
 ## See also
 
 - [Indicator-ImbalanceBars](/Indicators/Indicator-ImbalanceBars) — net signed flow.
 - [Indicator-TickBars](/Indicators/Indicator-TickBars) — equal trade count.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All bar builders](/Indicators-Overview#alt-chart-bars)

@@ -34,7 +34,7 @@ over long histories. Source: `crates/wickra-core/src/indicators/volume_bars.rs`.
 
 | Name             | Type  | Default  | Valid range    | Source | Description |
 |------------------|-------|----------|----------------|--------|-------------|
-| `volume_per_bar` | `f64` | `1000.0` | finite, `> 0`  | `volume_bars.rs:60` | Volume threshold per bar. Non-finite or non-positive errors with `Error::InvalidPeriod`. |
+| `volume_per_bar` | `f64` | `1000.0` | finite, `> 0`  | `volume_bars.rs:60` | Volume threshold per bar. |
 
 The `volume_per_bar` and `accumulated` getters expose the configuration and the
 in-progress volume.
@@ -63,8 +63,8 @@ list[tuple]`; Node `update(open, high, low, close, volume) -> VolumeBar[]`. No
 - **Below threshold.** Volume short of the threshold emits nothing
   (`below_threshold_emits_nothing` pins this).
 - **Reset.** `reset()` discards the in-progress bar (`reset_clears_state` pins this).
-- **Batch.** `batch` concatenates completed bars; length is data-dependent
-  (`batch_concatenates_completed_bars` pins this).
+- **Batch.** A busy session returns many bars and a quiet one few; that is the point of
+  sampling by volume.
 
 ## Examples
 
@@ -123,8 +123,7 @@ for candle in feed {
 }
 ```
 
-`batch` is equivalent to replaying `update` candle-by-candle and concatenating
-(`batch_concatenates_completed_bars` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch), bar for bar.
 
 ## Interpretation
 
@@ -142,16 +141,16 @@ for candle in feed {
   one candle per trade.
 - **Overshoot.** The closing bar keeps the crossing candle's excess volume, so bar
   volumes are `>= volume_per_bar`, not exactly equal.
-- **Not an `Indicator`.** No warmup, emits a `Vec`, cannot join a `Chain`.
+- **Aligning bars with the clock.** A `VolumeBar` carries no time stamp. Keep the time of the
+  candle that returned it if you want to join it to another series.
 
 ## References
 
-López de Prado, M. (2018), *Advances in Financial Machine Learning*, ch. 2 —
-information-driven bars.
+[López de Prado, 2018](/Conventions#books), ch. 2 — information-driven bars.
 
 ## See also
 
 - [Indicator-TickBars](/Indicators/Indicator-TickBars) — equal trade count.
-- [Indicator-DollarBars](/Indicators/Indicator-DollarBars) — equal traded value.
-- [Indicator-ImbalanceBars](/Indicators/Indicator-ImbalanceBars) — order-flow imbalance.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [DollarBars](/Indicators/Indicator-DollarBars) — stays comparable when the price level moves.
+- [ImbalanceBars](/Indicators/Indicator-ImbalanceBars) — volume with a sign.
+- [All bar builders](/Indicators-Overview#alt-chart-bars)

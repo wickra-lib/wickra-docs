@@ -37,7 +37,7 @@ the `range` grid relative to the seed. Source:
 
 | Name    | Type  | Default | Valid range        | Source | Description |
 |---------|-------|---------|--------------------|--------|-------------|
-| `range` | `f64` | `1.0`   | finite, `> 0`      | `range_bars.rs:54` | Price increment per bar. Non-finite or non-positive errors with `Error::InvalidPeriod`. |
+| `range` | `f64` | `1.0`   | finite, `> 0`      | `range_bars.rs:54` | Price increment per bar. |
 
 The `range` and `anchor` getters expose the configuration and current state.
 
@@ -162,5 +162,5 @@ bar sampling, and the broader range-bar literature.
 ## See also
 
 - [Indicator-RenkoBars](/Indicators/Indicator-RenkoBars) — fixed bricks with a reversal penalty.
-- [Indicator-KagiBars](/Indicators/Indicator-KagiBars) — reversal-amount line segments.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [KagiBars](/Indicators/Indicator-KagiBars) — segments of any length, ended by a retrace.
+- [All bar builders](/Indicators-Overview#alt-chart-bars)
