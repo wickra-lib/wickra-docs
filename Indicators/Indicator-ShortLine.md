@@ -1,4 +1,4 @@
-# ShortLine
+# Short Line Candlestick Pattern
 
 > A single candle whose range is *shorter* than the recent average while
 > its body still dominates that (small) range — a compact directional bar.
@@ -51,17 +51,12 @@ use wickra::{Indicator, ShortLine, Candle};
 const _: fn(&mut ShortLine, Candle) -> Option<f64> = <ShortLine as Indicator>::update;
 ```
 
-- **Always emits a value.** Never `None`; warmup and no-match bars return `0.0`.
-- **Node.** `update(open, high, low, close)` → `number`; `batch(open, high, low,
-  close)` → `Array<number>`.
-- **Python.** `update(candle)` → `float`; `batch(open, high, low, close)` → 1-D
-  `array.array('d')` (`0.0` while the rolling average fills).
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == period` (default `5`). The first `period` candles return
-`0.0` while the rolling average fills (`warmup_returns_zero`,
-`accessors_and_metadata`).
+`warmup_period() == period`. "Short" needs a yardstick: until `period` earlier
+ranges are averaged, five by default, every candle answers `None`.
 
 ## Edge cases
 
@@ -69,8 +64,7 @@ const _: fn(&mut ShortLine, Candle) -> Option<f64> = <ShortLine as Indicator>::u
   (`wide_range_yields_zero`).
 - **Short range, small body.** A compact range with an indecisive body yields
   `0.0` (`short_range_small_body_yields_zero`).
-- **Reset.** `reset()` clears the rolling-range buffer and restarts warmup
-  (`reset_clears_state`).
+- **Reset** throws the averaged ranges away.
 
 ## Examples
 
@@ -94,7 +88,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-[Some(0.0), Some(0.0), Some(0.0), Some(0.0), Some(0.0), Some(1.0)]
+[None, None, None, None, None, Some(1.0)]
 ```
 
 The sixth bar's range `1.1` is below the `3.0` baseline yet its body dominates —
@@ -111,7 +105,7 @@ h = np.array([13.0]*5 + [11.0])
 l = np.array([10.0]*5 + [9.9])
 c = np.array([12.0]*5 + [10.9])
 
-print(ta.ShortLine().batch(o, h, l, c))  # [0. 0. 0. 0. 0. 1.]
+print(ta.ShortLine().batch(o, h, l, c))  # nan while the average fills, then 1.0
 ```
 
 ### Node
@@ -156,10 +150,10 @@ for bar in candle_stream {
 
 ## References
 
-- Steve Nison, *Japanese Candlestick Charting Techniques* (1991).
+- [Nison, 1991](/Conventions#books)
 
 ## See also
 
 - [LongLine](/Indicators/Indicator-LongLine) — the high-range counterpart.
 - [SpinningTop](/Indicators/Indicator-SpinningTop) — small body, larger shadows.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All candlestick patterns](/Indicators-Overview#candlestick-patterns)

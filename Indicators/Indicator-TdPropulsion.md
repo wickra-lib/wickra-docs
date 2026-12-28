@@ -1,4 +1,4 @@
-# TdPropulsion
+# TD Propulsion (DeMark)
 
 > Tom DeMark's TD Propulsion — a two-bar continuation thrust: open on the trend
 > side of the prior close, then close beyond the prior bar's extreme.
@@ -62,10 +62,8 @@ low, close)`; Node `update(open, high, low, close)` / `batch(...)`.
   (`propulsion_up` pins this).
 - **Down thrust.** The mirror → `−1` (`propulsion_down` pins this).
 - **No thrust → 0.** (`no_thrust_is_zero` pins this).
-- **Finiteness.** `Candle::new` rejects non-finite fields, so no in-method guard
-  is needed.
-- **Reset.** `td.reset()` clears the prior bar and the last value
-  (`reset_clears_state`).
+- **Reset.** `td.reset()` removes the close and the range a thrust is measured against; they
+  come back with the next candle (`reset_clears_state`).
 
 ## Examples
 
@@ -121,8 +119,7 @@ for candle in feed {
 }
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -143,11 +140,11 @@ Streaming `update` and `batch` are equivalent tick-for-tick
 
 ## References
 
-Perl, J. (2008), *DeMark Indicators*, Bloomberg Press.
+[Perl, 2008](/Conventions#books).
 
 ## See also
 
 - [Indicator-TdSetup](/Indicators/Indicator-TdSetup) — the DeMark setup count.
 - [Indicator-TdTrap](/Indicators/Indicator-TdTrap) — inside-bar breakout.
 - [Indicator-Marubozu](/Indicators/Indicator-Marubozu) — full-body thrust bar.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All DeMark indicators](/Indicators-Overview#demark)

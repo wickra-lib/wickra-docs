@@ -1,4 +1,4 @@
-# ClosingMarubozu
+# Closing Marubozu Candlestick Pattern
 
 > Single-bar strong-momentum candle with a long body and **no shadow on
 > the close end**. White closes right at the high; black closes right at
@@ -49,11 +49,8 @@ use wickra::{Indicator, ClosingMarubozu, Candle};
 const _: fn(&mut ClosingMarubozu, Candle) -> Option<f64> = <ClosingMarubozu as Indicator>::update;
 ```
 
-- **Always emits a value.** Never `None`; non-matching bars return `0.0`.
-- **Node.** `update(open, high, low, close)` → `number`; `batch(open, high, low,
-  close)` → `Array<number>`.
-- **Python.** `update(candle)` → `float`; `batch(open, high, low, close)` → 1-D
-  `array.array('d')` (`0.0` on no-match).
+- No pattern is `0.0`, never `None`.
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
@@ -158,11 +155,11 @@ for bar in candle_stream {
 
 ## References
 
-- Steve Nison, *Japanese Candlestick Charting Techniques* (1991).
+- [Nison, 1991](/Conventions#books)
 
 ## See also
 
 - [Marubozu](/Indicators/Indicator-Marubozu) — both ends shaved.
 - [OpeningMarubozu](/Indicators/Indicator-OpeningMarubozu) — the open end shaved instead.
 - [BeltHold](/Indicators/Indicator-BeltHold) — opens at the extreme and runs the other way.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All candlestick patterns](/Indicators-Overview#candlestick-patterns)

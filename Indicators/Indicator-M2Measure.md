@@ -1,4 +1,4 @@
-# M2Measure
+# Modigliani M2 Measure
 
 > The Modigliani–Modigliani measure — the Sharpe ratio rescaled into the
 > benchmark's return units.
@@ -11,7 +11,7 @@
 | Input type | `f64` (per-period returns) |
 | Output type | `f64` (per-period return units) |
 | Output range | unbounded |
-| Default parameters | `(period = 20, risk_free = 0.0, benchmark_stddev = 0.02)` (Python) |
+| Default parameters | none, all three are required |
 | Warmup period | `period` |
 | Interpretation | Risk-matched return: higher beats the benchmark on equal volatility. |
 
@@ -35,9 +35,9 @@ Sharpe ratio is undefined, and the indicator reports `0.0`. Source:
 
 | Name               | Type    | Default        | Valid range      | Source | Description |
 |--------------------|---------|----------------|------------------|--------|-------------|
-| `period`           | `usize` | `20` (Python)  | `>= 2`           | `m2_measure.rs:60` | Window of returns. `< 2` errors with `Error::InvalidPeriod`. |
-| `risk_free`        | `f64`   | `0.0`          | finite           | `m2_measure.rs:65` | Per-period risk-free rate. |
-| `benchmark_stddev` | `f64`   | `0.02`         | finite, `>= 0`   | `m2_measure.rs:65` | Per-period benchmark volatility. Negative/non-finite errors with `Error::InvalidParameter`. |
+| `period`           | `usize` | none           | `>= 2`           | `m2_measure.rs:60` | Window of returns. `< 2` errors with `Error::InvalidPeriod`. |
+| `risk_free`        | `f64`   | none           | finite           | `m2_measure.rs:65` | Per-period risk-free rate. |
+| `benchmark_stddev` | `f64`   | none           | finite, `>= 0`   | `m2_measure.rs:65` | Per-period benchmark volatility. Negative/non-finite errors with `Error::InvalidParameter`. |
 
 The `period`, `risk_free`, and `benchmark_stddev` getters return the configuration.
 
@@ -51,13 +51,14 @@ use wickra::{Indicator, M2Measure};
 const _: fn(&mut M2Measure, f64) -> Option<f64> = <M2Measure as Indicator>::update;
 ```
 
-An `f64` return in, an `Option<f64>` out. Python `update(ret)` / `batch(returns)`
-(NaN warmup); Node `update(ret)` / `batch(returns[])` (null warmup).
+Returns, risk-free rate and `benchmark_stddev` must belong to the same period length: daily
+returns need a daily benchmark volatility.
+[Signatures](/Conventions#signatures): one return.
 
 ## Warmup
 
-`warmup_period() == period`. The first value lands once `period` returns are seen
-(`reference_value` exercises the emission at index `period − 1`).
+`warmup_period() == period`. The benchmark needs none, because its volatility is a constant
+you pass in.
 
 ## Edge cases
 
@@ -65,7 +66,7 @@ An `f64` return in, an `Option<f64>` out. Python `update(ret)` / `batch(returns)
   → `Sharpe · 0.02` (`reference_value` pins this).
 - **Constant returns.** A flat window has zero volatility and reports `0.0`
   (`constant_returns_yield_zero` pins this).
-- **Non-finite input.** A NaN/∞ return is skipped (`ignores_non_finite_input`).
+- **NaN or infinity** [is skipped](/Conventions#invalid-input).
 - **Invalid `benchmark_stddev`.** Negative or non-finite errors at construction
   (`rejects_invalid_benchmark_stddev` pins this).
 - **Reset.** `m2.reset()` clears the window and running sums (`reset_clears_state`).
@@ -124,8 +125,7 @@ for r in monthly_returns {
 }
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -154,4 +154,4 @@ Portfolio Management — the M² measure.
 
 - [Indicator-SharpeRatio](/Indicators/Indicator-SharpeRatio) — the underlying ratio.
 - [Indicator-KRatio](/Indicators/Indicator-KRatio) — equity-curve consistency.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All risk indicators](/Indicators-Overview#risk-performance)

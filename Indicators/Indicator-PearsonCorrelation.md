@@ -17,6 +17,19 @@
 | Warmup period       | `period`                                                             |
 | Interpretation      | Linear association strength                                           |
 
+## When to use it
+
+Use Pearson correlation to measure how closely two series move together in a
+straight-line sense, from `−1` (opposite) through `0` (unrelated) to `+1`
+(together). It drives diversification — two assets with a low or negative
+correlation smooth a combined equity curve — and it checks whether a hedge or a
+pair is still holding. Correlations change with regimes, so read the rolling
+value, not one figure. Fed prices, it mostly measures shared trend; feed it
+returns for the relationship between moves. The
+[Spearman correlation](/Indicators/Indicator-SpearmanCorrelation) ranks first and resists
+outliers, [beta](/Indicators/Indicator-Beta) gives the size of the relationship, and
+[autocorrelation](/Indicators/Indicator-Autocorrelation) compares a series with its own past.
+
 ## Formula
 
 ```

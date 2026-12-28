@@ -1,4 +1,4 @@
-# VolumeWeightedSr
+# Volume-Weighted Support and Resistance (VolumeWeightedSr)
 
 > A support/resistance band whose edges are the volume-weighted average of recent
 > lows and highs — levels gravitate to where trading actually happened.
@@ -14,6 +14,17 @@
 | Default parameters | `(period = 20)` (Python) |
 | Warmup period | `period` |
 | Interpretation | Volume-weighted band; edges are sticky S/R levels. |
+
+## When to use it
+
+Use volume-weighted support and resistance for levels set by where trading
+happened rather than by the extreme wicks: the edges are the volume-weighted
+averages of the window's lows and highs. Heavy volume at a level pulls the edge
+toward it, so the band marks prices the market accepted. Trade reversals at the
+edges in a range, and read a widening band as a volume-backed expansion. A
+[Donchian channel](/Indicators/Indicator-Donchian) uses the raw extremes instead, and a
+[volume profile](/Indicators/Indicator-VolumeProfile) maps volume across every price; where its
+point of control agrees with an edge, the level is stronger.
 
 ## Formula
 
@@ -67,8 +78,6 @@ a `(support, resistance)` tuple from `update` and an `(n, 2)` array from
   (`weights_toward_high_volume_bars` pins this).
 - **Zero volume.** A volume-free window falls back to equal-weighted means
   (`zero_volume_falls_back_to_equal_weight` pins this).
-- **Finiteness.** `Candle::new` rejects non-finite fields, so no in-method guard
-  is needed.
 - **Reset.** `v.reset()` clears the windows, the running sums and the last value
   (`reset_clears_state`).
 
@@ -130,8 +139,7 @@ for i in 0..40 {
 println!("{last:?}");
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -160,4 +168,4 @@ Logue & Noser, 1988); the high/low band form is a common practitioner constructi
 - [Indicator-Donchian](/Indicators/Indicator-Donchian) — equal-weighted high/low channel.
 - [Indicator-Vwap](/Indicators/Indicator-Vwap) — volume-weighted average price.
 - [Indicator-VolumeProfile](/Indicators/Indicator-VolumeProfile) — full volume-at-price profile.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All pivot indicators](/Indicators-Overview#pivots-s-r)

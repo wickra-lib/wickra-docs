@@ -1,4 +1,4 @@
-# GD
+# Generalized DEMA (GD)
 
 > Generalized DEMA — Tim Tillson's volume-factor double EMA
 > `(1 + v)·EMA − v·EMA(EMA)`, the building block of the [`T3`](/Indicators/Indicator-T3)
@@ -40,7 +40,7 @@ Source: `crates/wickra-core/src/indicators/generalized_dema.rs`.
 
 | Name     | Type    | Default | Valid range | Source | Description |
 |----------|---------|---------|-------------|--------|-------------|
-| `period` | `usize` | none    | `>= 1`        | `generalized_dema.rs:48` | Shared EMA period. `period = 0` errors with `Error::PeriodZero`. |
+| `period` | `usize` | none    | `>= 1`        | `generalized_dema.rs:48` | Length of both EMAs. |
 | `v`      | `f64`   | `0.7` (binding) | `[0.0, 1.0]` | `generalized_dema.rs:52` | Volume factor. Non-finite or out-of-range errors with `Error::InvalidPeriod`. |
 
 (Python class `wickra.GD(period, v=0.7)`; Node `new ta.GD(period, v)`.)
@@ -56,8 +56,7 @@ const _: fn(&mut GeneralizedDema, f64) -> Option<f64> =
     <GeneralizedDema as Indicator>::update;
 ```
 
-Python returns `float | None` (streaming) / `array.array('d')` (batch, `NaN` for
-warmup). Node returns `number | null` / `Array<number>` with `NaN`.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -102,7 +101,7 @@ Output:
 
 ```
 warmup_period = 9
-[None, None, None, None, None, None, None, None, Some(8.4), Some(9.4), Some(10.4), Some(11.4), Some(12.4), Some(13.4), Some(14.4), Some(15.4), Some(16.4), Some(17.4), Some(18.4), Some(19.4)]
+[None, None, None, None, None, None, None, None, Some(8.4), Some(9.4), Some(10.399999999999999), Some(11.4), Some(12.400000000000002), Some(13.400000000000002), Some(14.4), Some(15.400000000000002), Some(16.400000000000006), Some(17.400000000000006), Some(18.400000000000002), Some(19.4)]
 ```
 
 On the linear ramp `1, 2, …, 20` the first `Some` lands at index 8 (the 9th
@@ -118,7 +117,7 @@ import wickra as ta
 gd = ta.GD(5, 0.7)
 out = gd.batch(np.arange(1.0, 21.0))
 print("warmup_period =", gd.warmup_period())
-print(out)
+print(np.asarray(out))
 ```
 
 Output:
@@ -143,9 +142,16 @@ Output:
 
 ```
 [
-  NaN, NaN, NaN, NaN, NaN, NaN, NaN, NaN,
-  8.4, 9.4, 10.4, 11.4, 12.4, 13.4, 14.4,
-  15.4, 16.4, 17.4, 18.4, 19.4
+                 NaN,                NaN,
+                 NaN,                NaN,
+                 NaN,                NaN,
+                 NaN,                NaN,
+                 8.4,                9.4,
+  10.399999999999999,               11.4,
+  12.400000000000002, 13.400000000000002,
+                14.4, 15.400000000000002,
+  16.400000000000006, 17.400000000000006,
+  18.400000000000002,               19.4
 ]
 warmupPeriod: 9
 ```
@@ -195,4 +201,4 @@ application (T3).
 - [Indicator-Dema](/Indicators/Indicator-Dema) — GD at `v = 1`.
 - [Indicator-Ema](/Indicators/Indicator-Ema) — GD at `v = 0`, the building block.
 - [Indicator-T3](/Indicators/Indicator-T3) — GD applied three times with the binomial volume factor.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All moving averages](/Indicators-Overview#moving-averages)

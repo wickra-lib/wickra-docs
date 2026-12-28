@@ -1,4 +1,8 @@
-# TrendStrengthIndex
+---
+title: "Trend Strength Index — Formula, Indicator & Code"
+---
+
+# Trend Strength Index
 
 > Trend Strength Index — the signed coefficient of determination (`r²`) of a
 > linear regression of price against time: how cleanly, and in which direction,
@@ -15,6 +19,19 @@
 | Default parameters | `period` is required |
 | Warmup period (`warmup_period()`) | `period` |
 | Interpretation | Linear trend quality (`r²`), polarised by the regression slope. |
+
+## What is the Trend Strength Index?
+
+The Trend Strength Index measures how cleanly a market has trended over a
+window: it fits a straight line to price against time and reports the fit's
+r², signed by the direction of the slope. `+1` is a perfectly straight advance,
+`−1` a perfectly straight decline, and values near `0` mean no linear structure
+— a range or noise. It answers whether there is a trend, how strong, and which
+way, in one number, which makes it a regime filter: run trend-following rules
+when its absolute value is high. It is not the True Strength Index, a
+double-smoothed momentum oscillator that shares the abbreviation. [R²](/Indicators/Indicator-RSquared)
+is the unsigned fit, and the [Choppiness Index](/Indicators/Indicator-ChoppinessIndex) a
+range-based trend filter.
 
 ## Formula
 
@@ -55,9 +72,7 @@ const _: fn(&mut TrendStrengthIndex, f64) -> Option<f64> =
     <TrendStrengthIndex as Indicator>::update;
 ```
 
-Scalar in, scalar out. Python returns `float | None` (streaming) /
-`array.array('d')` (batch, `NaN` for warmup). Node returns `number | null` /
-`Array<number>` with `NaN`.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -76,7 +91,7 @@ the first reading (bar `period`, index `period − 1`). Pinned by
 - **Noisy trend.** `noisy_trend_is_between`: an upward drift with a sawtooth
   gives a positive reading strictly inside `(0, 1)`.
 - **Reset.** `reset_clears_state` empties the window buffer.
-- **Streaming/batch:** `batch_equals_streaming`.
+- [Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Examples
 
@@ -183,4 +198,4 @@ gauge.
 
 - [Indicator-LinearRegression](/Indicators/Indicator-LinearRegression) — the fitted regression line itself.
 - [Indicator-ChoppinessIndex](/Indicators/Indicator-ChoppinessIndex) — a complementary trend-vs-range gauge.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All trend indicators](/Indicators-Overview#trend-directional)

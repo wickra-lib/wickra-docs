@@ -1,4 +1,4 @@
-# ParkinsonVolatility
+# Parkinson Volatility
 
 > High-low realised-volatility estimator. Roughly 5× more statistically
 > efficient than close-to-close stddev under driftless Geometric Brownian
@@ -39,10 +39,9 @@ estimator.
 | `period`          | `usize` | `20`    | `>= 1`     | `ParkinsonVolatility::new` (`parkinson.rs:70`) |
 | `trading_periods` | `usize` | `252`   | `>= 1`     | `parkinson.rs:70` |
 
-Either parameter `== 0` returns [`Error::PeriodZero`]. The output is
-multiplied by `100` so it reads as a percent. Python defaults come from
-`#[pyo3(signature = (period=20, trading_periods=252))]`; the Node
-constructor takes both arguments explicitly.
+The output is multiplied by `100` so it reads as a percent. Python assumes 20 daily bars and
+252 trading days a year; for hourly crypto bars you would pass `24 · 365`. Neither value
+may be [`0`](/Conventions#errors).
 
 ## Inputs / Outputs
 
@@ -62,9 +61,7 @@ Only `high` and `low` are read, so both bindings take just those two series.
 ## Warmup
 
 `warmup_period()` returns `period`. The first `period − 1` bars only fill
-the rolling window; the `period`-th bar produces the first value. Pinned by
-`first_emission_at_warmup_period` (period 5: bars 1–4 return `None`, bar 5
-emits).
+the rolling window; the `period`-th bar produces the first value.
 
 ## Edge cases
 
@@ -144,8 +141,8 @@ only the high-low spread:
 
 ## See also
 
-- [HistoricalVolatility](/Indicators/Indicator-HistoricalVolatility) — close-to-close
-  baseline.
+- [HistoricalVolatility](/Indicators/Indicator-HistoricalVolatility) — the estimate to take
+  when highs and lows are not reliable.
 - [GarmanKlassVolatility](/Indicators/Indicator-GarmanKlassVolatility) — adds an
   open-to-close term; ~7.4× efficient.
 - [RogersSatchellVolatility](/Indicators/Indicator-RogersSatchellVolatility) — drift-free

@@ -49,17 +49,15 @@ const _: fn(&mut wickra::GoldenPocket, wickra::Candle) -> Option<wickra::GoldenP
 
 ## Warmup
 
-`warmup_period() == 2`. Two confirmed pivots define the leg; before that `update`
-returns `None`. Pinned by tests `accessors_and_metadata` and
-`no_output_before_two_pivots`.
+`warmup_period()` reports `2`, the ends of the leg the pocket lies in. The zone itself
+shows up on the third bar at the earliest, when the second end can be confirmed.
 
 ## Edge cases
 
 - **Band of a confirmed down leg** is exact (test `zone_of_a_down_leg`).
 - **Band stays sorted (`low <= high`) for an up leg** where the edges flip (test
   `band_is_sorted_for_an_up_leg`).
-- **`reset` clears all state** (test `reset_clears_state`).
-- **Streaming equals batch** (test `batch_equals_streaming`).
+- **Reset** drops the leg; there is no zone until a new one is confirmed.
 
 ## Examples
 
@@ -138,7 +136,7 @@ for o, h, l, c, v, ts in candle_feed:
 
 ## References
 
-- Fischer, R. *Fibonacci Applications and Strategies for Traders* (1993).
+- [Fischer, 1993](/Conventions#books)
 
 ## See also
 

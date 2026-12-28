@@ -1,4 +1,4 @@
-# MedianChannel
+# Median Channel (Robust Bollinger)
 
 > A robust analogue of Bollinger Bands: centre on the rolling median, size by
 > the median absolute deviation (MAD). 50% breakdown point — outliers barely
@@ -13,7 +13,7 @@
 | Output type | `MedianChannelOutput { upper, middle, lower }` |
 | Output range | unbounded; `lower ≤ middle ≤ upper` |
 | Default parameters | `period = 20`, `multiplier = 2.0` |
-| Warmup period | `period` (exact — first emission on bar `period`) |
+| Warmup period | `period` |
 | Interpretation | Robust Bollinger: median centreline, MAD-scaled width — unmoved by spikes and gaps. |
 
 ## Formula
@@ -41,10 +41,8 @@ type-7 interpolation shared with
 | `period`     | `usize` | `20`    | `>= 1`        | `MedianChannel::new` (`median_channel.rs:67`) |
 | `multiplier` | `f64`   | `2.0`   | finite, `> 0` | `median_channel.rs:67` |
 
-`period == 0` returns [`Error::PeriodZero`]; a non-finite or non-positive
-`multiplier` returns [`Error::NonPositiveMultiplier`]. Python defaults come from
-`#[pyo3(signature = (period=20, multiplier=2.0))]`; the Node constructor takes
-both arguments explicitly.
+Python takes `(20, 2.0)` like Bollinger Bands, which makes the two easy to compare. The
+[multiplier](/Conventions#errors) counts median absolute deviations, not standard ones.
 
 ## Inputs / Outputs
 
@@ -55,13 +53,8 @@ const _: fn(&mut MedianChannel, f64) -> Option<MedianChannelOutput> =
     <MedianChannel as Indicator>::update;
 ```
 
-- **Python streaming.** `update(value)` returns `(upper, middle, lower)` or `None`.
-- **Python batch.** `MedianChannel.batch(prices)` returns an `(n, 3)`
-  `Matrix` with columns `[upper, middle, lower]`; warmup rows are `NaN`.
-- **Node streaming.** `update(value)` returns a `{ upper, middle, lower }`
-  object or `null`.
-- **Node batch.** `batch(prices)` returns a flat `Array<number>` of length
-  `n * 3` interleaved per row `[u0, m0, l0, …]`.
+[Signatures](/Conventions#signatures): one price.
+Output: [three bands](/Conventions#bands).
 
 ## Warmup
 
@@ -118,7 +111,7 @@ import numpy as np
 import wickra as ta
 
 mc = ta.MedianChannel(5, 2.0)
-print(mc.batch(np.array([1.0, 2.0, 3.0, 4.0, 5.0])))
+print(np.array(mc.batch(np.array([1.0, 2.0, 3.0, 4.0, 5.0])).tolist()))
 ```
 
 Output:

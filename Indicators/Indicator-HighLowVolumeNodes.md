@@ -1,4 +1,4 @@
-# HighLowVolumeNodes
+# High and Low Volume Nodes (HVN/LVN)
 
 > The price levels of greatest (HVN) and least (LVN) acceptance in a rolling volume
 > profile — magnets and rejection zones.
@@ -34,7 +34,7 @@ through quickly, often marking the edge between balance areas. Source:
 | Name     | Type    | Default       | Valid range | Source | Description |
 |----------|---------|---------------|-------------|--------|-------------|
 | `period` | `usize` | `20` (Python) | `>= 1`      | `high_low_volume_nodes.rs:73` | Rolling profile window. |
-| `bins`   | `usize` | `24` (Python) | `>= 1`      | `high_low_volume_nodes.rs:73` | Price buckets. `0` for either errors with `Error::PeriodZero`. |
+| `bins`   | `usize` | `24` (Python) | `>= 1`      | `high_low_volume_nodes.rs:73` | Price buckets; more of them make each node narrower. |
 
 `params()` returns `(period, bins)`; `value` returns the current nodes if ready.
 
@@ -56,8 +56,8 @@ WASM mirrors the object with camelCase keys.
 
 ## Warmup
 
-`warmup_period() == period`. The profile window must fill first
-(`first_emission_at_warmup_period` pins this).
+`warmup_period() == period`. No node is named from a part-filled window
+(`first_emission_at_warmup_period`).
 
 ## Edge cases
 
@@ -66,8 +66,6 @@ WASM mirrors the object with camelCase keys.
 - **Finite levels.** Both nodes are finite prices (`hvn_at_or_above_low` pins this).
 - **Flat window.** A zero-span window puts both nodes at the price (guarded in the
   source).
-- **Finiteness.** `Candle::new` rejects non-finite fields, so no in-method guard
-  is needed.
 - **Reset.** `h.reset()` clears the window and the last value
   (`reset_clears_state`).
 
@@ -128,8 +126,7 @@ for candle in feed {
 }
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -155,7 +152,7 @@ Steidlmayer, J. P., & Dalton, J. F. — Market Profile theory; Dalton, J. F. (19
 
 ## See also
 
-- [Indicator-VolumeProfile](/Indicators/Indicator-VolumeProfile) — the full profile.
+- [Indicator-VolumeProfile](/Indicators/Indicator-VolumeProfile) — every bucket, not just the two extremes.
 - [Indicator-ValueArea](/Indicators/Indicator-ValueArea) — the 70% value area.
 - [Indicator-NakedPoc](/Indicators/Indicator-NakedPoc) — untested points of control.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All market-profile indicators](/Indicators-Overview#market-profile)

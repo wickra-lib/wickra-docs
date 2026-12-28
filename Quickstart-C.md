@@ -1,10 +1,16 @@
+---
+title: "C and C++ quickstart — wickra.h and the prebuilt library"
+description: "Wickra in C and C++: link the prebuilt libwickra, include wickra.h or the wickra.hpp wrapper, then stream an RSI and batch an SMA across the FFI boundary."
+---
+
 # Quickstart: C / C++
 
-> **Verified against the Rust reference.** Every one of Wickra's 515 indicators is replayed through all 10 languages and checked bit-for-bit against the Rust core's golden fixtures in CI — the math here is provably identical to every other binding ([how](FAQ#do-all-the-language-bindings-compute-the-same-values)).
+> **Checked directly and through the shims built on it.** `examples/c/golden_test.c` calls all 515 indicators through `wickra.h`, compiled once as C and once as C++, and ctest runs both on Linux, macOS and Windows; C#, Go, Java and R send their own golden suites through the same ABI ([tolerances](FAQ#do-all-the-language-bindings-compute-the-same-values)).
 
 A five-minute tour of the Wickra C ABI — the hub every C-capable language links
-against. By the end you will have streamed an RSI, run a batch SMA, and read a
-multi-output MACD across the FFI boundary.
+against. Each indicator is an opaque handle from `wickra_<name>_new` that you
+release with `wickra_<name>_free` exactly once; with it you push prices into an
+RSI, fill a caller-owned buffer from an SMA batch and read MACD's three outputs.
 
 ## Install
 
@@ -44,12 +50,12 @@ wickra_sma_reset(sma);                     /* back to a fresh state    */
 wickra_sma_free(sma);                      /* exactly once per _new    */
 ```
 
-`update` never revisits the history behind the tick. There is no RAII across
+There is no RAII across
 the C boundary, so every
 `wickra_<ind>_new` must be paired with exactly one `wickra_<ind>_free`. Every
 function is NULL-safe: a NULL handle yields `NaN` (or a no-op), never a crash.
 The alt-chart bar builders (`renko_bars`, `kagi_bars`, …) omit
-`warmup_period` / `is_ready` — a candle can complete 0..n bars, so they have no
+`warmup_period` / `is_ready`: a [bar builder](Conventions#streaming-equals-batch) has no
 warmup.
 
 ## Streaming and batch side by side
@@ -85,8 +91,8 @@ int main(void) {
 ```
 
 The first RSI value lands on tick 15 (`Rsi::new(14)` needs 14 diffs to seed
-Wilder's smoothing). Batch output is bit-for-bit identical to feeding the same
-inputs through `update` one at a time.
+Wilder's smoothing). `wickra_sma_batch` writes the values the loop would have given,
+[bit for bit](Conventions#streaming-equals-batch).
 
 ## The opt-in fast batch
 
@@ -102,15 +108,7 @@ wickra_ema_free(ema);
 free(out);
 ```
 
-The fast batch runs a SIMD kernel where the indicator has one (moving
-averages, RSI, ATR, MACD and MACDFIX, Bollinger Bands, the Chaikin oscillator, skewness,
-Pearson correlation and more). The kernel reassociates the arithmetic, so each
-value agrees with the exact batch to within a few units in the last place
-rather than bit for bit; `NaN` placement and length are identical, and the
-result is the same on every platform. Where an indicator has no kernel, the
-fast batch is the exact batch. Keep the exact batch wherever you compare
-against streaming bit for bit; reach for the fast one when throughput is the
-point. See [Streaming vs Batch](Streaming-vs-Batch#the-opt-in-fast-batch).
+Which indicators have a kernel, and why `wickra_ema_batch_fast` can differ from `wickra_ema_batch` in the last digits, is on [Streaming vs Batch](Streaming-vs-Batch#the-opt-in-fast-batch).
 
 ## Multi-output indicators
 
@@ -127,8 +125,8 @@ if (wickra_macd_indicator_update(macd, price, &m)) {
 wickra_macd_indicator_free(macd);
 ```
 
-Candle-input indicators (ATR, ADX, OBV, …) take the OHLCV fields plus a
-timestamp, e.g. `wickra_atr_update(h, open, high, low, close, volume, timestamp)`.
+A candle is six plain arguments in C, there is no struct to fill:
+`wickra_atr_update(h, open, high, low, close, volume, timestamp)`.
 
 ## C++ — RAII over the same library
 
@@ -161,7 +159,6 @@ ctest --test-dir examples/c/build --output-on-failure
 ## See also
 
 - [Quickstart: Rust](Quickstart-Rust) — the native core the C ABI wraps.
-- [Streaming vs Batch](Streaming-vs-Batch) — the `batch == repeated update`
-  contract that holds across every binding.
-- [Indicators overview](Indicators-Overview) — the full catalogue.
-- Source: <https://github.com/wickra-lib/wickra>
+- [Streaming vs Batch](Streaming-vs-Batch) — when a loop over `update` is the better choice.
+- [Indicators overview](Indicators-Overview) — which `wickra_<ind>_new` you need.
+- Source: [`bindings/c`](https://github.com/wickra-lib/wickra/tree/main/bindings/c)

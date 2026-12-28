@@ -1,4 +1,4 @@
-# TickIndex
+# TICK Index
 
 > The TICK Index — the instantaneous net of advancing minus declining issues
 > across a universe. Unlike the cumulative A/D Line it is not accumulated: each
@@ -9,7 +9,7 @@
 | Item                | Value                                                       |
 |---------------------|-------------------------------------------------------------|
 | Family              | Market Breadth                                              |
-| Input type          | `CrossSection` — the per-symbol state of the whole universe |
+| Input type          | [`CrossSection`](/Conventions#cross-section) |
 | Output type         | `f64` (net issue count; may be negative)                   |
 | Output range        | `-N..=N` for a universe of `N` symbols                     |
 | Default parameters  | none                                                        |
@@ -23,8 +23,8 @@ tick = advancers - decliners   # per tick, by sign of each member's change; not 
 ```
 
 where `advancers` is the count of symbols with a positive `change` and `decliners`
-the count with a negative `change`. The reading oscillates around zero. Stateless
-per tick and O(universe size). See `crates/wickra-core/src/indicators/tick_index.rs`.
+the count with a negative `change`. The reading oscillates around zero. Source:
+`tick_index.rs`.
 
 ## Parameters
 
@@ -36,8 +36,6 @@ None. Construct with `TickIndex::new()`.
 
 ## Inputs / Outputs
 
-`Indicator<Input = CrossSection, Output = f64>`:
-
 ```rust
 use wickra::{CrossSection, Indicator, TickIndex};
 
@@ -45,12 +43,8 @@ const _: fn(&mut TickIndex, CrossSection) -> Option<f64> =
     <TickIndex as Indicator>::update;
 ```
 
-The bindings pass a tick as four equal-length parallel arrays:
-
-- **Python**: `update(change, volume, new_high, new_low)`; `batch(...)` returns a
-  `array.array('d')`.
-- **Node**: `update(change, volume, newHigh, newLow)`; `batch` returns `number[]`.
-- **WASM**: `update(change, volume, newHigh, newLow)` only; flag arrays are numeric.
+For an intraday TICK, `change` is the move since the last trade.
+[Signatures](/Conventions#cross-section): four arrays per tick.
 
 ## Warmup
 
@@ -63,9 +57,7 @@ The bindings pass a tick as four equal-length parallel arrays:
   `positive_when_advancers_lead`, `negative_when_decliners_lead`).
 - **Not cumulative.** Each reading is independent of the previous one (test
   `does_not_accumulate`).
-- **Reset.** `reset()` returns the indicator to not-ready (test
-  `reset_clears_state`).
-- **Invalid / empty universe.** Rejected at construction by `CrossSection::new`.
+- **Reset** only clears readiness.
 
 ## Examples
 
@@ -153,4 +145,4 @@ an uptick minus those on a downtick.
 - [Indicator-AbsoluteBreadthIndex](/Indicators/Indicator-AbsoluteBreadthIndex) — the magnitude
   of the same net.
 - [Indicator-AdvanceDecline](/Indicators/Indicator-AdvanceDecline) — the cumulative line.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All breadth indicators](/Indicators-Overview#market-breadth)

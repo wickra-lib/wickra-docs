@@ -1,4 +1,4 @@
-# PairwiseBeta
+# Pairwise Return Beta (PairwiseBeta)
 
 > Rolling OLS slope of one asset's **log-returns** on another's. Unlike
 > [Beta](/Indicators/Indicator-Beta), which regresses the raw inputs it is fed,
@@ -17,6 +17,17 @@
 | Default parameters  | `period = 20` (`>= 2`)                                  |
 | Warmup period       | `period + 1`                                            |
 | Interpretation      | Cross-asset return sensitivity                          |
+
+## When to use it
+
+Use the pairwise beta for the hedge ratio between two assets in return space.
+It turns both price series into log returns internally and regresses one on the
+other, so it is the conventional cross-asset beta: 1.3 means a 1 % move in `b`
+has come with a 1.3 % move in `a`. Plain [beta](/Indicators/Indicator-Beta) regresses whatever
+it is fed, so it needs returns as input to mean the same. The
+[pair spread z-score](/Indicators/Indicator-PairSpreadZScore) uses a hedge ratio to build a
+tradable spread, and [Pearson correlation](/Indicators/Indicator-PearsonCorrelation) says how
+reliable the relationship is.
 
 ## Formula
 
@@ -51,8 +62,8 @@ then `period` returns to fill the window.
 
 - **Flat benchmark returns.** `var(r_b) = 0`; the indicator returns `0.0`
   rather than NaN.
-- **Bad tick.** A non-positive or non-finite price breaks the return chain:
-  that sample is dropped and the next valid price re-seeds the reference.
+- **Bad tick.** If either price is not finite or not positive the pair is skipped. The next
+  good pair is measured from the last good one, so its return spans the gap.
 - **Reset.** Clears the previous-price reference and all running sums.
 
 ## Examples

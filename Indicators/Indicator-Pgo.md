@@ -1,4 +1,4 @@
-# PGO
+# Pretty Good Oscillator (PGO)
 
 > Pretty Good Oscillator — Mark Johnson's displacement of the close from
 > its `period`-bar SMA, normalised by the `period`-bar EMA of the True
@@ -34,9 +34,8 @@ comparable across instruments.
 |----------|---------|---------|------------|--------|
 | `period` | `usize` | `14`    | `>= 1`     | `Pgo::new` (`pgo.rs:52`) |
 
-`period == 0` returns [`Error::PeriodZero`]. Python default comes from
-`#[pyo3(signature = (period=14))]`; the Node constructor takes `period`
-explicitly. The public class is `PGO` in both bindings.
+Python's `PGO()` looks back 14 bars. The same `period` drives the SMA and the smoothing of
+the true range; `0` is [`PeriodZero`](/Conventions#errors).
 
 ## Inputs / Outputs
 
@@ -46,11 +45,7 @@ use wickra::{Indicator, Pgo, Candle};
 const _: fn(&mut Pgo, Candle) -> Option<f64> = <Pgo as Indicator>::update;
 ```
 
-- **Python.** `update(candle)` returns `float | None`;
-  `batch(high, low, close)` returns an `array.array('d')` with `NaN`
-  warmup.
-- **Node.** `update(high, low, close)` returns `number | null`;
-  `batch(high, low, close)` returns an `Array<number>` with `NaN` warmup.
+[Signatures](/Conventions#signatures): high, low, close.
 
 ## Warmup
 

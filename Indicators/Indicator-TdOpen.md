@@ -42,10 +42,9 @@ None — `TdOpen::new()` takes no arguments.
 
 ## Inputs / Outputs
 
-`Indicator<Input = Candle, Output = f64>`. Python:
-`TdOpen().batch(open, high, low)` returns an `array.array('d')`
-(first bar is `NaN`). Node: same shape; `update(candle)`
-returns `number | null`.
+`batch(open, high, low, close)` takes all four prices in every binding, although the close
+is never read: a gap is judged by the open and by how far the bar trades back.
+[Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 

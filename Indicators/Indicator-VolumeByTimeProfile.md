@@ -15,6 +15,18 @@
 | Warmup period      | `1`                                                        |
 | Interpretation     | Intraday liquidity / participation curve                  |
 
+## When to use it
+
+Use the volume-by-time profile to see when a market is liquid: the mean volume
+in each time bucket of the local day, usually a U shape heavy at the open and
+close. Execution algorithms schedule child orders by it — trading more when the
+market is deep — and a VWAP execution weights its slices by exactly this curve.
+It also explains why a signal at midday moves price more than the same signal at
+the open. The [time-of-day return profile](/Indicators/Indicator-TimeOfDayReturnProfile) and
+[intraday volatility profile](/Indicators/Indicator-IntradayVolatilityProfile) map return and
+risk on the same buckets; [VWAP](/Indicators/Indicator-Vwap) is the benchmark that schedule
+aims for.
+
 ## Formula
 
 ```
@@ -31,7 +43,7 @@ See `crates/wickra-core/src/indicators/volume_by_time_profile.rs`.
 | `buckets`            | `usize` | `24`    | `> 0`      | `volume_by_time_profile.rs:39`  | Number of intraday slices. |
 | `utc_offset_minutes` | `i32`   | `0`     | none       | `volume_by_time_profile.rs:40`  | Shifts the instant before bucketing. |
 
-`VolumeByTimeProfile::new` returns `Error::PeriodZero` for `buckets == 0`.
+`buckets = 0` is [`PeriodZero`](/Conventions#errors).
 
 ## Inputs / Outputs
 
@@ -53,8 +65,8 @@ const _: fn(&mut wickra::VolumeByTimeProfile, wickra::Candle) -> Option<wickra::
 
 - **Emits from the first bar and means the volume** (test `emits_from_first_bar_and_means_volume`).
 - **Last bucket clamped** for a `23:59` bar (test `last_bucket_clamped`).
-- **Rejects `buckets == 0`** (test `rejects_zero_buckets`).
-- **Reset** clears all buckets (test `reset_clears_state`).
+- **Reset** forgets the summed volumes; the next bar already gives a profile with that one
+  bar in it (test `reset_clears_state`).
 
 ## Examples
 

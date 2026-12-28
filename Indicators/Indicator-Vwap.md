@@ -20,6 +20,18 @@ This page documents two distinct public types — jump straight to
 | Warmup period       | `1` for `Vwap`, `period` for `RollingVwap`                     |
 | Interpretation      | intraday fair-price benchmark for execution                    |
 
+## When to use it
+
+Use VWAP as the fair price of the session: the average price weighted by the
+volume traded at each price since the open. Institutions measure execution
+against it — buying below VWAP is a good fill — and intraday traders treat it as
+a magnet and a dividing line: above it the session's buyers are in profit, below
+it they are not. Wickra ships the cumulative session VWAP and a
+[rolling VWAP](/Indicators/Indicator-RollingVwap) over a fixed window;
+[anchored VWAP](/Indicators/Indicator-AnchoredVwap) starts from an event of your choice, and
+[VWAP standard-deviation bands](/Indicators/Indicator-VwapStdDevBands) frame the value area
+around it.
+
 ## Formula
 
 Both variants use the typical price `tp_t = (H_t + L_t + C_t) / 3`
@@ -273,20 +285,18 @@ console.log(rv.batch(high, low, close, volume));
 
 #### WASM
 
-```html
-<script type="module">
-  import init, { RollingVWAP } from './pkg/wickra_wasm.js';
-  await init();
-  const rv = new RollingVWAP(3);
-  const out = rv.batch(
-    new Float64Array([10, 20, 30, 40]),
-    new Float64Array([10, 20, 30, 40]),
-    new Float64Array([10, 20, 30, 40]),
-    new Float64Array([ 1,  3,  1,  2]),
-  );
-  console.log(Array.from(out));
-  // [ NaN, NaN, 20, 28.333333333333332 ]
-</script>
+```js
+import { RollingVWAP } from 'wickra-wasm';
+
+const rv = new RollingVWAP(3);
+const out = rv.batch(
+  new Float64Array([10, 20, 30, 40]),
+  new Float64Array([10, 20, 30, 40]),
+  new Float64Array([10, 20, 30, 40]),
+  new Float64Array([ 1,  3,  1,  2]),
+);
+console.log(Array.from(out));
+// [ NaN, NaN, 20, 28.333333333333332 ]
 ```
 
 ## Interpretation

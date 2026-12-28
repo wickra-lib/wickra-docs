@@ -20,6 +20,17 @@
 | Warmup period | `2 · period − 1` |
 | Interpretation | Volatility *direction*. `> 50` = up-bars are more volatile, `< 50` = down-bars are. |
 
+## When to use it
+
+Use Donald Dorsey's Relative Volatility Index to tell on which side volatility
+is expanding. It is built like the [RSI](/Indicators/Indicator-Rsi), but its input is the
+rolling [standard deviation](/Indicators/Indicator-StdDev) of the close, sorted into up bars
+and down bars: above 50, the up moves have been the more volatile; below 50, the
+down moves. Dorsey meant it as a confirmation filter for other signals — take a
+breakout only when this agrees — rather than a signal of its own. Do not confuse
+it with the [Relative Vigor Index](/Indicators/Indicator-Rvi), which shares the abbreviation
+and measures close-versus-open conviction.
+
 ## Formula
 
 ```
@@ -56,7 +67,7 @@ use wickra::{Indicator, RviVolatility};
 const _: fn(&mut RviVolatility, f64) -> Option<f64> = <RviVolatility as Indicator>::update;
 ```
 
-A single `f64` close in, an `Option<f64>` out in `[0, 100]`. Python maps this
+Closes in, a reading in `[0, 100]` out. Python maps this
 to `float | None` (`RVIVolatility.update`) / an `array.array('d')` with
 `NaN` warmup; Node to `number | null` / `Array<number>`.
 
@@ -79,8 +90,7 @@ bar, so the first ready value lands at index `2·period − 2`. For the default
   `pure_uptrend_saturates_to_one_hundred` / `pure_downtrend_saturates_to_zero`).
 - **Bounded.** The output is always within `[0, 100]` (test
   `output_is_bounded`).
-- **Non-finite input.** `NaN` and `±∞` are ignored — state is left untouched
-  and the previous value is returned (test `ignores_non_finite_input`).
+- **NaN or infinity** [is skipped](/Conventions#invalid-input).
 - **Reset.** `reset()` clears the stddev window, direction state and both
   Wilder accumulators.
 

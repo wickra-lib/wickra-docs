@@ -1,4 +1,4 @@
-# AutocorrelationPeriodogram
+# Autocorrelation Periodogram (Ehlers)
 
 > Ehlers' Autocorrelation Periodogram — estimates the market's **dominant cycle
 > period** by correlating a roofing-filtered price with lagged copies of itself.
@@ -14,6 +14,19 @@
 | Default parameters | `(min_period = 10, max_period = 48)` |
 | Warmup period | `max_period + 3` |
 | Interpretation | The current dominant cycle length; feed it to adaptive indicators. |
+
+## When to use it
+
+Use the periodogram when an indicator's look-back should follow the market's
+rhythm instead of a fixed number of bars. It reports the dominant cycle length,
+in bars, between `min_period` and `max_period`; half of it is a common period
+for a self-tuning [RSI](/Indicators/Indicator-Rsi), stochastic or moving average, which is what
+[Adaptive RSI](/Indicators/Indicator-AdaptiveRsi) does with an efficiency ratio instead. A
+stable reading means a clear cycle; a jumping one means the market is currently
+trending or noisy and cycle tools deserve less weight. Feed it a smooth series
+— it applies a [roofing filter](/Indicators/Indicator-RoofingFilter) internally — and compare
+it with the [Hilbert dominant cycle](/Indicators/Indicator-HilbertDominantCycle), which tracks
+faster but noisier.
 
 ## Formula
 
@@ -56,9 +69,8 @@ const _: fn(&mut AutocorrelationPeriodogram, f64) -> Option<f64> =
     <AutocorrelationPeriodogram as Indicator>::update;
 ```
 
-An `f64` in, an `Option<f64>` out (a cycle length). The Python binding takes a
-scalar for `update` and a 1-D numpy array for `batch` (NaN warmup); Node takes
-`update(value)` and `batch(values[])`.
+The output is a cycle length in bars, always between `min_period` and `max_period`.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -136,8 +148,7 @@ for i in 0..200 {
 println!("{last:?}"); // Some(20.42…)
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -167,4 +178,4 @@ autocorrelation periodogram).
 - [Indicator-RoofingFilter](/Indicators/Indicator-RoofingFilter) — the detrend/denoise front end.
 - [Indicator-AdaptiveRsi](/Indicators/Indicator-AdaptiveRsi) — an adaptive oscillator to drive with the cycle.
 - [Indicator-HilbertDominantCycle](/Indicators/Indicator-HilbertDominantCycle) — Hilbert-transform cycle estimate.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All Ehlers indicators](/Indicators-Overview#ehlers-cycle-dsp)

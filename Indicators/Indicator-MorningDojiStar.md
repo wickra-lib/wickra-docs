@@ -1,4 +1,4 @@
-# MorningDojiStar
+# Morning Doji Star Candlestick Pattern
 
 > Three-bar bullish bottom reversal. A long black bar extends the decline,
 > a doji gaps down below it (the star of indecision), then a white bar
@@ -13,7 +13,7 @@
 | Output type | `f64` — `+1.0` bullish, `0.0` otherwise (never `-1.0`) |
 | Output range | `{0.0, +1.0}` |
 | Default parameters | `penetration = 0.3` (TA-Lib default); bindings use the default |
-| Warmup period | `3` (first two bars always `0.0`) |
+| Warmup period | `3` (`None` before) |
 | Interpretation | Confirmed bullish bottom reversal |
 
 ## Formula
@@ -42,8 +42,7 @@ morning star. See `crates/wickra-core/src/indicators/morning_doji_star.rs`.
 
 ## Signed ±1 encoding
 
-Single-direction shape: `+1.0` bullish, `0.0` no pattern — one feature-matrix
-dimension.
+Bullish only: [candlestick signs](/Conventions#candlestick-signs).
 
 ## Inputs / Outputs
 
@@ -53,16 +52,11 @@ use wickra::{Indicator, MorningDojiStar, Candle};
 const _: fn(&mut MorningDojiStar, Candle) -> Option<f64> = <MorningDojiStar as Indicator>::update;
 ```
 
-- **Always emits a value.** Never `None`; warmup and no-match bars return `0.0`.
-- **Node.** `update(open, high, low, close)` → `number`; `batch(open, high, low,
-  close)` → `Array<number>`.
-- **Python.** `update(candle)` → `float`; `batch(open, high, low, close)` → 1-D
-  `array.array('d')` (`0.0` on warmup / no-match).
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 3`. The first two bars return `0.0`
-(`first_two_bars_return_zero`, `accessors_and_metadata`).
+`warmup_period() == 3`; `None` before that.
 
 ## Edge cases
 
@@ -71,7 +65,7 @@ const _: fn(&mut MorningDojiStar, Candle) -> Option<f64> = <MorningDojiStar as I
   [MorningEveningStar](/Indicators/Indicator-MorningEveningStar).
 - **Close must penetrate the first body.** A shallow third close yields `0.0`
   (`shallow_close_yields_zero`).
-- **Reset.** `reset()` clears the two-bar cache (`reset_clears_state`).
+- **Reset** clears the two cached bars.
 
 ## Examples
 
@@ -92,8 +86,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-Some(0.0)
-Some(0.0)
+None
+None
 Some(1.0)
 ```
 
@@ -112,7 +106,7 @@ h = np.array([15.1, 8.1, 13.1])
 l = np.array([9.9,  7.9, 8.9])
 c = np.array([10.0, 8.0, 13.0])
 
-print(ta.MorningDojiStar().batch(o, h, l, c))  # [0. 0. 1.]
+print(ta.MorningDojiStar().batch(o, h, l, c))  # nan, nan, 1.0
 ```
 
 ### Node
@@ -154,11 +148,11 @@ for bar in candle_stream {
 
 ## References
 
-- Steve Nison, *Japanese Candlestick Charting Techniques* (1991).
+- [Nison, 1991](/Conventions#books)
 
 ## See also
 
 - [EveningDojiStar](/Indicators/Indicator-EveningDojiStar) — the bearish mirror.
 - [MorningEveningStar](/Indicators/Indicator-MorningEveningStar) — the non-doji star pair.
 - [DojiStar](/Indicators/Indicator-DojiStar) — the two-bar precursor.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All candlestick patterns](/Indicators-Overview#candlestick-patterns)

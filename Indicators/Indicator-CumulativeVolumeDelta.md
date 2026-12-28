@@ -1,4 +1,4 @@
-# CumulativeVolumeDelta
+# Cumulative Volume Delta (CVD)
 
 > The running total of signed trade volume since the last reset. A
 > rising line is net buying, a falling line net selling; divergence
@@ -9,7 +9,7 @@
 | Item                | Value                                                          |
 |---------------------|----------------------------------------------------------------|
 | Family              | Microstructure                                                 |
-| Input type          | `Trade` — an executed trade with an aggressor side             |
+| Input type          | [`Trade`](/Conventions#trades-and-books)             |
 | Output type         | `f64`                                                          |
 | Output range        | unbounded (running total)                                      |
 | Default parameters  | none                                                           |
@@ -33,7 +33,7 @@ None. Construct with `CumulativeVolumeDelta::new()`.
 
 `Indicator<Input = Trade, Output = f64>`. Bindings:
 `update(price, size, is_buy)`; Python / Node `batch` take three equal-length
-arrays → 1-D array. WASM streaming-only.
+arrays → 1-D array.
 
 ## Warmup
 
@@ -112,4 +112,4 @@ unbounded all-time total.
 - [SignedVolume](/Indicators/Indicator-SignedVolume) — the per-trade increment CVD sums.
 - [TradeImbalance](/Indicators/Indicator-TradeImbalance) — the bounded, windowed cousin.
 - [Footprint](/Indicators/Indicator-Footprint) — the same flow resolved by price level.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All microstructure indicators](/Indicators-Overview#microstructure)

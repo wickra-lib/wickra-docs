@@ -1,4 +1,4 @@
-# VWMA
+# Volume-Weighted Moving Average (VWMA)
 
 > Volume-Weighted Moving Average — a rolling mean of closes where each bar
 > is weighted by its own traded volume.
@@ -11,7 +11,7 @@
 | Input type | `Candle` (uses `close` and `volume`) |
 | Output type | `f64` |
 | Output range | unbounded; tracks the input price scale |
-| Default parameters | `period` is required (no default in either binding) |
+| Default parameters | none, `period` is required |
 | Warmup period | `period` |
 | Interpretation | Trend line that leans toward high-conviction (high-volume) bars. |
 
@@ -34,14 +34,11 @@ the `period` closes, so the output is always finite and defined.
 
 | Name     | Type    | Default | Valid range | Description |
 |----------|---------|---------|-------------|-------------|
-| `period` | `usize` | none    | `>= 1`      | Rolling window length in bars. `period = 0` errors with `Error::PeriodZero`. |
-
-There is no Python `#[pyo3(signature = …)]` default for `VWMA`, so
-`wickra.VWMA(period)` requires the period explicitly.
+| `period` | `usize` | none    | `>= 1`      | Rolling window length in bars. |
 
 ## Inputs / Outputs
 
-From `crates/wickra-core/src/indicators/vwma.rs`:
+Source: `vwma.rs`.
 
 ```rust
 use wickra::{Indicator, Vwma, Candle};
@@ -56,7 +53,7 @@ WASM expose `update(close, volume)` and `batch(close, volume)`.
 
 ## Warmup
 
-`Vwma::new(period).warmup_period() == period`. The first `period − 1`
+`warmup_period()` is `period`. The first `period − 1`
 candles fill the rolling window; the `period`-th `update()` produces the
 first weighted mean.
 
@@ -170,4 +167,4 @@ with an explicit zero-volume fallback added for robustness.
 - [Indicator-Sma](/Indicators/Indicator-Sma) — the equal-weighted counterpart.
 - [Indicator-Vwap](/Indicators/Indicator-Vwap) — volume-weighted price
   since the start of the stream.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All moving averages](/Indicators-Overview#moving-averages)

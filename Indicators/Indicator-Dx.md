@@ -1,4 +1,4 @@
-# Dx
+# Directional Movement Index (DX)
 
 > Wilder's Directional Movement Index (`DX`) — `100 · |+DI − −DI| / (+DI + −DI)`,
 > the un-smoothed precursor to `Adx`.
@@ -12,7 +12,7 @@
 | Output type | `f64` |
 | Output range | `[0, 100]` |
 | Default parameters | `period` is required |
-| Warmup period | `period + 1` — the first candle only seeds the previous close (first value at candle index `period`) |
+| Warmup period | `period + 1` |
 | Interpretation | How one-sided the directional system is: high = strong trend, near zero = balanced range. |
 
 ## Formula
@@ -29,17 +29,15 @@ Wilder-smoothed `+DM`, `−DM` and true range over `period` bars. `DX` is the
 `DX` ranges over `[0, 100]`: high when one side of the directional system clearly
 dominates (a strong trend) and near zero when `+DI` and `−DI` are balanced (a
 range). When both directional indicators are zero — a perfectly flat market —
-the index returns `0`. See `crates/wickra-core/src/indicators/dx.rs`.
+the index returns `0`. Source: `dx.rs`.
 
 ## Parameters
 
 | Name | Type | Default | Valid range | Description | Source |
 |------|------|---------|-------------|-------------|--------|
-| `period` | `usize` | none | `>= 1` | Wilder smoothing length for the underlying directional indicators (Wilder's default is `14`). `period = 0` errors with `Error::PeriodZero`. | `dx.rs:52` |
+| `period` | `usize` | `14` (Python) | `>= 1` | Wilder smoothing length for the underlying directional indicators. | `dx.rs:52` |
 
 ## Inputs / Outputs
-
-From `crates/wickra-core/src/indicators/dx.rs`:
 
 ```rust
 use wickra::{Indicator, Dx, Candle};
@@ -47,19 +45,13 @@ use wickra::{Indicator, Dx, Candle};
 const _: fn(&mut Dx, Candle) -> Option<f64> = <Dx as Indicator>::update;
 ```
 
-`Dx` is a **candle-input** indicator that reads `high`, `low` and `close`. In
-Python the streaming `update` accepts a candle; the batch helper takes `high`,
-`low`, `close` numpy arrays and returns an `array.array('d')` (`NaN` for warmup).
-Node and WASM expose `update(high, low, close)` and the matching `batch`.
+[Signatures](/Conventions#signatures): high, low, close.
 
 ## Warmup
 
-`Dx::new(period).warmup_period() == period + 1` (the `accessors_report_config` unit
-test pins `warmup_period() == 8` for `period = 7`). Because the underlying
-directional indicators need the previous bar, the **first emitted value** appears
-at candle index `period`; `is_ready()` becomes true once the smoothed true range
-exists. The `strong_trend_drives_dx_high` test pins `out[0] == None` and
-`out[3].is_some()` for `period = 3`.
+`warmup_period()` is `period + 1`. `DX` is ready together with the two directional
+indicators inside it, and `period − 1` bars before [`Adx`](/Indicators/Indicator-Adx), which
+still has to average its first `DX` values.
 
 ## Edge cases
 
@@ -69,11 +61,9 @@ exists. The `strong_trend_drives_dx_high` test pins `out[0] == None` and
   `DX` is near zero. The unit test `balanced_directional_movement_is_low` pins
   this.
 - **Flat market.** With both DIs zero the index returns `0` (the `0/0` case is
-  guarded). The unit test `flat_market_returns_zero` pins this.
-- **Zero period.** `Dx::new(0)` returns `Err(Error::PeriodZero)`. The unit test
-  `rejects_zero_period` pins this.
-- **Reset.** `dx.reset()` restores the initial state. The unit test
-  `reset_restores_initial_state` pins this.
+  guarded).
+- **Reset.** `dx.reset()` clears three sums, those of `+DM`, `−DM` and the true range, and
+  the bar they were measured from (`reset_restores_initial_state`).
 
 ## Examples
 
@@ -166,4 +156,4 @@ matching TA-Lib's `DX`.
 
 - [Indicator-Adx](/Indicators/Indicator-Adx) — the Wilder average of `DX`.
 - [Indicator-PlusDi](/Indicators/Indicator-PlusDi) / [Indicator-MinusDi](/Indicators/Indicator-MinusDi) — the directional legs.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All trend indicators](/Indicators-Overview#trend-directional)

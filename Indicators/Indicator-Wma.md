@@ -1,4 +1,4 @@
-# WMA
+# Weighted Moving Average (WMA)
 
 > Weighted Moving Average with linear weights `1, 2, …, period`, so the
 > most recent bar carries the most weight.
@@ -11,7 +11,7 @@
 | Input type | `f64` (single close) |
 | Output type | `f64` |
 | Output range | unbounded; tracks the input price scale |
-| Default parameters | `period` is required (no default in either binding) |
+| Default parameters | none, `period` is required |
 | Warmup period | `period` |
 | Interpretation | Front-weighted trend filter; faster than `Sma`, smoother than `Ema`. |
 
@@ -41,14 +41,14 @@ fills.
 
 | Name     | Type    | Default | Valid range | Description |
 |----------|---------|---------|-------------|-------------|
-| `period` | `usize` | none    | `>= 1`      | Length of the rolling window. `period = 0` errors with `Error::PeriodZero`. `period = 1` is a pass-through. |
+| `period` | `usize` | none    | `>= 1`      | Length of the rolling window, and the weight of the newest price. `period = 1` is a pass-through. |
 
 (The Python class `wickra.WMA(period)` does not set a `#[pyo3(signature)]`
 default; pass the period explicitly.)
 
 ## Inputs / Outputs
 
-From `crates/wickra-core/src/indicators/wma.rs`:
+Source: `wma.rs`.
 
 ```rust
 use wickra::{Indicator, Wma};
@@ -62,7 +62,7 @@ and `Array<number>` (with `NaN` placeholders) respectively.
 
 ## Warmup
 
-`Wma::new(period).warmup_period() == period`. Like `Sma`, the first
+`warmup_period()` is `period`. Like `Sma`, the first
 emission lands on the `period`-th `update()` call: the window needs
 exactly `period` values for the weighted sum to be defined. There is no
 seeding step beyond filling the window.
@@ -74,10 +74,8 @@ seeding step beyond filling the window.
   `proptest_matches_naive` exercises this implicitly across many random
   inputs; the textbook `period = 4` test confirms `WMA(4)` of
   `[1, 2, 3, 4]` is exactly `(1·1 + 2·2 + 3·3 + 4·4) / 10 = 30 / 10 = 3.0`.
-- **NaN / infinity inputs.** The first line of `update` is
-  `if !input.is_finite() { return self.value(); }`. Non-finite inputs are
-  silently dropped — they do not advance warmup, do not corrupt the
-  rolling sums, and the previously emitted value (if any) is returned.
+- **NaN or infinity** [is skipped](/Conventions#invalid-input); both rolling sums stay
+  finite and no weight is given to the gap.
 - **Reset.** `wma.reset()` clears the window and both rolling sums; the
   next `update` starts a new warmup countdown.
 
@@ -180,4 +178,4 @@ reference implementation and matches Wickra's output bit-for-bit.
 - [Indicator-Sma](/Indicators/Indicator-Sma) — equal weights instead of linear.
 - [Indicator-Ema](/Indicators/Indicator-Ema) — exponential decay instead of linear.
 - [Indicator-Hma](/Indicators/Indicator-Hma) — Hull MA, built from three WMAs.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All moving averages](/Indicators-Overview#moving-averages)

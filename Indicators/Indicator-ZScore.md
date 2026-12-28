@@ -1,4 +1,4 @@
-# ZScore
+# Rolling Z-Score
 
 > Z-Score — how many standard deviations the latest price sits from its
 > rolling mean.
@@ -42,8 +42,9 @@ use wickra::{Indicator, ZScore};
 const _: fn(&mut ZScore, f64) -> Option<f64> = <ZScore as Indicator>::update;
 ```
 
-`ZScore` is a **scalar** indicator: it consumes one `f64` price per step.
-Because `Input = f64` it can sit inside a [`Chain`](/Indicator-Chaining).
+Anything can be standardised this way: put it behind a volume or a spread in a
+[`Chain`](/Indicator-Chaining) and the reading stays in standard deviations.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -134,4 +135,4 @@ window.
   standard deviation in the denominator.
 - [Indicator-LinearRegression](/Indicators/Indicator-LinearRegression) — another
   rolling statistical fit.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All price statistics](/Indicators-Overview#price-statistics)

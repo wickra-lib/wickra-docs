@@ -1,4 +1,4 @@
-# CorrelationTrendIndicator
+# Correlation Trend Indicator (CTI)
 
 > Ehlers' CTI — the Pearson correlation of price against a straight time ramp;
 > `+1` is a clean uptrend, `−1` a clean downtrend, `0` no linear trend.
@@ -35,9 +35,6 @@ which correlates price with a lagged copy of itself. Source:
 |----------|---------|---------------|-------------|--------|-------------|
 | `period` | `usize` | `20` (Python) | `>= 2`      | `correlation_trend_indicator.rs:55` | Lookback window. `< 2` errors with `Error::InvalidPeriod`. |
 
-The `period` getter returns the window; `value` returns the current output if
-ready.
-
 ## Inputs / Outputs
 
 From `crates/wickra-core/src/indicators/correlation_trend_indicator.rs`:
@@ -49,14 +46,12 @@ const _: fn(&mut CorrelationTrendIndicator, f64) -> Option<f64> =
     <CorrelationTrendIndicator as Indicator>::update;
 ```
 
-An `f64` in, an `Option<f64>` out. The Python binding takes a scalar for `update`
-and a 1-D numpy array for `batch` (NaN warmup); Node takes `update(value)` and
-`batch(values[])`.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
-`warmup_period() == period`. The first value lands once the window is full
-(`first_emission_at_warmup_period` pins this).
+`warmup_period() == period`: prices are correlated with a straight line of the same length,
+so both need `period` points.
 
 ## Edge cases
 
@@ -67,8 +62,7 @@ and a 1-D numpy array for `batch` (NaN warmup); Node takes `update(value)` and
 - **Flat window → 0.** Zero price variance returns `0`
   (`flat_window_is_zero` pins this).
 - **Bounded.** The reading stays within `[−1, +1]` (`output_in_range` pins this).
-- **Non-finite input.** A NaN/∞ input is ignored and the last value returned
-  (`ignores_non_finite` pins this).
+- **NaN or infinity** [is skipped](/Conventions#invalid-input).
 - **Reset.** `cti.reset()` clears the window and the last value
   (`reset_clears_state`).
 
@@ -126,8 +120,7 @@ for i in 0..40 {
 println!("{last:?}"); // Some(1.0)
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -155,4 +148,4 @@ Traders*, Wiley.
 - [Indicator-Autocorrelation](/Indicators/Indicator-Autocorrelation) — price vs. lagged price.
 - [Indicator-RSquared](/Indicators/Indicator-RSquared) — goodness of linear fit.
 - [Indicator-TrendStrengthIndex](/Indicators/Indicator-TrendStrengthIndex) — signed r² trend strength.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All Ehlers indicators](/Indicators-Overview#ehlers-cycle-dsp)

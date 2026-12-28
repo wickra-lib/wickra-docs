@@ -57,9 +57,8 @@ form keeps DI within `[-100, +100]`. See
 
 ## Inputs / Outputs
 
-`Indicator<Input = Candle, Output = f64>`. Python:
-`DemandIndex(period).batch(high, low, close, volume)` returns a
-`array.array('d')` with `NaN` warmup. Node: same shape.
+Prices enter as weighted closes, so high and low count even where the close is unchanged.
+[Signatures](/Conventions#signatures): high, low, close, volume.
 
 ## Warmup
 

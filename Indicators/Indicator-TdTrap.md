@@ -1,4 +1,4 @@
-# TdTrap
+# TD Trap (DeMark)
 
 > Tom DeMark's TD Trap — an inside ("trap") bar followed by a close beyond its
 > range fires a directional breakout signal.
@@ -63,8 +63,6 @@ read on the third (`first_two_bars_seed_without_signal` pins this).
 - **Inside then break down.** Fires `−1` (`inside_then_breakdown_sells` pins this).
 - **No inside bar → 0.** (`no_inside_bar_is_zero` pins this).
 - **Inside but no break → 0.** (`inside_but_no_breakout_is_zero` pins this).
-- **Finiteness.** `Candle::new` rejects non-finite fields, so no in-method guard
-  is needed.
 - **Reset.** `td.reset()` clears the two prior bars and the last value
   (`reset_clears_state`).
 
@@ -128,8 +126,7 @@ for candle in feed {
 }
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -148,11 +145,11 @@ Streaming `update` and `batch` are equivalent tick-for-tick
 
 ## References
 
-Perl, J. (2008), *DeMark Indicators*, Bloomberg Press.
+[Perl, 2008](/Conventions#books).
 
 ## See also
 
 - [Indicator-TdClopwin](/Indicators/Indicator-TdClopwin) — inside-body compression.
 - [Indicator-PivotReversal](/Indicators/Indicator-PivotReversal) — swing-pivot breakout.
 - [Indicator-Donchian](/Indicators/Indicator-Donchian) — channel breakout.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All DeMark indicators](/Indicators-Overview#demark)

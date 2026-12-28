@@ -1,6 +1,7 @@
-# Crawl rules are injected at the edge by Cloudflare's managed robots.txt
-# (Content Signals / AI-crawler policy), which prepends a `User-agent: *` group
-# before this file is served. To avoid a duplicate `User-agent: *` group, this
-# origin file carries only the sitemap pointer.
+# Search engines and AI assistants may crawl and cite every page.
+# Content-Signal: https://contentsignals.org
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
 
 Sitemap: https://docs.wickra.org/sitemap.xml

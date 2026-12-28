@@ -1,4 +1,4 @@
-# MFI
+# Money Flow Index (MFI)
 
 > Money Flow Index — a volume-weighted RSI built on typical price times
 > volume.
@@ -12,7 +12,7 @@
 | Output type | `f64` |
 | Output range | `[0, 100]` |
 | Default parameters | `period = 14` (Python) |
-| Warmup period | `period` (14 for `period = 14`) |
+| Warmup period | `period` comparisons, so `period + 1` candles |
 | Interpretation | overbought above 80, oversold below 20 |
 
 ## Formula
@@ -62,19 +62,13 @@ Volume is consumed via `candle.volume` — it is not optional. Calling
 the indicator with a zero-volume candle is legal (every money flow on
 that bar is zero), but mass zero-volume bars will dilute the sums.
 
-Python's `MFI.batch(high, low, close, volume)` returns a 1-D `float64`
-`array.array('d')` (warmup → `NaN`). Node's `MFI.batch(high, low, close,
-volume)` returns a flat `number[]` (warmup → `NaN`); only `batch` is
-exposed on the Node binding.
+[Signatures](/Conventions#signatures): high, low, close, volume.
 
 ## Warmup
 
-`warmup_period()` returns `period`. The first candle has no previous
-`TP` to compare against, so its money flow is classified as neither
-positive nor negative — it sits in the window as a `0 / 0` slot but
-still counts toward filling the window. The first `Some` is therefore
-emitted at the `period`-th `update`, exactly when the rolling positive
-and negative sums first contain `period − 1` real comparisons.
+With the default that is 15 candles. The first candle has no previous `TP` to compare
+against and is not counted. The first `Some` is emitted when the two sums contain `period`
+real comparisons, the same bar as in TA-Lib.
 
 ## Edge cases
 
@@ -103,7 +97,7 @@ let candles: Vec<Candle> = (1..=20)
     .collect();
 let mut mfi = Mfi::new(14)?;
 let out = mfi.batch(&candles);
-println!("row 13 = {}", out[13].unwrap());
+println!("row 14 = {}", out[14].unwrap());
 println!("row 19 = {}", out[19].unwrap());
 # Ok::<(), wickra::Error>(())
 ```
@@ -111,7 +105,7 @@ println!("row 19 = {}", out[19].unwrap());
 Verified output:
 
 ```
-row 13 = 100
+row 14 = 100
 row 19 = 100
 ```
 
@@ -128,15 +122,15 @@ volume = np.full(n, 100.0)
 mfi = ta.MFI(14)
 out = mfi.batch(high, low, close, volume)
 print('warmup:', mfi.warmup_period())
-print('row 13:', out[13])
+print('row 14:', out[14])
 print('row 19:', out[19])
 ```
 
 Verified output:
 
 ```
-warmup: 14
-row 13: 100.0
+warmup: 15
+row 14: 100.0
 row 19: 100.0
 ```
 
@@ -152,14 +146,14 @@ for (let i = 1; i <= n; i++) {
 }
 const m = new wickra.MFI(14);
 const out = m.batch(high, low, close, vol);
-console.log('row 13:', out[13]);
+console.log('row 14:', out[14]);
 console.log('row 19:', out[19]);
 ```
 
 Verified output:
 
 ```
-row 13: 100
+row 14: 100
 row 19: 100
 ```
 
@@ -200,4 +194,4 @@ row 19: 100
 - [Indicator: Rsi](/Indicators/Indicator-Rsi) — the price-only ancestor.
 - [Indicator: Adx](/Indicators/Indicator-Adx) — directional/trend strength to
   pair with MFI's overbought/oversold reading.
-- [Warmup Periods](/Warmup-Periods) — bare `period` (no off-by-one).
+- [Warmup Periods](/Warmup-Periods) — `period + 1`, like the RSI.

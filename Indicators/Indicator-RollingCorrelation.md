@@ -1,4 +1,4 @@
-# RollingCorrelation
+# Rolling Return Correlation (RollingCorrelation)
 
 > Rolling Pearson correlation of the period-over-period *returns* of two series
 > — the quantity that matters for hedging and portfolio risk.
@@ -161,4 +161,4 @@ Pearson, K. (1895), the product-moment correlation coefficient.
 
 - [Indicator-RollingCovariance](/Indicators/Indicator-RollingCovariance) — the unnormalised return co-movement.
 - [Indicator-PearsonCorrelation](/Indicators/Indicator-PearsonCorrelation) — correlation of raw levels.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All price statistics](/Indicators-Overview#price-statistics)

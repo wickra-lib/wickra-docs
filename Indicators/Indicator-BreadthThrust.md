@@ -1,4 +1,4 @@
-# BreadthThrust
+# Zweig Breadth Thrust
 
 > The Breadth Thrust (Zweig) — an exponential moving average of the
 > advancing-issues share, `advancers / (advancers + decliners)`. A "thrust"
@@ -10,12 +10,24 @@
 | Item                | Value                                                       |
 |---------------------|-------------------------------------------------------------|
 | Family              | Market Breadth                                              |
-| Input type          | `CrossSection` — the per-symbol state of the whole universe |
+| Input type          | [`CrossSection`](/Conventions#cross-section) |
 | Output type         | `f64` (a share in `0..=1`)                                 |
 | Output range        | `0..=1`                                                    |
 | Default parameters  | `period = 10` (Zweig's classic window)                    |
 | Warmup period       | `period`                                                   |
 | Interpretation      | Breadth thrust / oversold reversal                        |
+
+## What is the Zweig Breadth Thrust?
+
+The Zweig Breadth Thrust, from Martin Zweig, is a market-breadth signal: a
+10-day exponential average of the share of advancing issues that climbs from
+below `0.40` to above `0.615` within about ten sessions. That swing — from most
+stocks falling to most stocks rising in two weeks — has historically marked the
+start of broad, durable advances, and it is rare: years can pass between
+signals. This indicator computes the smoothed advancing share; the thrust is the
+move between the two thresholds. Read it with the
+[advance/decline ratio](/Indicators/Indicator-AdvanceDeclineRatio) for the raw daily breadth and
+the [McClellan Oscillator](/Indicators/Indicator-McClellanOscillator) for breadth momentum.
 
 ## Formula
 
@@ -45,8 +57,6 @@ Backed by an internal `Ema`, so each tick is O(1). See
 
 ## Inputs / Outputs
 
-`Indicator<Input = CrossSection, Output = f64>`:
-
 ```rust
 use wickra::{BreadthThrust, CrossSection, Indicator};
 
@@ -54,14 +64,8 @@ const _: fn(&mut BreadthThrust, CrossSection) -> Option<f64> =
     <BreadthThrust as Indicator>::update;
 ```
 
-The bindings pass a tick as four equal-length parallel arrays; the constructor
-takes the window length:
-
-- **Python**: `BreadthThrust(period)`, `update(change, volume, new_high, new_low)`;
-  `batch(...)` returns an `array.array('d')` with `NaN` during warmup.
-- **Node**: `new BreadthThrust(period)`, `update(change, volume, newHigh, newLow)`;
-  `batch` returns `number[]` with `NaN` during warmup.
-- **WASM**: `new BreadthThrust(period)`, `update(...)` only; flag arrays are numeric.
+The constructor takes the smoothing window.
+[Signatures](/Conventions#cross-section): four arrays per tick.
 
 ## Warmup
 
@@ -161,5 +165,5 @@ The breadth thrust catches the rare, explosive starts of major advances.
 
 - [Indicator-AdvanceDeclineRatio](/Indicators/Indicator-AdvanceDeclineRatio) — the unsmoothed
   advance/decline reading.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All breadth indicators](/Indicators-Overview#market-breadth)
 - [Warmup-Periods](/Warmup-Periods) — verified warmup table.

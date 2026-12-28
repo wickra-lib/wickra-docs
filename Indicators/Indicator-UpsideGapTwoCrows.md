@@ -1,4 +1,4 @@
-# UpsideGapTwoCrows
+# Upside Gap Two Crows Candlestick Pattern
 
 > Three-bar bearish reversal after an advance. Two black candles gap up
 > above a long white candle; the second black candle engulfs the first
@@ -14,7 +14,7 @@
 | Output type | `f64` — `-1.0` bearish, `0.0` otherwise (never `+1.0`) |
 | Output range | `{-1.0, 0.0}` |
 | Default parameters | none — `UpsideGapTwoCrows::new()` |
-| Warmup period | `3` (first two bars always `0.0`) |
+| Warmup period | `3` (`None` before) |
 | Interpretation | Bearish reversal warning at the top of an advance |
 
 ## Formula
@@ -29,8 +29,7 @@ bar3 red & opens above bar2's open:              bar3.open  > bar2.open
 
 Bearish-only (never `+1.0`). Unlike [TwoCrows](/Indicators/Indicator-TwoCrows), the second
 crow engulfs the first but the gap above the white body is *not* filled — the
-close stays above the white close. Thresholds are geometric, not TA-Lib rolling
-averages. See `crates/wickra-core/src/indicators/upside_gap_two_crows.rs`.
+close stays above the white close. Source: `upside_gap_two_crows.rs`.
 
 ## Parameters
 
@@ -38,8 +37,7 @@ None. Constructed with `UpsideGapTwoCrows::new()`.
 
 ## Signed ±1 encoding
 
-Single-direction shape: `−1.0` bearish, `0.0` no pattern — one feature-matrix
-dimension.
+Bearish only: [candlestick signs](/Conventions#candlestick-signs).
 
 ## Inputs / Outputs
 
@@ -49,16 +47,11 @@ use wickra::{Indicator, UpsideGapTwoCrows, Candle};
 const _: fn(&mut UpsideGapTwoCrows, Candle) -> Option<f64> = <UpsideGapTwoCrows as Indicator>::update;
 ```
 
-- **Always emits a value.** Never `None`; warmup and no-match bars return `0.0`.
-- **Node.** `update(open, high, low, close)` → `number`; `batch(open, high, low,
-  close)` → `Array<number>`.
-- **Python.** `update(candle)` → `float`; `batch(open, high, low, close)` → 1-D
-  `array.array('d')` (`0.0` on warmup / no-match).
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 3`. The first two bars return `0.0`
-(`first_two_bars_return_zero`, `accessors_and_metadata`).
+`warmup_period() == 3`; `None` before that.
 
 ## Edge cases
 
@@ -66,7 +59,7 @@ const _: fn(&mut UpsideGapTwoCrows, Candle) -> Option<f64> = <UpsideGapTwoCrows 
   (filling the gap) yields `0.0` (`closing_the_first_gap_yields_zero`).
 - **No upside gap.** Without the initial body gap up the result is `0.0`
   (`no_gap_up_yields_zero`).
-- **Reset.** `reset()` clears the two-bar cache (`reset_clears_state`).
+- **Reset** clears the two cached bars.
 
 ## Examples
 
@@ -87,8 +80,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-Some(0.0)
-Some(0.0)
+None
+None
 Some(-1.0)
 ```
 
@@ -107,7 +100,7 @@ h = np.array([12.2, 14.2, 15.2])
 l = np.array([9.9,  12.9, 12.4])
 c = np.array([12.0, 13.0, 12.5])
 
-print(ta.UpsideGapTwoCrows().batch(o, h, l, c))  # [ 0.  0. -1.]
+print(ta.UpsideGapTwoCrows().batch(o, h, l, c))  # nan, nan, -1.0
 ```
 
 ### Node
@@ -150,10 +143,10 @@ for bar in candle_stream {
 
 ## References
 
-- Steve Nison, *Japanese Candlestick Charting Techniques* (1991).
+- [Nison, 1991](/Conventions#books)
 
 ## See also
 
 - [TwoCrows](/Indicators/Indicator-TwoCrows) — the gap-filling sibling.
 - [PiercingDarkCloud](/Indicators/Indicator-PiercingDarkCloud) — two-bar top reversal.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All candlestick patterns](/Indicators-Overview#candlestick-patterns)

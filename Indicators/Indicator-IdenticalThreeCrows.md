@@ -1,4 +1,4 @@
-# IdenticalThreeCrows
+# Identical Three Crows Candlestick Pattern
 
 > Three-bar bearish reversal: three consecutive black candles with
 > steadily lower closes where each opens at (or very near) the prior
@@ -13,7 +13,7 @@
 | Output type | `f64` — `-1.0` bearish, `0.0` otherwise (never `+1.0`) |
 | Output range | `{-1.0, 0.0}` |
 | Default parameters | `tolerance = 0.001` (10 bps); bindings use the default |
-| Warmup period | `3` (first two bars always `0.0`) |
+| Warmup period | `3` (`None` before) |
 | Interpretation | Strong, orderly bearish continuation/reversal down |
 
 ## Formula
@@ -43,8 +43,7 @@ and `accepts_valid_tolerance`. The Python (`ta.IdenticalThreeCrows()`) and Node
 
 ## Signed ±1 encoding
 
-Single-direction shape: `−1.0` bearish, `0.0` no pattern — one feature-matrix
-dimension.
+Bearish only: [candlestick signs](/Conventions#candlestick-signs).
 
 ## Inputs / Outputs
 
@@ -54,16 +53,11 @@ use wickra::{Indicator, IdenticalThreeCrows, Candle};
 const _: fn(&mut IdenticalThreeCrows, Candle) -> Option<f64> = <IdenticalThreeCrows as Indicator>::update;
 ```
 
-- **Always emits a value.** Never `None`; warmup and no-match bars return `0.0`.
-- **Node.** `update(open, high, low, close)` → `number`; `batch(open, high, low,
-  close)` → `Array<number>`.
-- **Python.** `update(candle)` → `float`; `batch(open, high, low, close)` → 1-D
-  `array.array('d')` (`0.0` on warmup / no-match).
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 3`. The first two bars return `0.0`
-(`first_two_bars_return_zero`, `accessors_and_metadata`).
+`warmup_period() == 3`; `None` before that.
 
 ## Edge cases
 
@@ -71,7 +65,7 @@ const _: fn(&mut IdenticalThreeCrows, Candle) -> Option<f64> = <IdenticalThreeCr
   `0.0` (`non_identical_opens_yield_zero`).
 - **Closes must keep falling.** Any non-declining close yields `0.0`
   (`rising_close_yields_zero`).
-- **Reset.** `reset()` clears the two-bar cache (`reset_clears_state`).
+- **Reset** clears the two cached bars.
 
 ## Examples
 
@@ -92,8 +86,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-Some(0.0)
-Some(0.0)
+None
+None
 Some(-1.0)
 ```
 
@@ -112,7 +106,7 @@ h = np.array([13.1, 12.1, 11.1])
 l = np.array([11.9, 10.9, 9.9])
 c = np.array([12.0, 11.0, 10.0])
 
-print(ta.IdenticalThreeCrows().batch(o, h, l, c))  # [ 0.  0. -1.]
+print(ta.IdenticalThreeCrows().batch(o, h, l, c))  # nan, nan, -1.0
 ```
 
 ### Node
@@ -156,10 +150,10 @@ for bar in candle_stream {
 
 ## References
 
-- Steve Nison, *Japanese Candlestick Charting Techniques* (1991).
+- [Nison, 1991](/Conventions#books)
 
 ## See also
 
 - [ThreeSoldiersOrCrows](/Indicators/Indicator-ThreeSoldiersOrCrows) — the general
   three-crows / three-soldiers pattern.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All candlestick patterns](/Indicators-Overview#candlestick-patterns)

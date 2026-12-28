@@ -1,4 +1,4 @@
-# SuperSmoother
+# Super Smoother Filter (Ehlers)
 
 > John Ehlers' 2-pole Butterworth-style lowpass filter. Critically
 > damped, so it removes high-frequency noise without ringing,
@@ -14,7 +14,7 @@
 | Output type         | `f64`                                                                  |
 | Output range        | unbounded; tracks input scale                                          |
 | Default parameters  | `period` is required (typical `10`)                                    |
-| Warmup period       | `2` (uses the input directly for the first two bars)                   |
+| Warmup period       | `1` (the first two outputs are the inputs themselves)                  |
 | Interpretation      | Lowpass-filtered price; passes periods longer than `period`            |
 
 ## Formula
@@ -48,14 +48,12 @@ and `Error::InvalidPeriod` for `period == 1` (no smoothing possible).
 
 ## Inputs / Outputs
 
-`Indicator<Input = f64, Output = f64>`. Python:
-`SuperSmoother(period).batch(prices)` returns an `array.array('d')`
-without warmup `NaN`s (Ehlers' "pass through input" initial
-condition). Node: same shape; `update(value)` returns `number`.
+A batch has no `NaN` prefix: the first two prices pass through unchanged, Ehlers' initial
+condition. [Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
-`warmup_period() == 2`. The first two inputs return the input
+`warmup_period() == 1`. The first two inputs return the input
 itself; from input 3 onwards the proper 2-pole recursion runs. By
 input ~`2 · period` the initial transient has decayed.
 
@@ -154,8 +152,7 @@ for px in price_stream {
 
 ## References
 
-- John F. Ehlers, *Cycle Analytics for Traders*, Wiley (2013),
-  ch. 3 — introduces SuperSmoother and the Roofing Filter family.
+- [Ehlers, 2013](/Conventions#books), ch. 3 — introduces SuperSmoother and the Roofing Filter family.
 
 ## See also
 

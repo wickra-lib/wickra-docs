@@ -1,4 +1,4 @@
-# ThreeStarsInSouth
+# Three Stars in the South Candlestick Pattern (ThreeStarsInSouth)
 
 > Rare three-bar bullish reversal. Three shrinking black candles, each
 > carving a higher low and contracting toward a tiny black marubozu, show
@@ -13,7 +13,7 @@
 | Output type | `f64` — `+1.0` bullish, `0.0` otherwise (never `-1.0`) |
 | Output range | `{0.0, +1.0}` |
 | Default parameters | `tolerance = 0.001` (10 bps); bindings use the default |
-| Warmup period | `3` (first two bars always `0.0`) |
+| Warmup period | `3` (`None` before) |
 | Interpretation | Bullish exhaustion bottom after a decline |
 
 ## Formula
@@ -42,8 +42,7 @@ and `accepts_valid_tolerance`. Python (`ta.ThreeStarsInSouth()`) and Node
 
 ## Signed ±1 encoding
 
-Single-direction shape: `+1.0` bullish, `0.0` no pattern — one feature-matrix
-dimension.
+Bullish only: [candlestick signs](/Conventions#candlestick-signs).
 
 ## Inputs / Outputs
 
@@ -53,16 +52,11 @@ use wickra::{Indicator, ThreeStarsInSouth, Candle};
 const _: fn(&mut ThreeStarsInSouth, Candle) -> Option<f64> = <ThreeStarsInSouth as Indicator>::update;
 ```
 
-- **Always emits a value.** Never `None`; warmup and no-match bars return `0.0`.
-- **Node.** `update(open, high, low, close)` → `number`; `batch(open, high, low,
-  close)` → `Array<number>`.
-- **Python.** `update(candle)` → `float`; `batch(open, high, low, close)` → 1-D
-  `array.array('d')` (`0.0` on warmup / no-match).
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 3`. The first two bars return `0.0`
-(`first_two_bars_return_zero`, `accessors_and_metadata`).
+`warmup_period() == 3`; `None` before that.
 
 ## Edge cases
 
@@ -70,7 +64,7 @@ const _: fn(&mut ThreeStarsInSouth, Candle) -> Option<f64> = <ThreeStarsInSouth 
   third candle yields `0.0` (`third_with_shadow_yields_zero`).
 - **Lows must rise.** A lower low on a later candle breaks the contraction
   (`lower_low_yields_zero`).
-- **Reset.** `reset()` clears the two-bar cache (`reset_clears_state`).
+- **Reset** clears the two cached bars.
 
 ## Examples
 
@@ -91,8 +85,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-Some(0.0)
-Some(0.0)
+None
+None
 Some(1.0)
 ```
 
@@ -110,7 +104,7 @@ h = np.array([20.1, 18.1, 15.0])
 l = np.array([8.0,  12.0, 14.0])
 c = np.array([15.0, 16.0, 14.0])
 
-print(ta.ThreeStarsInSouth().batch(o, h, l, c))  # [0. 0. 1.]
+print(ta.ThreeStarsInSouth().batch(o, h, l, c))  # nan, nan, 1.0
 ```
 
 ### Node
@@ -153,11 +147,11 @@ for bar in candle_stream {
 
 ## References
 
-- Steve Nison, *Japanese Candlestick Charting Techniques* (1991).
+- [Nison, 1991](/Conventions#books)
 
 ## See also
 
 - [ConcealingBabySwallow](/Indicators/Indicator-ConcealingBabySwallow) — another rare
   multi-black bottoming pattern.
 - [LadderBottom](/Indicators/Indicator-LadderBottom) — a five-bar bottoming reversal.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All candlestick patterns](/Indicators-Overview#candlestick-patterns)

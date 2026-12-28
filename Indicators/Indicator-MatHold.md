@@ -1,4 +1,4 @@
-# MatHold
+# Mat Hold Candlestick Pattern
 
 > Five-bar bullish continuation. A long white candle is followed by a brief
 > three-bar pullback that gaps up and then drifts on small bodies *without*
@@ -14,7 +14,7 @@
 | Output type | `f64` — `+1.0` bullish, `0.0` otherwise (never `-1.0`) |
 | Output range | `{0.0, +1.0}` |
 | Default parameters | `penetration = 0.5` (TA-Lib default); bindings use the default |
-| Warmup period | `5` (first four bars always `0.0`) |
+| Warmup period | `5` (`None` before) |
 | Interpretation | Bullish continuation after a shallow rest |
 
 ## Formula
@@ -38,13 +38,12 @@ first body. See `crates/wickra-core/src/indicators/mat_hold.rs`.
 |------|------|---------|-------------|--------|
 | `penetration` | `f64` | `0.5` | `[0.0, 1.0)` | `MatHold::with_penetration` (`mat_hold.rs`) |
 
-`with_penetration` outside `[0, 1)` errors (`rejects_invalid_penetration`,
-`accepts_valid_penetration`). Python/Node construct with the default.
+A penetration outside `[0, 1)` is a construction error; the bindings always use the
+default.
 
 ## Signed ±1 encoding
 
-Single-direction shape: `+1.0` bullish, `0.0` no pattern — one feature-matrix
-dimension.
+Bullish only: [candlestick signs](/Conventions#candlestick-signs).
 
 ## Inputs / Outputs
 
@@ -54,16 +53,11 @@ use wickra::{Indicator, MatHold, Candle};
 const _: fn(&mut MatHold, Candle) -> Option<f64> = <MatHold as Indicator>::update;
 ```
 
-- **Always emits a value.** Never `None`; warmup and no-match bars return `0.0`.
-- **Node.** `update(open, high, low, close)` → `number`; `batch(open, high, low,
-  close)` → `Array<number>`.
-- **Python.** `update(candle)` → `float`; `batch(open, high, low, close)` → 1-D
-  `array.array('d')` (`0.0` on warmup / no-match).
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 5`. The first four bars return `0.0`
-(`first_four_bars_return_zero`, `accessors_and_metadata`).
+`warmup_period() == 5`; `None` before that.
 
 ## Edge cases
 
@@ -71,7 +65,7 @@ const _: fn(&mut MatHold, Candle) -> Option<f64> = <MatHold as Indicator>::updat
   body yields `0.0` (`pullback_breaks_hold_yields_zero`).
 - **Fifth bar must break out.** Without a new high the result is `0.0`
   (`no_new_high_yields_zero`).
-- **Reset.** `reset()` clears the four-bar cache (`reset_clears_state`).
+- **Reset** clears the four cached bars.
 
 ## Examples
 
@@ -94,10 +88,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-Some(0.0)
-Some(0.0)
-Some(0.0)
-Some(0.0)
+None
+None
+None
+None
 Some(1.0)
 ```
 
@@ -115,7 +109,7 @@ h = np.array([15.1, 16.1, 15.6, 15.1, 17.1])
 l = np.array([9.9,  15.4, 14.9, 14.4, 14.4])
 c = np.array([15.0, 15.5, 15.0, 14.5, 17.0])
 
-print(ta.MatHold().batch(o, h, l, c))  # [0. 0. 0. 0. 1.]
+print(ta.MatHold().batch(o, h, l, c))  # nan, nan, nan, nan, 1.0
 ```
 
 ### Node
@@ -159,10 +153,10 @@ for bar in candle_stream {
 
 ## References
 
-- Steve Nison, *Japanese Candlestick Charting Techniques* (1991).
+- [Nison, 1991](/Conventions#books)
 
 ## See also
 
 - [RisingThreeMethods](/Indicators/Indicator-RisingThreeMethods) — the non-gap sibling.
 - [UpsideGapThreeMethods](/Indicators/Indicator-UpsideGapThreeMethods) — gap continuation.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All candlestick patterns](/Indicators-Overview#candlestick-patterns)

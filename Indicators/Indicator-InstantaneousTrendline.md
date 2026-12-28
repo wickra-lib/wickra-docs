@@ -15,7 +15,7 @@
 | Output type         | `f64`                                                                  |
 | Output range        | unbounded; tracks input price scale                                    |
 | Default parameters  | `period` is required (typical `20`)                                    |
-| Warmup period       | `period`                                                               |
+| Warmup period       | `1`                                                                    |
 | Interpretation      | Near-zero-lag trend line; cleaner than EMA at equivalent period        |
 
 ## Formula
@@ -45,16 +45,14 @@ the specified period while preserving the trend. See
 
 ## Inputs / Outputs
 
-`Indicator<Input = f64, Output = f64>`. Python:
-`InstantaneousTrendline(period).batch(prices)` returns a 1-D
-`array.array('d')` with `NaN` in the warmup prefix. Node: same shape;
-`update(value)` returns `number | null`.
+A line on the price scale with a value for every price, the first six being short weighted
+averages. [Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
-`warmup_period() == period`. The first `period - 1` inputs use a
-seeded SMA initial condition (Ehlers' standard); from input
-`period` onward the proper 5-term recurrence runs.
+`warmup_period() == 1`, whatever the `period`. The first six outputs are
+`(x_t + 2·x_{t-1} + x_{t-2}) / 4`, Ehlers' initial condition; from input 7 on the 5-term
+recurrence runs.
 
 ## Edge cases
 
@@ -93,7 +91,7 @@ import wickra as ta
 t = np.arange(100)
 prices = 100 + t * 0.5 + np.sin(t * 0.4) * 5
 it = ta.InstantaneousTrendline(20)
-print('warmup:', it.warmup_period())  # 20
+print('warmup:', it.warmup_period())  # 1
 print('row 50:', it.batch(prices)[50])
 ```
 
@@ -154,7 +152,7 @@ noise.
 
 ## References
 
-- John F. Ehlers, *Rocket Science for Traders* (2001), ch. 7 —
+- [Ehlers, 2001](/Conventions#books), ch. 7 —
   original Instantaneous Trendline derivation.
 - John F. Ehlers, *Cybernetic Analysis for Stocks and Futures*
   (2004) — refinements and pairing strategies.

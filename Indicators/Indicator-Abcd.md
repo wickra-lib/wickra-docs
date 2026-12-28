@@ -1,4 +1,4 @@
-# AB=CD
+# AB=CD Harmonic Pattern
 
 > The simplest four-point harmonic: an A→B leg, a B→C retracement, and a C→D leg
 > that mirrors A→B in length. Bullish (D a swing low) → `+1`, bearish → `-1`.
@@ -26,7 +26,7 @@ direction: D a swing low → +1, a swing high → -1
 ```
 
 The AB=CD is the structural core of the five-point harmonics; here it stands
-alone as a four-pivot pattern. See `crates/wickra-core/src/indicators/abcd.rs`.
+alone as a four-pivot pattern. Source: `abcd.rs`.
 
 ## Parameters
 
@@ -41,24 +41,20 @@ const _: fn(&mut wickra::Abcd, wickra::Candle) -> Option<f64> =
     <wickra::Abcd as wickra::Indicator>::update;
 ```
 
-- **Python.** `update((o,h,l,c,v,ts))` → `float` (never `None`);
-  `batch(open, high, low, close)` → `array.array('d')`.
-- **Node.** `update(open, high, low, close)` → `number`;
-  `batch(open, high, low, close)` → `number[]`.
-- **WASM.** `update(open, high, low, close)` → `number`.
+- `None` until D is confirmed once.
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 5`. Four confirmed pivots are required; the earliest bar that
-can confirm a fourth pivot is the fifth. Pinned by test `accessors_and_metadata`.
+`warmup_period() == 5`: [four swings](/Conventions#swing-patterns), one each for A, B, C
+and D.
 
 ## Edge cases
 
 - **Bullish AB=CD reports `+1`** (test `bullish_abcd_is_plus_one`).
 - **Bearish AB=CD reports `-1`** (test `bearish_abcd_is_minus_one`).
 - **Unequal legs report `0.0`** (test `unequal_legs_do_not_trigger`).
-- **`reset` clears state** (test `reset_clears_state`).
-- **Streaming equals batch** (test `batch_equals_streaming`).
+- **Reset** forgets every swing.
 
 ## Examples
 
@@ -79,7 +75,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut pat = Abcd::new();
     let mut last = 0.0;
     for (ts, (o, h, l, c)) in bars.iter().enumerate() {
-        last = pat.update(Candle::new(*o, *h, *l, *c, 1.0, ts as i64)?).unwrap();
+        last = pat.update(Candle::new(*o, *h, *l, *c, 1.0, ts as i64)?).unwrap_or(0.0);
     }
     println!("{last}"); // 1
     Ok(())
@@ -123,7 +119,7 @@ console.log(last); // 1
 pat = ta.Abcd()
 for o, h, l, c, v, ts in candle_feed:
     signal = pat.update((o, h, l, c, v, ts))
-    if signal != 0:
+    if signal:  # neither None nor 0.0
         pass  # AB=CD completed at D — reversal setup
 ```
 

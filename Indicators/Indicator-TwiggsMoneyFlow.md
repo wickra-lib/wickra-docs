@@ -1,4 +1,4 @@
-# TwiggsMoneyFlow
+# Twiggs Money Flow
 
 > Colin Twiggs' refinement of Chaikin Money Flow — true-range boundaries and
 > Wilder exponential smoothing make a faster, gap-aware `[−1, +1]` money-flow
@@ -40,9 +40,6 @@ when a large bar leaves a CMF window. Source:
 |----------|---------|---------------|-------------|--------|-------------|
 | `period` | `usize` | `21` (Python) | `>= 1`      | `twiggs_money_flow.rs:55` | Wilder smoothing window for both the money-flow and volume averages. `0` errors with `Error::PeriodZero`. |
 
-The `period` getter returns the window; `value` returns the current output if
-ready.
-
 ## Inputs / Outputs
 
 From `crates/wickra-core/src/indicators/twiggs_money_flow.rs`:
@@ -73,9 +70,8 @@ volume[])` (NaN warmup).
 - **Zero volume → 0.** A stretch of zero-volume bars makes the denominator average
   `0`; the ratio is guarded to `0` rather than `0 / 0`
   (`zero_volume_yields_zero` pins this).
-- **Bounded.** The reading stays within `[−1, +1]` (`output_in_range` pins this).
-- **Finiteness.** `Candle::new` rejects non-finite fields, so no in-method guard
-  is needed.
+- **Bounded.** `±1` is reached only if every bar closes on its true high or true low
+  (`output_in_range`).
 - **Reset.** `tmf.reset()` clears the reference close, both seed accumulators,
   both Wilder averages and the last value (`reset_clears_state`).
 
@@ -148,8 +144,7 @@ for i in 0..60 {
 println!("{last:?}");
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -180,4 +175,4 @@ boundaries.
 - [Indicator-ChaikinMoneyFlow](/Indicators/Indicator-ChaikinMoneyFlow) — the simple-sum money-flow original.
 - [Indicator-Wad](/Indicators/Indicator-Wad) — volume-free accumulation/distribution.
 - [Indicator-Mfi](/Indicators/Indicator-Mfi) — the volume-weighted RSI of typical price.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All volume indicators](/Indicators-Overview#volume)

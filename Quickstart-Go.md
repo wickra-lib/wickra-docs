@@ -1,10 +1,16 @@
+---
+title: "Go quickstart — go get the Wickra cgo module"
+description: "Wickra for Go: go get github.com/wickra-lib/wickra-go/v2, a cgo module that bundles the C ABI library per platform, so no manual library build or staging."
+---
+
 # Quickstart: Go
 
-> **Verified against the Rust reference.** Every one of Wickra's 515 indicators is replayed through all 10 languages and checked bit-for-bit against the Rust core's golden fixtures in CI — the math here is provably identical to every other binding ([how](FAQ#do-all-the-language-bindings-compute-the-same-values)).
+> **Pinned to the Rust core.** `golden_all_test.go` runs every one of the 515 indicators under `go test` and compares each output with the Rust core's golden fixture, `Update` and `Batch` alike ([how closely](FAQ#do-all-the-language-bindings-compute-the-same-values)).
 
-A five-minute tour of the Wickra Go binding — a cgo shim on the C ABI hub. By
-the end you will have streamed an RSI, run a batch SMA, and read a multi-output
-MACD, all as idiomatic Go.
+A five-minute tour of the Wickra Go binding — a cgo shim on the C ABI hub.
+Constructors such as `wickra.NewSma(14)` return the indicator and an `error`,
+and `defer sma.Close()` frees its native handle; the examples feed an RSI tick
+by tick, batch an SMA over a slice and unpack a MACD.
 
 ## Install
 
@@ -38,12 +44,10 @@ ready := sma.IsReady()  // false until warmed up
 sma.Reset()             // back to a fresh state
 ```
 
-The alt-chart bar builders (`RenkoBars`, `KagiBars`, …) have no
-`WarmupPeriod` / `IsReady` — a candle can complete 0..n bars, so they have no
-warmup.
+The types that build bars, `RenkoBars` or `KagiBars` for instance, lack `WarmupPeriod` and
+`IsReady` because they [do not warm up](Conventions#streaming-equals-batch).
 
-`Update` never revisits the history behind the tick. Prefer `defer x.Close()`
-for prompt cleanup; a
+Prefer `defer x.Close()` for prompt cleanup; a
 `runtime.SetFinalizer` also frees the handle, so a missed `Close` never leaks
 permanently.
 
@@ -83,8 +87,8 @@ func main() {
 }
 ```
 
-The first RSI value lands on tick 15. Batch output is bit-for-bit identical to
-feeding the same inputs through `Update` one at a time.
+The first RSI value lands on tick 15. For a whole slice at once `Batch` gives
+[identical numbers](Conventions#streaming-equals-batch) with a single cgo call.
 
 ## The opt-in fast batch
 
@@ -104,15 +108,7 @@ defer ema.Close()
 fast := ema.BatchFast(prices) // or ema.BatchFastInto(out, prices)
 ```
 
-The fast batch runs a SIMD kernel where the indicator has one (moving
-averages, RSI, ATR, MACD and MACDFIX, Bollinger Bands, the Chaikin oscillator, skewness,
-Pearson correlation and more). The kernel reassociates the arithmetic, so each
-value agrees with the exact batch to within a few units in the last place
-rather than bit for bit; `NaN` placement and length are identical, and the
-result is the same on every platform. Where an indicator has no kernel, the
-fast batch is the exact batch. Keep the exact batch wherever you compare
-against streaming bit for bit; reach for the fast one when throughput is the
-point. See [Streaming vs Batch](Streaming-vs-Batch#the-opt-in-fast-batch).
+For a hot backfill loop in Go, `BatchFastInto` reuses `out` and runs the SIMD kernel, paying with last-place rounding ([details](Streaming-vs-Batch#the-opt-in-fast-batch)).
 
 ## Multi-output indicators
 
@@ -129,8 +125,8 @@ for _, price := range feed {
 }
 ```
 
-Candle-input indicators (ATR, ADX, OBV, …) take the OHLCV fields plus a
-timestamp, e.g. `atr.Update(open, high, low, close, volume, timestamp)`.
+Indicators that read candles get the bar unpacked, not as a struct:
+`atr.Update(open, high, low, close, volume, timestamp)`.
 
 ## A deeper example
 
@@ -142,14 +138,14 @@ Build and stage the C ABI once, then run any of them:
 
 ```bash
 cargo build -p wickra-c --release
-cp target/release/libwickra.so bindings/go/lib/   # .dylib on macOS, wickra.dll on Windows
+mkdir -p bindings/go/lib/linux_amd64                       # your GOOS_GOARCH
+cp target/release/libwickra.so bindings/go/lib/linux_amd64/ # .dylib on macOS, wickra.dll on Windows
 cd examples/go && go run ./streaming
 ```
 
 ## See also
 
 - [Quickstart: C](Quickstart-C) — the C ABI hub the Go binding links against.
-- [Streaming vs Batch](Streaming-vs-Batch) — the `batch == repeated update`
-  contract that holds across every binding.
-- [Indicators overview](Indicators-Overview) — the full catalogue.
-- Source: <https://github.com/wickra-lib/wickra>
+- [Streaming vs Batch](Streaming-vs-Batch) — why live code calls `Update` and not `Batch`.
+- [Indicators overview](Indicators-Overview) — find the type for `NewXxx`.
+- Source: [`bindings/go`](https://github.com/wickra-lib/wickra/tree/main/bindings/go)

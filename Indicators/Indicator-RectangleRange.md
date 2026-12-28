@@ -12,7 +12,7 @@
 | Input type         | `Candle` (uses `high`, `low`)                          |
 | Output type        | `f64` (`+1` / `-1` / `0`)                              |
 | Output range       | `{-1.0, 0.0, +1.0}`                                    |
-| Default parameters | none (swing threshold 5%, level tolerance 3%, baked)   |
+| Default parameters | none                                                   |
 | Warmup period      | `5`                                                    |
 | Interpretation     | Range-trade / mean-reversion off the touched boundary  |
 
@@ -32,8 +32,7 @@ the actionable mean-reversion direction of the just-confirmed touch. See
 
 ## Parameters
 
-None. Swing threshold `0.05` and level tolerance `0.03` are baked-in family
-constants (`pattern_swing.rs`). `RectangleRange::new` is infallible.
+None. "Flat" for the two boundaries is a [fixed tolerance](/Conventions#swing-patterns).
 
 ## Inputs / Outputs
 
@@ -42,16 +41,13 @@ const _: fn(&mut wickra::RectangleRange, wickra::Candle) -> Option<f64> =
     <wickra::RectangleRange as wickra::Indicator>::update;
 ```
 
-- **Python.** `update((o,h,l,c,v,ts))` → `float` (never `None`);
-  `batch(open, high, low, close)` → `array.array('d')`.
-- **Node.** `update(open, high, low, close)` → `number`;
-  `batch(open, high, low, close)` → `number[]`.
-- **WASM.** `update(open, high, low, close)` → `number`.
+- `None` until there are four swings.
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 5`. Four confirmed pivots are required; the earliest bar that
-can confirm a fourth pivot is the fifth. Pinned by test `accessors_and_metadata`.
+`warmup_period() == 5`: each boundary is touched twice, which takes
+[four swings](/Conventions#swing-patterns).
 
 ## Edge cases
 
@@ -60,8 +56,7 @@ can confirm a fourth pivot is the fifth. Pinned by test `accessors_and_metadata`
   (test `range_rejection_at_resistance_is_minus_one`).
 - **Trending highs (no flat resistance) report `0.0`**
   (test `trending_highs_are_not_a_rectangle`).
-- **`reset` clears state** (test `reset_clears_state`).
-- **Streaming equals batch** (test `batch_equals_streaming`).
+- **Reset** forgets every swing.
 
 ## Examples
 
@@ -82,7 +77,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut pat = RectangleRange::new();
     let mut last = 0.0;
     for (ts, (o, h, l, c)) in bars.iter().enumerate() {
-        last = pat.update(Candle::new(*o, *h, *l, *c, 1.0, ts as i64)?).unwrap();
+        last = pat.update(Candle::new(*o, *h, *l, *c, 1.0, ts as i64)?).unwrap_or(0.0);
     }
     println!("{last}"); // 1
     Ok(())

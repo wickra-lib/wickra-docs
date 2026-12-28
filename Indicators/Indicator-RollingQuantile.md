@@ -1,4 +1,4 @@
-# RollingQuantile
+# Rolling Quantile
 
 > The interpolated `quantile`-th quantile of the last `period` values (type-7 /
 > NumPy-default definition).
@@ -50,14 +50,11 @@ const _: fn(&mut RollingQuantile, f64) -> Option<f64> =
     <RollingQuantile as Indicator>::update;
 ```
 
-Python streams as `float | None`, batches as an `array.array('d')`. Node streams
-as `number | null`, batches as `Array<number>`.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
 `warmup_period() == period`: the first value is emitted once the window is full.
-The unit test `accessors_and_metadata` pins `warmup_period() == 14` for
-`period = 14`.
 
 ## Edge cases
 
@@ -157,4 +154,4 @@ The type-7 linear-interpolation definition is the default in NumPy
 
 - [Indicator-RollingIqr](/Indicators/Indicator-RollingIqr) — `Q3 − Q1` built on the same quantiles.
 - [Indicator-MedianAbsoluteDeviation](/Indicators/Indicator-MedianAbsoluteDeviation) — robust dispersion.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All price statistics](/Indicators-Overview#price-statistics)

@@ -1,4 +1,4 @@
-# HurstChannel
+# Hurst Channel
 
 > SMA centerline wrapped by the rolling high-low range. A simpler,
 > range-based volatility envelope than Bollinger's stddev or Keltner's
@@ -13,7 +13,7 @@
 | Output type | `HurstChannelOutput { upper, middle, lower }` |
 | Output range | unbounded; `lower ≤ middle ≤ upper` |
 | Default parameters | `period = 10`, `multiplier = 0.5` (inner channel) |
-| Warmup period | `period` (exact — first emission on bar `period`) |
+| Warmup period | `period` |
 | Interpretation | Hurst-cycle "inner" / "outer" channel. Inner (`≈0.5`) contains the short-term swing; outer (`≈1.0`) the medium-term cycle. |
 
 ## Formula
@@ -38,10 +38,8 @@ uses an "inner" multiplier around `0.5` for short-term swings and an
 | `period`     | `usize` | `10`    | `>= 1`        | `HurstChannel::new` (`hurst_channel.rs:65`) |
 | `multiplier` | `f64`   | `0.5`   | finite, `> 0` | `hurst_channel.rs:66` |
 
-`period == 0` returns [`Error::PeriodZero`]; a non-finite or non-positive
-`multiplier` returns [`Error::NonPositiveMultiplier`]. Python defaults come
-from `#[pyo3(signature = (period=10, multiplier=0.5))]`; the Node constructor
-takes both arguments explicitly.
+With Python's `(10, 0.5)` the channel is as wide as the window's whole range, half of it on
+each side. Any [positive multiplier](/Conventions#errors) is allowed.
 
 ## Inputs / Outputs
 
@@ -51,14 +49,8 @@ use wickra::{Indicator, HurstChannel, Candle, HurstChannelOutput};
 const _: fn(&mut HurstChannel, Candle) -> Option<HurstChannelOutput> = <HurstChannel as Indicator>::update;
 ```
 
-- **Python streaming.** `update(candle)` returns `(upper, middle, lower)` or `None`.
-- **Python batch.** `HurstChannel.batch(high, low, close)` returns an
-  `(n, 3)` `Matrix` with columns `[upper, middle, lower]`; warmup rows
-  are `NaN` across all three columns.
-- **Node streaming.** `update(high, low, close)` returns a
-  `{ upper, middle, lower }` object or `null`.
-- **Node batch.** `batch(high, low, close)` returns a flat `Array<number>`
-  of length `n * 3` interleaved per row `[u0, m0, l0, u1, m1, l1, …]`.
+[Signatures](/Conventions#signatures): high, low, close.
+Output: [three bands](/Conventions#bands).
 
 ## Warmup
 
@@ -122,7 +114,7 @@ hc = ta.HurstChannel(5, 0.5)
 high  = np.full(5, 12.0)
 low   = np.full(5, 8.0)
 close = np.full(5, 10.0)
-print(hc.batch(high, low, close))
+print(np.array(hc.batch(high, low, close).tolist()))
 ```
 
 Output:

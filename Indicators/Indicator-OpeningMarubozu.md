@@ -1,4 +1,4 @@
-# OpeningMarubozu
+# Opening Marubozu Candlestick Pattern
 
 > Single-bar strong-momentum candle with a long body and **no shadow on
 > the open end**. White opens right at the low; black opens right at the
@@ -28,8 +28,7 @@ black (-1.0): close < open  and  high − open <= 0.05 · range   (open at the h
 
 The body must dominate the bar (`≥ 70 %` of range) and the *open* end must be
 effectively shaved (within `5 %` of range); the close end may carry a shadow.
-Thresholds are geometric, not TA-Lib rolling averages. See
-`crates/wickra-core/src/indicators/opening_marubozu.rs`.
+Source: `opening_marubozu.rs`.
 
 ## Parameters
 
@@ -48,11 +47,8 @@ use wickra::{Indicator, OpeningMarubozu, Candle};
 const _: fn(&mut OpeningMarubozu, Candle) -> Option<f64> = <OpeningMarubozu as Indicator>::update;
 ```
 
-- **Always emits a value.** Never `None`; non-matching bars return `0.0`.
-- **Node.** `update(open, high, low, close)` → `number`; `batch(open, high, low,
-  close)` → `Array<number>`.
-- **Python.** `update(candle)` → `float`; `batch(open, high, low, close)` → 1-D
-  `array.array('d')` (`0.0` on no-match).
+- No pattern is `0.0`, never `None`.
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
@@ -66,8 +62,8 @@ Pinned by `accessors_and_metadata`.
   is `black_with_upper_shadow_yields_zero`.
 - **Short body.** A body under `70 %` of range is not a marubozu
   (`short_body_yields_zero`).
-- **Zero range.** A flat bar yields `0.0` (`zero_range_yields_zero`).
-- **Reset.** `reset()` clears the has-emitted flag (`reset_clears_state`).
+- **Zero range.** A bar without a body is `0.0`.
+- **Reset** only clears readiness.
 
 ## Examples
 
@@ -156,11 +152,11 @@ for bar in candle_stream {
 
 ## References
 
-- Steve Nison, *Japanese Candlestick Charting Techniques* (1991).
+- [Nison, 1991](/Conventions#books)
 
 ## See also
 
 - [Marubozu](/Indicators/Indicator-Marubozu) — both ends shaved.
 - [ClosingMarubozu](/Indicators/Indicator-ClosingMarubozu) — the close end shaved instead.
 - [BeltHold](/Indicators/Indicator-BeltHold) — a related open-at-the-extreme bar.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All candlestick patterns](/Indicators-Overview#candlestick-patterns)

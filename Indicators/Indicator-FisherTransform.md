@@ -50,7 +50,8 @@ value; lag manually in user code if you need the trigger.
 |----------|---------|---------|------------|-------------|
 | `period` | `usize` | none    | `> 0`      | Rolling min/max window length. Ehlers' typical: `10`. |
 
-`FisherTransform::new` returns `Error::PeriodZero` for `period == 0`.
+The range the price is placed in spans `period` bars; `0` is
+[`PeriodZero`](/Conventions#errors).
 
 ## Inputs / Outputs
 

@@ -1,4 +1,4 @@
-# BullishPercentIndex
+# Bullish Percent Index (BPI)
 
 > The Bullish Percent Index (BPI) — the percentage of symbols in a universe on a
 > point-and-figure buy signal. A bounded `0..=100` gauge of how many issues are in
@@ -9,12 +9,24 @@
 | Item                | Value                                                       |
 |---------------------|-------------------------------------------------------------|
 | Family              | Market Breadth                                              |
-| Input type          | `CrossSection` — the per-symbol state of the whole universe |
+| Input type          | [`CrossSection`](/Conventions#cross-section) |
 | Output type         | `f64` (a percentage in `0..=100`)                         |
 | Output range        | `0..=100`                                                 |
 | Default parameters  | none                                                        |
 | Warmup period       | `1`                                                         |
 | Interpretation      | Confirmed-uptrend participation                          |
+
+## When to use it
+
+Use the Bullish Percent Index to read how much of a market is in a confirmed
+uptrend on point-and-figure terms, as one bounded number. Above 70 the
+advance is broad but crowded; below 30 it is washed out. The classic signals are
+the turns: a reversal down from above 70 or up from below 30. It counts
+participation, not price — an index can rise on a few heavy names while the BPI
+falls, and that divergence is the warning it gives. The
+[percent above moving average](/Indicators/Indicator-PercentAboveMa) is the same breadth idea
+with a moving-average filter, and the [Zweig Breadth Thrust](/Indicators/Indicator-BreadthThrust)
+catches the rare surge from washed out to broad.
 
 ## Formula
 
@@ -24,9 +36,8 @@ bpi = 100 * on_buy_signal_count / universe_size   # per tick
 
 where `on_buy_signal_count` is the number of members whose `on_buy_signal` flag is
 set (the caller evaluates each symbol's point-and-figure chart when it builds the
-tick). The universe is non-empty by construction, so the share is always defined.
-Stateless per tick and O(universe size). See
-`crates/wickra-core/src/indicators/bullish_percent_index.rs`.
+tick). A universe cannot be empty, so there is always a share to report. Source:
+`bullish_percent_index.rs`.
 
 ## Parameters
 
@@ -38,8 +49,6 @@ settings live in the caller-supplied `on_buy_signal` flag.)
 | —         | —    | —       | None.  |
 
 ## Inputs / Outputs
-
-`Indicator<Input = CrossSection, Output = f64>`:
 
 ```rust
 use wickra::{BullishPercentIndex, CrossSection, Indicator};
@@ -57,8 +66,7 @@ above_ma, on_buy_signal)`.
   `batch(...)` takes five array groups per tick and returns an `array.array('d')`.
 - **Node**: `update(change, volume, newHigh, newLow, onBuySignal)`; `batch` returns
   `number[]`.
-- **WASM**: `update(change, volume, newHigh, newLow, onBuySignal)` only; every array
-  is numeric (non-zero is true).
+- **WASM**: as Node, but `onBuySignal` is numeric like the other flags.
 
 ## Warmup
 
@@ -69,9 +77,7 @@ above_ma, on_buy_signal)`.
 
 - **All / none bullish.** Returns `100.0` / `0.0` (tests `all_bullish_is_one_hundred`,
   `none_bullish_is_zero`).
-- **Reset.** `reset()` returns the indicator to not-ready (test
-  `reset_clears_state`).
-- **Invalid / empty universe.** Rejected at construction by `CrossSection::new`.
+- **Reset** only clears readiness.
 - **Ragged arrays.** The bindings reject a tick whose `on_buy_signal` array length
   differs from the others.
 
@@ -149,8 +155,8 @@ The BPI is a classic point-and-figure breadth gauge with well-defined zones.
   reversal amount consistent.
 - **Fifth array.** Like `PercentAboveMa`, the bindings require the extra
   `on_buy_signal` array — a four-array call will not type-check.
-- **Universe must be stable.** Changing membership makes the percentages
-  incomparable.
+- **Universe must be stable.** A symbol that joins with a buy signal lifts the
+  index without any chart having turned.
 
 ## References
 
@@ -161,4 +167,4 @@ The BPI is a classic point-and-figure breadth gauge with well-defined zones.
 
 - [Indicator-PercentAboveMa](/Indicators/Indicator-PercentAboveMa) — the moving-average
   participation analogue.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All breadth indicators](/Indicators-Overview#market-breadth)

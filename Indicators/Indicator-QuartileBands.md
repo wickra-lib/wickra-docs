@@ -1,4 +1,4 @@
-# QuartileBands
+# Quartile Bands
 
 > A non-parametric envelope drawn at the rolling 25th / 50th / 75th
 > percentiles — order statistics instead of mean ± sigma.
@@ -12,7 +12,7 @@
 | Output type | `QuartileBandsOutput { upper, middle, lower }` |
 | Output range | unbounded; `lower ≤ middle ≤ upper` |
 | Default parameters | `period = 20` |
-| Warmup period | `period` (exact — first emission on bar `period`) |
+| Warmup period | `period` |
 | Interpretation | Robust distribution band: the inter-quartile span (`upper − lower`) is the rolling IQR; the middle is the median. |
 
 ## Formula
@@ -39,9 +39,8 @@ inflating the whole width, and the span between the bands is exactly the
 |----------|---------|---------|------------|--------|
 | `period` | `usize` | `20`    | `>= 1`     | `QuartileBands::new` (`quartile_bands.rs:61`) |
 
-`period == 0` returns [`Error::PeriodZero`]. Python defaults come from
-`#[pyo3(signature = (period=20))]`; the Node constructor takes the period
-explicitly.
+Python uses 20 prices unless told otherwise. There is no width to set: the quartiles
+themselves are the bands.
 
 ## Inputs / Outputs
 
@@ -52,13 +51,8 @@ const _: fn(&mut QuartileBands, f64) -> Option<QuartileBandsOutput> =
     <QuartileBands as Indicator>::update;
 ```
 
-- **Python streaming.** `update(value)` returns `(upper, middle, lower)` or `None`.
-- **Python batch.** `QuartileBands.batch(prices)` returns an `(n, 3)`
-  `Matrix` with columns `[upper, middle, lower]`; warmup rows are `NaN`.
-- **Node streaming.** `update(value)` returns a `{ upper, middle, lower }`
-  object or `null`.
-- **Node batch.** `batch(prices)` returns a flat `Array<number>` of length
-  `n * 3` interleaved per row `[u0, m0, l0, …]`.
+[Signatures](/Conventions#signatures): one price.
+Output: [three bands](/Conventions#bands): third quartile, median, first quartile.
 
 ## Warmup
 
@@ -115,7 +109,7 @@ import numpy as np
 import wickra as ta
 
 qb = ta.QuartileBands(4)
-print(qb.batch(np.array([40.0, 30.0, 20.0, 10.0])))
+print(np.array(qb.batch(np.array([40.0, 30.0, 20.0, 10.0])).tolist()))
 ```
 
 Output:

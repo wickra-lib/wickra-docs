@@ -1,3 +1,7 @@
+---
+title: "Ichimoku Cloud (Kinko Hyo) — Formula & Code"
+---
+
 # Ichimoku Kinko Hyo
 
 > The five-line Ichimoku cloud chart. Bundles Tenkan-sen,

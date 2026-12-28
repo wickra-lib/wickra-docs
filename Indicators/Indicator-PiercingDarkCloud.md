@@ -38,8 +38,7 @@ AND curr.close < (prev.open + prev.close) / 2
 AND curr.close >  prev.open
 ```
 
-Output is `0.0` for the first bar. See
-`crates/wickra-core/src/indicators/piercing_dark_cloud.rs`.
+The first bar is `None`. Source: `piercing_dark_cloud.rs`.
 
 ## Parameters
 
@@ -47,16 +46,11 @@ None.
 
 ## Signed ±1 encoding
 
-This pattern already emits the uniform candlestick sign convention
-shared across the family — `+1.0` bullish, `−1.0` bearish, `0.0`
-no pattern — so it drops straight into a machine-learning feature
-matrix where the bullish and bearish variants of the pattern
-occupy a single dimension.
+Two-sided: [candlestick signs](/Conventions#candlestick-signs).
 
 ## Inputs / Outputs
 
-`Indicator<Input = Candle, Output = f64>`. Same shape as other
-two-bar candlestick patterns.
+[Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 

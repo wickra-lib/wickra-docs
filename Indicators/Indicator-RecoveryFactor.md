@@ -11,12 +11,23 @@
 | Item                | Value                                                                |
 |---------------------|----------------------------------------------------------------------|
 | Family              | Risk / Performance                                                   |
-| Input type          | `f64` — one equity-curve sample per update                           |
+| Input type          | `f64`, account equity                                                |
 | Output type         | `f64`                                                                |
 | Output range        | unbounded; `0.0` when no drawdown                                     |
 | Default parameters  | none — `RecoveryFactor::new()`                                       |
 | Warmup period       | `1`                                                                  |
 | Interpretation      | Total return divided by worst-ever drawdown                          |
+
+## When to use it
+
+Use the recovery factor to judge a strategy over its whole history: total net
+return divided by the deepest drawdown seen so far, measured from the first
+observation rather than a rolling window. Above 1 the strategy has earned more
+than it ever lost from a peak; well above 5 over a long record is excellent. It
+grows with time in a good strategy, so compare strategies over the same span.
+The [Calmar ratio](/Indicators/Indicator-CalmarRatio) is the rolling version on mean return,
+[maximum drawdown](/Indicators/Indicator-MaxDrawdown) the denominator, and the
+[drawdown duration](/Indicators/Indicator-DrawdownDuration) how long recovery took.
 
 ## Formula
 

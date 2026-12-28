@@ -1,4 +1,4 @@
-# Takuri
+# Takuri Line Candlestick Pattern
 
 > Single-bar bullish reversal — a stricter Dragonfly Doji. Open, close
 > and high sit at the very top with a negligible upper shadow, while an
@@ -28,9 +28,7 @@ very long lower:  min(open, close) − low  >= 0.7  · range
 
 Bullish-only (never `−1.0`). The tighter upper-shadow ceiling (`5 %` vs the
 dragonfly's `10 %`) and longer lower-shadow floor (`70 %` vs `50 %`) make Takuri
-a strict subset of [DragonflyDoji](/Indicators/Indicator-DragonflyDoji). Thresholds are
-geometric, not TA-Lib rolling averages. See
-`crates/wickra-core/src/indicators/takuri.rs`.
+a strict subset of [DragonflyDoji](/Indicators/Indicator-DragonflyDoji). Source: `takuri.rs`.
 
 ## Parameters
 
@@ -38,8 +36,7 @@ None. Constructed with `Takuri::new()`.
 
 ## Signed ±1 encoding
 
-Single-direction shape: `+1.0` bullish, `0.0` no pattern — one feature-matrix
-dimension.
+Bullish only: [candlestick signs](/Conventions#candlestick-signs).
 
 ## Inputs / Outputs
 
@@ -49,16 +46,12 @@ use wickra::{Indicator, Takuri, Candle};
 const _: fn(&mut Takuri, Candle) -> Option<f64> = <Takuri as Indicator>::update;
 ```
 
-- **Always emits a value.** Never `None`; non-matching bars return `0.0`.
-- **Node.** `update(open, high, low, close)` → `number`; `batch(open, high, low,
-  close)` → `Array<number>`.
-- **Python.** `update(candle)` → `float`; `batch(open, high, low, close)` → 1-D
-  `array.array('d')` (`0.0` on no-match).
+- No pattern is `0.0`, never `None`.
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 1` — a single-bar pattern emits from the first candle
-(`accessors_and_metadata`).
+`warmup_period() == 1`: no waiting.
 
 ## Edge cases
 
@@ -68,8 +61,8 @@ const _: fn(&mut Takuri, Candle) -> Option<f64> = <Takuri as Indicator>::update;
   (`upper_shadow_yields_zero`); even a bar that *would* pass as a dragonfly
   (upper shadow ≈ 7 % of range) fails Takuri's tighter `5 %` ceiling
   (`dragonfly_but_not_takuri_yields_zero`).
-- **Zero range.** A flat bar yields `0.0` (`zero_range_yields_zero`).
-- **Reset.** `reset()` clears the has-emitted flag (`reset_clears_state`).
+- **Zero range.** No lower shadow: `0.0`.
+- **Reset** only clears readiness.
 
 ## Examples
 
@@ -148,10 +141,10 @@ for bar in candle_stream {
 
 ## References
 
-- Steve Nison, *Japanese Candlestick Charting Techniques* (1991).
+- [Nison, 1991](/Conventions#books)
 
 ## See also
 
 - [DragonflyDoji](/Indicators/Indicator-DragonflyDoji) — the looser parent pattern.
 - [Hammer](/Indicators/Indicator-Hammer) — small body at the top with a long lower shadow.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All candlestick patterns](/Indicators-Overview#candlestick-patterns)

@@ -1,4 +1,4 @@
-# KalmanHedgeRatio
+# Kalman Filter Hedge Ratio (KalmanHedgeRatio)
 
 > A dynamic hedge ratio between two series, estimated online with a Kalman
 > filter — the OLS slope's adaptive cousin.
@@ -14,6 +14,18 @@
 | Default parameters | `delta` (`0 < delta < 1`), `observation_var` (`> 0`); both required |
 | Warmup period | `1` (emits from the first update) |
 | Interpretation | `hedge_ratio` is the live β; `spread` is the forecast error a pairs trade fades. |
+
+## When to use it
+
+Use the Kalman hedge ratio when the relationship between two assets drifts, as
+most real pairs do. Instead of a fixed-window regression, it updates the slope
+and intercept with every new pair of prices, weighing the new evidence against
+its current estimate, so the hedge ratio adapts without a window to choose. It
+outputs how many units of `b` to short per unit of `a` now, and the spread —
+the residual to trade back to zero. `delta` sets how fast it lets the ratio
+move. The [beta-neutral spread](/Indicators/Indicator-BetaNeutralSpread) uses a rolling OLS
+ratio instead, and [cointegration](/Indicators/Indicator-Cointegration) tests whether the pair
+mean-reverts at all.
 
 ## Formula
 
@@ -44,7 +56,7 @@ Source: `crates/wickra-core/src/indicators/kalman_hedge_ratio.rs`.
 | Name              | Type  | Default | Valid range     | Source | Description |
 |-------------------|-------|---------|-----------------|--------|-------------|
 | `delta`           | `f64` | none    | `0 < delta < 1` | `kalman_hedge_ratio.rs:80` | State-drift speed. Larger adapts faster, noisier. |
-| `observation_var` | `f64` | none    | `> 0`           | `kalman_hedge_ratio.rs:80` | Measurement-noise variance. Bad parameters error with `Error::InvalidPeriod`. |
+| `observation_var` | `f64` | none    | `> 0`           | `kalman_hedge_ratio.rs:80` | Measurement-noise variance; the larger, the slower the ratio adapts. |
 
 ## Inputs / Outputs
 
@@ -174,4 +186,4 @@ Problems*; the dynamic-hedge formulation follows Chan, E. (2013),
 
 - [Indicator-BetaNeutralSpread](/Indicators/Indicator-BetaNeutralSpread) — fixed-window OLS hedge residual.
 - [Indicator-Cointegration](/Indicators/Indicator-Cointegration) — static hedge ratio + ADF test.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All price statistics](/Indicators-Overview#price-statistics)

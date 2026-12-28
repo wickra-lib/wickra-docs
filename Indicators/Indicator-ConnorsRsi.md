@@ -83,9 +83,8 @@ For classic `(3, 2, 100)` parameters the rank branch dominates at
 - **Unchanged close.** Streak resets to `0`; pinned by
   `streak_resets_to_zero_on_unchanged_close`
   (`connors_rsi.rs:241-254`).
-- **Non-finite input.** `NaN` / `±∞` are dropped — the indicator
-  returns its previous value without advancing state. Pinned by
-  `ignores_non_finite_input`.
+- **NaN or infinity** [is skipped](/Conventions#invalid-input) and does not break a streak:
+  the next close is compared with the last good one.
 - **`prev_close == 0.0`.** The 1-period return is undefined; the
   ROC window is left unchanged on that bar. Pinned by
   `zero_prev_skips_roc_update`.

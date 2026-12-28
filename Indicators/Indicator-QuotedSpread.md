@@ -1,4 +1,4 @@
-# QuotedSpread
+# Quoted Bid-Ask Spread (QuotedSpread)
 
 > The top-of-book bid-ask spread expressed in basis points of the mid —
 > the standing cost of crossing the spread at the touch.
@@ -8,7 +8,7 @@
 | Item                | Value                                                          |
 |---------------------|----------------------------------------------------------------|
 | Family              | Microstructure                                                 |
-| Input type          | `OrderBook` — sorted bid/ask depth snapshot                    |
+| Input type          | [`OrderBook`](/Conventions#trades-and-books)                    |
 | Output type         | `f64` (basis points)                                           |
 | Output range        | `≥ 0` for an uncrossed book                                    |
 | Default parameters  | none                                                           |
@@ -31,9 +31,8 @@ None. Construct with `QuotedSpread::new()`.
 
 ## Inputs / Outputs
 
-`Indicator<Input = OrderBook, Output = f64>`. Bindings:
-`update(bid_px, bid_sz, ask_px, ask_sz)`; Python / Node `batch` over a list of
-snapshots → 1-D array. WASM streaming-only.
+Best bid and best ask price decide; sizes and deeper levels do not.
+[Signatures](/Conventions#trades-and-books): four arrays per snapshot.
 
 ## Warmup
 
@@ -114,4 +113,4 @@ round-trip at the touch would cost if you crossed both sides right now.
 - [RealizedSpread](/Indicators/Indicator-RealizedSpread) — the spread the maker keeps after
   price impact.
 - [Microprice](/Indicators/Indicator-Microprice) — fair value inside the spread.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All microstructure indicators](/Indicators-Overview#microstructure)

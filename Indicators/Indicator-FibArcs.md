@@ -47,13 +47,13 @@ const _: fn(&mut wickra::FibArcs, wickra::Candle) -> Option<wickra::FibArcsOutpu
   `batch(high, low)` → `(n, 3)` `Matrix` (`NaN` warmup).
 - **Node.** `update(high, low)` → `{ arc382, arc500, arc618 }` or `null`;
   `batch(high, low)` → flat `number[]` length `n*3`.
-- **WASM.** `update(high, low)` → object (same camelCase keys) or `null`.
+- WASM returns the object Node returns.
 
 ## Warmup
 
-`warmup_period() == 2`. Two confirmed pivots define the leg; before that `update`
-returns `None`. Pinned by tests `accessors_and_metadata` and
-`no_output_before_two_pivots`.
+`warmup_period()` reports `2`: an arc needs a radius, and the radius is a leg between two
+pivots. No arc can start before the third bar, the first on which a second pivot can be
+confirmed.
 
 ## Edge cases
 
@@ -61,8 +61,7 @@ returns `None`. Pinned by tests `accessors_and_metadata` and
   `arcs_curve_back_toward_the_swing_end`).
 - **Beyond one leg-width the arcs collapse onto the swing-end price** as the curve
   clamps to zero (test `arc_clamps_to_zero_beyond_one_leg_width`).
-- **`reset` clears all state** (test `reset_clears_state`).
-- **Streaming equals batch** (test `batch_equals_streaming`).
+- **Reset** drops the leg and with it the arcs.
 
 ## Examples
 
@@ -146,7 +145,7 @@ for o, h, l, c, v, ts in candle_feed:
 
 ## References
 
-- Fischer, R. *Fibonacci Applications and Strategies for Traders* (1993).
+- [Fischer, 1993](/Conventions#books)
 
 ## See also
 

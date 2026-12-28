@@ -1,4 +1,4 @@
-# IMI
+# Intraday Momentum Index (IMI)
 
 > Intraday Momentum Index — Tushar Chande's RSI built from the candle body
 > (open→close) instead of the close-to-close change.
@@ -11,7 +11,7 @@
 | Input type | `Candle` (uses open and close) |
 | Output type | `f64` |
 | Output range | `[0, 100]`; neutral `50` when bodies net to zero |
-| Default parameters | `period` is required (no default in either binding) |
+| Default parameters | `period = 14` in Python (`IMI`) |
 | Warmup period (`warmup_period()`) | `period` |
 | Interpretation | Body-based overbought/oversold (intraday strength). |
 
@@ -51,9 +51,8 @@ const _: fn(&mut IntradayMomentumIndex, Candle) -> Option<f64> =
 ```
 
 Because the IMI needs the **open** (not just high/low/close), the bindings take
-the full OHLC. Node: `update(open, high, low, close)` / `batch(o[], h[], l[], c[])`.
-Python: `update(candle)` / `batch(open, high, low, close)` → `array.array('d')`
-(`NaN` for warmup). Node returns `number | null` / `Array<number>` with `NaN`.
+the full OHLC. High and low are checked but not used.
+[Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
@@ -71,7 +70,8 @@ ratio is defined, so the first non-`None` output lands on bar `period` (index
   (gain 3, loss 1) → `75`.
 - **Doji window → 50.** `doji_window_is_neutral` (every `close == open`).
 - **Window slides.** `slides_window` checks the rolling sum tracks correctly.
-- **Reset.** `reset_clears_state`. **Streaming/batch:** `batch_equals_streaming`.
+- **Reset** empties the window of candle bodies and sets both sums to zero
+  (`reset_clears_state`).
 
 ## Examples
 
@@ -194,4 +194,4 @@ Momentum Index.
 
 - [Indicator-Rsi](/Indicators/Indicator-Rsi) — the close-to-close analogue.
 - [Indicator-BalanceOfPower](/Indicators/Indicator-BalanceOfPower) — another open/close pressure gauge.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All momentum oscillators](/Indicators-Overview#momentum-oscillators)

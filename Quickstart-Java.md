@@ -1,11 +1,17 @@
+---
+title: "Java quickstart — org.wickra:wickra on Maven Central"
+description: "Wickra for Java 22+: the Foreign Function & Memory API (Panama), no JNI; run with --enable-native-access=ALL-UNNAMED and stream an RSI from Java."
+---
+
 # Quickstart: Java
 
-> **Verified against the Rust reference.** Every one of Wickra's 515 indicators is replayed through all 10 languages and checked bit-for-bit against the Rust core's golden fixtures in CI — the math here is provably identical to every other binding ([how](FAQ#do-all-the-language-bindings-compute-the-same-values)).
+> **Asserted against Rust's outputs.** The JUnit suite `GoldenAllTest` feeds each of the 515 indicators the fixture inputs in CI and compares the answers with the Rust core's ([how closely](FAQ#do-all-the-language-bindings-compute-the-same-values)).
 
 A five-minute tour of the Wickra Java binding — a language shim on the C ABI
-hub built on the Java Foreign Function & Memory API (Panama). By the end you
-will have streamed an RSI, run a batch SMA, and read a multi-output MACD, all as
-idiomatic Java.
+hub built on the Java Foreign Function & Memory API (Panama). Indicators are
+`AutoCloseable`, so they live in try-with-resources blocks, and a batch can
+write straight into a `MemorySegment`; you will update an RSI per price, batch
+an SMA and take a MACD apart into its three series.
 
 ## Requirements
 
@@ -51,12 +57,10 @@ try (Sma sma = new Sma(14)) {      // throws IllegalArgumentException on invalid
 } // freed at the end of the try-with-resources scope
 ```
 
-The alt-chart bar builders (`RenkoBars`, `KagiBars`, …) have no
-`warmupPeriod` / `isReady` — a candle can complete 0..n bars, so they have no
-warmup.
+You will not find `warmupPeriod()` or `isReady()` on `RenkoBars`, `KagiBars` and the like:
+[bar builders](Conventions#streaming-equals-batch) work from the first candle.
 
-`update` never revisits the history behind the tick. Prefer try-with-resources
-for deterministic cleanup;
+Prefer try-with-resources for deterministic cleanup;
 a `Cleaner` also frees the handle once the wrapper becomes unreachable, so a
 missed `close()` never leaks permanently.
 
@@ -87,8 +91,8 @@ try (Sma sma = new Sma(3)) {
 }
 ```
 
-The first RSI value lands on tick 15. Batch output is bit-for-bit identical to
-feeding the same inputs through `update` one at a time.
+The first RSI value lands on tick 15. `batch` crosses into native code once for the whole
+`double[]` and returns [what the loop returns](Conventions#streaming-equals-batch).
 
 ## The opt-in fast batch
 
@@ -115,15 +119,7 @@ try (Ema ema = new Ema(20); Arena arena = Arena.ofConfined()) {
 }
 ```
 
-The fast batch runs a SIMD kernel where the indicator has one (moving
-averages, RSI, ATR, MACD and MACDFIX, Bollinger Bands, the Chaikin oscillator, skewness,
-Pearson correlation and more). The kernel reassociates the arithmetic, so each
-value agrees with the exact batch to within a few units in the last place
-rather than bit for bit; `NaN` placement and length are identical, and the
-result is the same on every platform. Where an indicator has no kernel, the
-fast batch is the exact batch. Keep the exact batch wherever you compare
-against streaming bit for bit; reach for the fast one when throughput is the
-point. See [Streaming vs Batch](Streaming-vs-Batch#the-opt-in-fast-batch).
+`batchFastInto` with a `MemorySegment` is the zero-copy fast path; how far its values may sit from `batch`, and for which indicators, is on [Streaming vs Batch](Streaming-vs-Batch#the-opt-in-fast-batch).
 
 ## Multi-output indicators
 
@@ -145,8 +141,8 @@ try (MacdIndicator macd = new MacdIndicator(12, 26, 9)) {
 }
 ```
 
-Candle-input indicators (ATR, ADX, OBV, …) take the OHLCV fields plus a
-timestamp, e.g. `atr.update(open, high, low, close, volume, timestamp)`.
+There is no candle class to build. An ATR takes the values directly:
+`atr.update(open, high, low, close, volume, timestamp)`.
 
 ## A deeper example
 
@@ -159,13 +155,13 @@ ABI once, install the binding, then run any of them:
 ```bash
 cargo build -p wickra-c --release
 mvn -f bindings/java install -DskipTests
+mvn -f examples/java compile
 mvn -f examples/java exec:exec -Dexec.mainClass=org.wickra.examples.Streaming
 ```
 
 ## See also
 
 - [Quickstart: C](Quickstart-C) — the C ABI hub the Java binding links against.
-- [Streaming vs Batch](Streaming-vs-Batch) — the `batch == repeated update`
-  contract that holds across every binding.
-- [Indicators overview](Indicators-Overview) — the full catalogue.
-- Source: <https://github.com/wickra-lib/wickra>
+- [Streaming vs Batch](Streaming-vs-Batch) — what each path costs and when to use it.
+- [Indicators overview](Indicators-Overview) — every class, its parameters and outputs.
+- Source: [`bindings/java`](https://github.com/wickra-lib/wickra/tree/main/bindings/java)

@@ -1,4 +1,4 @@
-# VarianceRatio
+# Variance Ratio Test (Lo-MacKinlay)
 
 > The Lo–MacKinlay variance-ratio test on the spread `a − b` — does the spread
 > mean-revert, random-walk, or trend?
@@ -44,7 +44,7 @@ Source: `crates/wickra-core/src/indicators/variance_ratio.rs`.
 | Name     | Type    | Default | Valid range | Source | Description |
 |----------|---------|---------|-------------|--------|-------------|
 | `period` | `usize` | none    | `>= q + 2`  | `variance_ratio.rs:66` | Look-back window of spreads. |
-| `q`      | `usize` | none    | `>= 2`      | `variance_ratio.rs:66` | Aggregation horizon (number of steps). Bad parameters error with `Error::InvalidPeriod`. |
+| `q`      | `usize` | none    | `>= 2`      | `variance_ratio.rs:66` | Aggregation horizon: the variance of `q`-step changes is compared with that of single steps. |
 
 ## Inputs / Outputs
 
@@ -57,9 +57,8 @@ const _: fn(&mut VarianceRatio, (f64, f64)) -> Option<f64> =
     <VarianceRatio as Indicator>::update;
 ```
 
-Python streams as `update(a, b) -> float | None` and batches over two
-equal-length arrays. Node streams as `update(a, b)` and batches over `a[]`,
-`b[]`.
+The ratio is taken over the changes of `a − b`, not over its level.
+[Signatures](/Conventions#signatures): a pair of series.
 
 ## Warmup
 
@@ -165,4 +164,4 @@ Walks: Evidence from a Simple Specification Test*, Review of Financial Studies.
 
 - [Indicator-SpreadHurst](/Indicators/Indicator-SpreadHurst) — a complementary regime classifier.
 - [Indicator-OuHalfLife](/Indicators/Indicator-OuHalfLife) — reversion time scale.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All price statistics](/Indicators-Overview#price-statistics)

@@ -1,4 +1,4 @@
-# AccelerationBands
+# Acceleration Bands (Headley)
 
 > Price Headley's momentum-biased band: the upper and lower envelopes
 > widen with the bar's relative range `(H − L) / (H + L)`, so impulsive
@@ -60,14 +60,10 @@ use wickra::{Indicator, AccelerationBands, Candle, AccelerationBandsOutput};
 const _: fn(&mut AccelerationBands, Candle) -> Option<AccelerationBandsOutput> = <AccelerationBands as Indicator>::update;
 ```
 
-- **Python streaming.** `update(candle)` returns `(upper, middle, lower)` or `None`.
-- **Python batch.** `AccelerationBands.batch(high, low, close)` returns an
-  `(n, 3)` `Matrix` with columns `[upper, middle, lower]`; warmup rows
-  are `NaN`.
-- **Node streaming.** `update(high, low, close)` returns a
-  `{ upper, middle, lower }` object or `null`.
-- **Node batch.** `batch(high, low, close)` returns a flat `Array<number>`
-  of length `n * 3`.
+The middle line averages closes, the outer two average widened highs and lows, so the
+channel is not symmetric around the middle.
+[Signatures](/Conventions#signatures): high, low, close.
+Output: [three bands](/Conventions#bands).
 
 ## Warmup
 

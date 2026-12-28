@@ -1,4 +1,4 @@
-# BalanceOfPower
+# Balance of Power (BOP)
 
 > Balance of Power (BOP) — where the bar closed within its range relative
 > to where it opened.
@@ -28,8 +28,8 @@ reading. A zero-range bar carries no information and yields `0`.
 
 ## Parameters
 
-`BalanceOfPower` takes **no parameters** — `BalanceOfPower::new()` in Rust,
-`wickra.BalanceOfPower()` in Python, `new ta.BalanceOfPower()` in Node.
+None. If you want the smoothed line, put an [`Sma`](/Indicators/Indicator-Sma) behind it in
+a [`Chain`](/Indicator-Chaining) and choose the length there.
 
 ## Inputs / Outputs
 
@@ -41,16 +41,12 @@ use wickra::{Indicator, BalanceOfPower, Candle};
 const _: fn(&mut BalanceOfPower, Candle) -> Option<f64> = <BalanceOfPower as Indicator>::update;
 ```
 
-`BalanceOfPower` is a **candle-input** indicator that reads all four of
-`open`, `high`, `low`, `close`. Python's streaming `update` accepts a 6-tuple
-or a dict; the batch helper takes `open`, `high`, `low`, `close` numpy arrays.
-Node and WASM expose `update(open, high, low, close)` and the matching
-`batch`.
+All four prices count: open and close give the body, high and low the range it is divided
+by. [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`BalanceOfPower::new().warmup_period() == 1`. It is a stateless per-bar
-transform — it emits a value from the very first candle.
+`warmup_period()` is `1`. A bar is judged by itself, so there is nothing to wait for.
 
 ## Edge cases
 
@@ -133,4 +129,4 @@ Balance of Power, popularised by Igor Livshin; the `(close − open) /
 
 - [Indicator-AwesomeOscillator](/Indicators/Indicator-AwesomeOscillator) — another
   Bill Williams-era price oscillator.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All price oscillators](/Indicators-Overview#price-oscillators)

@@ -1,4 +1,4 @@
-# GainToPainRatio
+# Gain to Pain Ratio
 
 > Jack Schwager's return-per-unit-of-downside — the sum of all returns over the sum
 > of the absolute losses.
@@ -10,7 +10,7 @@
 | Family | Risk / Performance |
 | Input type | `f64` (per-period returns) |
 | Output type | `f64` |
-| Output range | unbounded (negative for net-losing windows) |
+| Output range | `>= −1`, no upper bound |
 | Default parameters | `(period = 12)` (Python) |
 | Warmup period | `period` |
 | Interpretation | `> 1` good, `> 2` excellent (monthly returns). |
@@ -61,7 +61,7 @@ An `f64` return in, an `Option<f64>` out. Python `update(ret)` / `batch(returns)
 - **Net-losing → negative.** A losing window gives a negative ratio
   (`net_losing_window_is_negative` pins this).
 - **No pain → 0.** A loss-free window reports `0` (`no_pain_is_zero` pins this).
-- **Non-finite input.** A NaN/∞ return is ignored (`ignores_non_finite` pins this).
+- **NaN or infinity** [is skipped](/Conventions#invalid-input).
 - **Reset.** `g.reset()` clears the window and the running sums
   (`reset_clears_state`).
 
@@ -118,8 +118,7 @@ for r in monthly_returns {
 }
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -147,4 +146,4 @@ Gain-to-Pain Ratio.
 - [Indicator-GainLossRatio](/Indicators/Indicator-GainLossRatio) — average win/loss.
 - [Indicator-ProfitFactor](/Indicators/Indicator-ProfitFactor) — gross profit/loss.
 - [Indicator-CommonSenseRatio](/Indicators/Indicator-CommonSenseRatio) — gain/pain × tails.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All risk indicators](/Indicators-Overview#risk-performance)

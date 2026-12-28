@@ -1,4 +1,4 @@
-# ChandeKrollStop
+# Chande Kroll Stop
 
 > Chande Kroll Stop — a two-stage ATR stop: an ATR stop off the recent
 > extreme, then smoothed by taking the most extreme such stop over a
@@ -57,8 +57,8 @@ use wickra::{Indicator, ChandeKrollStop, Candle, ChandeKrollStopOutput};
 const _: fn(&mut ChandeKrollStop, Candle) -> Option<ChandeKrollStopOutput> = <ChandeKrollStop as Indicator>::update;
 ```
 
-`ChandeKrollStop` is a **candle-input** indicator (it reads `high`, `low`,
-`close`). Python's streaming `update` returns a `(stop_long, stop_short)`
+Highs and lows set both levels; the close only enters through the ATR's true range.
+Python's streaming `update` returns a `(stop_long, stop_short)`
 tuple; the batch helper returns an `(n, 2)` array with columns
 `[stop_long, stop_short]`. Node's `update` returns `{ stopLong, stopShort }`
 and `batch` a flat `[l0, s0, l1, s1, …]` array; WASM matches Node.
@@ -170,5 +170,5 @@ the two-stage formulation here matches the common TradingView implementation.
   ATR stop this smooths.
 - [Indicator-SuperTrend](/Indicators/Indicator-SuperTrend) — an ATR trailing stop
   with explicit flip logic.
-- [Indicator-Atr](/Indicators/Indicator-Atr) — the volatility measure underneath.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [Indicator-Atr](/Indicators/Indicator-Atr) — the offset from the window's extreme, before the second window.
+- [All trailing stops](/Indicators-Overview#trailing-stops)

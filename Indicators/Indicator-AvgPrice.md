@@ -1,4 +1,4 @@
-# AvgPrice
+# Average Price (AVGPRICE)
 
 > Average Price (`AVGPRICE`) — the bar's `(open + high + low + close) / 4`, a
 > single per-bar price aggregate that folds in the open as well as the high,
@@ -32,8 +32,7 @@ delegated to `Candle::avg_price()` in
 
 ## Parameters
 
-`AvgPrice` takes **no parameters** — `AvgPrice::new()` in Rust,
-`wickra.AvgPrice()` in Python, `new ta.AvgPrice()` in Node.
+None. In the bindings the class has TA-Lib's name, `AVGPRICE`.
 
 ## Inputs / Outputs
 
@@ -45,18 +44,13 @@ use wickra::{Indicator, AvgPrice, Candle};
 const _: fn(&mut AvgPrice, Candle) -> Option<f64> = <AvgPrice as Indicator>::update;
 ```
 
-`AvgPrice` is a **candle-input** indicator that reads all four OHLC prices. In
-Python the streaming `update` accepts a candle (dict or tuple); the batch helper
-takes `open`, `high`, `low`, `close` numpy arrays and returns a 1-D
-`array.array('d')` (`NaN` only never appears here, since warmup is a single bar).
-Node and WASM expose `update(open, high, low, close)` and the matching `batch`.
+All four prices weigh the same, the open included; that is what sets it apart from the
+other price transforms. [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`AvgPrice::new().warmup_period() == 1`. It is a stateless per-bar transform — it
-emits a value from the very first candle. The unit test `accessors_and_reset`
-pins `warmup_period() == 1`, and `averages_the_four_prices` confirms the first
-candle is immediately ready.
+`warmup_period()` is `1`. The average is taken inside one bar; `averages_the_four_prices`
+feeds a single candle and gets its value.
 
 ## Edge cases
 
@@ -150,6 +144,6 @@ standard per-bar price aggregate on most charting platforms.
 ## See also
 
 - [Indicator-TypicalPrice](/Indicators/Indicator-TypicalPrice) — `(H + L + C) / 3`.
-- [Indicator-WeightedClose](/Indicators/Indicator-WeightedClose) — `(H + L + 2C) / 4`.
+- [Indicator-WeightedClose](/Indicators/Indicator-WeightedClose) — leaves the open out and counts the close twice.
 - [Indicator-MedianPrice](/Indicators/Indicator-MedianPrice) — `(H + L) / 2`.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All price statistics](/Indicators-Overview#price-statistics)

@@ -1,4 +1,4 @@
-# Crab
+# Crab Harmonic Pattern
 
 > Five-point (X-A-B-C-D) harmonic with the deepest D of the family — a `1.618`
 > extension of XA reached by a very long terminal leg. Bullish (D a swing low) →
@@ -16,6 +16,16 @@
 | Warmup period      | `6`                                                    |
 | Interpretation     | Reversal at a deep extended D                          |
 
+## When to use it
+
+Use the Crab for the deepest harmonic reversal: its D completes at a `1.618`
+extension of XA, reached by a long, fast CD leg (`2.24`–`3.618` of BC). It
+catches capitulation lows and blow-off highs, where the reward can be large and
+the stop, beyond D, is far away. Compared with the [Butterfly](/Indicators/Indicator-Butterfly),
+which also completes beyond X, the Crab's D is deeper and its CD leg longer; the
+[Gartley](/Indicators/Indicator-Gartley) and [Bat](/Indicators/Indicator-Bat) complete inside the XA leg.
+`+1` marks a bullish D at a swing low, `-1` a bearish one.
+
 ## Formula
 
 ```
@@ -27,13 +37,12 @@ last five pivots X-A-B-C-D:
 direction: D a swing low → +1, a swing high → -1
 ```
 
-See `crates/wickra-core/src/indicators/crab.rs`.
+Source: `crab.rs`.
 
 ## Parameters
 
-None. Swing threshold `0.05` is a baked-in family constant (`pattern_swing.rs`);
-the Fibonacci windows are documented detector constants. `Crab::new` is
-infallible.
+None; the deep D extension is built in, like the
+[swing size](/Conventions#swing-patterns).
 
 ## Inputs / Outputs
 
@@ -42,11 +51,8 @@ const _: fn(&mut wickra::Crab, wickra::Candle) -> Option<f64> =
     <wickra::Crab as wickra::Indicator>::update;
 ```
 
-- **Python.** `update((o,h,l,c,v,ts))` → `float` (never `None`);
-  `batch(open, high, low, close)` → `array.array('d')`.
-- **Node.** `update(open, high, low, close)` → `number`;
-  `batch(open, high, low, close)` → `number[]`.
-- **WASM.** `update(open, high, low, close)` → `number`.
+- `None` until there are five swings.
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
@@ -57,9 +63,8 @@ const _: fn(&mut wickra::Crab, wickra::Candle) -> Option<f64> =
 
 - **Bullish Crab reports `+1`** (test `bullish_crab_is_plus_one`).
 - **Bearish Crab reports `-1`** (test `bearish_crab_is_minus_one`).
-- **Legs outside the windows report `0.0`** (test `out_of_ratio_does_not_trigger`).
-- **`reset` clears state** (test `reset_clears_state`).
-- **Streaming equals batch** (test `batch_equals_streaming`).
+- **A leg off its ratio** gives `0.0`.
+- **Reset** forgets every swing.
 
 ## Examples
 
@@ -81,7 +86,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut pat = Crab::new();
     let mut last = 0.0;
     for (ts, (o, h, l, c)) in bars.iter().enumerate() {
-        last = pat.update(Candle::new(*o, *h, *l, *c, 1.0, ts as i64)?).unwrap();
+        last = pat.update(Candle::new(*o, *h, *l, *c, 1.0, ts as i64)?).unwrap_or(0.0);
     }
     println!("{last}"); // 1
     Ok(())
@@ -128,7 +133,7 @@ console.log(last); // 1
 pat = ta.Crab()
 for o, h, l, c, v, ts in candle_feed:
     signal = pat.update((o, h, l, c, v, ts))
-    if signal != 0:
+    if signal:  # neither None nor 0.0
         pass  # Crab completed at a deep D — reversal setup
 ```
 

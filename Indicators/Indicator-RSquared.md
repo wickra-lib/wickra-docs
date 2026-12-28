@@ -17,6 +17,18 @@
 | Warmup period       | `period`                                                             |
 | Interpretation      | Trend strength: `> 0.7` strong trend, `< 0.3` choppy                  |
 
+## When to use it
+
+Use R² as a regime filter between trending and choppy markets. It measures how
+much of the price movement in the window a straight line explains, from `0`
+(none) to `1` (all): above about 0.7 the window holds a clean linear trend,
+below about 0.3 it is noise around a level. It says nothing about direction, so
+pair it with the [regression slope](/Indicators/Indicator-LinRegSlope) or the
+[Trend Strength Index](/Indicators/Indicator-TrendStrengthIndex), which signs it. Switch
+trend-following rules on when R² is high and mean-reversion rules when it is
+low. The [linear regression](/Indicators/Indicator-LinearRegression) gives the fitted line
+itself.
+
 ## Formula
 
 ```

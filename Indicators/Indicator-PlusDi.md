@@ -1,4 +1,4 @@
-# PlusDi
+# Plus Directional Indicator (+DI)
 
 > Wilder's Plus Directional Indicator (`PLUS_DI`) — `100 · smoothed(+DM) /
 > smoothed(TR)`, the bullish half of the directional system behind `Adx`.
@@ -11,8 +11,8 @@
 | Input type | `Candle` (uses `high`, `low`, `close`) |
 | Output type | `f64` |
 | Output range | `[0, 100]` |
-| Default parameters | `period` is required |
-| Warmup period | `period + 1` — the first candle only seeds the previous close (first value at candle index `period`) |
+| Default parameters | `period = 14` in Python |
+| Warmup period | `period + 1` |
 | Interpretation | Strength of upward directional movement, normalised by true range; `> −DI` marks an up-trend. |
 
 ## Formula
@@ -28,17 +28,15 @@ true range. Both running sums are seeded over the first `period` raw values, the
 advanced by the Wilder recursion `smoothed − smoothed / period + raw`. Dividing
 `+DM` by true range normalises it to a `0–100` scale that is comparable across
 instruments. When the smoothed true range is zero (a perfectly flat market) the
-indicator returns `0`. See `crates/wickra-core/src/indicators/plus_di.rs`.
+indicator returns `0`. Source: `plus_di.rs`.
 
 ## Parameters
 
 | Name | Type | Default | Valid range | Description | Source |
 |------|------|---------|-------------|-------------|--------|
-| `period` | `usize` | none | `>= 1` | Wilder smoothing length (Wilder's default is `14`). `period = 0` errors with `Error::PeriodZero`. | `plus_di.rs:52` |
+| `period` | `usize` | `14` (Python) | `>= 1` | Wilder smoothing length; `14` is his own. | `plus_di.rs:52` |
 
 ## Inputs / Outputs
-
-From `crates/wickra-core/src/indicators/plus_di.rs`:
 
 ```rust
 use wickra::{Indicator, PlusDi, Candle};
@@ -46,31 +44,22 @@ use wickra::{Indicator, PlusDi, Candle};
 const _: fn(&mut PlusDi, Candle) -> Option<f64> = <PlusDi as Indicator>::update;
 ```
 
-`PlusDi` is a **candle-input** indicator that reads `high`, `low` and `close`
-(the last for true range). In Python the streaming `update` accepts a candle; the
-batch helper takes `high`, `low`, `close` numpy arrays and returns a 1-D
-`array.array('d')` (`NaN` for warmup). Node and WASM expose `update(high, low,
-close)` and the matching `batch`.
+[Signatures](/Conventions#signatures): high, low, close.
 
 ## Warmup
 
-`PlusDi::new(period).warmup_period() == period + 1` (the `accessors_report_config`
-unit test pins `warmup_period() == 8` for `period = 7`). Because directional
-movement and true range both need the previous bar, the **first emitted value**
-appears at candle index `period`. The `uptrend_drives_plus_di_high` test pins
-`out[0] == None` and `out[3].is_some()` for `period = 3`.
+Movement and true range both look at the bar before, so the first candle yields neither.
+`period` complete pairs then make the seed: `warmup_period()` is `period + 1`, `15` with
+Wilder's setting.
 
 ## Edge cases
 
 - **Flat market.** With no range and no movement the smoothed true range is
-  zero, so `+DI` is returned as `0` rather than `NaN`. The unit test
-  `flat_market_returns_zero` pins this.
+  zero, so `+DI` is returned as `0` rather than `NaN`.
 - **Strong up-trend.** In a clean up-trend `+DI` is large and bounded by `100`.
   The unit test `uptrend_drives_plus_di_high` pins `0 < last <= 100`.
-- **Zero period.** `PlusDi::new(0)` returns `Err(Error::PeriodZero)`. The unit
-  test `rejects_zero_period` pins this.
-- **Reset.** `di.reset()` restores the initial state. The unit test
-  `reset_restores_initial_state` pins this.
+- **Reset.** `di.reset()` drops numerator, denominator and previous close
+  (`reset_restores_initial_state`).
 
 ## Examples
 
@@ -165,4 +154,4 @@ matching TA-Lib's `PLUS_DI`.
 - [Indicator-MinusDi](/Indicators/Indicator-MinusDi) — the bearish counterpart.
 - [Indicator-PlusDm](/Indicators/Indicator-PlusDm) — the un-normalised numerator.
 - [Indicator-Dx](/Indicators/Indicator-Dx) / [Indicator-Adx](/Indicators/Indicator-Adx) — the spread and its smoothed average.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All trend indicators](/Indicators-Overview#trend-directional)

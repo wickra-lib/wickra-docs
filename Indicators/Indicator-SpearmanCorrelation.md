@@ -18,6 +18,17 @@
 | Warmup period       | `period`                                                             |
 | Interpretation      | Strength of monotonic relationship (linear or nonlinear)              |
 
+## When to use it
+
+Use Spearman's rank correlation when two series move together but not along a
+straight line, or when outliers would dominate Pearson's. It replaces each value
+by its rank in the window and correlates the ranks, so it measures whether one
+series rises when the other does, whatever the shape, and one extreme value
+counts no more than any other high value. For `y = x²` over positive `x` it reads
+exactly 1. [Pearson correlation](/Indicators/Indicator-PearsonCorrelation) measures the linear
+relationship, and [Kendall's tau](/Indicators/Indicator-KendallTau) is another rank measure,
+based on agreeing pairs.
+
 ## Formula
 
 ```

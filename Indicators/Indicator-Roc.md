@@ -1,4 +1,4 @@
-# ROC
+# Rate of Change (ROC)
 
 > Rate of Change — the percent change between the current close and the
 > close `period` bars ago.

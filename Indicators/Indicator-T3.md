@@ -1,4 +1,4 @@
-# T3
+# Tillson T3 Moving Average
 
 > Tillson T3 — a six-fold cascaded EMA recombined with a volume factor `v`
 > to give a smooth, low-lag trend line.
@@ -14,6 +14,16 @@
 | Default parameters | `period` required; `v = 0.7` (Python default) |
 | Warmup period | `6·period − 5` |
 | Interpretation | Smooth trend line with less lag than a same-period EMA. |
+
+## When to use it
+
+Use Tillson's T3 when you want a smooth trend line that still turns early. It
+cascades six EMAs and recombines them with a volume factor `v` (0.7 by default),
+which keeps the lag close to a [TEMA](/Indicators/Indicator-Tema) while filtering much of the
+noise the TEMA lets through. Raise `v` toward 1 for sharper turns with more
+overshoot, lower it for a smoother, laggier line. It works as a single trend
+filter or as the slow line of a crossover. The [DEMA](/Indicators/Indicator-Dema) and
+[ZLEMA](/Indicators/Indicator-Zlema) are simpler lag-reduced averages.
 
 ## Formula
 
@@ -39,7 +49,7 @@ conventional `v = 0.7` adds a corrective hump that sharpens turns.
 
 | Name     | Type    | Default        | Valid range | Description |
 |----------|---------|----------------|-------------|-------------|
-| `period` | `usize` | none           | `>= 1`      | Length of every EMA in the cascade. `period = 0` errors with `Error::PeriodZero`. |
+| `period` | `usize` | none           | `>= 1`      | Length of every EMA in the cascade. |
 | `v`      | `f64`   | `0.7` (Python) | `[0.0, 1.0]`| Volume factor. Non-finite or out-of-range values error with `Error::InvalidPeriod`. |
 
 The Python binding defaults `v` to `0.7` via `#[pyo3(signature = (period, v=0.7))]`;
@@ -48,7 +58,7 @@ arguments explicitly.
 
 ## Inputs / Outputs
 
-From `crates/wickra-core/src/indicators/t3.rs`:
+Source: `t3.rs`.
 
 ```rust
 use wickra::{Indicator, T3};
@@ -56,9 +66,7 @@ use wickra::{Indicator, T3};
 const _: fn(&mut T3, f64) -> Option<f64> = <T3 as Indicator>::update;
 ```
 
-A single `f64` close in, an `Option<f64>` out. Python maps this to
-`float | None` / `array.array('d')` (NaN warmup); Node to `number | null` /
-`Array<number>` (NaN warmup).
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -77,8 +85,8 @@ emits its first value once `e6` is ready, since the output formula needs
 - **`v = 0`.** The coefficients become `c1 = c2 = c3 = 0`, `c4 = 1`, so
   `T3` is exactly the third stage of the EMA cascade
   (`zero_volume_factor_collapses_to_triple_cascaded_ema` pins this).
-- **NaN / infinity inputs.** Non-finite inputs are silently dropped — the
-  cascade is not advanced — and the previous valid value is returned.
+- **NaN or infinity** [is skipped](/Conventions#invalid-input) before the first of the six
+  EMAs, so the stages stay in step.
 - **Reset.** `t3.reset()` clears all six EMAs and the cached value.
 
 ## Examples
@@ -166,4 +174,4 @@ match Tillson's published derivation and TA-Lib's `T3`.
 - [Indicator-Tema](/Indicators/Indicator-Tema) — the three-EMA relative.
 - [Indicator-Dema](/Indicators/Indicator-Dema) — the two-EMA relative.
 - [Indicator-Zlema](/Indicators/Indicator-Zlema) — low-lag average via de-lagging.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All moving averages](/Indicators-Overview#moving-averages)

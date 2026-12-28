@@ -1,4 +1,4 @@
-# AwesomeOscillator
+# Awesome Oscillator (AO)
 
 > Bill Williams' Awesome Oscillator — the difference of two simple moving
 > averages computed on the bar's median price `(high + low) / 2`.

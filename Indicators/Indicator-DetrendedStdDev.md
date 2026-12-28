@@ -18,6 +18,17 @@
 | Warmup period       | `period`                                                             |
 | Interpretation      | Residual-only volatility; trending markets have low DetrendedStdDev   |
 
+## When to use it
+
+Use the detrended standard deviation when a trend inflates ordinary volatility
+measures. It fits a regression line over the window and measures the scatter
+around it, so a clean trend reads as low noise even though plain
+[standard deviation](/Indicators/Indicator-StdDev) is high. That makes it the right width for
+bands around a [linear regression](/Indicators/Indicator-LinearRegression) line, or for stops
+that should ignore the trend and react only to noise. The
+[standard error](/Indicators/Indicator-StandardError) uses the same residuals with the
+regression's degrees of freedom.
+
 ## Formula
 
 ```

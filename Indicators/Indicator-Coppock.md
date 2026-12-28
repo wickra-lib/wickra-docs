@@ -1,4 +1,4 @@
-# Coppock
+# Coppock Curve
 
 > Coppock Curve — a long-horizon momentum indicator: a weighted moving
 > average of two rates of change, designed to flag major bottoms.
@@ -41,7 +41,7 @@ property returns `(roc_long, roc_short, wma_period)`.
 
 ## Inputs / Outputs
 
-From `crates/wickra-core/src/indicators/coppock.rs`:
+Source: `coppock.rs`.
 
 ```rust
 use wickra::{Indicator, Coppock};
@@ -49,9 +49,7 @@ use wickra::{Indicator, Coppock};
 const _: fn(&mut Coppock, f64) -> Option<f64> = <Coppock as Indicator>::update;
 ```
 
-A single `f64` close in, an `Option<f64>` out. Python maps this to
-`float | None` / `array.array('d')` (NaN warmup); Node to `number | null` /
-`Array<number>` (NaN warmup).
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -148,4 +146,4 @@ The `WMA(ROC(14) + ROC(11), 10)` construction here is Coppock's original.
 
 - [Indicator-Roc](/Indicators/Indicator-Roc) — the rate-of-change building block.
 - [Indicator-Wma](/Indicators/Indicator-Wma) — the smoothing average.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All price oscillators](/Indicators-Overview#price-oscillators)

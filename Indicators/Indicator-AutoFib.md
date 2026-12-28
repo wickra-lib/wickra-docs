@@ -1,4 +1,4 @@
-# Auto-Fibonacci
+# Auto Fibonacci Retracement
 
 > Fibonacci retracement anchored automatically on the dominant
 > (largest-magnitude) leg among the last six confirmed pivots, rather than the
@@ -46,20 +46,19 @@ const _: fn(&mut wickra::AutoFib, wickra::Candle) -> Option<wickra::AutoFibOutpu
 - **Node.** `update(high, low)` → `{ level0, level236, level382, level500,
   level618, level786, level1000 }` or `null`; `batch(high, low)` → flat
   `number[]` length `n*7`.
-- **WASM.** `update(high, low)` → object (same camelCase keys) or `null`.
+- WASM returns the object Node returns.
 
 ## Warmup
 
-`warmup_period() == 2`. At least one leg (two pivots) must exist; before that
-`update` returns `None`. Pinned by tests `accessors_and_metadata` and
-`no_output_before_two_pivots`.
+`warmup_period()` reports `2`, the two pivots of the first leg. The second pivot can be
+confirmed on the third bar at the earliest, so that is where the first seven levels appear;
+with real prices it takes two turns of 5 % and usually much longer.
 
 ## Edge cases
 
 - **Anchors on the largest leg** among several recent swings, not the last one
   (test `anchors_on_the_largest_leg`).
-- **`reset` clears all state** (test `reset_clears_state`).
-- **Streaming equals batch** (test `batch_equals_streaming`).
+- **Reset** forgets every leg, the largest included.
 
 ## Examples
 
@@ -144,7 +143,7 @@ for o, h, l, c, v, ts in candle_feed:
 
 ## References
 
-- Fischer, R. *Fibonacci Applications and Strategies for Traders* (1993).
+- [Fischer, 1993](/Conventions#books)
 
 ## See also
 

@@ -11,7 +11,7 @@
 | Input type         | `Candle` (uses `high`, `low`)                          |
 | Output type        | `f64` (`+1` / `-1` / `0`)                              |
 | Output range       | `{-1.0, 0.0, +1.0}`                                    |
-| Default parameters | none (swing threshold 5%, level tolerance 3%, baked)   |
+| Default parameters | none                                                   |
 | Warmup period      | `5`                                                    |
 | Interpretation     | Continuation — breakout from a rounded base            |
 
@@ -32,8 +32,8 @@ cup-and-handle from a plain double bottom/top. See
 
 ## Parameters
 
-None. Swing threshold `0.05` and level tolerance `0.03` are baked-in family
-constants (`pattern_swing.rs`). `CupAndHandle::new` is infallible.
+None. The two rims count as level within the
+[shared tolerance](/Conventions#swing-patterns).
 
 ## Inputs / Outputs
 
@@ -42,16 +42,13 @@ const _: fn(&mut wickra::CupAndHandle, wickra::Candle) -> Option<f64> =
     <wickra::CupAndHandle as wickra::Indicator>::update;
 ```
 
-- **Python.** `update((o,h,l,c,v,ts))` → `float` (never `None`);
-  `batch(open, high, low, close)` → `array.array('d')`.
-- **Node.** `update(open, high, low, close)` → `number`;
-  `batch(open, high, low, close)` → `number[]`.
-- **WASM.** `update(open, high, low, close)` → `number`.
+- `None` until there are four swings.
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 5`. Four confirmed pivots are required; the earliest bar that
-can confirm a fourth pivot is the fifth. Pinned by test `accessors_and_metadata`.
+`warmup_period() == 5`: left rim, bottom, right rim and handle are
+[four swings](/Conventions#swing-patterns).
 
 ## Edge cases
 
@@ -61,8 +58,7 @@ can confirm a fourth pivot is the fifth. Pinned by test `accessors_and_metadata`
   cup-and-handle (test `deep_handle_is_not_cup_and_handle`).
 - **Inverse with mismatched rims reports `0.0`**
   (test `inverse_with_mismatched_rims_does_not_trigger`).
-- **`reset` clears state** (test `reset_clears_state`).
-- **Streaming equals batch** (test `batch_equals_streaming`).
+- **Reset** forgets every swing.
 
 ## Examples
 
@@ -83,7 +79,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut pat = CupAndHandle::new();
     let mut last = 0.0;
     for (ts, (o, h, l, c)) in bars.iter().enumerate() {
-        last = pat.update(Candle::new(*o, *h, *l, *c, 1.0, ts as i64)?).unwrap();
+        last = pat.update(Candle::new(*o, *h, *l, *c, 1.0, ts as i64)?).unwrap_or(0.0);
     }
     println!("{last}"); // 1
     Ok(())

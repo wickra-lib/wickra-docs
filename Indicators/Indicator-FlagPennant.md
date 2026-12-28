@@ -43,11 +43,8 @@ const _: fn(&mut wickra::FlagPennant, wickra::Candle) -> Option<f64> =
     <wickra::FlagPennant as wickra::Indicator>::update;
 ```
 
-- **Python.** `update((o,h,l,c,v,ts))` → `float` (never `None`);
-  `batch(open, high, low, close)` → `array.array('d')`.
-- **Node.** `update(open, high, low, close)` → `number`;
-  `batch(open, high, low, close)` → `number[]`.
-- **WASM.** `update(open, high, low, close)` → `number`.
+- `None` until there are three swings.
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
@@ -61,8 +58,7 @@ that can confirm a third pivot is the fourth. Pinned by test
 - **Bear flag reports `-1`** (test `bear_flag_is_minus_one`).
 - **Deep pullback (≥ half the pole) reports `0.0`**
   (test `deep_pullback_is_not_a_flag`).
-- **`reset` clears state** (test `reset_clears_state`).
-- **Streaming equals batch** (test `batch_equals_streaming`).
+- **Reset** forgets every swing.
 
 ## Examples
 
@@ -83,7 +79,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut pat = FlagPennant::new();
     let mut last = 0.0;
     for (ts, (o, h, l, c)) in bars.iter().enumerate() {
-        last = pat.update(Candle::new(*o, *h, *l, *c, 1.0, ts as i64)?).unwrap();
+        last = pat.update(Candle::new(*o, *h, *l, *c, 1.0, ts as i64)?).unwrap_or(0.0);
     }
     println!("{last}"); // 1
     Ok(())

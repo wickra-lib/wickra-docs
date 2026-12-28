@@ -1,4 +1,4 @@
-# HighpassFilter
+# Highpass Filter (Ehlers)
 
 > Ehlers' two-pole highpass filter — strips the low-frequency trend and leaves the
 > cyclic content; the complement of the Decycler.
@@ -65,8 +65,7 @@ fills).
   (`constant_input_stays_zero` pins this).
 - **Pure trend → attenuated.** A straight ramp is low-frequency and is driven
   small after warmup (`pure_trend_is_attenuated` pins this).
-- **Non-finite input.** A NaN/∞ input is ignored and the last value returned
-  (`ignores_non_finite` pins this).
+- **NaN or infinity** [is skipped](/Conventions#invalid-input).
 - **Reset.** `hp.reset()` clears the price/output history and the last value
   (`reset_clears_state`).
 
@@ -119,8 +118,7 @@ for i in 0..120 {
 println!("{last:?}");
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -147,6 +145,6 @@ and roofing filter.
 ## See also
 
 - [Indicator-Decycler](/Indicators/Indicator-Decycler) — the trend complement (`price − highpass`).
-- [Indicator-BandpassFilter](/Indicators/Indicator-BandpassFilter) — single-band cycle isolator.
+- [Indicator-BandpassFilter](/Indicators/Indicator-BandpassFilter) — also takes out what is faster than the cycle.
 - [Indicator-RoofingFilter](/Indicators/Indicator-RoofingFilter) — highpass + SuperSmoother.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All Ehlers indicators](/Indicators-Overview#ehlers-cycle-dsp)

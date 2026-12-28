@@ -1,4 +1,4 @@
-# StochRSI
+# Stochastic RSI (StochRSI)
 
 > Stochastic RSI — the Stochastic Oscillator formula applied to the RSI
 > series, sharpening RSI's overbought/oversold turns.
@@ -50,9 +50,7 @@ use wickra::{Indicator, StochRsi};
 const _: fn(&mut StochRsi, f64) -> Option<f64> = <StochRsi as Indicator>::update;
 ```
 
-A single `f64` close in, an `Option<f64>` out. Python maps this to
-`float | None` / `array.array('d')` (NaN warmup); Node to `number | null` /
-`Array<number>` (NaN warmup).
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -160,7 +158,7 @@ convention (`50`) matches this library's [`Stochastic`](/Indicators/Indicator-St
 
 ## See also
 
-- [Indicator-Rsi](/Indicators/Indicator-Rsi) — the underlying oscillator.
+- [Indicator-Rsi](/Indicators/Indicator-Rsi) — takes the place of the price in the stochastic.
 - [Indicator-Stochastic](/Indicators/Indicator-Stochastic) — the same formula on
   price instead of RSI.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All momentum oscillators](/Indicators-Overview#momentum-oscillators)

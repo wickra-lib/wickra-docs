@@ -1,4 +1,4 @@
-# Variance
+# Rolling Variance
 
 > Rolling population variance of the input series. The second
 > central moment of the rolling distribution — the squared sibling
@@ -18,6 +18,17 @@
 | Warmup period       | `period`                                                             |
 | Interpretation      | Squared dispersion; use StdDev for human-readable units              |
 
+## When to use it
+
+Use variance when the next calculation needs squared units: portfolio variance,
+covariance, the sum of independent risks, or a model fitted on squared returns.
+For a number in price units, take [standard deviation](/Indicators/Indicator-StdDev), its square
+root. Wickra's rolling variance is the population variance of the window. When
+outliers would dominate, the [median absolute deviation](/Indicators/Indicator-MedianAbsoluteDeviation)
+is the robust alternative, and the
+[coefficient of variation](/Indicators/Indicator-CoefficientOfVariation) scales dispersion by the
+mean for comparison across price levels.
+
 ## Formula
 
 ```
@@ -25,8 +36,7 @@ mean     = (1/n) · Σ price
 Variance = (1/n) · Σ price² - mean²
 ```
 
-Population variance (denominator `n`), not sample variance. See
-`crates/wickra-core/src/indicators/variance.rs`.
+Population variance (denominator `n`), not sample variance.
 
 ## Parameters
 

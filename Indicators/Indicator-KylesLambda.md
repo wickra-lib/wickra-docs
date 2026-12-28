@@ -1,4 +1,4 @@
-# KylesLambda
+# Kyle's Lambda (Price Impact)
 
 > The rolling OLS slope of mid-price changes on signed trade volume —
 > Kyle's λ, the canonical measure of price impact and market depth.
@@ -9,7 +9,7 @@
 | Item                | Value                                                          |
 |---------------------|----------------------------------------------------------------|
 | Family              | Microstructure                                                 |
-| Input type          | `TradeQuote` — a trade plus the mid prevailing at execution    |
+| Input type          | [`TradeQuote`](/Conventions#trades-and-books)    |
 | Output type         | `f64` (price move per unit signed volume)                      |
 | Output range        | unbounded; usually `≥ 0`                                       |
 | Default parameters  | `window` required (`≥ 2`)                                      |
@@ -38,9 +38,9 @@ paired observations. Four running sums keep each update O(1). See
 
 ## Inputs / Outputs
 
-`Indicator<Input = TradeQuote, Output = f64>`. Bindings:
-`update(price, size, is_buy, mid)`. Python / Node `batch` take four equal-length
-arrays and return a 1-D array (NaN during warmup). WASM streaming-only.
+`mid` is what lambda regresses: the change of the mid-price from trade to trade against the
+signed size. Give every trade the mid that stood when it happened.
+[Signatures](/Conventions#trades-and-books): price, size, side, mid.
 
 ## Warmup
 
@@ -136,4 +136,4 @@ model; Amihud's illiquidity ratio is the daily, low-frequency cousin.
 - [DepthSlope](/Indicators/Indicator-DepthSlope) — depth read from the resting book instead
   of from executed flow.
 - [Microprice](/Indicators/Indicator-Microprice) — fair value tilted by book imbalance.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All microstructure indicators](/Indicators-Overview#microstructure)

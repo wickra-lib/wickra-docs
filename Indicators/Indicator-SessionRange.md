@@ -16,6 +16,17 @@
 | Warmup period      | `1`                                                      |
 | Interpretation     | Which session drove the day's range                      |
 
+## When to use it
+
+Use the session range to see which trading session made the day's move: it keeps
+the high-low range of the Asian (00:00–08:00), European (08:00–16:00) and US
+(16:00–24:00) sessions in your local offset separately. A wide US range after a
+quiet Asian session flags a move driven by one region's participants, and
+session-breakout strategies use the earlier session's range as the box.
+[Session high/low](/Indicators/Indicator-SessionHighLow) gives the whole day's running
+extremes, and the [average daily range](/Indicators/Indicator-AverageDailyRange) the yardstick
+to compare a day with.
+
 ## Formula
 
 ```

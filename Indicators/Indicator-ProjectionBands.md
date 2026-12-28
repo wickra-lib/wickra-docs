@@ -1,4 +1,4 @@
-# ProjectionBands
+# Projection Bands (Widner)
 
 > Mel Widner's forward-projected high/low envelope: fit a separate regression
 > to the highs and to the lows, slide every bar forward along its slope, and
@@ -13,7 +13,7 @@
 | Output type | `ProjectionBandsOutput { upper, middle, lower }` |
 | Output range | unbounded; `lower ≤ middle ≤ upper` |
 | Default parameters | `period = 14` |
-| Warmup period | `period` (exact — first emission on bar `period`) |
+| Warmup period | `period` |
 | Interpretation | Trend-tilted channel that by construction contains every projected high and low in the window. |
 
 ## Formula
@@ -54,13 +54,9 @@ const _: fn(&mut ProjectionBands, Candle) -> Option<ProjectionBandsOutput> =
     <ProjectionBands as Indicator>::update;
 ```
 
-- **Python streaming.** `update(candle)` returns `(upper, middle, lower)` or `None`.
-- **Python batch.** `ProjectionBands.batch(high, low)` returns an `(n, 3)`
-  `Matrix` with columns `[upper, middle, lower]`; warmup rows are `NaN`.
-- **Node streaming.** `update(high, low)` returns a `{ upper, middle, lower }`
-  object or `null`.
-- **Node batch.** `batch(high, low)` returns a flat `Array<number>` of length
-  `n * 3` interleaved per row `[u0, m0, l0, u1, m1, l1, …]`.
+Two regressions, one through the highs and one through the lows; the close is not asked for.
+[Signatures](/Conventions#signatures): high, low.
+Output: [three bands](/Conventions#bands).
 
 ## Warmup
 
@@ -126,7 +122,7 @@ import wickra as ta
 pb = ta.ProjectionBands(3)
 high = np.array([10.0, 12.0, 11.0])
 low  = np.array([8.0, 9.0, 10.0])
-print(pb.batch(high, low))
+print(np.array(pb.batch(high, low).tolist()))
 ```
 
 Output:

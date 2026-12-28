@@ -1,4 +1,4 @@
-# EffectiveSpread
+# Effective Spread
 
 > The realised round-trip cost of a single trade, measured as twice
 > the signed distance of its price from the prevailing mid, in basis
@@ -9,12 +9,23 @@
 | Item                | Value                                                          |
 |---------------------|----------------------------------------------------------------|
 | Family              | Microstructure                                                 |
-| Input type          | `TradeQuote` — a trade plus the mid prevailing at execution    |
+| Input type          | [`TradeQuote`](/Conventions#trades-and-books)    |
 | Output type         | `f64` (basis points)                                           |
 | Output range        | unbounded; positive when the aggressor pays                    |
 | Default parameters  | none                                                           |
 | Warmup period       | `1`                                                            |
 | Interpretation      | Execution cost / spread capture                                |
+
+## What is the effective spread?
+
+The effective spread is the cost a trade actually paid for immediacy: twice the
+distance between its price and the mid-price at that moment, in basis points.
+The [quoted spread](/Indicators/Indicator-QuotedSpread) is what the order book advertised;
+the effective spread is what the fill got — smaller when an order was filled
+inside the quote, larger when it walked the book. Execution analysts compare
+the two to judge fill quality, and the [realized spread](/Indicators/Indicator-RealizedSpread)
+splits it into what the liquidity provider kept and what price impact took away.
+[Kyle's lambda](/Indicators/Indicator-KylesLambda) measures that impact per unit of volume.
 
 ## Formula
 
@@ -33,10 +44,10 @@ None. Construct with `EffectiveSpread::new()`.
 
 ## Inputs / Outputs
 
-`Indicator<Input = TradeQuote, Output = f64>`. The bindings take a trade plus
+The bindings take a trade plus
 its mid as four scalars: `update(price, size, is_buy, mid)`. Python / Node
 `batch` accept four equal-length arrays `(price, size, is_buy, mid)` and return
-a 1-D array of basis points. WASM is streaming-only.
+a 1-D array of basis points.
 
 ## Warmup
 
@@ -125,4 +136,4 @@ execution-quality metric venues and brokers report.
 - [RealizedSpread](/Indicators/Indicator-RealizedSpread) — effective spread net of price
   impact (the maker's take).
 - [KylesLambda](/Indicators/Indicator-KylesLambda) — price impact per unit of signed flow.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All microstructure indicators](/Indicators-Overview#microstructure)

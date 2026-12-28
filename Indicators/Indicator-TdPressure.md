@@ -46,14 +46,12 @@ so the result is bounded by `±100`. See
 |----------|---------|---------|------------|-------------|
 | `period` | `usize` | none    | `> 0`      | Averaging window. DeMark's published default is `5`. |
 
-`TdPressure::new` returns `Error::PeriodZero` for `period == 0`.
+A window of `0` is [`PeriodZero`](/Conventions#errors).
 
 ## Inputs / Outputs
 
-`Indicator<Input = Candle, Output = f64>`. Python:
-`TdPressure(period).batch(open, high, low, close, volume)` returns
-an `array.array('d')` with `NaN` in the warmup prefix. Node: same
-shape; `update(candle)` returns `number | null`.
+The one DeMark indicator here that reads volume, so all five columns are passed.
+[Signatures](/Conventions#signatures): candle, or OHLCV arrays.
 
 ## Warmup
 
@@ -162,8 +160,7 @@ for bar in candle_stream {
 
 ## References
 
-- Tom DeMark, *The New Science of Technical Analysis* (1994),
-  ch. 5 — original TD Pressure formulation.
+- [DeMark, 1994](/Conventions#books), ch. 5 — original TD Pressure formulation.
 
 ## See also
 

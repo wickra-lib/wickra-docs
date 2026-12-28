@@ -17,7 +17,7 @@
 | Output type         | `f64`                                                                  |
 | Output range        | `[-1, +1]`                                                             |
 | Default parameters  | `period` is required (Ehlers' typical `20`)                            |
-| Warmup period       | `period + roofing_warmup` (~`period + 50`)                             |
+| Warmup period       | `period`                                                               |
 | Interpretation      | `> 0.5` overbought; `< -0.5` oversold; near-zero-lag at cycle band     |
 
 ## Formula
@@ -41,22 +41,19 @@ The `2 · (X − MinX) / (MaxX − MinX) - 1` rescale puts the output in
 |----------|---------|---------|------------|-------------|
 | `period` | `usize` | none    | `> 0`      | Rolling-window length for the inner stochastic. |
 
-`EhlersStochastic::new` returns `Error::PeriodZero` for `period == 0`.
-The inner Roofing Filter uses fixed `(10, 48)` periods — Ehlers'
+You choose the stochastic's own lookback, at least `1`. The inner Roofing Filter uses fixed `(10, 48)` periods — Ehlers'
 canonical defaults; not user-tunable.
 
 ## Inputs / Outputs
 
-`Indicator<Input = f64, Output = f64>`. Python:
-`EhlersStochastic(period).batch(prices)` returns a 1-D
-`array.array('d')` with `NaN` in the warmup prefix. Node: same shape;
-`update(value)` returns `number | null`.
+Prices go in; the filtering happens inside, so do not feed it a Roofing Filter's output.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
-`warmup_period()` accounts for Roofing-Filter warmup (~50 bars) plus
-the rolling window (`period`). For `period = 20`, expect ~70 bars
-before stable output.
+`warmup_period()` is `period`: the Roofing Filter answers from its first input, so only the
+rolling window has to fill. The filter itself settles more slowly, over about its 48-bar
+high-pass length; give it that time before you trust the reading.
 
 ## Edge cases
 
@@ -94,7 +91,7 @@ import wickra as ta
 
 prices = 100 + np.sin(np.linspace(0, 60, 200)) * 5
 es = ta.EhlersStochastic(20)
-print('warmup:', es.warmup_period())  # ~70
+print('warmup:', es.warmup_period())  # 20
 print('row 100:', es.batch(prices)[100])
 ```
 
@@ -140,16 +137,15 @@ for px in price_stream {
 - **Treating it as a regular Stochastic.** The output range is
   `[-1, +1]`, not `[0, 100]`. Direct threshold comparisons against
   classical Stochastic levels (`80`, `20`) won't work.
-- **Short warmup expectations.** ~70 bars before stable on
-  `period = 20`. Backtests on short data will underperform.
+- **Trading the first value.** It arrives after 20 bars with `period = 20`, while the filter
+  still remembers its start. Leave out some 50 bars more in a backtest.
 - **Trend masking.** Strong trends do leak into the cycle band;
   Ehlers Stochastic does *not* completely eliminate trend bias.
   Pair with a trend filter.
 
 ## References
 
-- John F. Ehlers, *Cycle Analytics for Traders*, Wiley (2013),
-  ch. 7 — Adaptive Stochastic on Roofing Filter output.
+- [Ehlers, 2013](/Conventions#books), ch. 7 — Adaptive Stochastic on Roofing Filter output.
 
 ## See also
 

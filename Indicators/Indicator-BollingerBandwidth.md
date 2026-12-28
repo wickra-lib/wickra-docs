@@ -1,4 +1,4 @@
-# BollingerBandwidth
+# Bollinger Bandwidth
 
 > Bollinger Bandwidth — the width of the Bollinger Bands relative to the
 > middle band: a normalised volatility reading.
@@ -49,9 +49,7 @@ use wickra::{Indicator, BollingerBandwidth};
 const _: fn(&mut BollingerBandwidth, f64) -> Option<f64> = <BollingerBandwidth as Indicator>::update;
 ```
 
-A single `f64` close in, an `Option<f64>` out. Python maps this to
-`float | None` / `array.array('d')` (NaN warmup); Node to `number | null` /
-`Array<number>` (NaN warmup).
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -150,4 +148,4 @@ of Bollinger's two derived indicators (with %b).
   this measures.
 - [Indicator-PercentB](/Indicators/Indicator-PercentB) — the companion derived
   indicator: price *position* within the bands.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All volatility indicators](/Indicators-Overview#volatility-bands)

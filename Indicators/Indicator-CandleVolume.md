@@ -1,4 +1,4 @@
-# CandleVolume
+# CandleVolume Chart
 
 > The candlestick analogue of Equivolume — each bar's signed body paired with a
 > width proportional to its volume relative to the recent average.
@@ -11,7 +11,7 @@
 | Input type | `Candle` (open / close / volume) |
 | Output type | `CandleVolumeOutput { body, width }` |
 | Output range | `body` signed (price units); `width` ≥ 0 (1.0 = average) |
-| Default parameters | `(period = 14)` (Python) |
+| Default parameters | `(period = 20)` (Python) |
 | Warmup period | `period` |
 | Interpretation | Wide bullish body = demand; wide bearish = supply; narrow+wide = churn. |
 
@@ -32,7 +32,7 @@ supply; a narrow body on heavy volume is churn. Source:
 
 | Name     | Type    | Default       | Valid range | Source | Description |
 |----------|---------|---------------|-------------|--------|-------------|
-| `period` | `usize` | `14` (Python) | `>= 1`      | `candle_volume.rs:56` | Volume-averaging window for the width. `0` errors with `Error::PeriodZero`. |
+| `period` | `usize` | `20` (Python) | `>= 1`      | `candle_volume.rs:56` | Volume-averaging window for the width. `0` errors with `Error::PeriodZero`. |
 
 The `period` getter returns the window; `value` returns the current box if ready.
 
@@ -65,8 +65,6 @@ WASM mirrors the object with camelCase keys.
   pins this).
 - **Heavy bar wide.** Above-average volume gives `width > 1` (`heavy_bar_is_wide`
   pins this).
-- **Finiteness.** `Candle::new` rejects non-finite fields, so no in-method guard
-  is needed.
 - **Reset.** `cv.reset()` clears the volume SMA and the last value
   (`reset_clears_state`).
 
@@ -120,8 +118,7 @@ for candle in feed {
 }
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -150,4 +147,4 @@ on many platforms as "CandleVolume".
 - [Indicator-Equivolume](/Indicators/Indicator-Equivolume) — the range-based variant.
 - [Indicator-BetterVolume](/Indicators/Indicator-BetterVolume) — VSA effort-vs-result.
 - [Indicator-ForceIndex](/Indicators/Indicator-ForceIndex) — body move × volume.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [Ichimoku and chart styles](/Indicators-Overview#ichimoku-charts)

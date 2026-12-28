@@ -1,4 +1,4 @@
-# EstimatedLeverageRatio
+# Estimated Leverage Ratio (ELR)
 
 > A derivatives exchange's open interest divided by its coin reserve —
 > CryptoQuant's measure of how much leverage traders use on average.
@@ -163,4 +163,4 @@ Streaming `update` and `batch` are equivalent pair-for-pair
 - [Indicator-OiToVolumeRatio](/Indicators/Indicator-OiToVolumeRatio) — OI vs. turnover.
 - [Indicator-OpenInterestMomentum](/Indicators/Indicator-OpenInterestMomentum) — OI rate of change.
 - [Indicator-LiquidationFeatures](/Indicators/Indicator-LiquidationFeatures) — liquidation flow.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All derivatives indicators](/Indicators-Overview#derivatives)

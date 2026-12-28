@@ -11,12 +11,23 @@
 | Item                | Value                                                                |
 |---------------------|----------------------------------------------------------------------|
 | Family              | Risk / Performance                                                   |
-| Input type          | `f64` — one equity-curve sample per update                           |
+| Input type          | `f64`, account equity                                                |
 | Output type         | `f64`                                                                |
 | Output range        | `[0, 1]` (fraction of peak)                                          |
 | Default parameters  | `period` required                                                    |
 | Warmup period       | `period`                                                             |
 | Interpretation      | Average drawdown depth — "continuous pain"                            |
+
+## When to use it
+
+Use the Pain Index, Thomas Becker's measure, to describe how much it hurt to
+hold a strategy over the window: the average depth below the running peak, over
+every bar. A value of `0.05` means the curve spent the window 5 % under its peak
+on average. Because it averages every bar, it rises with both the depth and the
+duration of drawdowns. Return divided by the Pain Index gives the Pain Ratio, a
+steadier alternative to the Calmar ratio. The [Ulcer Index](/Indicators/Indicator-UlcerIndex)
+squares the depths before averaging, penalising deep drops more, and
+[maximum drawdown](/Indicators/Indicator-MaxDrawdown) keeps only the worst one.
 
 ## Formula
 

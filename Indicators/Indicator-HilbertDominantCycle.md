@@ -14,7 +14,7 @@
 | Family              | Ehlers / Cycle (DSP)                                                   |
 | Input type          | `f64`                                                                  |
 | Output type         | `f64` — the estimated dominant cycle period in bars                    |
-| Output range        | `[6, 50]`                                                              |
+| Output range        | `[6, 50]` once settled; the first values can sit just below `6`        |
 | Default parameters  | none — `HilbertDominantCycle::new()` takes no arguments                |
 | Warmup period       | `50` bars (chain of smoothers must fill)                               |
 | Interpretation      | Adaptive period estimate for downstream cycle-aware oscillators        |
@@ -57,11 +57,8 @@ is reported from input `50` on, once the chain has filled. See
 `crates/wickra-core/src/indicators/hilbert_dominant_cycle.rs`
 (lines ~75–165).
 
-**TA-Lib parity.** `HilbertDominantCycle` is identical to TA-Lib `HT_DCPERIOD`
-(to `1e-9`) from bar 186 on the 3000-bar TA-Lib reference series. Before that
-the two start-ups differ — TA-Lib primes its Hilbert state with zeros after a
-WMA burn-in, Wickra waits for its tap buffers to fill — and the shared recursion
-then converges.
+**TA-Lib parity.** The period agrees with TA-Lib's `HT_DCPERIOD` from bar 186 on, once the
+[different start](/Conventions#hilbert-parity) has faded.
 
 ## Parameters
 
@@ -94,11 +91,14 @@ bars).
   hovers near `20`.
 - **Trending input.** Phase rotates slowly; period reads near the
   upper end of `[6, 50]`.
-- **Output clamp.** Raw periods outside `[6, 50]` are clamped
+- **Period clamp.** Raw periods outside `[6, 50]` are clamped
   (`output_within_clamp_band`) — Ehlers'
   rationale is that periods outside this band are not tradable
   cycles (too noisy below 6, indistinguishable from trend above
-  50).
+  50). The output is the clamped period smoothed from a start of
+  zero, as in TA-Lib's `HT_DCPERIOD`, so the first values after
+  warmup can still sit just below `6` (`5.98` on a flat-then-rising
+  series) before the smoothing settles into the band.
 - **Non-finite input.** `NaN` / `±inf` returns `None` without
   touching state (`ignores_non_finite_input`).
 - **Reset.** `reset()` clears all internal buffers and the last
@@ -194,7 +194,7 @@ for px in price_stream {
 
 ## References
 
-- John F. Ehlers, *Rocket Science for Traders* (2001), ch. 7 —
+- [Ehlers, 2001](/Conventions#books), ch. 7 —
   the truncated Hilbert transform construction and the homodyne
   discriminator period measurement used here.
 - TA-Lib, `HT_DCPERIOD` — the 0.2 / 0.8 and 0.33 / 0.67 period

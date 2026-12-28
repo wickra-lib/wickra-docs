@@ -1,4 +1,4 @@
-# Marubozu
+# Marubozu Candlestick Pattern
 
 > Single-bar strong-continuation candle with body equal to range and
 > (almost) no shadows. A clean directional bar — one side won the
@@ -33,7 +33,7 @@ otherwise: 0.0
 ```
 
 `shadow_tolerance` defaults to `0.05` (5% of bar range allowed on
-each side). See `crates/wickra-core/src/indicators/marubozu.rs`.
+each side). Source: `marubozu.rs`.
 
 ## Parameters
 
@@ -47,17 +47,13 @@ factory.
 
 ## Signed ±1 encoding
 
-This pattern already emits the uniform candlestick sign convention
-shared across the family — `+1.0` bullish, `−1.0` bearish, `0.0`
-no pattern — so it drops straight into a machine-learning feature
-matrix where the bullish and bearish variants of the pattern
-occupy a single dimension.
+Two-sided: [candlestick signs](/Conventions#candlestick-signs).
 
 ## Inputs / Outputs
 
-`Indicator<Input = Candle, Output = f64>`. Python: `Marubozu(tol).batch(open, high, low, close)`
-returns an `array.array('d')`. Node: same; `update(candle)` returns
-`number | null`.
+[Signatures](/Conventions#signatures): candle, or OHLC arrays. Unlike most
+patterns here the constructor takes an argument in every binding:
+`Marubozu(tol)`.
 
 ## Warmup
 

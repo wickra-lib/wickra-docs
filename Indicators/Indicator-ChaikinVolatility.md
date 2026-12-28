@@ -1,4 +1,4 @@
-# ChaikinVolatility
+# Chaikin Volatility
 
 > Chaikin Volatility — the rate of change of a smoothed high-low spread;
 > is the trading range widening or narrowing?
@@ -48,10 +48,8 @@ use wickra::{Indicator, ChaikinVolatility, Candle};
 const _: fn(&mut ChaikinVolatility, Candle) -> Option<f64> = <ChaikinVolatility as Indicator>::update;
 ```
 
-`ChaikinVolatility` is a **candle-input** indicator that reads `high` and
-`low`. Python's streaming `update` accepts a 6-tuple or a dict; the batch
-helper takes `high`, `low` numpy arrays. Node and WASM expose
-`update(high, low)` and the matching `batch`.
+What is smoothed is `high − low` of each bar; gaps between bars are not seen, because no
+close is read. [Signatures](/Conventions#signatures): high, low.
 
 ## Warmup
 
@@ -149,4 +147,4 @@ here is the standard one.
 
 - [Indicator-Atr](/Indicators/Indicator-Atr) — the level of per-bar volatility.
 - [Indicator-TrueRange](/Indicators/Indicator-TrueRange) — raw single-bar range.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All volatility indicators](/Indicators-Overview#volatility-bands)

@@ -1,4 +1,4 @@
-# RWI
+# Random Walk Index (RWI)
 
 > Mike Poulos' Random Walk Index — measures how many "random-walk
 > standard deviations" the current move is away from noise. Higher RWI means
@@ -43,11 +43,8 @@ displacement by it measures how far the real move exceeds random noise.
 |----------|---------|---------|------------|--------|
 | `period` | `usize` | `14`    | `>= 2`     | `Rwi::new` (`rwi.rs:78`) |
 
-`period == 0` returns [`Error::PeriodZero`]; `period < 2` returns
-[`Error::InvalidPeriod`] (lookback `i = 2` is the shortest meaningful
-comparison). Python default comes from `#[pyo3(signature = (period=14))]`;
-the Node constructor takes `period` explicitly. The public class is `RWI` in
-both bindings.
+Lookback `i = 2` is the shortest meaningful comparison, so a `period` of 1 is an
+[`InvalidPeriod`](/Conventions#errors). Python's `RWI()` scans up to 14 bars back.
 
 ## Inputs / Outputs
 
@@ -68,8 +65,7 @@ const _: fn(&mut Rwi, Candle) -> Option<RwiOutput> = <Rwi as Indicator>::update;
 
 `warmup_period()` returns `period`: the rolling window must hold `period`
 candles before the lookbacks `i ∈ [2, period]` can be scanned, so the first
-output lands on candle `period` (index `period − 1`). Pinned by
-`first_emission_at_warmup_period`.
+output lands on candle `period` (index `period − 1`).
 
 ## Edge cases
 

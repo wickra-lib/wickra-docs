@@ -1,4 +1,4 @@
-# TowerTopBottom
+# Tower Top and Tower Bottom Pattern (TowerTopBottom)
 
 > A tall directional bar, a small pause bar, then a tall opposite bar — two
 > "towers" flanking a low wall, a compact reversal.
@@ -50,8 +50,8 @@ use wickra::{Candle, Indicator, TowerTopBottom};
 const _: fn(&mut TowerTopBottom, Candle) -> Option<f64> = <TowerTopBottom as Indicator>::update;
 ```
 
-A `Candle` in, an `Option<f64>` out. Python `update(candle)` / `batch(open, high,
-low, close)`; Node `update(open, high, low, close)` / `batch(...)`.
+A `Candle` in, an `Option<f64>` out.
+[Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
@@ -65,8 +65,7 @@ low, close)`; Node `update(open, high, low, close)` / `batch(...)`.
 - **Same direction → 0.** Both outer bars same way → no tower (`same_direction_is_zero`
   pins this).
 - **No pause → 0.** A tall middle bar breaks it (`no_pause_is_zero` pins this).
-- **Finiteness.** `Candle::new` rejects non-finite fields, so no in-method guard
-  is needed.
+- **Bad bars** [never arrive](/Conventions#invalid-input).
 - **Reset.** `t.reset()` clears the two prior candles and the last value
   (`reset_clears_state`).
 
@@ -129,8 +128,7 @@ for candle in feed {
 }
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -156,4 +154,4 @@ Nison, S. (1994), *Beyond Candlesticks*.
 - [Indicator-MorningEveningStar](/Indicators/Indicator-MorningEveningStar) — star reversal.
 - [Indicator-Engulfing](/Indicators/Indicator-Engulfing) — two-bar reversal.
 - [Indicator-DumplingTop](/Indicators/Indicator-DumplingTop) — rounded-top reversal.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All candlestick patterns](/Indicators-Overview#candlestick-patterns)

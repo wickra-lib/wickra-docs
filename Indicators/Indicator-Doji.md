@@ -1,4 +1,4 @@
-# Doji
+# Doji Candlestick Pattern
 
 > Single-bar indecision candle. A Doji prints whenever the absolute
 > distance between open and close is small compared to the bar's
@@ -28,8 +28,7 @@ doji  = (body <= body_threshold · range)
 ```
 
 By default the output is `+1.0` when a Doji is detected and `0.0`
-otherwise — a directionless detection flag. See
-`crates/wickra-core/src/indicators/doji.rs`.
+otherwise — a directionless detection flag. Source: `doji.rs`.
 
 ## Signed ±1 encoding
 
@@ -68,10 +67,8 @@ detector into signed mode and composes with `with_threshold`.
 
 ## Inputs / Outputs
 
-`Indicator<Input = Candle, Output = f64>`. Python:
-`Doji().batch(open, high, low, close)` returns an `array.array('d')`.
-Node: `update(candle)` returns `number | null` (only `null` for a
-non-finite candle).
+One candle decides, so every bar gets a number.
+[Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 

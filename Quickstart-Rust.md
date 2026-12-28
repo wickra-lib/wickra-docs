@@ -1,6 +1,11 @@
+---
+title: "Rust quickstart — cargo add wickra, stream indicators"
+description: "Wickra for Rust: cargo add wickra, a facade over wickra-core with rayon batch_parallel by default. Batch an SMA, stream an RSI, compose two with Chain."
+---
+
 # Quickstart: Rust
 
-> **Verified against the Rust reference.** Every one of Wickra's 515 indicators is replayed through all 10 languages and checked bit-for-bit against the Rust core's golden fixtures in CI — the math here is provably identical to every other binding ([how](FAQ#do-all-the-language-bindings-compute-the-same-values)).
+> **This is the reference.** The Rust core writes the golden fixtures that the nine other languages are tested against, and every binding calls the code you call here ([how closely they agree](FAQ#do-all-the-language-bindings-compute-the-same-values)).
 
 A five-minute tour of the Wickra Rust crate. By the end you will have run a
 batch SMA, fed an RSI tick by tick, and composed two indicators with `Chain`.
@@ -106,15 +111,7 @@ MACD, Bollinger Bands, ATR, the Chaikin oscillator and Pearson correlation have
 their own forms: `batch_macd_fast`, `batch_bands_fast`, `batch_atr_fast`,
 `batch_hlcv_fast_into` and `batch_pairs_fast_into`.
 
-The fast batch runs a SIMD kernel where the indicator has one (moving
-averages, RSI, ATR, MACD, Bollinger Bands, the Chaikin oscillator, skewness,
-Pearson correlation and more). The kernel reassociates the arithmetic, so each
-value agrees with the exact batch to within a few units in the last place
-rather than bit for bit; `NaN` placement and length are identical, and the
-result is the same on every platform. Where an indicator has no kernel, the
-fast batch is the exact batch. Keep the exact batch wherever you compare
-against streaming bit for bit; reach for the fast one when throughput is the
-point. See [Streaming vs Batch](Streaming-vs-Batch#the-opt-in-fast-batch).
+`batch_fast_into(&prices, &mut out)` keeps the allocation out of a hot loop; like the other fast forms it is close to `batch`, not bit-identical ([the kernel list](Streaming-vs-Batch#the-opt-in-fast-batch)).
 
 ## Composing indicators with `Chain`
 
@@ -144,14 +141,13 @@ Output:
 ```
 chain emitted at input #21: 100
 chain emitted at input #22: 100
-chain.warmup_period() = 22
+chain.warmup_period() = 21
 ```
 
-`Ema::new(14)` needs 14 inputs to seed and `Rsi::new(7)` needs 8 more once
-the EMA starts flowing, so the chain emits its first value at input 21. The
-`warmup_period()` reported by `Chain` is a conservative `first + second` sum
-(here `14 + 8 = 22`); see [Indicator Chaining](/Indicator-Chaining) for the
-exact contract.
+`Ema::new(14)` needs 14 inputs to seed and `Rsi::new(7)` needs 8 EMA values, the
+first of which is the one that fell on input 14. The chain emits from input
+`14 + 8 - 1 = 21` on, and `warmup_period()` says so
+([the rule](/Indicator-Chaining#why-the-first-emission-is-at-input-21)).
 
 ## A deeper example
 
@@ -170,9 +166,10 @@ is the canonical example for the latter.
 
 ## See also
 
-- [Quickstart: Python](Quickstart-Python) — same engine, NumPy-flavoured.
+- [Quickstart: Python](Quickstart-Python) — the same engine, results as
+  `array.array`, NumPy optional.
 - [Streaming vs Batch](Streaming-vs-Batch) — the `batch == repeated update`
   contract and the benchmark numbers it buys you.
 - [Indicator Chaining](/Indicator-Chaining) — three-stage chains and the
   stacked-warmup rule.
-- Source: <https://github.com/wickra-lib/wickra>
+- Source: [`crates/wickra`](https://github.com/wickra-lib/wickra/tree/main/crates/wickra)

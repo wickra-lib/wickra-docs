@@ -1,4 +1,4 @@
-# Footprint
+# Footprint Chart (Bid/Ask Volume by Price)
 
 > The buy/sell volume profile of a bar, bucketed by price. Decomposes
 > where inside a bar volume printed and which side was the aggressor
@@ -9,7 +9,7 @@
 | Item                | Value                                                          |
 |---------------------|----------------------------------------------------------------|
 | Family              | Microstructure                                                 |
-| Input type          | `Trade` — an executed trade with an aggressor side             |
+| Input type          | [`Trade`](/Conventions#trades-and-books)             |
 | Output type         | `FootprintOutput` — variable-length list of price buckets      |
 | Output range        | per-bucket volumes `≥ 0`                                       |
 | Default parameters  | `tick_size` required (finite, `> 0`)                           |
@@ -26,8 +26,7 @@ bid_vol[bucket] += size   for a sell  (hits the bid)
 
 Each `update` returns the full footprint accumulated **since the last
 `reset`** — one row per touched price bucket, sorted ascending by price. Call
-`reset()` at each bar / session boundary. See
-`crates/wickra-core/src/indicators/footprint.rs`.
+`reset()` at each bar / session boundary. Source: `footprint.rs`.
 
 ## Parameters
 
@@ -47,8 +46,8 @@ profile rather than one scalar:
   returns a list of such arrays, one per trade.
 - **Node** — `update` returns an array of `{ price, bidVol, askVol }` rows;
   `batch` returns an array of such arrays.
-- **WASM** — `update` returns an array of `{ price, bidVol, askVol }` objects
-  (streaming-only).
+- **WASM** — `update` returns an array of `{ price, bidVol, askVol }` objects;
+  `batch` returns one such array per trade.
 
 ## Warmup
 
@@ -145,4 +144,4 @@ session-long volume-by-price profile.
   single running line.
 - [TradeImbalance](/Indicators/Indicator-TradeImbalance) — rolling buy/sell imbalance,
   without the price dimension.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All microstructure indicators](/Indicators-Overview#microstructure)

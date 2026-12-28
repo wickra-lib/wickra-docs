@@ -1,4 +1,4 @@
-# WeightedClose
+# Weighted Close Price (WCLPRICE)
 
 > Weighted Close — the bar's `(high + low + 2·close) / 4`, a per-bar price
 > that gives the close double weight.
@@ -28,8 +28,7 @@ when the closing print carries more signal than the extremes.
 
 ## Parameters
 
-`WeightedClose` takes **no parameters** — `WeightedClose::new()` in Rust,
-`wickra.WeightedClose()` in Python, `new ta.WeightedClose()` in Node.
+None; the double weight of the close is fixed.
 
 ## Inputs / Outputs
 
@@ -41,19 +40,14 @@ use wickra::{Indicator, WeightedClose, Candle};
 const _: fn(&mut WeightedClose, Candle) -> Option<f64> = <WeightedClose as Indicator>::update;
 ```
 
-`WeightedClose` is a **candle-input** indicator that reads `high`, `low` and
-`close`. In Python the streaming `update` accepts a 6-tuple or a dict; the
-batch helper takes `high`, `low`, `close` numpy arrays. Node and WASM expose
-`update(high, low, close)` and the matching `batch`.
+[Signatures](/Conventions#signatures): high, low, close.
 
 ## Warmup
 
-`WeightedClose::new().warmup_period() == 1`. It is a stateless per-bar
-transform — it emits a value from the very first candle.
+`warmup_period()` is `1`, and `update` never returns `None`.
 
 ## Edge cases
 
-- **No warmup.** Every candle produces a value immediately.
 - **Reset.** `wc.reset()` only clears the `is_ready` flag; there is no
   rolling state to discard.
 
@@ -131,4 +125,4 @@ The Weighted Close; the `(H + L + 2C) / 4` definition is standard (TA-Lib's
 
 - [Indicator-TypicalPrice](/Indicators/Indicator-TypicalPrice) — `(H + L + C) / 3`.
 - [Indicator-MedianPrice](/Indicators/Indicator-MedianPrice) — `(H + L) / 2`.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All price statistics](/Indicators-Overview#price-statistics)

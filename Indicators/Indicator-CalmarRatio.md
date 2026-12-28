@@ -18,6 +18,19 @@
 | Warmup period       | `period`                                                             |
 | Interpretation      | `> 0.5` good; `> 1.0` excellent on annualised data                   |
 
+## What is the Calmar ratio?
+
+The Calmar ratio divides a strategy's return by its maximum drawdown: how much
+return per unit of the worst loss. Terry Young defined it on 36 months of
+returns to compare commodity trading advisors; Wickra computes it over a rolling
+window of returns. Where the [Sharpe ratio](/Indicators/Indicator-SharpeRatio) penalises all
+volatility and the [Sortino ratio](/Indicators/Indicator-SortinoRatio) only downside
+volatility, Calmar looks at the single deepest drop — so a strategy with smooth
+returns and one bad crash scores well on Sharpe and badly here. A value above 1
+means the window's return exceeded its worst drawdown; values above 3 in a
+backtest are worth suspecting. See [maximum drawdown](/Indicators/Indicator-MaxDrawdown) for
+the denominator.
+
 ## Formula
 
 ```

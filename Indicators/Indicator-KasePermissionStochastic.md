@@ -1,4 +1,4 @@
-# KasePermissionStochastic
+# Kase Permission Stochastic
 
 > Kase Permission Stochastic — Cynthia Kase's double-smoothed stochastic, used as
 > a fast/slow "permission" gate for trades in the direction of a higher
@@ -15,6 +15,16 @@
 | Default parameters | `length = 9`, `smooth = 3` via `classic()` |
 | Warmup period (`warmup_period()`) | `length + 2·smooth − 2` |
 | Interpretation | Fast over slow = permission long; fast under slow = permission short. |
+
+## When to use it
+
+Use Cynthia Kase's permission stochastic as a gate for trades signalled on a
+higher timeframe. Its two double-smoothed stochastic lines give permission long
+when the fast line is above the slow one and rising, permission short when below
+and falling, and no permission when they tangle near 50 — then the trade waits.
+The extra smoothing makes it steadier than the classic
+[stochastic oscillator](/Indicators/Indicator-Stochastic), at the cost of reacting later; it is
+a filter for timing, not a signal on its own.
 
 ## Formula
 
@@ -75,7 +85,7 @@ returns a flat `Array<number>` of length `n*2` (`[fast, slow, fast, slow, …]`,
 - **Flat window.** `flat_window_defaults_to_neutral`: constant high/low/close →
   `HH == LL` → `raw%K = 50` → both lines converge to `50`.
 - **Reset.** `reset_clears_state` clears the window and both EMAs.
-- **Streaming/batch:** `batch_equals_streaming`.
+- [Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Examples
 
@@ -184,4 +194,4 @@ filter.
 
 - [Indicator-Stochastic](/Indicators/Indicator-Stochastic) — the raw `%K`/`%D` this smooths twice.
 - [Indicator-Ema](/Indicators/Indicator-Ema) — the smoothing applied to the fast and slow lines.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All trend indicators](/Indicators-Overview#trend-directional)

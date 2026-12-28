@@ -1,4 +1,4 @@
-# RegimeLabel
+# Volatility Regime Label
 
 > A discrete `{−1, 0, +1}` volatility-regime classification by where the rolling
 > volatility sits within its own recent distribution.
@@ -53,8 +53,7 @@ use wickra::{Indicator, RegimeLabel};
 const _: fn(&mut RegimeLabel, f64) -> Option<f64> = <RegimeLabel as Indicator>::update;
 ```
 
-Python streams as `float | None`, batches as an `array.array('d')`. Node streams
-as `number | null`, batches as `Array<number>`.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -94,10 +93,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
-Output (representative):
+Output (`−1`, the calm regime):
 
 ```
-Some(0.0)
+Some(-1.0)
 ```
 
 ### Python
@@ -164,4 +163,4 @@ feature; cf. realised-volatility regime models (Andersen et al.).
 - [Indicator-JumpIndicator](/Indicators/Indicator-JumpIndicator) — discrete return shocks.
 - [Indicator-RealizedVolatility](/Indicators/Indicator-RealizedVolatility) — the volatility graded here.
 - [Indicator-RollingQuantile](/Indicators/Indicator-RollingQuantile) — the quantile primitive used.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All volatility indicators](/Indicators-Overview#volatility-bands)

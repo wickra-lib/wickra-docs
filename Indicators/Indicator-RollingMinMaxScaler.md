@@ -1,4 +1,4 @@
-# RollingMinMaxScaler
+# Rolling Min-Max Scaler
 
 > The streaming `MinMaxScaler` — maps the current value onto `[0, 1]` against the
 > min and max of the trailing window.
@@ -11,7 +11,7 @@
 | Input type | `f64` |
 | Output type | `f64` |
 | Output range | `[0, 1]` (0 = window low, 1 = window high) |
-| Default parameters | `(period = 14)` (Python) |
+| Default parameters | `(period = 20)` (Python) |
 | Warmup period | `period` |
 | Interpretation | Position of the latest value within its recent range. |
 
@@ -32,10 +32,7 @@ instruments and price levels. Source:
 
 | Name     | Type    | Default       | Valid range | Source | Description |
 |----------|---------|---------------|-------------|--------|-------------|
-| `period` | `usize` | `14` (Python) | `>= 2`      | `rolling_min_max_scaler.rs:53` | Rolling window length. `0` errors with `Error::PeriodZero`; `< 2` errors with `Error::InvalidPeriod`. |
-
-The `period` getter returns the window; `value` returns the current output if
-ready.
+| `period` | `usize` | `20` (Python) | `>= 2`      | `rolling_min_max_scaler.rs:53` | Rolling window length. `0` errors with `Error::PeriodZero`; `< 2` errors with `Error::InvalidPeriod`. |
 
 ## Inputs / Outputs
 
@@ -48,14 +45,12 @@ const _: fn(&mut RollingMinMaxScaler, f64) -> Option<f64> =
     <RollingMinMaxScaler as Indicator>::update;
 ```
 
-An `f64` in, an `Option<f64>` out. The Python binding takes a scalar for `update`
-and a 1-D numpy array for `batch` (NaN warmup); Node takes `update(value)` and
-`batch(values[])`.
+[Signatures](/Conventions#signatures): one value.
 
 ## Warmup
 
-`warmup_period() == period`. The first value lands once the window is full
-(`first_emission_at_warmup_period` pins this).
+`warmup_period() == period`. The current value belongs to the window it is scaled by, so
+`period − 1` earlier ones are enough.
 
 ## Edge cases
 
@@ -68,10 +63,9 @@ and a 1-D numpy array for `batch` (NaN warmup); Node takes `update(value)` and
 - **Flat window → 0.5.** A zero-range window returns the neutral `0.5` rather than
   dividing by zero (`flat_window_is_half` pins this).
 - **Bounded.** The reading stays within `[0, 1]` (`output_in_range` pins this).
-- **Non-finite input.** A NaN/∞ input is ignored and the last value returned
-  (`ignores_non_finite` pins this).
-- **Reset.** `s.reset()` clears the window and the last value
-  (`reset_clears_state`).
+- **NaN or infinity** [is skipped](/Conventions#invalid-input); an infinity would otherwise
+  squeeze every other value to one end.
+- **Reset.** `s.reset()` forgets the old minimum and maximum (`reset_clears_state`).
 
 ## Examples
 
@@ -128,8 +122,7 @@ for i in 0..40 {
 println!("{last:?}");
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -160,4 +153,4 @@ oscillator (Lane, G., 1984).
 - [Indicator-Stochastic](/Indicators/Indicator-Stochastic) — %K/%D built on this normalisation.
 - [Indicator-RollingPercentileRank](/Indicators/Indicator-RollingPercentileRank) — rank within the window.
 - [Indicator-ZScore](/Indicators/Indicator-ZScore) — standardisation by mean and σ.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All price statistics](/Indicators-Overview#price-statistics)

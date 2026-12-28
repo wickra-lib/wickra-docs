@@ -1,4 +1,4 @@
-# RMI
+# Relative Momentum Index (RMI)
 
 > Relative Momentum Index — Wilder's RSI generalised to a multi-bar momentum
 > lookback, smoother and slower to flip than the RSI in a trend.
@@ -31,7 +31,7 @@ in a sustained trend — while `momentum = 1` collapses the RMI exactly to the
 [`Rsi`](/Indicators/Indicator-Rsi). A flat market (no gains and no losses) returns the
 neutral `50`.
 
-Source: `crates/wickra-core/src/indicators/rmi.rs`.
+Source: `rmi.rs`.
 
 ## Parameters
 
@@ -44,16 +44,13 @@ Source: `crates/wickra-core/src/indicators/rmi.rs`.
 
 ## Inputs / Outputs
 
-From `crates/wickra-core/src/indicators/rmi.rs`:
-
 ```rust
 use wickra::{Indicator, Rmi};
 // Rmi: Input = f64, Output = f64
 const _: fn(&mut Rmi, f64) -> Option<f64> = <Rmi as Indicator>::update;
 ```
 
-Python returns `float | None` (streaming) / `array.array('d')` (batch, `NaN` for
-warmup). Node returns `number | null` / `Array<number>` with `NaN`.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -70,9 +67,9 @@ and emits on the fifth).
 - **Pure uptrend → 100.** Every momentum-spaced change is positive, so
   `avg_loss = 0`; pinned by `pure_uptrend_is_one_hundred`.
 - **Flat market → 50.** `flat_market_is_neutral` pins a constant series to `50`.
-- **NaN / infinity inputs.** Ignored, returning the last value — pinned by
-  `ignores_non_finite_input`.
-- **Reset.** `reset_clears_state`. **Streaming/batch:** `batch_equals_streaming`.
+- **NaN or infinity** [is skipped](/Conventions#invalid-input).
+- **Reset** drops the `momentum` stored prices and both Wilder averages with their seeds
+  (`reset_clears_state`).
 
 ## Examples
 
@@ -187,4 +184,4 @@ of Stocks & Commodities, 1993.
 
 - [Indicator-Rsi](/Indicators/Indicator-Rsi) — the RMI at `momentum = 1`.
 - [Indicator-ConnorsRsi](/Indicators/Indicator-ConnorsRsi) — another RSI extension.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All momentum oscillators](/Indicators-Overview#momentum-oscillators)

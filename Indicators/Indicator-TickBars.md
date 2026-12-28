@@ -1,4 +1,4 @@
-# TickBars
+# Tick Bars
 
 > Activity-sampled OHLCV bars — one bar per fixed number of input candles (ticks).
 
@@ -67,8 +67,8 @@ no `warmupPeriod`/`isReady`.
 - **Partial group.** Fewer than `ticks` candles emits nothing
   (`partial_group_emits_nothing` pins this).
 - **Reset.** `reset()` discards the in-progress group (`reset_clears_state` pins this).
-- **Batch.** `batch` concatenates completed bars; length is data-dependent
-  (`batch_concatenates_completed_bars` pins this).
+- **Batch.** The one builder whose bar count you know beforehand: inputs divided by ticks per
+  bar, rounded down.
 
 ## Examples
 
@@ -130,8 +130,7 @@ for candle in feed {
 }
 ```
 
-`batch` is equivalent to replaying `update` candle-by-candle and concatenating
-(`batch_concatenates_completed_bars` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch), bar for bar.
 
 ## Interpretation
 
@@ -149,16 +148,16 @@ for candle in feed {
   trade-level bars, feed one candle per trade.
 - **`ticks` sizing.** Match it to the instrument's trade frequency, or bars will be
   too coarse or too fine.
-- **Not an `Indicator`.** No warmup, emits a `Vec`, cannot join a `Chain`.
+- **The unfinished last bar.** Inputs after the last full bar stay inside the builder and
+  are not returned.
 
 ## References
 
-López de Prado, M. (2018), *Advances in Financial Machine Learning*, ch. 2 —
-information-driven bars (tick, volume, dollar).
+[López de Prado, 2018](/Conventions#books), ch. 2 — information-driven bars (tick, volume, dollar).
 
 ## See also
 
 - [Indicator-VolumeBars](/Indicators/Indicator-VolumeBars) — equal traded volume.
-- [Indicator-DollarBars](/Indicators/Indicator-DollarBars) — equal traded value.
-- [Indicator-ImbalanceBars](/Indicators/Indicator-ImbalanceBars) — order-flow imbalance.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [DollarBars](/Indicators/Indicator-DollarBars) — weigh each tick by the money behind it.
+- [ImbalanceBars](/Indicators/Indicator-ImbalanceBars) — weigh each tick by its direction.
+- [All bar builders](/Indicators-Overview#alt-chart-bars)

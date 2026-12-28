@@ -1,4 +1,4 @@
-# Sine Wave
+# Hilbert Sine Wave
 
 > John Ehlers' Hilbert-transform-based phase visualiser (TA-Lib
 > `HT_SINE`). Takes the dominant-cycle phase of
@@ -19,6 +19,20 @@
 | Default parameters  | none — `SineWave::new()`                                               |
 | Warmup period       | 50 bars (inherited from `HtDcPhase`)                                   |
 | Interpretation      | `sin(phase)` for chart panel; pair with `lead` for cross signal       |
+
+## What is the Hilbert sine wave?
+
+The Hilbert sine wave (TA-Lib `HT_SINE`) is John Ehlers' cycle indicator: it
+takes the phase of the market's dominant cycle, measured with a Hilbert
+transform, and plots its sine together with a lead line 45° ahead. In a cycling
+market the two lines oscillate and cross — the lead crossing above the sine
+marks a cycle low, crossing below a cycle high, often before price turns. When
+the market trends, the lines flatten and run together, and the crossings stop
+meaning anything. The phase comes from the
+[dominant cycle phase](/Indicators/Indicator-HtDcPhase); the
+[Hilbert trend mode](/Indicators/Indicator-HtTrendMode) says which regime applies, and the
+[Even Better Sinewave](/Indicators/Indicator-EvenBetterSinewave) is Ehlers' later, self-normalising
+variant.
 
 ## Formula
 
@@ -44,11 +58,9 @@ Only the primary `sine` is exposed via `update`; the 45° lead is
 available via the `lead()` accessor after each update. See
 `crates/wickra-core/src/indicators/sine_wave.rs`.
 
-**TA-Lib parity.** The sine and the lead sine are identical to TA-Lib `HT_SINE`
-(`sine`, `leadsine`, to `1e-9`) from bar 193 on the 3000-bar TA-Lib reference
-series. Before that the two start-ups differ — TA-Lib primes its Hilbert state
-with zeros after a WMA burn-in, Wickra waits for its tap buffers to fill — and
-the shared recursion then converges.
+**TA-Lib parity.** Sine and lead sine are those of `HT_SINE` from bar 193 on. Before that
+crossings can fall on other bars, because the two libraries
+[start differently](/Conventions#hilbert-parity).
 
 ## Parameters
 
@@ -186,7 +198,7 @@ for px in price_stream {
 
 ## References
 
-- John F. Ehlers, *Rocket Science for Traders* (2001), ch. 9 —
+- [Ehlers, 2001](/Conventions#books), ch. 9 —
   original Sine Wave indicator.
 - John F. Ehlers, *Cybernetic Analysis for Stocks and Futures*
   (2004) — refinements and practical usage.

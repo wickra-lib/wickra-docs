@@ -20,6 +20,18 @@
 | Warmup period       | `3`                                                                  |
 | Interpretation      | Strong three-bar reversal signal                                      |
 
+## What are the morning star and evening star patterns?
+
+The morning star and the evening star are three-candle reversal patterns. A
+morning star forms after a decline: a long black candle, a small "star" whose
+body gaps below it, then a long white candle that closes well into the first
+candle's body — the selling ran out and buyers took over. The evening star is
+the mirror at a top. They are among the more reliable classical patterns, best
+at a support or resistance level and weakest in the middle of a range. A doji
+as the star makes the [morning doji star](/Indicators/Indicator-MorningDojiStar) and
+[evening doji star](/Indicators/Indicator-EveningDojiStar); the two-bar
+[engulfing](/Indicators/Indicator-Engulfing) pattern is the faster relative.
+
 ## Formula
 
 **Morning Star** (`+1.0`):
@@ -56,16 +68,12 @@ None.
 
 ## Signed ±1 encoding
 
-This pattern already emits the uniform candlestick sign convention
-shared across the family — `+1.0` bullish, `−1.0` bearish, `0.0`
-no pattern — so it drops straight into a machine-learning feature
-matrix where the bullish and bearish variants of the pattern
-occupy a single dimension.
+Two-sided: [candlestick signs](/Conventions#candlestick-signs).
 
 ## Inputs / Outputs
 
-`Indicator<Input = Candle, Output = f64>`. Python: `(n,)` array with
-`NaN` for the first 2 bars. Node: same.
+[Signatures](/Conventions#signatures): candle, or OHLC arrays. The first two bars are
+`None`, in a batch `NaN` — not `0.0` as in the doji-star detectors.
 
 ## Warmup
 

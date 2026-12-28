@@ -1,4 +1,4 @@
-# HighLowIndex
+# High-Low Index
 
 > The High-Low Index — a simple moving average of the *record high percent*,
 > `100 * new_highs / (new_highs + new_lows)`. Above 50 means new highs dominate;
@@ -9,7 +9,7 @@
 | Item                | Value                                                       |
 |---------------------|-------------------------------------------------------------|
 | Family              | Market Breadth                                              |
-| Input type          | `CrossSection` — the per-symbol state of the whole universe |
+| Input type          | [`CrossSection`](/Conventions#cross-section) |
 | Output type         | `f64` (a percentage in `0..=100`)                         |
 | Output range        | `0..=100`                                                 |
 | Default parameters  | `period = 10` (classic window)                            |
@@ -39,8 +39,6 @@ by an internal `Sma`, so the window sum is O(1) per tick. See
 
 ## Inputs / Outputs
 
-`Indicator<Input = CrossSection, Output = f64>`:
-
 ```rust
 use wickra::{CrossSection, HighLowIndex, Indicator};
 
@@ -48,14 +46,9 @@ const _: fn(&mut HighLowIndex, CrossSection) -> Option<f64> =
     <HighLowIndex as Indicator>::update;
 ```
 
-This indicator reads the `new_high` / `new_low` flags. The bindings pass a tick as
-four equal-length parallel arrays; the constructor takes the window length:
-
-- **Python**: `HighLowIndex(period)`, `update(change, volume, new_high, new_low)`;
-  `batch(...)` returns an `array.array('d')` with `NaN` during warmup.
-- **Node**: `new HighLowIndex(period)`, `update(change, volume, newHigh, newLow)`;
-  `batch` returns `number[]` with `NaN` during warmup.
-- **WASM**: `new HighLowIndex(period)`, `update(...)` only; flag arrays are numeric.
+This indicator reads the `new_high` / `new_low` flags and averages their share over the
+constructor's window.
+[Signatures](/Conventions#cross-section): four arrays per tick.
 
 ## Warmup
 
@@ -139,8 +132,8 @@ The High-Low Index distils leadership breadth into a single bounded line.
   keep it consistent across the universe and over time.
 - **Sparse extremes.** When few issues make new highs or lows the record-high
   percent is noisy; the smoothing helps but does not eliminate it.
-- **Universe must be stable.** Changing membership makes the percentages
-  incomparable.
+- **Universe must be stable.** New listings make new highs early in their
+  life and push the index up.
 
 ## References
 
@@ -151,5 +144,5 @@ The High-Low Index distils leadership breadth into a single bounded line.
 
 - [Indicator-NewHighsNewLows](/Indicators/Indicator-NewHighsNewLows) — the raw net these
   percentages are built on.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All breadth indicators](/Indicators-Overview#market-breadth)
 - [Warmup-Periods](/Warmup-Periods) — verified warmup table.

@@ -1,4 +1,4 @@
-# AdaptiveCci
+# Adaptive CCI (Commodity Channel Index)
 
 > Lambert's CCI with an efficiency-ratio-adaptive centre line — it leads in trends
 > and stays calm in chop.
@@ -40,9 +40,6 @@ Lambert's `±100` convention. Source:
 |----------|---------|---------------|-------------|--------|-------------|
 | `period` | `usize` | `20` (Python) | `>= 2`      | `adaptive_cci.rs:60` | Window for the efficiency ratio, centre line and mean deviation. `0` errors with `Error::PeriodZero`; `< 2` with `Error::InvalidPeriod`. |
 
-The `period` getter returns the window; `value` returns the current output if
-ready.
-
 ## Inputs / Outputs
 
 From `crates/wickra-core/src/indicators/adaptive_cci.rs`:
@@ -59,8 +56,8 @@ low, close)` and `batch(high[], low[], close[])` (NaN warmup).
 
 ## Warmup
 
-`warmup_period() == period`. The first value lands once the window is full
-(`first_emission_at_warmup_period` pins this).
+`warmup_period() == period`. The adaptive mean starts as the plain average of the first
+window and only drifts from there on.
 
 ## Edge cases
 
@@ -70,8 +67,6 @@ low, close)` and `batch(high[], low[], close[])` (NaN warmup).
   (`downtrend_is_negative` pins this).
 - **Flat window → 0.** Zero mean deviation returns `0` rather than dividing by
   zero (`flat_window_is_zero` pins this).
-- **Finiteness.** `Candle::new` rejects non-finite fields, so no in-method guard
-  is needed.
 - **Reset.** `c.reset()` clears the window, the adaptive mean and the last value
   (`reset_clears_state`).
 
@@ -134,8 +129,7 @@ for i in 0..60 {
 println!("{last:?}");
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -165,4 +159,4 @@ Analytics for Traders* (cycle-adaptive oscillators).
 - [Indicator-Cci](/Indicators/Indicator-Cci) — the fixed-SMA original.
 - [Indicator-AdaptiveRsi](/Indicators/Indicator-AdaptiveRsi) — the adaptive RSI counterpart.
 - [Indicator-Kama](/Indicators/Indicator-Kama) — the adaptive average it borrows.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All Ehlers indicators](/Indicators-Overview#ehlers-cycle-dsp)

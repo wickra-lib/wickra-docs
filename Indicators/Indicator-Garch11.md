@@ -1,4 +1,4 @@
-# Garch11
+# GARCH(1,1) Volatility
 
 > GARCH(1,1) conditional volatility — the EWMA recursion plus a constant `ω`
 > that anchors the estimate to a finite, mean-reverting long-run variance.
@@ -30,8 +30,7 @@ constant `ω`. The three terms are the variance floor `ω`, the **ARCH** shock
 persistence `β · σ²_{t−1}` (carry of the previous variance). The constant pins
 the process to a finite **unconditional variance** `ω / (1 − α − β)`, so
 volatility mean-reverts instead of drifting. Setting `ω = 0` and `α + β = 1`
-recovers EWMA exactly. Source:
-`crates/wickra-core/src/indicators/garch11.rs`.
+recovers EWMA exactly.
 
 ## Parameters
 
@@ -46,7 +45,7 @@ recovers EWMA exactly. Source:
 
 ## Inputs / Outputs
 
-From `crates/wickra-core/src/indicators/garch11.rs`:
+Source: `garch11.rs`.
 
 ```rust
 use wickra::{Indicator, Garch11};
@@ -54,9 +53,7 @@ use wickra::{Indicator, Garch11};
 const _: fn(&mut Garch11, f64) -> Option<f64> = <Garch11 as Indicator>::update;
 ```
 
-A single `f64` close in, an `Option<f64>` out. Python maps this to
-`float | None` / `array.array('d')` (NaN warmup); Node to `number | null` /
-`Array<number>` (NaN warmup).
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -79,8 +76,7 @@ is seeded with the unconditional variance and emitted on that first return
   such ticks are **skipped**, state is left untouched, and the next valid tick
   re-anchors (`skips_non_positive_prices`,
   `skips_non_positive_before_first_price`).
-- **NaN / infinity inputs.** Non-finite inputs are silently dropped
-  (`ignores_non_finite_input`).
+- **NaN or infinity** [is skipped](/Conventions#invalid-input).
 - **Reset.** `g.reset()` clears the previous price, the recursion state and the
   last value (`reset_clears_state`).
 
@@ -103,8 +99,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-unconditional = 0.04
-[None, Some(0.2), Some(0.19211559811070333)]
+unconditional = 0.039999999999999966
+[None, Some(0.19999999999999993), Some(0.19211559811070325)]
 ```
 
 The seed `0.2` is `√0.04`; the next applies the recursion
@@ -156,8 +152,7 @@ for p in [100.0, 101.0, 99.5, 103.0, 98.0] {
 println!("{last:?}");
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -198,4 +193,4 @@ Heteroskedasticity," *Journal of Econometrics* 31(3), 307–327.
 - [Indicator-EwmaVolatility](/Indicators/Indicator-EwmaVolatility) — the `ω = 0`, `α + β = 1` special case.
 - [Indicator-HistoricalVolatility](/Indicators/Indicator-HistoricalVolatility) — equally weighted annualised sample volatility.
 - [Indicator-VolatilityOfVolatility](/Indicators/Indicator-VolatilityOfVolatility) — dispersion of the volatility series itself.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All volatility indicators](/Indicators-Overview#volatility-bands)

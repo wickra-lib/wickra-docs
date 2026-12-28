@@ -1,4 +1,4 @@
-# ModifiedMaStop
+# Modified Moving Average Stop (ModifiedMaStop)
 
 > A trailing stop riding the Modified Moving Average (SMMA / Wilder's RMA),
 > ratcheted so it only moves in the trend's favour and flips on a decisive cross.
@@ -10,10 +10,10 @@
 | Family | Trailing Stops |
 | Input type | `Candle` (close) |
 | Output type | `ModifiedMaStopOutput { value, direction }` |
-| Output range | `value` in price units; `direction` ∈ {−1, +1} |
+| Output range | [stop price and side](/Conventions#flipping-stops) |
 | Default parameters | `(period = 14)` (Python) |
 | Warmup period | `period` |
-| Interpretation | `direction > 0` long (stop below price); flip = exit/reverse. |
+| Interpretation | A flip is a close through the best level the average has reached. |
 
 ## Formula
 
@@ -35,9 +35,6 @@ price through a trend and reverses when price decisively crosses it. Source:
 |----------|---------|---------------|-------------|--------|-------------|
 | `period` | `usize` | `14` (Python) | `>= 1`      | `modified_ma_stop.rs:64` | SMMA window. `0` errors with `Error::PeriodZero`. |
 
-The `period` getter returns the window; `value` returns the current output if
-ready.
-
 ## Inputs / Outputs
 
 From `crates/wickra-core/src/indicators/modified_ma_stop.rs`:
@@ -49,10 +46,9 @@ const _: fn(&mut ModifiedMaStop, Candle) -> Option<ModifiedMaStopOutput> =
     <ModifiedMaStop as Indicator>::update;
 ```
 
-A `Candle` in, an `Option<ModifiedMaStopOutput>` out. The Python binding returns a
-`(value, direction)` tuple from `update` and an `(n, 2)` array from `batch(close)`;
-Node returns `{ value, direction }` and a flat `Float64Array` of length `n*2`;
-WASM mirrors the object with camelCase keys.
+Only the close is read; high and low are passed because the class takes candles.
+[Signatures](/Conventions#signatures): high, low, close. The first side is not always long:
+it is the side of the average the close is on.
 
 ## Warmup
 
@@ -66,8 +62,6 @@ WASM mirrors the object with camelCase keys.
 - **Ratchet.** The long stop never falls (`long_stop_ratchets_up` pins this).
 - **Reversal.** A sustained decline flips the direction to short
   (`flips_on_reversal` pins this).
-- **Finiteness.** `Candle::new` rejects non-finite fields, so no in-method guard
-  is needed.
 - **Reset.** `m.reset()` clears the SMMA, the trend state and the last value
   (`reset_clears_state`).
 
@@ -134,8 +128,7 @@ for i in 0..60 {
 println!("{last:?}");
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -164,5 +157,5 @@ common derivation.
 
 - [Indicator-Smma](/Indicators/Indicator-Smma) — the Modified Moving Average itself.
 - [Indicator-HiLoActivator](/Indicators/Indicator-HiLoActivator) — Gann HiLo MA-based stop.
-- [Indicator-SuperTrend](/Indicators/Indicator-SuperTrend) — ATR-banded flipping stop.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [Indicator-SuperTrend](/Indicators/Indicator-SuperTrend) — leaves room for volatility; this stop has none.
+- [All trailing stops](/Indicators-Overview#trailing-stops)

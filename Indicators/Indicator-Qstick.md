@@ -1,4 +1,4 @@
-# Qstick
+# Qstick Indicator
 
 > Qstick — Tushar Chande's running average of the candle body (`close − open`),
 > a direct read of net buying vs. selling pressure.
@@ -27,7 +27,7 @@ over `period` bars smooths the per-bar noise into a sentiment gauge — a positi
 Qstick means buyers closed most recent bars above their open, a negative Qstick
 the opposite. A run of doji-like bars (`close ≈ open`) pins Qstick near zero.
 
-Source: `crates/wickra-core/src/indicators/qstick.rs`.
+Source: `qstick.rs`.
 
 ## Parameters
 
@@ -39,8 +39,6 @@ Source: `crates/wickra-core/src/indicators/qstick.rs`.
 
 ## Inputs / Outputs
 
-From `crates/wickra-core/src/indicators/qstick.rs`:
-
 ```rust
 use wickra::{Candle, Indicator, Qstick};
 // Qstick: Input = Candle, Output = f64
@@ -48,10 +46,8 @@ const _: fn(&mut Qstick, Candle) -> Option<f64> = <Qstick as Indicator>::update;
 ```
 
 Qstick reads only the **open** and **close** (the candle body), so the batch
-bindings take those two columns. Node: `update(open, close)` /
-`batch(open[], close[])`. Python: `update(candle)` (a full candle object) /
-`batch(open, close)` → `array.array('d')` (`NaN` for warmup). Node returns
-`number | null` / `Array<number>` with `NaN`.
+bindings take those two columns, and so does Node's `update(open, close)`. Python's
+`update` wants the full candle. [Signatures](/Conventions#signatures): open, close.
 
 ## Warmup
 
@@ -67,7 +63,7 @@ the first reading (bar `period`, index `period − 1`). Pinned by
 - **Selling pressure.** `selling_pressure_is_negative` feeds bars closing below
   their open and asserts a negative reading.
 - **Reset.** `reset_clears_state` clears the inner SMA.
-- **Streaming/batch:** `batch_equals_streaming`.
+- [Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Examples
 
@@ -175,4 +171,4 @@ Tushar Chande, *The New Technical Trader*, 1994 — the Qstick indicator.
 
 - [Indicator-Sma](/Indicators/Indicator-Sma) — the averaging core Qstick runs on the body.
 - [Indicator-IntradayMomentumIndex](/Indicators/Indicator-IntradayMomentumIndex) — another body-based sentiment gauge, bounded `[0, 100]`.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All trend indicators](/Indicators-Overview#trend-directional)

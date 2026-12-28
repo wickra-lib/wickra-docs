@@ -1,4 +1,4 @@
-# MacdFix
+# MACD Fix 12/26 (MACDFIX)
 
 > MACD Fix (`MACDFIX`) — the classic MACD with the fast and slow EMAs fixed at
 > 12 and 26, leaving only the signal period configurable. Following TA-Lib, the
@@ -105,12 +105,10 @@ then the signal EMA must seed on top of it. The unit test
   `uses_the_fixed_smoothing_constants` pins both.
 - **Flat batch.** `batch_macd` matches streaming bit for bit
   (`flat_batch_matches_streaming`).
-- **Zero signal.** `MacdFix::new(0)` returns `Err(Error::PeriodZero)`. The unit
-  test `rejects_zero_signal` pins this.
+- **Zero signal.** The one length you choose must not be `0` (`rejects_zero_signal`).
 - **Constant series.** Once warmed, a flat price gives `macd = 0`, `signal = 0`,
   `histogram = 0` (both EMAs converge to the constant). See the example below.
-- **Reset.** `m.reset()` clears all three EMA states. The unit test
-  `reset_clears_state` pins this.
+- **Reset.** `m.reset()` clears all three EMA states (`reset_clears_state`).
 
 ## Examples
 
@@ -239,4 +237,4 @@ smoothing constants match TA-Lib's `MACDFIX`.
 
 - [Indicator-MacdIndicator](/Indicators/Indicator-MacdIndicator) — the fully configurable MACD.
 - [Indicator-MacdExt](/Indicators/Indicator-MacdExt) — MACD with selectable moving-average types.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All trend indicators](/Indicators-Overview#trend-directional)

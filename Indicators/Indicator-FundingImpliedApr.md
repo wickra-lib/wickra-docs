@@ -1,4 +1,4 @@
-# FundingImpliedApr
+# Funding Rate APR (FundingImpliedApr)
 
 > The per-interval funding rate annualised — the carry cost (or yield) of holding a
 > perpetual position for a year.
@@ -46,8 +46,8 @@ const _: fn(&mut FundingImpliedApr, DerivativesTick) -> Option<f64> =
     <FundingImpliedApr as Indicator>::update;
 ```
 
-A `DerivativesTick` in, an `Option<f64>` out. Python/Node take the full tick field
-order; only `funding_rate` is used.
+Of the [tick](/Conventions#derivatives-tick) only `funding_rate` is used, and Python and
+Node.js take just that: `update(funding_rate)`, `batch(funding_rate)`.
 
 ## Warmup
 
@@ -117,8 +117,7 @@ for tick in deriv_feed {
 }
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -147,4 +146,4 @@ Futures, and Other Derivatives*.
 - [Indicator-FundingRate](/Indicators/Indicator-FundingRate) — the raw funding rate.
 - [Indicator-FundingRateMean](/Indicators/Indicator-FundingRateMean) — smoothed funding.
 - [Indicator-PerpetualPremiumIndex](/Indicators/Indicator-PerpetualPremiumIndex) — perp premium to spot.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All derivatives indicators](/Indicators-Overview#derivatives)

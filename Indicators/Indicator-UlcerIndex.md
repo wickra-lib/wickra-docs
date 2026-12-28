@@ -1,4 +1,4 @@
-# UlcerIndex
+# Ulcer Index
 
 > Ulcer Index — Peter Martin's downside-only risk measure: the
 > root-mean-square of recent drawdowns.
@@ -14,6 +14,18 @@
 | Default parameters | `period = 14` (Python) |
 | Warmup period | `2·period − 1` |
 | Interpretation | Depth and duration of drawdowns; `0` means no drawdown at all. |
+
+## What is the Ulcer Index?
+
+The Ulcer Index, published by Peter Martin in 1987, measures downside risk as
+the root mean square of percentage drawdowns from the running high over the
+window. Unlike [standard deviation](/Indicators/Indicator-StdDev), it ignores upward moves
+entirely and grows with both the depth and the length of drawdowns — it measures
+how uncomfortable an investment was to hold. A low value is a smooth ride, a
+high one deep or prolonged losses. Return above the risk-free rate divided by
+the Ulcer Index is the [Martin ratio](/Indicators/Indicator-MartinRatio), or Ulcer Performance
+Index. The [Pain Index](/Indicators/Indicator-PainIndex) averages drawdowns without squaring
+them.
 
 ## Formula
 
@@ -49,9 +61,7 @@ use wickra::{Indicator, UlcerIndex};
 const _: fn(&mut UlcerIndex, f64) -> Option<f64> = <UlcerIndex as Indicator>::update;
 ```
 
-A single `f64` close in, an `Option<f64>` out. Python maps this to
-`float | None` / `array.array('d')` (NaN warmup); Node to `number | null` /
-`Array<number>` (NaN warmup).
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -155,4 +165,4 @@ drawdown RMS here follows that definition.
 
 - [Indicator-StdDev](/Indicators/Indicator-StdDev) — two-sided dispersion.
 - [Indicator-Atr](/Indicators/Indicator-Atr) — per-bar range volatility.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All volatility indicators](/Indicators-Overview#volatility-bands)

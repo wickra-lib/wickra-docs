@@ -1,4 +1,4 @@
-# FryPanBottom
+# Frying Pan Bottom Candlestick Pattern (FryPanBottom)
 
 > A gently rounded (U-shaped) base confirmed by recovery above the rim — a bullish
 > accumulation pattern.
@@ -35,8 +35,7 @@ one-sided drop) and a close back above the window's opening level. Source:
 |----------|---------|--------------|-------------|--------|-------------|
 | `period` | `usize` | `9` (Python) | `>= 5`      | `fry_pan_bottom.rs:53` | Window length of the rounded base. `< 5` errors with `Error::InvalidPeriod`. |
 
-The `period` getter returns the window; `value` returns the current output if
-ready.
+Getters: `period`, `value`.
 
 ## Inputs / Outputs
 
@@ -48,8 +47,8 @@ use wickra::{Candle, Indicator, FryPanBottom};
 const _: fn(&mut FryPanBottom, Candle) -> Option<f64> = <FryPanBottom as Indicator>::update;
 ```
 
-A `Candle` in, an `Option<f64>` out (`+1`/`0`). Python `update(candle)` /
-`batch(close)`; Node `update(close)` / `batch(close[])`.
+A `Candle` in, an `Option<f64>` out (`+1`/`0`). The bowl is read from
+closes alone; `batch` therefore wants a single array.
 
 ## Warmup
 
@@ -64,8 +63,7 @@ A `Candle` in, an `Option<f64>` out (`+1`/`0`). Python `update(candle)` /
   (`one_sided_drop_is_zero` pins this).
 - **No recovery → 0.** A bowl that never reclaims the rim does not signal
   (`no_recovery_is_zero` pins this).
-- **Finiteness.** `Candle::new` rejects non-finite fields, so no in-method guard
-  is needed.
+- **Bad bars** [never arrive](/Conventions#invalid-input).
 - **Reset.** `f.reset()` clears the close window and the last value
   (`reset_clears_state`).
 
@@ -123,8 +121,7 @@ for candle in feed {
 }
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -151,4 +148,4 @@ Japanese candlestick equivalent appears in Nison, S. (1994), *Beyond Candlestick
 - [Indicator-DumplingTop](/Indicators/Indicator-DumplingTop) — the rounded-top mirror.
 - [Indicator-CupAndHandle](/Indicators/Indicator-CupAndHandle) — cup base with handle.
 - [Indicator-DoubleTopBottom](/Indicators/Indicator-DoubleTopBottom) — double-extreme reversal.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All candlestick patterns](/Indicators-Overview#candlestick-patterns)

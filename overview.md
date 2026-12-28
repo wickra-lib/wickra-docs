@@ -1,4 +1,5 @@
 ---
+title: "Overview — what Wickra is, the core and the bindings"
 description: "What Wickra is: a streaming-first technical-indicator library in Rust with native Python, Node.js and WASM bindings and a C ABI for C, C++, C#, Go, Java and R."
 ---
 
@@ -11,10 +12,10 @@ Node.js, WASM, and Rust itself, plus a C ABI that any C-capable language
 (C, C++, C#, Go, Java, R) links against. The same `update` call you write inside
 a live trading loop also drives the historical backtest of that same
 strategy — there is no second code path that drifts behind the streaming one.
-There is also only one *implementation*: every one of the 515 indicators is
-replayed through all 10 languages and checked bit-for-bit against the Rust
-reference (golden fixtures, in CI), so the math is verifiably identical
-everywhere.
+There is also only one *implementation*: all 10 languages call the same Rust
+core, and CI compares what each of them returns for the 515 indicators with the
+core's recorded values
+([how closely](FAQ#do-all-the-language-bindings-compute-the-same-values)).
 
 The project ships 515 indicators across twenty-four families — moving averages,
 momentum oscillators, trend & directional, price oscillators, volatility &
@@ -68,7 +69,7 @@ Release notes and tagged builds:
   building with `wasm-pack`, and running indicators client-side in a
   browser or bundler.
 - [Quickstart: C](Quickstart-C) — link the generated `wickra.h` + library,
-  the five-function opaque-handle shape, multi-output structs, and the
+  the opaque-handle shape, multi-output structs, and the
   `wickra.hpp` C++ RAII wrapper.
 - [Quickstart: C#](Quickstart-CSharp) — `dotnet add package Wickra`, idiomatic
   `IDisposable` indicator classes, and nullable `record struct` multi-output.
@@ -81,6 +82,9 @@ Release notes and tagged builds:
 - [Data Layer](Data-Layer) — the `wickra-data` crate: the CSV reader,
   the tick-to-candle aggregator, the multi-timeframe resampler, and the
   Binance live feed.
+- [Releases and supply chain](Releases-and-Supply-Chain) — check a downloaded
+  file's provenance and the signed tag, and how dependencies are chosen and
+  audited.
 - [Streaming vs Batch](Streaming-vs-Batch) — the conceptual difference
   between Wickra's incremental `update` and the recompute-everything loops in
   batch-only libraries, with the benchmark numbers from the project README.

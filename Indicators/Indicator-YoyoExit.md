@@ -17,7 +17,7 @@
 | Output type         | `f64` — the active trail level                                              |
 | Output range        | unbounded (price-units)                                                     |
 | Default parameters  | `atr_period = 14`, `multiplier = 2.0` (`YoyoExit::classic()`)              |
-| Warmup period       | `atr_period + 1`                                                            |
+| Warmup period       | `atr_period`                                                                |
 | Interpretation      | Long-only trailing stop with passive re-entry trigger above the trail       |
 
 ## Formula
@@ -52,9 +52,7 @@ and `Error::NonPositiveMultiplier` for non-finite or non-positive
 
 ## Inputs / Outputs
 
-`Indicator<Input = Candle, Output = f64>`. Python: returns a 1-D
-`array.array('d')` with `NaN` in the warmup prefix. Node: same shape;
-`update(candle)` returns `number | null`.
+[Signatures](/Conventions#signatures): high, low, close.
 
 The output is the *trail level*. The active "in vs out" position
 state is internal — callers infer it by comparing the close to the
@@ -62,9 +60,8 @@ emitted trail.
 
 ## Warmup
 
-`warmup_period() == atr_period + 1`. The inner ATR needs
-`atr_period` bars to seed; on the next bar the trail is initialised
-and the first level is emitted.
+`warmup_period() == atr_period`. The trail starts on the same bar
+that completes the inner ATR, so level one arrives with it.
 
 ## Edge cases
 
@@ -108,7 +105,7 @@ n = 80
 base = 100 + np.arange(n, dtype=float)
 yo = ta.YoyoExit(14, 2.0)
 out = yo.batch(base + 2, base - 2, base + 1)
-print('warmup:', yo.warmup_period())  # 15
+print('warmup:', yo.warmup_period())  # 14
 print('row 25:', out[25])
 ```
 

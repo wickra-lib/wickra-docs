@@ -15,6 +15,17 @@
 | Warmup period      | `2`                                                      |
 | Interpretation     | Weekday return seasonality                               |
 
+## When to use it
+
+Use the day-of-week profile to find out whether a market behaves differently on
+particular weekdays — the classic "Monday effect", or for crypto, weekends that
+trade unlike weekdays. Each bucket holds the mean bar return of its weekday in
+your chosen UTC offset, so a persistently negative Monday or strong Friday
+becomes a calendar filter for entries. Profiles need many weeks of data before a
+difference means anything. The [time-of-day profile](/Indicators/Indicator-TimeOfDayReturnProfile)
+does the same within the day, and the [turn-of-month](/Indicators/Indicator-TurnOfMonth)
+indicator isolates the month-end effect.
+
 ## Formula
 
 ```
@@ -54,7 +65,8 @@ const _: fn(&mut wickra::DayOfWeekProfile, wickra::Candle) -> Option<wickra::Day
 - **Buckets by weekday** — 1970-01-02 (Friday) lands in bin 4
   (test `buckets_by_weekday`).
 - **Averages the same weekday across weeks** (test `averages_same_weekday_across_weeks`).
-- **Zero prior close** uses a `0.0` return (test `zero_prev_close_uses_zero_return`).
+- **A previous close of `0`** has no return, so the weekday's mean gets a `0.0` sample
+  and its count still rises (test `zero_prev_close_uses_zero_return`).
 - **Reset** clears all 7 buckets (test `reset_clears_state`).
 
 ## Examples

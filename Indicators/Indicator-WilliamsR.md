@@ -1,4 +1,4 @@
-# WilliamsR
+# Williams %R
 
 > Williams %R — Larry Williams' negated mirror of fast Stochastic %K,
 > plotted on `[−100, 0]` instead of `[0, 100]`.
@@ -50,10 +50,8 @@ use wickra::{Indicator, WilliamsR, Candle};
 const _: fn(&mut WilliamsR, Candle) -> Option<f64> = <WilliamsR as Indicator>::update;
 ```
 
-Python's `WilliamsR.batch(high, low, close)` returns a 1-D `float64`
-`array.array('d')` (warmup → `NaN`). Node's `WilliamsR.batch(high, low, close)`
-returns a flat `number[]` (warmup → `NaN`); only `batch` is exposed on
-the Node binding.
+Highs and lows span the range, only the newest close is placed in it.
+[Signatures](/Conventions#signatures): the same three columns.
 
 ## Warmup
 

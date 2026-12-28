@@ -1,4 +1,4 @@
-# Inertia
+# Inertia Indicator (Dorsey)
 
 > Donald Dorsey's Inertia — a [LinearRegression](/Indicators/Indicator-LinearRegression)
 > smoothing of his Relative **Volatility** Index
@@ -37,8 +37,7 @@ This is Dorsey's own construction (*Technical Analysis of Stocks & Commodities*,
 Index ([Rvi](/Indicators/Indicator-Rvi)). Dorsey's thesis is that a market's
 *inertia* — its tendency to keep doing what it is doing — is best read from the
 smoothed direction of volatility rather than the noisy index itself. Although
-the input is a full `Candle`, only its `close` is used. See
-`crates/wickra-core/src/indicators/inertia.rs`.
+the input is a full `Candle`, only its `close` is used. Source: `inertia.rs`.
 
 ## Parameters
 
@@ -47,11 +46,8 @@ the input is a full `Candle`, only its `close` is used. See
 | `rvi_period`    | `usize` | `14`    | `>= 1`     | `Inertia::new` (`inertia.rs:48`) |
 | `linreg_period` | `usize` | `20`    | `>= 1`     | `inertia.rs:48` |
 
-Either parameter `== 0` returns [`Error::PeriodZero`]. `Inertia::classic()`
-returns `(14, 20)`. Python defaults come from
-`#[pyo3(signature = (rvi_period=14, linreg_period=20))]`; the Node
-constructor takes both explicitly. The public class is `Inertia` in both
-bindings.
+`Inertia::classic()` returns `(14, 20)`; Python uses the same pair when none is given. Both
+lengths must be at least [`1`](/Conventions#errors).
 
 ## Inputs / Outputs
 
@@ -61,13 +57,8 @@ use wickra::{Indicator, Inertia, Candle};
 const _: fn(&mut Inertia, Candle) -> Option<f64> = <Inertia as Indicator>::update;
 ```
 
-- **Python.** `update(candle)` returns `float | None`;
-  `batch(open, high, low, close)` returns an `array.array('d')` with
-  `NaN` warmup. Only `close` affects the result; the other columns are
-  still required (and validated) by the candle constructor.
-- **Node.** `update(open, high, low, close)` returns `number | null`;
-  `batch(open, high, low, close)` returns an `Array<number>` with `NaN`
-  warmup.
+Only `close` affects the result; the other columns are still required (and validated) by the
+candle constructor. [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 

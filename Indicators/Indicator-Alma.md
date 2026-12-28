@@ -1,4 +1,4 @@
-# ALMA
+# Arnaud Legoux Moving Average (ALMA)
 
 > Arnaud Legoux Moving Average — a Gaussian-weighted moving average over the
 > last `period` closes, with the kernel centred at `offset · (period − 1)`
@@ -39,12 +39,9 @@ construction, so each `update()` is a single rolling-window dot product.
 | `offset` | `f64`   | `0.85`  | finite, `[0, 1]` | `alma.rs:68` |
 | `sigma`  | `f64`   | `6.0`   | finite, `> 0`    | `alma.rs:73` |
 
-`period == 0` returns [`Error::PeriodZero`]; an `offset` outside `[0, 1]` or
-a non-positive `sigma` returns [`Error::InvalidPeriod`]. `Alma::classic()`
-returns `(9, 0.85, 6.0)`. Python defaults come from
-`#[pyo3(signature = (period=9, offset=0.85, sigma=6.0))]`; the Node
-constructor takes all three explicitly. The public class is `ALMA` in both
-bindings.
+`Alma::classic()` returns `(9, 0.85, 6.0)`, the Python defaults of `ALMA` as well. An
+`offset` outside `[0, 1]` or a `sigma` that is not positive returns
+[`InvalidPeriod`](/Conventions#errors).
 
 ## Inputs / Outputs
 
@@ -54,16 +51,13 @@ use wickra::{Indicator, Alma};
 const _: fn(&mut Alma, f64) -> Option<f64> = <Alma as Indicator>::update;
 ```
 
-A single `f64` close in, an `Option<f64>` out. Python maps this to
-`float | None` / an `array.array('d')` with `NaN` warmup; Node to
-`number | null` / `Array<number>`.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
 `warmup_period()` returns `period`. There is no internal seeding stage — the
 rolling window must simply fill, so the first non-`None` output lands on
-input `period` (index `period − 1`). Pinned by
-`warmup_emits_first_value_at_period`.
+input `period` (index `period − 1`).
 
 ## Edge cases
 
@@ -74,7 +68,7 @@ input `period` (index `period − 1`). Pinned by
   below the window mean (test `offset_zero_centres_on_oldest_sample`).
 - **`offset = 1`.** The kernel peaks on the *newest* sample, so ALMA leans
   above the mean (test `offset_one_centres_on_newest_sample`).
-- **Non-finite input.** `NaN` / `±∞` are ignored.
+- **NaN or infinity** [is skipped](/Conventions#invalid-input).
 - **Reset.** `reset()` clears the window (the pre-computed weights persist).
 
 ## Examples

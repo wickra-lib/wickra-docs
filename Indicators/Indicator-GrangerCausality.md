@@ -1,4 +1,4 @@
-# GrangerCausality
+# Granger Causality Test
 
 > The Granger-causality F-statistic over a rolling window: does series `b` help
 > predict series `a` beyond `a`'s own past?
@@ -43,7 +43,7 @@ Source: `crates/wickra-core/src/indicators/granger_causality.rs`.
 | Name     | Type    | Default | Valid range      | Source | Description |
 |----------|---------|---------|------------------|--------|-------------|
 | `period` | `usize` | none    | `>= 3·lag + 2`   | `granger_causality.rs:65` | Look-back window of observations. |
-| `lag`    | `usize` | none    | `>= 1`           | `granger_causality.rs:65` | Number of autoregressive lags. Bad parameters error with `Error::InvalidPeriod`. |
+| `lag`    | `usize` | none    | `>= 1`           | `granger_causality.rs:65` | Number of autoregressive lags of each series. |
 
 ## Inputs / Outputs
 
@@ -56,9 +56,9 @@ const _: fn(&mut GrangerCausality, (f64, f64)) -> Option<f64> =
     <GrangerCausality as Indicator>::update;
 ```
 
-Python streams as `update(a, b) -> float | None` and batches over two
-equal-length arrays. Node streams as `update(a, b)` and batches over `a[]`,
-`b[]`.
+The order is the question: `a` is explained, `b` is tested as its cause. For the other
+direction run a second instance with the two swapped.
+[Signatures](/Conventions#signatures): a pair of series.
 
 ## Warmup
 
@@ -170,4 +170,4 @@ and Cross-spectral Methods*, Econometrica.
 
 - [Indicator-Cointegration](/Indicators/Indicator-Cointegration) — long-run equilibrium between the legs.
 - [Indicator-RollingCorrelation](/Indicators/Indicator-RollingCorrelation) — contemporaneous co-movement.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All price statistics](/Indicators-Overview#price-statistics)

@@ -1,4 +1,4 @@
-# ThreeLineBreakBars
+# Three Line Break Chart Bars (ThreeLineBreakBars)
 
 > Line-break chart segments — a new line per close extreme, reversing only on a break
 > of the last three lines.
@@ -156,7 +156,8 @@ for candle in feed {
   do not draw lines.
 - **Lookback ramp-up.** With fewer than `lines` lines drawn, reversals test against
   the lines available so far.
-- **Not an `Indicator`.** No warmup, emits a `Vec`, cannot join a `Chain`.
+- **Mixing it up with the signal.** This builder returns lines; for a value per candle use
+  the [ThreeLineBreak](/Indicators/Indicator-ThreeLineBreak) indicator.
 
 ## References
 
@@ -167,5 +168,5 @@ Japanese charting tradition.
 
 - [Indicator-ThreeLineBreak](/Indicators/Indicator-ThreeLineBreak) — the streaming indicator form.
 - [Indicator-RenkoBars](/Indicators/Indicator-RenkoBars) — fixed-brick alternative chart.
-- [Indicator-KagiBars](/Indicators/Indicator-KagiBars) — reversal-amount line segments.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [KagiBars](/Indicators/Indicator-KagiBars) — turns on an amount, not on past lines.
+- [All bar builders](/Indicators-Overview#alt-chart-bars)

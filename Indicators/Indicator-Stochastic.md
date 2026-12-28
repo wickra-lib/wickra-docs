@@ -1,4 +1,4 @@
-# Stochastic
+# Stochastic Oscillator (%K %D)
 
 > The fast Stochastic Oscillator — `%K` measures where the current close
 > sits inside the high/low range of the last `k_period` bars, and `%D` is
@@ -69,8 +69,8 @@ Python's `Stochastic.batch(high, low, close)` returns a `(n, 2)` array
 with columns `[k, d]`; warmup rows are `[NaN, NaN]`.
 
 Node's `Stochastic.batch(high, low, close)` returns a flat `number[]`
-of length `n * 2`, interleaved as `[k_0, d_0, k_1, d_1, …]`. There is
-no streaming `update()` on the Node binding — only `batch` is exposed.
+of length `n * 2`, interleaved as `[k_0, d_0, k_1, d_1, …]`. Its
+`update(high, low, close)` returns `{ k, d }`, or `null` until `%D` exists.
 
 ## Warmup
 

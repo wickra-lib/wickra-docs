@@ -1,4 +1,4 @@
-# FisherRSI
+# Fisher Transform of RSI (FisherRSI)
 
 > Fisher RSI — the Fisher transform applied to a normalised RSI, reshaping the
 > bounded, middle-heavy RSI into sharp, near-symmetric momentum extremes.
@@ -11,7 +11,7 @@
 | Input type | `f64` (single price) |
 | Output type | `f64` |
 | Output range | unbounded; typically `[-3.8, 3.8]` (clamped at the RSI extremes) |
-| Default parameters | `period` is required (no default in either binding) |
+| Default parameters | `period = 14` in Python |
 | Warmup period (`warmup_period()`) | `period + 1` (the inner RSI's warmup) |
 | Interpretation | Sharpened RSI: clear peaks at momentum extremes. |
 
@@ -37,7 +37,7 @@ Source: `crates/wickra-core/src/indicators/fisher_rsi.rs`.
 
 | Name     | Type    | Default | Valid range | Source | Description |
 |----------|---------|---------|-------------|--------|-------------|
-| `period` | `usize` | none    | `>= 1`      | `fisher_rsi.rs:46` | Wilder RSI period. `period = 0` errors with `Error::PeriodZero`. |
+| `period` | `usize` | none    | `>= 1`      | `fisher_rsi.rs:46` | Wilder RSI period. |
 
 (Python class `wickra.FisherRSI(period)` has no `#[pyo3(signature)]` default;
 pass `period` explicitly.)
@@ -52,8 +52,7 @@ use wickra::{FisherRsi, Indicator};
 const _: fn(&mut FisherRsi, f64) -> Option<f64> = <FisherRsi as Indicator>::update;
 ```
 
-Python returns `float | None` (streaming) / `array.array('d')` (batch, `NaN` for
-warmup). Node returns `number | null` / `Array<number>` with `NaN`.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -94,11 +93,11 @@ Output:
 
 ```
 warmup_period = 4
-[None, None, None, Some(3.800451295800734), Some(3.800451295800734), Some(3.800451295800734), Some(3.800451295800734), Some(3.800451295800734), Some(3.800451295800734), Some(3.800451295800734)]
+[None, None, None, Some(3.8002011672502), Some(3.8002011672502), Some(3.8002011672502), Some(3.8002011672502), Some(3.8002011672502), Some(3.8002011672502), Some(3.8002011672502)]
 ```
 
 A pure uptrend pins RSI at `100`, so `x` clamps to `0.999` and the Fisher value
-saturates at `0.5·ln(1999) ≈ 3.8005` — the upper rail of the transform.
+saturates at `0.5·ln(1999) ≈ 3.8002` — the upper rail of the transform.
 
 ### Python
 
@@ -116,7 +115,7 @@ Output:
 
 ```
 warmup_period = 4
-[   nan    nan    nan 3.8005 3.8005 3.8005 3.8005 3.8005 3.8005 3.8005]
+[   nan    nan    nan 3.8002 3.8002 3.8002 3.8002 3.8002 3.8002 3.8002]
 ```
 
 ### Node
@@ -133,8 +132,11 @@ Output:
 
 ```
 [
-  NaN, NaN, NaN, 3.8005, 3.8005,
-  3.8005, 3.8005, 3.8005, 3.8005, 3.8005
+     NaN,    NaN,
+     NaN, 3.8002,
+  3.8002, 3.8002,
+  3.8002, 3.8002,
+  3.8002, 3.8002
 ]
 warmupPeriod: 4
 ```
@@ -186,7 +188,7 @@ Commodities, 2002; applied here to Wilder's RSI (1978).
 
 ## See also
 
-- [Indicator-Rsi](/Indicators/Indicator-Rsi) — the underlying oscillator.
+- [Indicator-Rsi](/Indicators/Indicator-Rsi) — the same reading before the transform, on `0` to `100`.
 - [Indicator-FisherTransform](/Indicators/Indicator-FisherTransform) — the Fisher transform applied to price directly.
 - [Indicator-InverseFisherTransform](/Indicators/Indicator-InverseFisherTransform) — the inverse mapping back into a bounded range.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All momentum oscillators](/Indicators-Overview#momentum-oscillators)

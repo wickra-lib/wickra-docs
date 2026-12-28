@@ -1,4 +1,4 @@
-# ImbalanceBars
+# Tick Imbalance Bars
 
 > Order-flow bars — sample when cumulative signed tick imbalance becomes one-sided.
 > *(Simplified López de Prado: fixed threshold, unweighted ticks.)*
@@ -44,7 +44,7 @@ Source: `crates/wickra-core/src/indicators/imbalance_bars.rs`.
 
 | Name        | Type  | Default | Valid range   | Source | Description |
 |-------------|-------|---------|---------------|--------|-------------|
-| `threshold` | `f64` | `20.0`  | finite, `> 0` | `imbalance_bars.rs:74` | Absolute imbalance that closes a bar. Non-finite or non-positive errors with `Error::InvalidPeriod`. |
+| `threshold` | `f64` | `20.0`  | finite, `> 0` | `imbalance_bars.rs:74` | Absolute imbalance that closes a bar. |
 
 The `threshold` and `imbalance` getters expose the configuration and the in-progress
 signed imbalance.
@@ -83,8 +83,8 @@ the signed `θ` at the close, whose sign matches `direction` and whose magnitude
   (`oscillation_does_not_reach_threshold` pins this).
 - **Reset.** `reset()` clears the imbalance and the previous close
   (`reset_clears_state` pins this).
-- **Batch.** `batch` concatenates completed bars; length is data-dependent
-  (`batch_concatenates_completed_bars` pins this).
+- **Batch.** A balanced market can return an empty list for a long series: ups and downs
+  cancel, and nothing reaches the threshold.
 
 ## Examples
 
@@ -145,8 +145,7 @@ for candle in feed {
 }
 ```
 
-`batch` is equivalent to replaying `update` candle-by-candle and concatenating
-(`batch_concatenates_completed_bars` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch), bar for bar.
 
 ## Interpretation
 
@@ -164,16 +163,15 @@ for candle in feed {
   adaptive estimator for stationary bar counts.
 - **Tick rule on candles.** Sign comes from close-to-close; for true tick data feed
   one candle per trade.
-- **Not an `Indicator`.** No warmup, emits a `Vec`, cannot join a `Chain`.
+- **Waiting for a warmup.** There is none; the first bar comes whenever flow first tips over.
 
 ## References
 
-López de Prado, M. (2018), *Advances in Financial Machine Learning*, ch. 2 —
-imbalance bars (tick, volume, dollar) and the EWMA threshold estimator.
+[López de Prado, 2018](/Conventions#books), ch. 2 — imbalance bars (tick, volume, dollar) and the EWMA threshold estimator.
 
 ## See also
 
 - [Indicator-RunBars](/Indicators/Indicator-RunBars) — runs of same-signed flow.
 - [Indicator-TickBars](/Indicators/Indicator-TickBars) — equal trade count.
-- [Indicator-DollarBars](/Indicators/Indicator-DollarBars) — equal traded value.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [DollarBars](/Indicators/Indicator-DollarBars) — when value, not direction, should close a bar.
+- [All bar builders](/Indicators-Overview#alt-chart-bars)

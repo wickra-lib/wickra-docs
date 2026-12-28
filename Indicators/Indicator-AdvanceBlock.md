@@ -1,4 +1,4 @@
-# AdvanceBlock
+# Advance Block Candlestick Pattern
 
 > Three-bar bearish warning. Three green candles still push to higher
 > closes, but visibly run out of steam — each real body shrinks while the
@@ -13,7 +13,7 @@
 | Output type | `f64` — `-1.0` bearish, `0.0` otherwise (never `+1.0`) |
 | Output range | `{-1.0, 0.0}` |
 | Default parameters | none — `AdvanceBlock::new()` |
-| Warmup period | `3` (first two bars always `0.0`) |
+| Warmup period | `3` (`None` before) |
 | Interpretation | Bearish exhaustion warning near the top of an advance |
 
 ## Formula
@@ -35,8 +35,7 @@ None. Constructed with `AdvanceBlock::new()`.
 
 ## Signed ±1 encoding
 
-Single-direction shape: `−1.0` bearish, `0.0` no pattern — one feature-matrix
-dimension.
+Bearish only: [candlestick signs](/Conventions#candlestick-signs).
 
 ## Inputs / Outputs
 
@@ -46,16 +45,11 @@ use wickra::{Indicator, AdvanceBlock, Candle};
 const _: fn(&mut AdvanceBlock, Candle) -> Option<f64> = <AdvanceBlock as Indicator>::update;
 ```
 
-- **Always emits a value.** Never `None`; warmup and no-match bars return `0.0`.
-- **Node.** `update(open, high, low, close)` → `number`; `batch(open, high, low,
-  close)` → `Array<number>`.
-- **Python.** `update(candle)` → `float`; `batch(open, high, low, close)` → 1-D
-  `array.array('d')` (`0.0` on warmup / no-match).
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 3`. The first two bars return `0.0`
-(`first_two_bars_return_zero`, `accessors_and_metadata`).
+`warmup_period() == 3`; `None` before that.
 
 ## Edge cases
 
@@ -63,7 +57,7 @@ const _: fn(&mut AdvanceBlock, Candle) -> Option<f64> = <AdvanceBlock as Indicat
   yield `0.0` (`strong_advance_yields_zero`).
 - **Upper shadows must grow.** Without the lengthening upper wick on the third
   candle the result is `0.0` (`no_upper_shadow_growth_yields_zero`).
-- **Reset.** `reset()` clears the two-bar cache (`reset_clears_state`).
+- **Reset** clears the two cached bars.
 
 ## Examples
 
@@ -84,8 +78,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-Some(0.0)
-Some(0.0)
+None
+None
 Some(-1.0)
 ```
 
@@ -103,7 +97,7 @@ h = np.array([13.1, 14.3, 15.0])
 l = np.array([9.9,  11.9, 13.4])
 c = np.array([13.0, 14.0, 14.5])
 
-print(ta.AdvanceBlock().batch(o, h, l, c))  # [ 0.  0. -1.]
+print(ta.AdvanceBlock().batch(o, h, l, c))  # nan, nan, -1.0
 ```
 
 ### Node
@@ -144,11 +138,11 @@ for bar in candle_stream {
 
 ## References
 
-- Steve Nison, *Japanese Candlestick Charting Techniques* (1991).
+- [Nison, 1991](/Conventions#books)
 
 ## See also
 
 - [StalledPattern](/Indicators/Indicator-StalledPattern) — sibling deliberation top.
 - [ThreeSoldiersOrCrows](/Indicators/Indicator-ThreeSoldiersOrCrows) — the healthy advance
   this warns is tiring.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All candlestick patterns](/Indicators-Overview#candlestick-patterns)

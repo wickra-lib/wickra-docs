@@ -57,12 +57,9 @@ absorbs last-bit rounding. See
 
 ## Inputs / Outputs
 
-`Indicator<Input = Candle, Output = f64>`. Python:
-`TDREI(period).batch(high, low, close)` returns an `array.array('d')`
-with `NaN` in the warmup prefix (`close` is required — the
-alternative condition reads the closes 7–8 bars back). Node and
-WASM: `batch(high, low, close)` returns `number[]` (`NaN` warmup);
-`update(high, low, close)` returns `number | null`.
+The bindings call the class `TDREI`. The close is a required column: the alternative
+condition reads the closes 7 and 8 bars back.
+[Signatures](/Conventions#signatures): high, low, close.
 
 ## Warmup
 
@@ -176,8 +173,7 @@ toolbox:
 
 ## References
 
-- Tom DeMark, *The New Science of Technical Analysis* (1994),
-  ch. 4: Range Expansion Index.
+- [DeMark, 1994](/Conventions#books), ch. 4: Range Expansion Index.
 - Jason Perl, *DeMark Indicators* (Bloomberg Press, 2008) — TD REI
   conditions, including the alternative close-based condition.
 

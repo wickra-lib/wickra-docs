@@ -1,4 +1,4 @@
-# RollingCovariance
+# Rolling Return Covariance (RollingCovariance)
 
 > Rolling covariance of the period-over-period *returns* of two series — the
 > raw building block behind correlation, beta and portfolio variance.
@@ -160,4 +160,4 @@ e.g. Casella & Berger, *Statistical Inference*.
 
 - [Indicator-RollingCorrelation](/Indicators/Indicator-RollingCorrelation) — the normalised version in `[−1, 1]`.
 - [Indicator-Beta](/Indicators/Indicator-Beta) — `cov(a, b) / var(b)` on returns.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All price statistics](/Indicators-Overview#price-statistics)

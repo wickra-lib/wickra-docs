@@ -45,7 +45,7 @@ See `crates/wickra-core/src/indicators/renko_bars.rs`.
 
 | Name       | Type  | Valid range | Description |
 |------------|-------|-------------|-------------|
-| `box_size` | `f64` | finite, `> 0` | Price height of one brick. Non-finite or non-positive errors with `Error::InvalidPeriod`. |
+| `box_size` | `f64` | finite, `> 0` | Price height of one brick. |
 
 Pick `box_size` sensibly relative to the instrument's price: a tiny box against a
 large gap can complete a very large number of bricks in a single `update`.
@@ -187,6 +187,6 @@ fixed box-size construction with a reversal rule is described in Steve Nison's
 
 ## See also
 
-- [Indicator-KagiBars](/Indicators/Indicator-KagiBars) — reversal-amount line segments.
+- [KagiBars](/Indicators/Indicator-KagiBars) — one line per swing where Renko stacks bricks.
 - [Indicator-PointAndFigureBars](/Indicators/Indicator-PointAndFigureBars) — box-size X/O columns.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All bar builders](/Indicators-Overview#alt-chart-bars)

@@ -1,4 +1,4 @@
-# FundingRate
+# Perpetual Funding Rate
 
 > The current perpetual-swap funding rate, surfaced straight from the
 > derivatives feed. The periodic payment that tethers the perpetual to spot —
@@ -9,12 +9,23 @@
 | Item                | Value                                                          |
 |---------------------|----------------------------------------------------------------|
 | Family              | Derivatives                                                    |
-| Input type          | `DerivativesTick` — a perp / futures market tick               |
+| Input type          | [`DerivativesTick`](/Conventions#derivatives-tick)               |
 | Output type         | `f64` (rate per funding interval)                              |
 | Output range        | unbounded; may be negative                                     |
 | Default parameters  | none                                                           |
 | Warmup period       | `1`                                                            |
 | Interpretation      | Carry / crowd-positioning regime                              |
+
+## When to use it
+
+Use the funding rate to read positioning in perpetual futures. A persistently
+positive rate means longs pay shorts to keep their positions — the market is
+crowded long and vulnerable to a squeeze; a persistently negative rate is the
+mirror. A single print is noisy, so trade it smoothed with the
+[funding rate mean](/Indicators/Indicator-FundingRateMean) or normalised with the
+[funding rate z-score](/Indicators/Indicator-FundingRateZScore), which shows how extreme
+today's rate is against its own history. The
+[funding basis](/Indicators/Indicator-FundingBasis) is the premium funding is trying to close.
 
 ## Formula
 
@@ -32,13 +43,12 @@ None. Construct with `FundingRate::new()`.
 
 ## Inputs / Outputs
 
-`Indicator<Input = DerivativesTick, Output = f64>`. The bindings expose only the
-field this indicator reads: `update(funding_rate)`. Python / Node `batch` accept
-a single `funding_rate` array and return a 1-D array; WASM is streaming-only.
+A binding call is as plain as the indicator: `update(funding_rate)`. `batch` takes the
+rates as one array and returns them as one.
 
 ## Warmup
 
-`warmup_period() == 1`; emits on the first tick.
+`warmup_period() == 1`: the rate that comes in is the value that goes out.
 
 ## Edge cases
 
@@ -101,4 +111,4 @@ regime view.
 - [FundingRateMean](/Indicators/Indicator-FundingRateMean) — its rolling average.
 - [FundingRateZScore](/Indicators/Indicator-FundingRateZScore) — its rolling z-score.
 - [FundingBasis](/Indicators/Indicator-FundingBasis) — the spot basis funding chases.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All derivatives indicators](/Indicators-Overview#derivatives)

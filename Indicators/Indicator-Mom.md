@@ -1,4 +1,4 @@
-# MOM
+# Momentum Indicator (MOM)
 
 > Momentum — the raw price change over a fixed lookback,
 > `price_t − price_{t−period}`, in absolute price units.
@@ -30,13 +30,13 @@ expressed as a percentage of the old price.
 
 | Name     | Type    | Default        | Valid range | Description |
 |----------|---------|----------------|-------------|-------------|
-| `period` | `usize` | `10` (Python)  | `>= 1`      | Lookback distance in bars. `period = 0` errors with `Error::PeriodZero`. |
+| `period` | `usize` | `10` (Python)  | `>= 1`      | Lookback distance in bars. |
 
 The Python binding defaults `period` to `10` via `#[pyo3(signature = (period=10))]`.
 
 ## Inputs / Outputs
 
-From `crates/wickra-core/src/indicators/mom.rs`:
+Source: `mom.rs`.
 
 ```rust
 use wickra::{Indicator, Mom};
@@ -44,13 +44,11 @@ use wickra::{Indicator, Mom};
 const _: fn(&mut Mom, f64) -> Option<f64> = <Mom as Indicator>::update;
 ```
 
-A single `f64` close in, an `Option<f64>` out. Python maps this to
-`float | None` / `array.array('d')` (NaN warmup); Node to `number | null` /
-`Array<number>` (NaN warmup).
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
-`Mom::new(period).warmup_period() == period + 1`. The output needs both
+`warmup_period()` is `period + 1`. The output needs both
 the current price and the price `period` bars back, so the window must
 hold `period + 1` values — the first non-`None` output lands on input
 `period + 1`.
@@ -59,9 +57,8 @@ hold `period + 1` values — the first non-`None` output lands on input
 
 - **Constant series.** A flat series yields `0.0` from input `period + 1`
   onward (`constant_series_yields_zero` pins this).
-- **NaN / infinity inputs.** Non-finite inputs are silently dropped: the
-  rolling window is not advanced and the previous value is returned. The
-  next finite input still references the correct historical price.
+- **NaN or infinity** [is skipped](/Conventions#invalid-input). The next finite price is
+  still compared with the one `period` good prices earlier.
 - **Reset.** `mom.reset()` clears the window and restarts the warmup.
 
 ## Examples
@@ -86,8 +83,7 @@ Output:
 ```
 
 `MOM(3)` first emits on input 4: `4 − 1 = 3`. The fifth input gives
-`7 − 2 = 5`. This matches the `reference_values` test in
-`crates/wickra-core/src/indicators/mom.rs`.
+`7 − 2 = 5`, the numbers of the `reference_values` test.
 
 ### Python
 
@@ -146,4 +142,4 @@ is the standard `price − price[period]` difference, matching TA-Lib's
 
 - [Indicator-Roc](/Indicators/Indicator-Roc) — the percentage-scaled counterpart.
 - [Indicator-Cmo](/Indicators/Indicator-Cmo) — bounded momentum from summed changes.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All momentum oscillators](/Indicators-Overview#momentum-oscillators)

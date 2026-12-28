@@ -47,13 +47,13 @@ const _: fn(&mut wickra::FibRetracement, wickra::Candle) -> Option<wickra::FibRe
 - **Node.** `update(high, low)` → `{ level0, level236, level382, level500,
   level618, level786, level1000 }` or `null`; `batch(high, low)` → flat
   `number[]` of length `n*7` (`NaN` warmup).
-- **WASM.** `update(high, low)` → object (same camelCase keys) or `null`.
+- WASM returns the object Node returns.
 
 ## Warmup
 
-`warmup_period() == 2`. Two confirmed pivots are required to define a leg;
-before that `update` returns `None`. Pinned by tests `accessors_and_metadata`
-and `no_output_before_two_pivots`.
+`warmup_period()` reports `2`, the high and the low the levels are measured between. Both
+have to be confirmed swings, which takes three bars at the very least and, at a 5 %
+threshold, as long as the market needs to turn twice.
 
 ## Edge cases
 
@@ -61,8 +61,7 @@ and `no_output_before_two_pivots`.
   `retracement_levels_of_a_down_leg`).
 - **Levels refresh once a newer leg confirms** — only the latest two pivots are
   kept (test `levels_refresh_on_a_new_leg`).
-- **`reset` clears all state** (test `reset_clears_state`).
-- **Streaming equals batch** (test `batch_equals_streaming`).
+- **Reset** drops the leg, and all seven levels with it.
 
 ## Examples
 
@@ -145,7 +144,7 @@ for o, h, l, c, v, ts in candle_feed:
 
 ## References
 
-- Fischer, R. *Fibonacci Applications and Strategies for Traders* (1993).
+- [Fischer, 1993](/Conventions#books)
 
 ## See also
 

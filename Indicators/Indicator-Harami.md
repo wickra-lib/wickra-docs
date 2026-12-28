@@ -1,4 +1,4 @@
-# Harami
+# Harami Candlestick Pattern
 
 > Two-bar reversal pattern. The current candle's body sits entirely
 > inside the previous candle's body and points in the opposite
@@ -34,8 +34,7 @@ bearish (-1.0): prev green AND curr red
               AND curr_body  < prev_body
 ```
 
-Output is `0.0` for the first bar. See
-`crates/wickra-core/src/indicators/harami.rs`.
+A lone first bar is `None`. Source: `harami.rs`.
 
 ## Parameters
 
@@ -43,20 +42,15 @@ None.
 
 ## Signed ±1 encoding
 
-This pattern already emits the uniform candlestick sign convention
-shared across the family — `+1.0` bullish, `−1.0` bearish, `0.0`
-no pattern — so it drops straight into a machine-learning feature
-matrix where the bullish and bearish variants of the pattern
-occupy a single dimension.
+Two-sided: [candlestick signs](/Conventions#candlestick-signs).
 
 ## Inputs / Outputs
 
-`Indicator<Input = Candle, Output = f64>`. Same shape as other
-multi-bar candlestick patterns.
+[Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 2`. First bar returns `0.0`.
+`warmup_period() == 2`; `None` before that.
 
 ## Edge cases
 
@@ -140,7 +134,7 @@ for bar in candle_stream {
 
 ## References
 
-- Steve Nison, *Japanese Candlestick Charting Techniques* (1991).
+- [Nison, 1991](/Conventions#books)
 
 ## See also
 

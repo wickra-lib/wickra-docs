@@ -1,4 +1,4 @@
-# MacdExt
+# MACD Extended (MACDEXT)
 
 > MACD Extended (`MACDEXT`) — MACD with an independently selectable moving-average
 > type (SMA / EMA / WMA / DEMA / TEMA / TRIMA) for each of the fast, slow and
@@ -13,7 +13,7 @@
 | Output type | `MacdOutput { macd, signal, histogram }` |
 | Output range | unbounded; `histogram = macd − signal` |
 | Default parameters | none — all three periods and all three MA types are required |
-| Warmup period | `slow.warmup_period() + signal.warmup_period()` (`>= 26` at the classic lengths) |
+| Warmup period | warmup of the slow line plus that of the signal line, `− 1` (`34` for `12, 26, 9` with SMA, EMA or WMA) |
 | Interpretation | A generalised MACD: swap the EMA for any period-only moving average per line. |
 
 ## Formula
@@ -70,10 +70,9 @@ histogram }` object from `update`.
 
 ## Warmup
 
-`MacdExt::new(...).warmup_period()` is `slow.warmup_period() +
-signal.warmup_period()`, so it depends on the chosen periods and types and is at
-least `26` at the classic lengths. The unit test `accessors_and_metadata` pins
-`warmup_period() >= 26`.
+The signal line starts on the bar that gives the first MACD value, so the two warmups
+overlap by one: `slow.warmup_period() + signal.warmup_period() − 1`. With `12, 26, 9` that is
+`34` for SMA, EMA and WMA, and `100` if slow and signal line are TEMAs.
 
 ## Edge cases
 
@@ -179,4 +178,4 @@ Gerald Appel's MACD (1979); the selectable-MA generalisation matches TA-Lib's
 
 - [Indicator-MacdIndicator](/Indicators/Indicator-MacdIndicator) — the fully configurable EMA MACD.
 - [Indicator-MacdFix](/Indicators/Indicator-MacdFix) — the fixed 12/26 MACD.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All trend indicators](/Indicators-Overview#trend-directional)

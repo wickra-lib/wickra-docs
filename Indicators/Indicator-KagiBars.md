@@ -45,7 +45,7 @@ reversal point to the extreme just reached. See
 
 | Name       | Type  | Valid range | Description |
 |------------|-------|-------------|-------------|
-| `reversal` | `f64` | finite, `> 0` | Minimum retrace from the extreme that turns the line. Non-finite or non-positive errors with `Error::InvalidPeriod`. |
+| `reversal` | `f64` | finite, `> 0` | Minimum retrace from the extreme that turns the line. |
 
 ## Inputs / Outputs
 
@@ -173,4 +173,4 @@ described in Steve Nison's *Beyond Candlesticks* (1994).
 
 - [Indicator-RenkoBars](/Indicators/Indicator-RenkoBars) — fixed box-size bricks.
 - [Indicator-PointAndFigureBars](/Indicators/Indicator-PointAndFigureBars) — box-size X/O columns.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All bar builders](/Indicators-Overview#alt-chart-bars)

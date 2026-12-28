@@ -18,6 +18,18 @@
 | Warmup period       | `period + 1`                                                          |
 | Interpretation      | `>+60` strong bull, `<-60` strong bear, near 0 neutral                |
 
+## When to use it
+
+Use Walid Khalil's Volume Zone Oscillator to classify the volume regime on a
+fixed scale: the share of volume on up bars minus volume on down bars, smoothed
+and scaled to `±100`. Above `+40` buying volume dominates and above `+60`
+strongly; between `−40` and `+40` the market is balanced; below `−40` selling
+dominates. Khalil used the zones together with a trend filter to decide between
+trend and range tactics. [On-balance volume](/Indicators/Indicator-Obv) is the unbounded
+running total of the same signed volume, and the
+[volume oscillator](/Indicators/Indicator-VolumeOscillator) tracks how much volume, not its
+direction.
+
 ## Formula
 
 ```
@@ -28,7 +40,7 @@ VZO_t = 100 · VP_t / TV_t
 ```
 
 VZO is bounded in `[-100, +100]` by construction (`|VP| ≤ TV`).
-See `crates/wickra-core/src/indicators/vzo.rs`.
+Source: `vzo.rs`.
 
 ## Parameters
 
@@ -38,8 +50,7 @@ See `crates/wickra-core/src/indicators/vzo.rs`.
 
 ## Inputs / Outputs
 
-`Indicator<Input = Candle, Output = f64>`. Python / Node:
-standard binding shapes.
+[Signatures](/Conventions#signatures): close, volume.
 
 ## Warmup
 

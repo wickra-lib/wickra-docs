@@ -1,4 +1,4 @@
-# Wad
+# Williams Accumulation/Distribution (WAD)
 
 > Larry Williams' Accumulation/Distribution — a cumulative, **volume-free** line
 > that adds true-low accumulation on up-closes and true-high distribution on
@@ -11,7 +11,7 @@
 | Family | Volume |
 | Input type | `Candle` (high / low / close) |
 | Output type | `f64` |
-| Output range | `(−∞, +∞)` (a cumulative line; only slope/divergence matters) |
+| Output range | unbounded running sum in price units; read its direction |
 | Default parameters | None (parameter-free) |
 | Warmup period | `2` |
 | Interpretation | Rising = accumulation; falling = distribution; watch divergence vs price. |
@@ -34,7 +34,6 @@ total is the line. This is deliberately different from Chaikin's volume-weighted
 this same line — `WAD − SMA(WAD, 13)` — see the
 [`AdOscillator`](/Indicators/Indicator-AdOscillator) (`name()`
 `"WilliamsAdOscillator"`; not TA-Lib's `ADOSC`, which is the Chaikin oscillator).
-Source: `crates/wickra-core/src/indicators/wad.rs`.
 
 ## Parameters
 
@@ -46,7 +45,7 @@ The `value` getter returns the current cumulative total if ready.
 
 ## Inputs / Outputs
 
-From `crates/wickra-core/src/indicators/wad.rs`:
+Source: `wad.rs`.
 
 ```rust
 use wickra::{Candle, Indicator, Wad};
@@ -54,9 +53,7 @@ use wickra::{Candle, Indicator, Wad};
 const _: fn(&mut Wad, Candle) -> Option<f64> = <Wad as Indicator>::update;
 ```
 
-A `Candle` in, an `Option<f64>` out. The Python binding takes a candle for
-`update` and three numpy columns `(high, low, close)` for `batch`; Node takes
-`update(high, low, close)` and `batch(high[], low[], close[])` (NaN warmup).
+[Signatures](/Conventions#signatures): high, low, close.
 
 ## Warmup
 
@@ -74,8 +71,6 @@ nothing; the first cumulative value lands on the second bar
   range (`unchanged_close_adds_nothing` pins this).
 - **Monotone in a trend.** A clean uptrend produces a non-decreasing line
   (`pure_uptrend_is_monotone` pins this).
-- **Finiteness.** `Candle::new` rejects non-finite fields, so no in-method guard
-  is needed.
 - **Reset.** `wad.reset()` clears the reference close, the running total and the
   last value (`reset_clears_state`).
 
@@ -156,8 +151,7 @@ for i in 0..20 {
 println!("{last:?}");
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -193,5 +187,5 @@ volume-free construction implemented here.
 - [AdOscillator](/Indicators/Indicator-AdOscillator) — this line minus its 13-bar SMA (Williams A/D Oscillator), zero-centred.
 - [Indicator-Adl](/Indicators/Indicator-Adl) — Chaikin's volume-weighted A/D line.
 - [Indicator-ChaikinMoneyFlow](/Indicators/Indicator-ChaikinMoneyFlow) — the bounded money-flow oscillator.
-- [Indicator-Obv](/Indicators/Indicator-Obv) — cumulative signed volume.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [Indicator-Obv](/Indicators/Indicator-Obv) — a running total of volume instead of price moves.
+- [All volume indicators](/Indicators-Overview#volume)

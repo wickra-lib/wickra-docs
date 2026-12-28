@@ -1,7 +1,7 @@
-# MinusDm
+# Minus Directional Movement (-DM)
 
-> Wilder's Minus Directional Movement (`MINUS_DM`) — the Wilder-smoothed running
-> total of the raw `−DM` that feeds `Adx` and `MinusDi`, exposed standalone.
+> `MINUS_DM` counts only the bars that a market lost: how far the low was pushed
+> below the previous low, when that push was larger than the one upwards.
 
 ## Quick reference
 
@@ -10,14 +10,14 @@
 | Family | Trend & Directional |
 | Input type | `Candle` (uses `high`, `low`) |
 | Output type | `f64` |
-| Output range | `>= 0` (a smoothed sum of down-moves) |
-| Default parameters | `period` is required |
-| Warmup period | `period + 1` — the first candle only seeds the previous close (first value at candle index `period`) |
-| Interpretation | The accumulated strength of downward directional movement over the window. |
+| Output range | `>= 0`, in price units |
+| Default parameters | `period = 14` in Python |
+| Warmup period | `period + 1` |
+| Interpretation | Downward ground gained over roughly the last `period` bars. |
 
 ## Formula
 
-The raw minus directional movement of a bar is
+Two consecutive bars are compared, and only one side can win:
 
 ```
 up   = high − high_prev
@@ -25,28 +25,27 @@ down = low_prev − low
 −DM  = down  if (down > up and down > 0)  else 0
 ```
 
-`MinusDm` returns the **Wilder-smoothed** running total of that raw `−DM`. The
-first `period` raw values seed the sum; from then on each update applies the
-Wilder recursion:
+That gives four cases, of which one counts:
 
-```
-smoothed = smoothed − smoothed / period + raw_minus_dm
-```
+| Bar against the previous one | `−DM` |
+|---|---|
+| lower low, high not raised by as much | `down` |
+| lower low, but the high was raised by more | `0` |
+| both sides extended by the same amount | `0` |
+| inside bar, or a higher low | `0` |
 
-This is the same `−DM` accumulation that drives [`Adx`](/Indicators/Indicator-Adx) and
-[`MinusDi`](/Indicators/Indicator-MinusDi). The shared `directional_movement` helper lives in
-`crates/wickra-core/src/indicators/adx.rs`; the smoothing wrapper is
-`crates/wickra-core/src/indicators/minus_dm.rs`.
+The winners are added up over the first `period` comparisons and then fade the way
+[`PlusDm`](/Indicators/Indicator-PlusDm) describes, by one `period`-th per bar. Both
+indicators and [`Adx`](/Indicators/Indicator-Adx) call the same helper,
+`directional_movement` in `adx.rs`, so a bar can never count for both sides.
 
 ## Parameters
 
 | Name | Type | Default | Valid range | Description | Source |
 |------|------|---------|-------------|-------------|--------|
-| `period` | `usize` | none | `>= 1` | Wilder smoothing length. `period = 0` errors with `Error::PeriodZero`. | `minus_dm.rs:49` |
+| `period` | `usize` | `14` (Python) | `>= 1` | Bars in the seed, and how slowly an old sell-off fades. | `minus_dm.rs:49` |
 
 ## Inputs / Outputs
-
-From `crates/wickra-core/src/indicators/minus_dm.rs`:
 
 ```rust
 use wickra::{Indicator, MinusDm, Candle};
@@ -54,48 +53,47 @@ use wickra::{Indicator, MinusDm, Candle};
 const _: fn(&mut MinusDm, Candle) -> Option<f64> = <MinusDm as Indicator>::update;
 ```
 
-`MinusDm` is a **candle-input** indicator that reads `high` and `low`. In Python
-the streaming `update` accepts a candle; the batch helper takes `high`, `low`,
-`close` numpy arrays and returns an `array.array('d')` (`NaN` for warmup). Node
-and WASM expose `update(high, low, close)` and the matching `batch`.
+The close is part of the call but not of the result.
+[Signatures](/Conventions#signatures): high, low, close.
 
 ## Warmup
 
-`MinusDm::new(period).warmup_period() == period + 1` (the `accessors_report_config`
-unit test pins `warmup_period() == 8` for `period = 7`). Because a bar's
-directional movement needs the previous bar, the **first emitted value** appears
-at candle index `period` — the `(period + 1)`-th candle. The
-`seeds_then_smooths_a_constant_minus_dm` test pins this: for `period = 3` the
-first three outputs are `None` and the first value lands at index 3.
+`period` comparisons need one bar more than that, hence `period + 1`. Until then the
+indicator returns `None`, also when every bar so far was a down bar.
 
 ## Edge cases
 
-- **Up moves contribute zero.** On a bar whose up-move dominates, the raw `−DM`
-  is `0` and only the Wilder decay applies. The unit test
-  `up_moves_contribute_zero` pins this.
-- **Constant down-move.** A series with a steady down-move per bar seeds to the
-  sum of three unit moves (`3.0`) and the Wilder step `3 − 3/3 + 1 = 3` holds it
-  there. The unit test `seeds_then_smooths_a_constant_minus_dm` pins this.
-- **Zero period.** `MinusDm::new(0)` returns `Err(Error::PeriodZero)`. The unit
-  test `rejects_zero_period` pins this.
-- **Reset.** `dm.reset()` restores the initial state (no previous bar, empty
-  seed). The unit test `reset_restores_initial_state` pins this.
+- **A pure uptrend reads exactly `0`.** No low is ever undercut, so nothing is added
+  (`up_moves_contribute_zero`).
+- **Ties are nobody's.** The comparison is strict: an outside bar that extends the range by
+  the same amount on both sides adds nothing to either indicator.
+- **Reset.** `dm.reset()` also forgets the previous bar; the next candle is only compared
+  with, not counted (`reset_restores_initial_state`).
 
 ## Examples
+
+The seven bars contain each of the four cases at least once.
 
 ### Rust
 
 ```rust
-use wickra::{BatchExt, Candle, Indicator, MinusDm};
+use wickra::{BatchExt, Candle, MinusDm};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    // low −1/bar, high −0.5/bar → −DM is a steady 1.0 per bar.
-    let c = |h: f64, l: f64, cl: f64| Candle::new(cl, h, l, cl, 1.0, 0).unwrap();
-    let candles: Vec<Candle> = (0..5)
-        .map(|i| c(13.0 - 0.5 * i as f64, 11.0 - i as f64, 12.0 - i as f64))
+    let bars = [
+        (20.0, 18.0, 19.0),
+        (20.0, 17.0, 18.0), // low 1 lower            -> 1
+        (22.0, 16.0, 17.0), // outside, up 2 beats 1  -> 0
+        (21.0, 14.0, 15.0), // low 2 lower            -> 2, the seed is 1 + 0 + 2
+        (20.5, 15.0, 16.0), // inside                 -> 0
+        (21.5, 14.0, 15.0), // outside, 1 against 1   -> 0
+        (20.0, 11.0, 12.0), // low 3 lower            -> 3
+    ];
+    let candles: Vec<Candle> = bars
+        .iter()
+        .map(|&(h, l, c)| Candle::new(c, h, l, c, 1.0, 0).unwrap())
         .collect();
-    let mut dm = MinusDm::new(3)?;
-    println!("{:?}", dm.batch(&candles));
+    println!("{:?}", MinusDm::new(3)?.batch(&candles));
     Ok(())
 }
 ```
@@ -103,13 +101,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-[None, None, None, Some(3.0), Some(3.0)]
+[None, None, None, Some(3.0), Some(2.0), Some(1.3333333333333335), Some(3.8888888888888893)]
 ```
 
-The seed at index 3 is the sum of three unit `−DM` values (`3.0`); the Wilder
-step at index 4 is `3 − 3/3 + 1 = 3`. This matches the
-`seeds_then_smooths_a_constant_minus_dm` unit test in
-`crates/wickra-core/src/indicators/minus_dm.rs`.
+The inside bar and the tie leave `3 − 3/3 = 2` and `2 − 2/3 = 1.33`; the last bar takes
+another third off and adds its own `3`.
 
 ### Python
 
@@ -117,17 +113,16 @@ step at index 4 is `3 − 3/3 + 1 = 3`. This matches the
 import numpy as np
 import wickra as ta
 
-dm = ta.MINUS_DM(3)
-high  = np.array([13.0, 12.5, 12.0, 11.5, 11.0])
-low   = np.array([11.0, 10.0, 9.0,  8.0,  7.0])
-close = np.array([12.0, 11.0, 10.0, 9.0,  8.0])
-print(dm.batch(high, low, close))
+high  = np.array([20.0, 20.0, 22.0, 21.0, 20.5, 21.5, 20.0])
+low   = np.array([18.0, 17.0, 16.0, 14.0, 15.0, 14.0, 11.0])
+close = np.array([19.0, 18.0, 17.0, 15.0, 16.0, 15.0, 12.0])
+print(np.round(ta.MINUS_DM(3).batch(high, low, close), 4))
 ```
 
 Output:
 
 ```
-[nan nan nan  3.  3.]
+[   nan    nan    nan 3.     2.     1.3333 3.8889]
 ```
 
 ### Node
@@ -135,8 +130,8 @@ Output:
 ```javascript
 const ta = require('wickra');
 const dm = new ta.MINUS_DM(3);
-const bars = [[13, 11], [12.5, 10], [12, 9], [11.5, 8], [11, 7]];
-for (const [h, l] of bars) console.log(dm.update(h, l, l));
+const bars = [[20, 18, 19], [20, 17, 18], [22, 16, 17], [21, 14, 15], [20.5, 15, 16]];
+for (const [h, l, c] of bars) console.log(dm.update(h, l, c));
 ```
 
 Output:
@@ -146,32 +141,30 @@ null
 null
 null
 3
-3
+2
 ```
 
 ## Interpretation
 
-`MinusDm` measures how much *downward* directional pressure has accumulated. Like
-its bullish twin it is rarely traded alone — it is normalised by true range into
-[`MinusDi`](/Indicators/Indicator-MinusDi) and combined with [`PlusDi`](/Indicators/Indicator-PlusDi)
-into the directional system behind [`Adx`](/Indicators/Indicator-Adx). Expose it standalone
-when you want the un-normalised down-move accumulation as a feature.
+A rising line says that sellers keep taking new ground; a line that only decays says that
+they have stopped, even if the price has not recovered. That makes `MinusDm` useful as a
+raw feature or in a ratio of your own. For a reading on a fixed scale divide it by the
+true range, which is what [`MinusDi`](/Indicators/Indicator-MinusDi) does.
 
 ## Common pitfalls
 
-- **Sign confusion.** `−DM` is reported as a **non-negative magnitude**; the
-  "minus" names the *direction* (down-moves), not the sign of the value.
-- **Comparing magnitudes across instruments.** `−DM` is in raw price units; use
-  [`MinusDi`](/Indicators/Indicator-MinusDi) (`0–100`) for cross-instrument comparison.
+- **The minus is a name, not a sign.** The value is never negative. Subtract it yourself if
+  you want net movement: `PLUS_DM − MINUS_DM`.
+- **It grows with the price level.** A share at 500 has larger moves than one at 5; the raw
+  sums of the two cannot be ranked against each other.
 
 ## References
 
-J. Welles Wilder Jr., *New Concepts in Technical Trading Systems* (1978),
-matching TA-Lib's `MINUS_DM`.
+Wilder defined the count in 1978; [`Adx`](/Indicators/Indicator-Adx) names the book. The
+seed and the decay are those of TA-Lib's `MINUS_DM`.
 
 ## See also
 
-- [Indicator-PlusDm](/Indicators/Indicator-PlusDm) — the bullish counterpart.
-- [Indicator-MinusDi](/Indicators/Indicator-MinusDi) — `−DM` normalised by true range.
-- [Indicator-Dx](/Indicators/Indicator-Dx) / [Indicator-Adx](/Indicators/Indicator-Adx) — the full directional system.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [Indicator-PlusDm](/Indicators/Indicator-PlusDm) — the same count for upward ground, and the smoothing.
+- [Indicator-MinusDi](/Indicators/Indicator-MinusDi) — this value as a share of the true range.
+- [Indicator-Adx](/Indicators/Indicator-Adx) — both sides combined into trend strength.

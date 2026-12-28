@@ -1,4 +1,4 @@
-# EVWMA
+# Elastic Volume-Weighted Moving Average (EVWMA)
 
 > Elastic Volume-Weighted Moving Average — Fries' "elastic" recurrence whose
 > smoothing weight is the bar's volume relative to the running window-volume.
@@ -34,9 +34,8 @@ through the running `EVWMA_{t-1}` term.
 |----------|---------|---------|------------|--------|
 | `period` | `usize` | `20`    | `>= 1`     | `Evwma::new` (`evwma.rs:56`) |
 
-`period == 0` returns [`Error::PeriodZero`]. Python default comes from
-`#[pyo3(signature = (period=20))]`; the Node constructor takes `period`
-explicitly. The public class is `EVWMA` in both bindings.
+The bindings spell the class `EVWMA`; Python's default window is 20 bars. `0` is
+[`PeriodZero`](/Conventions#errors).
 
 ## Inputs / Outputs
 
@@ -57,8 +56,7 @@ Only `close` and `volume` are read.
 
 `warmup_period()` returns `period`. The volume window must fill before the
 recurrence is defined, so the first output lands on candle `period` (index
-`period − 1`), seeded with that candle's close. Pinned by
-`warmup_emits_first_value_at_period`.
+`period − 1`), seeded with that candle's close.
 
 ## Edge cases
 

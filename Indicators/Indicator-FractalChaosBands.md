@@ -1,4 +1,4 @@
-# FractalChaosBands
+# Fractal Chaos Bands
 
 > A step-function envelope of the most recent Bill Williams fractal
 > highs and lows. The bands ratchet outwards as new fractals form and

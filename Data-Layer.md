@@ -1,4 +1,5 @@
 ---
+title: "Data layer — CSV candles, resampling, live Binance feed"
 description: "Wickra's native data layer (wickra-data): CSV loading, tick-to-candle aggregation, resampling and live exchange feeds in all 10 languages with zero third-party packages."
 ---
 
@@ -13,8 +14,8 @@ In Rust it lives in `wickra-data`, a separate crate — depend on it explicitly:
 
 ```toml
 [dependencies]
-wickra = "0.1"
-wickra-data = "0.1"
+wickra = "2"
+wickra-data = "2"
 ```
 
 It provides five pieces:
@@ -145,7 +146,7 @@ With the `live-binance` feature enabled, `BinanceKlineStream` connects to the
 Binance Spot WebSocket and yields closed klines as candles.
 
 ```toml
-wickra-data = { version = "0.2", features = ["live-binance"] }
+wickra-data = { version = "2", features = ["live-binance"] }
 ```
 
 ```rust
@@ -185,7 +186,7 @@ use wickra_data::live::binance::{BinanceConfig, BinanceKlineStream, Interval};
 
 async fn run() -> Result<(), Box<dyn std::error::Error>> {
     let cfg = BinanceConfig {
-        base_url: "wss://testnet.binance.vision".to_string(),
+        base_url: "wss://stream.testnet.binance.vision".to_string(),
         read_timeout: Duration::from_secs(60),
         ..BinanceConfig::default()
     };
@@ -249,4 +250,4 @@ cargo run -p wickra-examples --bin fetch_btcusdt
 - [Quickstart: Rust](Quickstart-Rust) — the core indicator API.
 - [Indicators Overview](Indicators-Overview) — every indicator and its
   parameters.
-- Source: <https://github.com/wickra-lib/wickra>
+- Source: [`crates/wickra-data`](https://github.com/wickra-lib/wickra/tree/main/crates/wickra-data)

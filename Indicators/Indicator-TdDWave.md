@@ -1,4 +1,4 @@
-# TdDWave
+# TD D-Wave (DeMark)
 
 > Tom DeMark's TD D-Wave — an objective Elliott-style wave counter that labels the
 > swing sequence `1–5` (impulse) then `A–C` (correction).
@@ -67,8 +67,6 @@ does).
   this).
 - **Flat input.** No distinct pivots → never counts (`flat_input_never_counts` pins
   this).
-- **Finiteness.** `Candle::new` rejects non-finite fields, so no in-method guard
-  is needed.
 - **Reset.** `td.reset()` clears the window, the swing state, the counter and the
   last value (`reset_clears_state`).
 
@@ -126,8 +124,7 @@ for candle in feed {
 }
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -155,4 +152,4 @@ DeMark, T. R. (1994), *The New Science of Technical Analysis*; Perl, J. (2008),
 - [Indicator-ZigZag](/Indicators/Indicator-ZigZag) — the swing skeleton.
 - [Indicator-TdSequential](/Indicators/Indicator-TdSequential) — the exhaustion count.
 - [Indicator-WavePm](/Indicators/Indicator-WavePm) — Kase wave momentum.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All DeMark indicators](/Indicators-Overview#demark)

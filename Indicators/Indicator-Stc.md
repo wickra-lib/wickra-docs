@@ -1,4 +1,4 @@
-# STC
+# Schaff Trend Cycle (STC)
 
 > Doug Schaff's Trend Cycle — a doubly-Stochastic-smoothed MACD that
 > produces a bounded `[0, 100]` reading reacting faster than MACD itself.
@@ -42,11 +42,9 @@ settles into a constant lag), so degenerate series produce a deterministic
 | `schaff_period` | `usize` | `10`    | `>= 1`            | `stc.rs:56` |
 | `factor`        | `f64`   | `0.5`   | finite, `(0, 1]`  | `stc.rs:65` |
 
-Any zero period returns [`Error::PeriodZero`]; `fast >= slow` or a `factor`
-outside `(0, 1]` returns [`Error::InvalidPeriod`]. `Stc::classic()` returns
-`(23, 50, 10, 0.5)`. Python defaults come from the pyo3 signature; the Node
-constructor takes all four arguments explicitly. The public class is `STC`
-in both bindings.
+`Stc::classic()` returns `(23, 50, 10, 0.5)`, and `STC()` in Python is the same. A `fast`
+that is not below `slow`, or a `factor` outside `(0, 1]`, is refused with
+[`InvalidPeriod`](/Conventions#errors).
 
 ## Inputs / Outputs
 

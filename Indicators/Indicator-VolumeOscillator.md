@@ -18,6 +18,17 @@
 | Warmup period       | `slow`                                                                |
 | Interpretation      | `> 0` rising participation; `< 0` drying volume                       |
 
+## When to use it
+
+Use the volume oscillator to see whether participation is rising or falling,
+independent of price: the percentage gap between a fast and a slow average of
+volume. Positive means recent volume is above its longer-run level. It works as
+a gate on price signals — take a breakout when the oscillator is positive and
+volume confirms it, distrust a move on negative readings — and readings above
+`+100` mark days of double the usual volume. It carries no direction; the
+[Volume Zone Oscillator](/Indicators/Indicator-Vzo) and [on-balance volume](/Indicators/Indicator-Obv) add the
+sign of each bar.
+
 ## Formula
 
 ```
@@ -38,8 +49,9 @@ See `crates/wickra-core/src/indicators/volume_oscillator.rs`.
 
 ## Inputs / Outputs
 
-`Indicator<Input = Candle, Output = f64>`. Python / Node:
-standard binding shapes.
+Volume is all it reads, so `batch(volume)` and Node's `update(volume)` take one column.
+Python's `update` wants the candle, and `VolumeOscillator()` there means `(14, 28)`.
+[Signatures](/Conventions#signatures): volume.
 
 ## Warmup
 

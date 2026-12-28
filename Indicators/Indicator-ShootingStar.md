@@ -47,8 +47,7 @@ carries the opposite sign.
 
 ## Inputs / Outputs
 
-`Indicator<Input = Candle, Output = f64>`. Python / Node same as
-other single-bar candlestick patterns.
+[Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
@@ -140,7 +139,7 @@ for bar in candle_stream {
 
 ## References
 
-- Steve Nison, *Japanese Candlestick Charting Techniques* (1991).
+- [Nison, 1991](/Conventions#books)
 
 ## See also
 

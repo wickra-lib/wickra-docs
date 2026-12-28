@@ -1,4 +1,4 @@
-# OIPriceDivergence
+# Open Interest / Price Divergence (OIPriceDivergence)
 
 > The gap between how fast open interest and the mark price have moved over a
 > window — the classic positioning-vs-price divergence signal.
@@ -8,7 +8,7 @@
 | Item                | Value                                                          |
 |---------------------|----------------------------------------------------------------|
 | Family              | Derivatives                                                    |
-| Input type          | `DerivativesTick` — a perp / futures market tick               |
+| Input type          | [`DerivativesTick`](/Conventions#derivatives-tick)               |
 | Output type         | `f64` (difference of fractions)                               |
 | Output range        | unbounded around zero                                          |
 | Default parameters  | `window`                                                       |
@@ -33,14 +33,14 @@ reference open interest is zero, the OI term contributes zero. See
 |----------|----------------------------------|------------|
 | `window` | lookback in ticks for both rates | `>= 1`     |
 
-Construct with `OIPriceDivergence::new(window)`; `window == 0` is rejected.
+`OIPriceDivergence::new(window)` sets how far back open interest and price are compared;
+`0` is an error.
 
 ## Inputs / Outputs
 
-`Indicator<Input = DerivativesTick, Output = f64>`. The bindings expose the two
-fields this indicator reads: `update(open_interest, mark_price)`. Python / Node
+Open interest comes before the price: `update(open_interest, mark_price)`. Python / Node
 `batch` accept two equal-length arrays `(open_interest, mark_price)` and return a
-1-D array (`NaN` during warmup); WASM is streaming-only.
+1-D array (`NaN` during warmup).
 
 ## Warmup
 
@@ -112,4 +112,4 @@ console.log(div.update(1100, 100)); // 0.1
 
 - [OpenInterestDelta](/Indicators/Indicator-OpenInterestDelta) — the raw OI change.
 - [OIWeighted](/Indicators/Indicator-OIWeighted) — OI-weighted fair price.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All derivatives indicators](/Indicators-Overview#derivatives)

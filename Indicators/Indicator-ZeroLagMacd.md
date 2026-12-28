@@ -1,4 +1,4 @@
-# ZeroLagMACD
+# Zero Lag MACD
 
 > The classic MACD topology with ZLEMA (zero-lag exponential moving
 > average) substituted for EMA everywhere. The de-lagged construction
@@ -107,9 +107,7 @@ Pinned by the unit test `warmup_period_matches_zlema_chain`
   parameters from a config file.
 - **Reset.** `reset()` resets all three inner ZLEMAs; the next
   `warmup_period()` updates return `None` again.
-- **Non-finite input.** Delegated to the underlying ZLEMA; the EMA
-  branch of ZLEMA preserves the previous value rather than poisoning
-  the recursion with `NaN`.
+- **NaN or infinity** [is skipped](/Conventions#invalid-input) by the underlying ZLEMAs.
 
 ## Examples
 
@@ -174,9 +172,8 @@ for px in price_stream {
 
 ## Interpretation
 
-- **Signal-line crossover.** As with MACD, `macd` crossing above
-  `signal` is bullish; the symmetric crossover below is bearish. The
-  `histogram` makes this explicit — it crosses zero on the same bar.
+- **Crossovers** of `macd` and `signal` are read as with the ordinary MACD; expect more of
+  them, since less smoothing also filters less noise.
 - **Earlier than MACD.** The ZLEMA substitution removes roughly
   `(period − 1) / 2` bars of lag at each smoothing stage. For
   classic `(12, 26, 9)` parameters that means the ZeroLagMACD signal

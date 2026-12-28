@@ -1,4 +1,4 @@
-# SmoothedHeikinAshi
+# Smoothed Heikin-Ashi
 
 > The Heikin-Ashi transform applied to EMA-smoothed OHLC — long, clean runs of
 > same-colour candles for an even clearer trend read.
@@ -11,7 +11,7 @@
 | Input type | `Candle` (open / high / low / close) |
 | Output type | `SmoothedHeikinAshiOutput { open, high, low, close }` |
 | Output range | price units; `low <= open,close <= high` |
-| Default parameters | `(period = 10)` (Python) |
+| Default parameters | `(period = 5)` (Python) |
 | Warmup period | `period` |
 | Interpretation | `close > open` bullish candle; long runs = strong trend. |
 
@@ -34,7 +34,7 @@ Source: `crates/wickra-core/src/indicators/smoothed_heikin_ashi.rs`.
 
 | Name     | Type    | Default       | Valid range | Source | Description |
 |----------|---------|---------------|-------------|--------|-------------|
-| `period` | `usize` | `10` (Python) | `>= 1`      | `smoothed_heikin_ashi.rs:69` | EMA smoothing length applied to each OHLC series. `0` errors with `Error::PeriodZero`. |
+| `period` | `usize` | `5` (Python) | `>= 1`      | `smoothed_heikin_ashi.rs:69` | EMA smoothing length applied to each OHLC series. `0` errors with `Error::PeriodZero`. |
 
 The `period` getter returns the window; `value` returns the current candle if
 ready.
@@ -66,8 +66,6 @@ flat `Float64Array` of length `n*4`; WASM mirrors the object with camelCase keys
   (`high_brackets_open_close` pins this).
 - **Uptrend → bullish candle.** A clean rise prints `close > open`
   (`uptrend_close_above_open` pins this).
-- **Finiteness.** `Candle::new` rejects non-finite fields, so no in-method guard
-  is needed.
 - **Reset.** `s.reset()` clears the four EMAs, the prior candle and the last value
   (`reset_clears_state`).
 
@@ -130,8 +128,7 @@ for candle in feed {
 }
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -160,4 +157,4 @@ common platform extension (e.g. Dan Valcu's work on Heikin-Ashi).
 - [Indicator-HeikinAshi](/Indicators/Indicator-HeikinAshi) — the unsmoothed transform.
 - [Indicator-HeikinAshiOscillator](/Indicators/Indicator-HeikinAshiOscillator) — the HA body as an oscillator.
 - [Indicator-Ema](/Indicators/Indicator-Ema) — the smoothing core.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [Ichimoku and chart styles](/Indicators-Overview#ichimoku-charts)

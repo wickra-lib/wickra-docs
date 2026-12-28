@@ -1,4 +1,4 @@
-# JarqueBera
+# Jarque-Bera Normality Test
 
 > The Jarque-Bera statistic on a rolling window — a normality test that flags
 > fat-tailed or skewed return regimes from skewness and excess kurtosis.
@@ -11,7 +11,7 @@
 | Input type | `f64` |
 | Output type | `f64` |
 | Output range | `[0, ∞)` (0 = perfectly normal sample) |
-| Default parameters | `(period = 50)` (Python) |
+| Default parameters | `(period = 20)` (Python) |
 | Warmup period | `period` |
 | Interpretation | `> ~6` rejects normality at 95% (χ², 2 d.o.f.). |
 
@@ -33,10 +33,7 @@ Source: `crates/wickra-core/src/indicators/jarque_bera.rs`.
 
 | Name     | Type    | Default       | Valid range | Source | Description |
 |----------|---------|---------------|-------------|--------|-------------|
-| `period` | `usize` | `50` (Python) | `>= 4`      | `jarque_bera.rs:54` | Rolling window length. `0` errors with `Error::PeriodZero`; `< 4` errors with `Error::InvalidPeriod`. |
-
-The `period` getter returns the window; `value` returns the current output if
-ready.
+| `period` | `usize` | `20` (Python) | `>= 4`      | `jarque_bera.rs:54` | Rolling window length. `0` errors with `Error::PeriodZero`; `< 4` errors with `Error::InvalidPeriod`. |
 
 ## Inputs / Outputs
 
@@ -48,14 +45,13 @@ use wickra::{Indicator, JarqueBera};
 const _: fn(&mut JarqueBera, f64) -> Option<f64> = <JarqueBera as Indicator>::update;
 ```
 
-An `f64` in, an `Option<f64>` out. The Python binding takes a scalar for `update`
-and a 1-D numpy array for `batch` (NaN warmup); Node takes `update(value)` and
-`batch(values[])`. Feed it a **return** series for the usual normality check.
+Feed it a **return** series for the usual normality check.
+[Signatures](/Conventions#signatures): one return.
 
 ## Warmup
 
-`warmup_period() == period`. The first value lands once the window is full
-(`first_emission_at_warmup_period` pins this).
+`warmup_period() == period`. Skewness and kurtosis are taken over the full window from the
+first value on.
 
 ## Edge cases
 
@@ -64,8 +60,7 @@ and a 1-D numpy array for `batch` (NaN warmup); Node takes `update(value)` and
 - **Non-negative.** `JB ≥ 0` by construction (`output_is_non_negative` pins this).
 - **Skew/kurtosis ordering.** A window with a heavy outlier scores far above a
   symmetric one (`skewed_window_exceeds_symmetric` pins this).
-- **Non-finite input.** A NaN/∞ input is ignored and the last value returned
-  (`ignores_non_finite` pins this).
+- **NaN or infinity** [is skipped](/Conventions#invalid-input).
 - **Reset.** `jb.reset()` clears the window and the last value
   (`reset_clears_state`).
 
@@ -88,7 +83,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output (small, near zero — close to normal):
 
 ```
-Some(0.41...)
+Some(0.3333333333333333)
 ```
 
 ### Python
@@ -124,8 +119,7 @@ for i in 0..80 {
 println!("{last:?}");
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -156,4 +150,4 @@ Letters*.
 - [Indicator-Skewness](/Indicators/Indicator-Skewness) — third-moment asymmetry.
 - [Indicator-Kurtosis](/Indicators/Indicator-Kurtosis) — fourth-moment tailedness.
 - [Indicator-ShannonEntropy](/Indicators/Indicator-ShannonEntropy) — distributional entropy.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All price statistics](/Indicators-Overview#price-statistics)

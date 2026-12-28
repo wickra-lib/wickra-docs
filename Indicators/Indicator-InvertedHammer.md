@@ -40,17 +40,14 @@ are fixed.
 
 ## Signed ±1 encoding
 
-An Inverted Hammer is bullish by definition, so under the uniform
-candlestick sign convention (`+1.0` bullish, `−1.0` bearish, `0.0`
-none) it emits `+1.0` when the shape matches and `0.0` otherwise —
-never `−1.0`. The same geometry read at the top of an uptrend is
-the bearish [ShootingStar](/Indicators/Indicator-ShootingStar), which carries
-the opposite sign.
+Only the bullish [sign](/Conventions#candlestick-signs) occurs. A long upper shadow after a
+decline means that buyers pushed up for the first time; after an advance the identical candle
+is a failed push, and [ShootingStar](/Indicators/Indicator-ShootingStar) reports it as
+`−1.0`.
 
 ## Inputs / Outputs
 
-`Indicator<Input = Candle, Output = f64>`. Python / Node: same
-shape as [Hammer](/Indicators/Indicator-Hammer).
+[Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
@@ -138,7 +135,7 @@ for bar in candle_stream {
 
 ## References
 
-- Steve Nison, *Japanese Candlestick Charting Techniques* (1991).
+- [Nison, 1991](/Conventions#books)
 
 ## See also
 

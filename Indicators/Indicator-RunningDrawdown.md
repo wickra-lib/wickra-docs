@@ -11,7 +11,7 @@
 | Field | Value |
 |-------|-------|
 | Family | Risk / Performance |
-| Input type | `f64` — one equity-curve sample per update |
+| Input type | `f64`, account equity |
 | Output type | `f64` |
 | Output range | `[0, 1]` (fraction of peak) for non-negative equity |
 | Default parameters | none — `RunningDrawdown::new()` |

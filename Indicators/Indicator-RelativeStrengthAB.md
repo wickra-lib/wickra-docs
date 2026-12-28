@@ -1,4 +1,4 @@
-# RelativeStrengthAB
+# Relative Strength Comparison (A vs B)
 
 > Comparative relative strength of two assets: the ratio line `a / b`
 > together with its moving average and its RSI. The classic asset-vs-asset
@@ -15,6 +15,17 @@
 | Default parameters  | `ma_period = 20`, `rsi_period = 14`                        |
 | Warmup period       | `max(ma_period, rsi_period + 1)`                           |
 | Interpretation      | Relative outperformance of `a` over `b`                    |
+
+## When to use it
+
+Use the relative strength comparison for rotation: which of two assets — a
+stock and its index, two sectors, two coins — is leading. It reports the ratio
+line `a / b`, its moving average and its [RSI](/Indicators/Indicator-Rsi). A ratio above its
+average says `a` is outperforming; an RSI of the ratio above 70 says the
+outperformance is stretched, below 30 that `a` has fallen behind more than
+usual. Do not confuse it with the RSI of one asset: this is the strength of one
+against another. The [pair spread z-score](/Indicators/Indicator-PairSpreadZScore) is the
+statistical-arbitrage version on a hedged spread.
 
 ## Formula
 

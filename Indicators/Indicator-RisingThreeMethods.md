@@ -1,4 +1,4 @@
-# RisingThreeMethods
+# Rising Three Methods Candlestick Pattern
 
 > Five-bar bullish continuation. A long white candle is followed by three
 > small black bars that drift back with their bodies inside its range (a brief rest),
@@ -53,8 +53,7 @@ None. Constructed with `RisingThreeMethods::new()`.
 
 ## Signed ±1 encoding
 
-Single-direction shape: `+1.0` bullish, `0.0` no pattern — one feature-matrix
-dimension.
+Bullish only: [candlestick signs](/Conventions#candlestick-signs).
 
 ## Inputs / Outputs
 
@@ -66,10 +65,7 @@ const _: fn(&mut RisingThreeMethods, Candle) -> Option<f64> = <RisingThreeMethod
 
 - **Warmup is `None`.** The first four bars return `None`; from bar 5 on every bar
   returns `+1.0` or `0.0` (no match).
-- **Node.** `update(open, high, low, close)` → `number | null`; `batch(open, high,
-  low, close)` → `Array<number>` (`NaN` on warmup).
-- **Python.** `update(candle)` → `float | None`; `batch(open, high, low, close)` →
-  1-D `array.array('d')` (`NaN` on warmup, `0.0` on no-match).
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
@@ -95,7 +91,7 @@ window fills (`first_four_bars_return_zero`, `accessors_and_metadata`).
   close yields `0.0`.
 - **Fifth bar must open above bar4's close** and be a long white body
   (`body5 >= 0.5 · range5`); otherwise `0.0`.
-- **Reset.** `reset()` clears the four-bar cache (`reset_clears_state`).
+- **Reset** clears the four cached bars.
 
 ## Examples
 
@@ -190,11 +186,11 @@ for bar in candle_stream {
 
 ## References
 
-- Steve Nison, *Japanese Candlestick Charting Techniques* (1991).
+- [Nison, 1991](/Conventions#books)
 - TA-Lib `CDLRISEFALL3METHODS` — reference implementation of the shape rules.
 
 ## See also
 
 - [FallingThreeMethods](/Indicators/Indicator-FallingThreeMethods) — the bearish mirror.
 - [MatHold](/Indicators/Indicator-MatHold) — the gap-and-hold variant.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All candlestick patterns](/Indicators-Overview#candlestick-patterns)

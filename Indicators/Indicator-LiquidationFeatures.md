@@ -1,4 +1,4 @@
-# LiquidationFeatures
+# Liquidation Features (Long and Short)
 
 > A multi-output breakdown of the long- and short-side liquidation notional on
 > each tick into net, total and a bounded imbalance — model-ready liquidation
@@ -9,7 +9,7 @@
 | Item                | Value                                                          |
 |---------------------|----------------------------------------------------------------|
 | Family              | Derivatives                                                    |
-| Input type          | `DerivativesTick` — a perp / futures market tick               |
+| Input type          | [`DerivativesTick`](/Conventions#derivatives-tick)               |
 | Output type         | `LiquidationFeaturesOutput` — `{ long, short, net, total, imbalance }` |
 | Output range        | `imbalance ∈ [−1, +1]`; the rest `≥ 0` / signed               |
 | Default parameters  | none                                                           |
@@ -42,11 +42,12 @@ multi-output indicator: the bindings expose the two fields it reads,
   array.
 - **Node** — `update` returns `{ long, short, net, total, imbalance }`;
   `batch` returns a flat `Float64Array` of length `n · 5` (row-major).
-- **WASM** — `update` returns the object with camelCase keys; streaming-only.
+- **WASM** — `update` returns the same object, `batch` the same flat array.
 
 ## Warmup
 
-`warmup_period() == 1`; emits on the first tick.
+`warmup_period() == 1`: all five features come from the two liquidation figures of the
+same tick.
 
 ## Edge cases
 
@@ -113,4 +114,4 @@ for a long cascade (downside), negative for a short squeeze (upside). Spikes in
 - [TakerBuySellRatio](/Indicators/Indicator-TakerBuySellRatio) — aggressive flow that often
   accompanies cascades.
 - [OpenInterestDelta](/Indicators/Indicator-OpenInterestDelta) — positioning unwind.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All derivatives indicators](/Indicators-Overview#derivatives)

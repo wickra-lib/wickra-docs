@@ -46,10 +46,8 @@ for non-finite or non-positive `percent`.
 
 ## Inputs / Outputs
 
-`Indicator<Input = f64, Output = f64>`. Python:
-`PercentageTrailingStop(percent).batch(close)` returns a 1-D
-`array.array('d')` — no warmup `NaN`s because the indicator emits on the
-first input. Node: same shape; `update(close)` returns `number`.
+One close in, one stop level out, from the first close on, so a batch result has no
+`NaN` prefix. [Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 

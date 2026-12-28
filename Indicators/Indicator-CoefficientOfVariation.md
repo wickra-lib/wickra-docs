@@ -17,6 +17,17 @@
 | Warmup period       | `period`                                                             |
 | Interpretation      | Cross-instrument-comparable volatility measure                        |
 
+## When to use it
+
+Use the coefficient of variation to compare volatility across instruments at
+different price levels: a standard deviation of 50 means little on a 1 000 price
+and a lot on a 10 price, but a CV of `0.05` means the same on both. It is also a
+quick regime gauge — a falling CV is compressing relative volatility, which
+often precedes a breakout. It divides by the mean, so it suits strictly positive
+series such as prices; on returns, whose mean sits near zero, it explodes.
+[Standard deviation](/Indicators/Indicator-StdDev) is the unscaled measure and
+[historical volatility](/Indicators/Indicator-HistoricalVolatility) the annualised one of returns.
+
 ## Formula
 
 ```

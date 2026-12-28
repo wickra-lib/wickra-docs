@@ -1,4 +1,4 @@
-# EaseOfMovement
+# Ease of Movement (EOM)
 
 > Ease of Movement (EOM) — Richard Arms' measure of how far price travels
 > per unit of volume, averaged over a window.
@@ -155,4 +155,4 @@ the standard definition.
   price-change-vs-volume gauge.
 - [Indicator-ChaikinMoneyFlow](/Indicators/Indicator-ChaikinMoneyFlow) — bounded
   money-flow balance.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All volume indicators](/Indicators-Overview#volume)

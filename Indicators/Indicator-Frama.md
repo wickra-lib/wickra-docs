@@ -1,4 +1,4 @@
-# FRAMA
+# Fractal Adaptive Moving Average (FRAMA)
 
 > Ehlers' Fractal Adaptive Moving Average — an EMA whose smoothing constant
 > tracks the fractal dimension of the recent window.
@@ -40,10 +40,8 @@ indicator without giving up the fractal adaptivity.
 |----------|---------|---------|--------------|--------|
 | `period` | `usize` | `16`    | even, `>= 2` | `Frama::new` (`frama.rs:54`) |
 
-`period == 0` returns [`Error::PeriodZero`]; an odd period or `period < 2`
-returns [`Error::InvalidPeriod`]. Python default comes from
-`#[pyo3(signature = (period=16))]`; the Node constructor takes `period`
-explicitly. The public class is `FRAMA` in both bindings.
+The window is cut into two halves, so an odd period is an
+[`InvalidPeriod`](/Conventions#errors). Python's `FRAMA()` uses 16.
 
 ## Inputs / Outputs
 
@@ -53,16 +51,14 @@ use wickra::{Indicator, Frama};
 const _: fn(&mut Frama, f64) -> Option<f64> = <Frama as Indicator>::update;
 ```
 
-A single `f64` close in, an `Option<f64>` out. Python maps this to
-`float | None` / an `array.array('d')` with `NaN` warmup; Node to
-`number | null` / `Array<number>`.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
 `warmup_period()` returns `period`. The window must hold a full `period`
 closes before the fractal dimension is defined, so the first output lands on
 input `period` (index `period − 1`); it is seeded with that bar's close and
-the recurrence iterates from there. Pinned by `warmup_emits_first_value_at_period`.
+the recurrence iterates from there.
 
 ## Edge cases
 
@@ -75,7 +71,7 @@ the recurrence iterates from there. Pinned by `warmup_emits_first_value_at_perio
 - **Pure trend.** A clean monotone move has fractal dimension ≈ 1, so `alpha`
   → `1.0` and FRAMA reduces to the latest close (test
   `pure_uptrend_alpha_close_to_one`).
-- **Non-finite input.** `NaN` / `±∞` are ignored.
+- **NaN or infinity** [is skipped](/Conventions#invalid-input).
 - **Reset.** `reset()` clears the window and the running value.
 
 ## Examples

@@ -1,4 +1,4 @@
-# AdvanceDecline
+# Advance/Decline Line
 
 > The Advance/Decline Line — the running cumulative sum of net advancing-minus-
 > declining issues across a whole universe. The canonical breadth gauge: a rising
@@ -10,7 +10,7 @@
 | Item                | Value                                                          |
 |---------------------|----------------------------------------------------------------|
 | Family              | Market Breadth                                                  |
-| Input type          | `CrossSection` — the per-symbol state of the whole universe     |
+| Input type          | [`CrossSection`](/Conventions#cross-section)     |
 | Output type         | `f64` (cumulative net-advance line)                           |
 | Output range        | unbounded; may be negative                                     |
 | Default parameters  | none                                                           |
@@ -28,8 +28,7 @@ where `advancers` is the count of symbols with a strictly positive `change`,
 `decliners` the count with a strictly negative `change`, and unchanged symbols
 (`change == 0`) are ignored. The line is a running total, so it is path-dependent
 and its absolute level is meaningless — only its slope and divergences against a
-price index matter. Stateless per tick and O(universe size). See
-`crates/wickra-core/src/indicators/advance_decline.rs`.
+price index matter. Source: `advance_decline.rs`.
 
 ## Parameters
 
@@ -41,8 +40,6 @@ None. Construct with `AdvanceDecline::new()`.
 
 ## Inputs / Outputs
 
-`Indicator<Input = CrossSection, Output = f64>`:
-
 ```rust
 use wickra::{AdvanceDecline, CrossSection, Indicator};
 
@@ -50,19 +47,9 @@ const _: fn(&mut AdvanceDecline, CrossSection) -> Option<f64> =
     <AdvanceDecline as Indicator>::update;
 ```
 
-A `CrossSection` is one tick carrying the per-symbol state of the universe as a
-list of `Member`s, each with a signed `change`, a `volume`, and `new_high` /
-`new_low` flags (the A/D Line reads only `change`). The bindings pass a tick as
-four equal-length parallel arrays:
-
-- **Python**: `update(change, volume, new_high, new_low)` over one universe;
-  `batch(change, volume, new_high, new_low)` takes one such array group per tick
-  (lists of lists) and returns an `array.array('d')`.
-- **Node**: `update(change, volume, newHigh, newLow)`; `batch` takes the same
-  arrays nested one level per tick and returns `number[]`.
-- **WASM**: `update(change, volume, newHigh, newLow)` only — the universe is
-  ragged across ticks, so there is no `batch`; the high/low flag arrays are
-  numeric (non-zero is true).
+The A/D Line reads only `change`; without the rest, pass a volume of `0.0` and
+`False` for both flags.
+[Signatures](/Conventions#cross-section): four arrays per tick.
 
 ## Warmup
 
@@ -180,5 +167,5 @@ absolute level depends on the (arbitrary) starting point.
 
 ## See also
 
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All breadth indicators](/Indicators-Overview#market-breadth)
 - [Warmup-Periods](/Warmup-Periods) — verified warmup table.

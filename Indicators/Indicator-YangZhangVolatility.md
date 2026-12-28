@@ -1,4 +1,4 @@
-# YangZhangVolatility
+# Yang-Zhang Volatility
 
 > Gold-standard OHLC realised-volatility estimator. Drift- and gap-robust
 > convex combination of overnight, open-to-close and Rogers-Satchell
@@ -43,11 +43,8 @@ per-bar sample is already an unbiased variance contributor. The configured
 | `period`          | `usize` | `20`    | `>= 2`     | `YangZhangVolatility::new` (`yang_zhang.rs:81`) |
 | `trading_periods` | `usize` | `252`   | `>= 1`     | `yang_zhang.rs:81` |
 
-`period == 0` or `trading_periods == 0` return [`Error::PeriodZero`];
-`period == 1` returns [`Error::InvalidPeriod`] (the sample variances need
-`>= 2` samples). Python defaults come from
-`#[pyo3(signature = (period=20, trading_periods=252))]`; the Node
-constructor takes both arguments explicitly.
+Two of the three parts are sample variances, which need two samples: `period = 1` is an
+[`InvalidPeriod`](/Conventions#errors). Python's defaults, `(20, 252)`, fit daily bars.
 
 ## Inputs / Outputs
 
@@ -57,12 +54,7 @@ use wickra::{Indicator, YangZhangVolatility, Candle};
 const _: fn(&mut YangZhangVolatility, Candle) -> Option<f64> = <YangZhangVolatility as Indicator>::update;
 ```
 
-- **Python.** `update(candle)` returns `float | None`;
-  `batch(open, high, low, close)` returns an `array.array('d')` with
-  `NaN` warmup.
-- **Node.** `update(open, high, low, close)` returns `number | null`;
-  `batch(open, high, low, close)` returns an `Array<number>` with `NaN`
-  warmup.
+[Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
@@ -160,5 +152,5 @@ reach for by default on real exchange data:
   ~7.4× efficient, biased under drift.
 - [RogersSatchellVolatility](/Indicators/Indicator-RogersSatchellVolatility) — drift-free
   OHLC, ignores gaps.
-- [HistoricalVolatility](/Indicators/Indicator-HistoricalVolatility) — close-to-close
-  baseline.
+- [HistoricalVolatility](/Indicators/Indicator-HistoricalVolatility) — counts the overnight
+  gap too, but does not tell it from the session.

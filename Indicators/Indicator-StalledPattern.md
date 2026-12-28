@@ -1,4 +1,4 @@
-# StalledPattern
+# Stalled Pattern (Deliberation) Candlestick
 
 > Three-bar bearish reversal warning (also called Deliberation). Two long
 > white candles push higher, then a small-bodied white candle opens at or
@@ -14,8 +14,19 @@
 | Output type | `f64` — `-1.0` bearish, `0.0` otherwise (never `+1.0`) |
 | Output range | `{-1.0, 0.0}` |
 | Default parameters | none — `StalledPattern::new()` |
-| Warmup period | `3` (first two bars always `0.0`) |
+| Warmup period | `3` (`None` before) |
 | Interpretation | Bearish exhaustion warning near the top of an advance |
+
+## When to use it
+
+Use the stalled pattern — also called deliberation — as a warning on a long
+position, not as a short signal. Two long white candles push higher, then a
+small white candle opens near the top of the second and barely advances: demand
+is thinning at the highs. Tighten a stop or take partial profit, and wait for a
+bearish confirmation candle before acting on a reversal. The
+[advance block](/Indicators/Indicator-AdvanceBlock) is the same warning drawn out over three
+weakening candles, and [three white soldiers](/Indicators/Indicator-ThreeSoldiersOrCrows) is
+the healthy advance it interrupts.
 
 ## Formula
 
@@ -29,8 +40,7 @@ bar3 rides the shoulder:  open3 >= close2 − 0.1 · (high2 − low2)
 
 Bearish-only (never `+1.0`). After two strong white candles, the small white
 third candle perched on the second's shoulder shows buyers losing momentum.
-Thresholds are geometric, not TA-Lib rolling averages. See
-`crates/wickra-core/src/indicators/stalled_pattern.rs`.
+Source: `stalled_pattern.rs`.
 
 ## Parameters
 
@@ -38,8 +48,7 @@ None. Constructed with `StalledPattern::new()`.
 
 ## Signed ±1 encoding
 
-Single-direction shape: `−1.0` bearish, `0.0` no pattern — one feature-matrix
-dimension.
+Bearish only: [candlestick signs](/Conventions#candlestick-signs).
 
 ## Inputs / Outputs
 
@@ -49,16 +58,11 @@ use wickra::{Indicator, StalledPattern, Candle};
 const _: fn(&mut StalledPattern, Candle) -> Option<f64> = <StalledPattern as Indicator>::update;
 ```
 
-- **Always emits a value.** Never `None`; warmup and no-match bars return `0.0`.
-- **Node.** `update(open, high, low, close)` → `number`; `batch(open, high, low,
-  close)` → `Array<number>`.
-- **Python.** `update(candle)` → `float`; `batch(open, high, low, close)` → 1-D
-  `array.array('d')` (`0.0` on warmup / no-match).
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 3`. The first two bars return `0.0`
-(`first_two_bars_return_zero`, `accessors_and_metadata`).
+`warmup_period() == 3`; `None` before that.
 
 ## Edge cases
 
@@ -71,7 +75,7 @@ const _: fn(&mut StalledPattern, Candle) -> Option<f64> = <StalledPattern as Ind
   (`large_third_body_yields_zero`) or a third candle that opens well below the
   second close (`third_bar_off_shoulder_yields_zero`) yields `0.0`.
 - **Zero range.** A flat bar yields `0.0` (`zero_range_yields_zero`).
-- **Reset.** `reset()` clears the two-bar cache (`reset_clears_state`).
+- **Reset** clears the two cached bars.
 
 ## Examples
 
@@ -92,8 +96,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-Some(0.0)
-Some(0.0)
+None
+None
 Some(-1.0)
 ```
 
@@ -112,7 +116,7 @@ h = np.array([12.05, 14.05, 14.6])
 l = np.array([9.9,  10.9, 13.95])
 c = np.array([12.0, 14.0, 14.15])
 
-print(ta.StalledPattern().batch(o, h, l, c))  # [ 0.  0. -1.]
+print(ta.StalledPattern().batch(o, h, l, c))  # nan, nan, -1.0
 ```
 
 ### Node
@@ -158,11 +162,11 @@ for bar in candle_stream {
 
 ## References
 
-- Steve Nison, *Japanese Candlestick Charting Techniques* (1991).
+- [Nison, 1991](/Conventions#books)
 
 ## See also
 
 - [AdvanceBlock](/Indicators/Indicator-AdvanceBlock) — sibling deliberation top.
 - [ThreeSoldiersOrCrows](/Indicators/Indicator-ThreeSoldiersOrCrows) — the healthy
   three-soldier advance this pattern warns is tiring.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All candlestick patterns](/Indicators-Overview#candlestick-patterns)

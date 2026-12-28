@@ -1,4 +1,4 @@
-# TdClop
+# TD Clop (DeMark)
 
 > Tom DeMark's TD Clop — a two-bar open/close reversal: the bar opens beyond the
 > whole prior body and closes back beyond it.
@@ -63,9 +63,7 @@ low, close)` → `array.array('d')`; Node `update(open, high, low, close)` / `ba
   (`bullish_clop_buy` pins this).
 - **Bearish sell.** The mirror → `−1` (`bearish_clop_sell` pins this).
 - **No pattern → 0.** Otherwise `0.0` (`no_pattern_is_zero` pins this).
-- **Finiteness.** `Candle::new` rejects non-finite fields, so no in-method guard
-  is needed.
-- **Reset.** `td.reset()` clears the prior bar and the last value
+- **Reset.** After `td.reset()` one candle is needed again as the body to be swallowed
   (`reset_clears_state`).
 
 ## Examples
@@ -122,8 +120,7 @@ for candle in feed {
 }
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -143,11 +140,11 @@ Streaming `update` and `batch` are equivalent tick-for-tick
 
 ## References
 
-Perl, J. (2008), *DeMark Indicators*, Bloomberg Press.
+[Perl, 2008](/Conventions#books).
 
 ## See also
 
 - [Indicator-TdClopwin](/Indicators/Indicator-TdClopwin) — the inside-body counterpart.
 - [Indicator-Engulfing](/Indicators/Indicator-Engulfing) — classic body engulfing.
 - [Indicator-TdCamouflage](/Indicators/Indicator-TdCamouflage) — hidden-strength reversal.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All DeMark indicators](/Indicators-Overview#demark)

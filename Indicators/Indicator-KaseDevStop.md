@@ -1,4 +1,4 @@
-# KaseDevStop
+# Kase Dev Stop
 
 > Cynthia Kase's volatility trailing stop, built on the **standard deviation of
 > the two-bar true range** — it ratchets in the trend's favour and flips on a
@@ -11,10 +11,10 @@
 | Family | Trailing Stops |
 | Input type | `Candle` (high / low / close) |
 | Output type | `KaseDevStopOutput { value, direction }` |
-| Output range | `value` in price units; `direction` ∈ {−1, +1} |
+| Output range | [stop price and side](/Conventions#flipping-stops) |
 | Default parameters | `(period = 30, dev = 1.0)` |
 | Warmup period | `period + 1` |
-| Interpretation | `direction > 0` long (stop below price); flip = exit/reverse. |
+| Interpretation | A flip says the reversal exceeded the usual two-bar range by `dev` σ. |
 
 ## Formula
 
@@ -39,7 +39,7 @@ sample form (`n − 1`). Source:
 | Name     | Type    | Default | Valid range | Source | Description |
 |----------|---------|---------|-------------|--------|-------------|
 | `period` | `usize` | `30`    | `>= 2`      | `kase_devstop.rs:78` | Lookback for the mean and standard deviation of the two-bar range. `< 2` errors with `Error::InvalidPeriod`. |
-| `dev`    | `f64`   | `1.0`   | `> 0`, finite | `kase_devstop.rs:78` | Standard-deviation multiplier (which DevStop warning line). Non-positive errors with `Error::NonPositiveMultiplier`. |
+| `dev`    | `f64`   | `1.0`   | `> 0`, finite | `kase_devstop.rs:78` | Standard-deviation multiplier (which DevStop warning line), a [positive multiplier](/Conventions#errors). |
 
 `params()` returns `(period, dev)`; `value` returns the current output if ready.
 
@@ -54,10 +54,8 @@ const _: fn(&mut KaseDevStop, Candle) -> Option<KaseDevStopOutput> =
     <KaseDevStop as Indicator>::update;
 ```
 
-A `Candle` in, an `Option<KaseDevStopOutput>` out. The Python binding returns a
-`(value, direction)` tuple from `update` and an `(n, 2)` array from `batch(high,
-low, close)`; Node returns `{ value, direction }` and a flat `Float64Array` of
-length `n*2`; WASM mirrors the object with camelCase keys.
+The line is measured from the highest high of the up-leg (lowest low of the down-leg), not
+from the close. [Signatures](/Conventions#signatures): high, low, close.
 
 ## Warmup
 
@@ -74,8 +72,6 @@ this).
   this).
 - **Reversal.** A sustained decline flips the direction to short and the stop
   jumps above price (`flips_on_reversal` pins this).
-- **Finiteness.** `Candle::new` rejects non-finite fields, so no in-method guard
-  is needed.
 - **Reset.** `k.reset()` clears the prior candle, the range window, the trend
   state and the last value (`reset_clears_state`).
 
@@ -144,8 +140,7 @@ for i in 0..80 {
 println!("{last:?}");
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -173,6 +168,6 @@ described there.
 ## See also
 
 - [Indicator-Chandelier Exit](/Indicators/Indicator-ChandelierExit) — ATR stop off the recent high.
-- [Indicator-SuperTrend](/Indicators/Indicator-SuperTrend) — ATR-banded flipping stop.
+- [Indicator-SuperTrend](/Indicators/Indicator-SuperTrend) — bands around the bar's midpoint, with a plain ATR.
 - [Indicator-VoltyStop](/Indicators/Indicator-VoltyStop) — volatility trailing stop.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All trailing stops](/Indicators-Overview#trailing-stops)

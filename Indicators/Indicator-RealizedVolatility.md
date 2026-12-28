@@ -1,4 +1,4 @@
-# RealizedVolatility
+# Realized Volatility
 
 > The square root of the sum of squared log returns over a window — raw,
 > un-annualised quadratic variation, the high-frequency volatility estimator.
@@ -36,7 +36,7 @@ Source: `crates/wickra-core/src/indicators/realized_volatility.rs`.
 
 | Name     | Type    | Default | Valid range | Source | Description |
 |----------|---------|---------|-------------|--------|-------------|
-| `period` | `usize` | none    | `>= 1`      | `realized_volatility.rs:62` | Number of squared log returns summed. `period = 0` errors with `Error::PeriodZero`. |
+| `period` | `usize` | `20` (Python) | `>= 1`      | `realized_volatility.rs:62` | Number of squared log returns summed. |
 
 ## Inputs / Outputs
 
@@ -49,8 +49,7 @@ const _: fn(&mut RealizedVolatility, f64) -> Option<f64> =
     <RealizedVolatility as Indicator>::update;
 ```
 
-Python streams as `float | None`, batches as an `array.array('d')`. Node streams
-as `number | null`, batches as `Array<number>`.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -61,13 +60,11 @@ pins the first `Some` at index `period`.
 
 ## Edge cases
 
-- **Constant series.** Flat prices give zero returns, so `RV = 0`. The unit test
-  `constant_series_yields_zero` pins this.
+- **Constant series.** Flat prices give zero returns, so `RV = 0`.
 - **Non-negativity.** `RV` is a square root of a non-negative sum; the unit test
   `output_is_non_negative` pins `v >= 0` over a noisy path.
-- **Non-finite / non-positive prices.** Skipped (the log return is undefined);
-  state is untouched and the last value returned. Pinned by
-  `ignores_non_finite_input` and `skips_non_positive_prices`.
+- **A price of `0` or below** has no log return and is [skipped like
+  `NaN`](/Conventions#invalid-input) (`skips_non_positive_prices`).
 - **Reset.** `reset()` clears the window and the previous-price reference.
 
 ## Examples
@@ -88,7 +85,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-[None, None, Some(0.13478635600636957)]
+[None, None, Some(0.1347889489114946)]
 ```
 
 Two equal `+10%` steps give `r = ln(1.1)` each, so `RV = √(2 · ln(1.1)²) ≈
@@ -109,7 +106,7 @@ Output:
 ```
 100.0 -> None
 110.0 -> None
-121.0 -> 0.13478635600636957
+121.0 -> 0.1347889489114946
 ```
 
 ### Node
@@ -125,7 +122,7 @@ Output:
 ```
 100 -> null
 110 -> null
-121 -> 0.13478635600636957
+121 -> 0.1347889489114946
 ```
 
 ## Interpretation
@@ -156,4 +153,4 @@ quadratic variation.
 
 - [Indicator-HistoricalVolatility](/Indicators/Indicator-HistoricalVolatility) — annualised sample-stddev volatility.
 - [Indicator-LogReturn](/Indicators/Indicator-LogReturn) — the returns summed here.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All price statistics](/Indicators-Overview#price-statistics)

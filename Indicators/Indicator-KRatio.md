@@ -1,4 +1,4 @@
-# KRatio
+# K-Ratio (Kestner)
 
 > Kestner's consistency score — the slope of the cumulative-return curve divided by
 > the standard error of that slope.
@@ -53,13 +53,13 @@ use wickra::{Indicator, KRatio};
 const _: fn(&mut KRatio, f64) -> Option<f64> = <KRatio as Indicator>::update;
 ```
 
-An `f64` return in, an `Option<f64>` out. Python `update(ret)` / `batch(returns)`
-(NaN warmup); Node `update(ret)` / `batch(returns[])` (null warmup).
+The returns are added up, not compounded; pass log returns if you want the slope of the log
+equity curve. [Signatures](/Conventions#signatures): one return.
 
 ## Warmup
 
-`warmup_period() == period`. The first value lands once `period` returns are seen
-(`reference_value` exercises the emission at index `period − 1`).
+`warmup_period() == period`. A line through two points has no error to measure, so windows
+start at three returns.
 
 ## Edge cases
 
@@ -68,7 +68,7 @@ An `f64` return in, an `Option<f64>` out. Python `update(ret)` / `batch(returns)
 - **Constant returns.** A perfectly linear curve is degenerate and reports `0.0`
   (`constant_returns_are_degenerate_zero` pins this).
 - **Rising curve.** A noisy but upward window reports `> 0` (`rising_curve_is_positive`).
-- **Non-finite input.** A NaN/∞ return is skipped (`ignores_non_finite_input`).
+- **NaN or infinity** [is skipped](/Conventions#invalid-input).
 - **Reset.** `kr.reset()` clears the window (`reset_clears_state`).
 
 ## Examples
@@ -125,8 +125,7 @@ for r in daily_returns {
 }
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -155,6 +154,6 @@ revised in *Quantitative Trading Strategies* (2003) and a 2013 errata.
 
 ## See also
 
-- [Indicator-SharpeRatio](/Indicators/Indicator-SharpeRatio) — mean over total volatility.
+- [Indicator-SharpeRatio](/Indicators/Indicator-SharpeRatio) — ignores the order of the returns, which decides the K-Ratio.
 - [Indicator-LinearRegression](/Indicators/Indicator-LinearRegression) — the underlying OLS trend fit.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All risk indicators](/Indicators-Overview#risk-performance)

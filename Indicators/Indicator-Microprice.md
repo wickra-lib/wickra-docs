@@ -1,4 +1,4 @@
-# Microprice
+# Microprice (Order Book Fair Value)
 
 > A size-weighted fair value that tilts the mid toward the side more
 > likely to be hit. The standard high-frequency "true price" estimate.
@@ -8,7 +8,7 @@
 | Item                | Value                                                          |
 |---------------------|----------------------------------------------------------------|
 | Family              | Microstructure                                                 |
-| Input type          | `OrderBook` — sorted bid/ask depth snapshot                    |
+| Input type          | [`OrderBook`](/Conventions#trades-and-books)                    |
 | Output type         | `f64` (price)                                                  |
 | Output range        | between best bid and best ask                                  |
 | Default parameters  | none                                                           |
@@ -23,7 +23,7 @@ microprice = (bidPrice₁ · askSize₁ + askPrice₁ · bidSize₁) / (bidSize�
 
 The opposite-size weighting pulls the price toward the side with *less* size
 (the side more likely to be consumed). Total top size zero → the plain mid.
-Stateless, O(1). See `crates/wickra-core/src/indicators/microprice.rs`.
+Stateless, O(1). Source: `microprice.rs`.
 
 ## Parameters
 
@@ -31,9 +31,9 @@ None. Construct with `Microprice::new()`.
 
 ## Inputs / Outputs
 
-`Indicator<Input = OrderBook, Output = f64>`. Bindings:
-`update(bid_px, bid_sz, ask_px, ask_sz)`; Python / Node `batch` over a list of
-snapshots → 1-D array. WASM streaming-only.
+Only the best level of each side is read, so a top-of-book feed with one-element arrays is
+enough.
+[Signatures](/Conventions#trades-and-books): four arrays per snapshot.
 
 ## Warmup
 
@@ -117,4 +117,4 @@ already encodes top-of-book imbalance.
   top-of-book imbalance the microprice turns into a price.
 - [DepthSlope](/Indicators/Indicator-DepthSlope) — fair-value context from the shape of the
   resting book.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All microstructure indicators](/Indicators-Overview#microstructure)

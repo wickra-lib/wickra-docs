@@ -16,6 +16,16 @@
 | Warmup period      | `2`                                                      |
 | Interpretation     | Where the session's return was earned                    |
 
+## When to use it
+
+Use this split to find out where a market's return is earned: between the close
+and the next open, or during the session. For many equity indices most of the
+long-run gain has come overnight, which changes what a strategy that trades only
+in the session can expect; compounding the two parts gives back the
+close-to-close return. Strategies that hold only overnight or only intraday use
+it to confirm where their edge lives. The [overnight gap](/Indicators/Indicator-OvernightGap)
+reports the first part on its own.
+
 ## Formula
 
 ```
@@ -30,7 +40,7 @@ See `crates/wickra-core/src/indicators/overnight_intraday_return.rs`.
 
 | Name                 | Type  | Default | Constraint | Source                              | Description |
 |----------------------|-------|---------|------------|-------------------------------------|-------------|
-| `utc_offset_minutes` | `i32` | `0`     | none       | `overnight_intraday_return.rs:46`   | Shifts the instant before deriving the day boundary. |
+| `utc_offset_minutes` | `i32` | `0`     | none       | `overnight_intraday_return.rs:46`   | Decides where the overnight leg ends and the intraday leg begins. |
 
 `OvernightIntradayReturn::new` is infallible.
 

@@ -1,4 +1,4 @@
-# UniqueThreeRiver
+# Unique Three River Bottom Candlestick Pattern
 
 > Three-bar bullish reversal (the "Unique Three River Bottom"). A long
 > black candle, then a black candle whose body sits inside the first but
@@ -15,7 +15,7 @@
 | Output type | `f64` — `+1.0` bullish, `0.0` otherwise (never `-1.0`) |
 | Output range | `{0.0, +1.0}` |
 | Default parameters | none — `UniqueThreeRiver::new()` |
-| Warmup period | `3` (first two bars always `0.0`) |
+| Warmup period | `3` (`None` before) |
 | Interpretation | Bottoming reversal after a downtrend |
 
 ## Formula
@@ -51,16 +51,11 @@ use wickra::{Indicator, UniqueThreeRiver, Candle};
 const _: fn(&mut UniqueThreeRiver, Candle) -> Option<f64> = <UniqueThreeRiver as Indicator>::update;
 ```
 
-- **Always emits a value.** Never `None`; warmup and no-match bars return `0.0`.
-- **Node.** `update(open, high, low, close)` → `number`; `batch(open, high, low,
-  close)` → `Array<number>`.
-- **Python.** `update(candle)` → `float`; `batch(open, high, low, close)` → 1-D
-  `array.array('d')` (`0.0` on warmup / no-match).
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 3`. The first two bars return `0.0`
-(`first_two_bars_return_zero`, `accessors_and_metadata`).
+`warmup_period() == 3`; `None` before that.
 
 ## Edge cases
 
@@ -73,7 +68,7 @@ const _: fn(&mut UniqueThreeRiver, Candle) -> Option<f64> = <UniqueThreeRiver as
 - **Third bar wrong shape.** It must be a *small white* candle held below the
   second body (`third_bar_not_white_yields_zero`,
   `third_bar_large_body_yields_zero`, `third_bar_not_below_second_yields_zero`).
-- **Reset.** `reset()` clears the two-bar cache (`reset_clears_state`).
+- **Reset** clears the two cached bars.
 
 ## Examples
 
@@ -94,8 +89,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-Some(0.0)
-Some(0.0)
+None
+None
 Some(1.0)
 ```
 
@@ -114,7 +109,7 @@ h = np.array([15.1, 14.1, 10.9])
 l = np.array([10.0, 9.0,  9.5])
 c = np.array([10.5, 11.0, 10.4])
 
-print(ta.UniqueThreeRiver().batch(o, h, l, c))  # [0. 0. 1.]
+print(ta.UniqueThreeRiver().batch(o, h, l, c))  # nan, nan, 1.0
 ```
 
 ### Node
@@ -158,11 +153,11 @@ for bar in candle_stream {
 
 ## References
 
-- Steve Nison, *Japanese Candlestick Charting Techniques* (1991).
+- [Nison, 1991](/Conventions#books)
 
 ## See also
 
 - [MorningEveningStar](/Indicators/Indicator-MorningEveningStar) — a more common three-bar
   reversal.
 - [StickSandwich](/Indicators/Indicator-StickSandwich) — another three-bar bottoming shape.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All candlestick patterns](/Indicators-Overview#candlestick-patterns)

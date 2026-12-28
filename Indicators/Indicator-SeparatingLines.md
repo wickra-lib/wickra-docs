@@ -1,4 +1,4 @@
-# SeparatingLines
+# Separating Lines Candlestick Pattern
 
 > Two-bar continuation. After a counter-trend candle, the next candle of
 > the *opposite* colour opens right back at the prior open and runs as an
@@ -14,7 +14,7 @@
 | Output type | `f64` — `+1.0` bullish, `-1.0` bearish, `0.0` otherwise |
 | Output range | `{-1.0, 0.0, +1.0}` |
 | Default parameters | none — `SeparatingLines::new()` |
-| Warmup period | `2` (first bar always `0.0`) |
+| Warmup period | `2` (`None` before) |
 | Interpretation | Trend continuation after a one-bar counter-move |
 
 ## Formula
@@ -49,16 +49,11 @@ use wickra::{Indicator, SeparatingLines, Candle};
 const _: fn(&mut SeparatingLines, Candle) -> Option<f64> = <SeparatingLines as Indicator>::update;
 ```
 
-- **Always emits a value.** Never `None`; warmup and no-match bars return `0.0`.
-- **Node.** `update(open, high, low, close)` → `number`; `batch(open, high, low,
-  close)` → `Array<number>`.
-- **Python.** `update(candle)` → `float`; `batch(open, high, low, close)` → 1-D
-  `array.array('d')` (`0.0` on warmup / no-match).
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 2`. The first bar returns `0.0` (`first_bar_returns_zero`,
-`accessors_and_metadata`).
+`warmup_period() == 2`; `None` before that.
 
 ## Edge cases
 
@@ -68,7 +63,7 @@ const _: fn(&mut SeparatingLines, Candle) -> Option<f64> = <SeparatingLines as I
   (`different_open_yields_zero`).
 - **Opening-side shadow.** The second bar must open at its extreme (marubozu
   open); an opening shadow yields `0.0` (`opening_shadow_yields_zero`).
-- **Reset.** `reset()` clears the one-bar cache (`reset_clears_state`).
+- **Reset** forgets the prior candle.
 
 ## Examples
 
@@ -88,7 +83,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-Some(0.0)
+None
 Some(1.0)
 ```
 
@@ -107,7 +102,7 @@ h = np.array([12.1, 14.1])
 l = np.array([9.9,  12.0])
 c = np.array([10.0, 14.0])
 
-print(ta.SeparatingLines().batch(o, h, l, c))  # [0. 1.]
+print(ta.SeparatingLines().batch(o, h, l, c))  # nan, 1.0
 ```
 
 ### Node
@@ -152,11 +147,11 @@ for bar in candle_stream {
 
 ## References
 
-- Steve Nison, *Japanese Candlestick Charting Techniques* (1991).
+- [Nison, 1991](/Conventions#books)
 
 ## See also
 
 - [OpeningMarubozu](/Indicators/Indicator-OpeningMarubozu) — the marubozu the second bar
   forms.
 - [GapSideBySideWhite](/Indicators/Indicator-GapSideBySideWhite) — gap-based continuation.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All candlestick patterns](/Indicators-Overview#candlestick-patterns)

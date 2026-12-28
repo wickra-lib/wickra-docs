@@ -1,4 +1,4 @@
-# OpenInterestMomentum
+# Open Interest Momentum
 
 > The percentage rate of change of open interest over a lookback — positioning
 > trend rather than the single-tick delta.
@@ -11,7 +11,7 @@
 | Input type | `DerivativesTick` (open interest) |
 | Output type | `f64` (percent) |
 | Output range | signed (percent) |
-| Default parameters | `(period = 5)` (Python) |
+| Default parameters | none, `period` is required |
 | Warmup period | `period + 1` |
 | Interpretation | `> 0` OI expanding (new money); `< 0` contracting (deleveraging). |
 
@@ -31,7 +31,7 @@ short-covering). Source:
 
 | Name     | Type    | Default      | Valid range | Source | Description |
 |----------|---------|--------------|-------------|--------|-------------|
-| `period` | `usize` | `5` (Python) | `>= 1`      | `open_interest_momentum.rs:52` | Lookback in ticks for the rate of change. `0` errors with `Error::PeriodZero`. |
+| `period` | `usize` | none         | `>= 1`      | `open_interest_momentum.rs:52` | Lookback in ticks for the rate of change. `0` errors with `Error::PeriodZero`. |
 
 The `period` getter returns the lookback; `value` returns the current output if
 ready.
@@ -48,8 +48,9 @@ const _: fn(&mut OpenInterestMomentum, DerivativesTick) -> Option<f64> =
     <OpenInterestMomentum as Indicator>::update;
 ```
 
-A `DerivativesTick` in, an `Option<f64>` out. Python/Node take the full tick field
-order; only `open_interest` is used.
+Momentum is taken of `open_interest`; the rest of the
+[tick](/Conventions#derivatives-tick) is ignored, and Python and Node.js do not ask for it:
+`update(open_interest)`, `batch(open_interest)`.
 
 ## Warmup
 
@@ -125,8 +126,7 @@ for tick in deriv_feed {
 }
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -153,4 +153,4 @@ Open-interest trend analysis is standard futures practice; see Schwager, J. D.
 - [Indicator-OpenInterestDelta](/Indicators/Indicator-OpenInterestDelta) — per-tick OI change.
 - [Indicator-OIWeighted](/Indicators/Indicator-OIWeighted) — OI-weighted price.
 - [Indicator-OiToVolumeRatio](/Indicators/Indicator-OiToVolumeRatio) — OI vs. turnover.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All derivatives indicators](/Indicators-Overview#derivatives)

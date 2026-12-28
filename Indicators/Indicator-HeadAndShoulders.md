@@ -12,9 +12,20 @@
 | Input type         | `Candle` (uses `high`, `low`)                          |
 | Output type        | `f64` (`+1` / `-1` / `0`)                              |
 | Output range       | `{-1.0, 0.0, +1.0}`                                    |
-| Default parameters | none (swing threshold 5%, level tolerance 3%, baked)   |
+| Default parameters | none                                                   |
 | Warmup period      | `6`                                                    |
 | Interpretation     | Reversal — confirmed on the right shoulder             |
+
+## When to use it
+
+Use the head-and-shoulders detector to flag the classic topping pattern — and
+its inverse at a bottom — from confirmed swing pivots: a central extreme between
+two shoulders of similar height over a roughly flat neckline. It confirms on the
+right shoulder, one pivot before the textbook neckline break, so pair it with
+the neckline level for the entry and the stop. The tighter the shoulders match,
+the more reliable the reversal. The [double top/bottom](/Indicators/Indicator-DoubleTopBottom)
+and [triple top/bottom](/Indicators/Indicator-TripleTopBottom) are the simpler reversal
+patterns of the same family.
 
 ## Formula
 
@@ -31,8 +42,8 @@ See `crates/wickra-core/src/indicators/head_and_shoulders.rs`.
 
 ## Parameters
 
-None. Swing threshold `0.05` and level tolerance `0.03` are baked-in family
-constants (`pattern_swing.rs`). `HeadAndShoulders::new` is infallible.
+None. How level the shoulders must be is a
+[shared constant](/Conventions#swing-patterns).
 
 ## Inputs / Outputs
 
@@ -41,16 +52,13 @@ const _: fn(&mut wickra::HeadAndShoulders, wickra::Candle) -> Option<f64> =
     <wickra::HeadAndShoulders as wickra::Indicator>::update;
 ```
 
-- **Python.** `update((o,h,l,c,v,ts))` → `float` (never `None`);
-  `batch(open, high, low, close)` → `array.array('d')`.
-- **Node.** `update(open, high, low, close)` → `number`;
-  `batch(open, high, low, close)` → `number[]`.
-- **WASM.** `update(open, high, low, close)` → `number`.
+- `None` until there are five swings.
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 6`. Five confirmed pivots are required; the earliest bar that
-can confirm a fifth pivot is the sixth. Pinned by test `accessors_and_metadata`.
+`warmup_period() == 6`: head, two shoulders and the two neckline points are
+[five swings](/Conventions#swing-patterns).
 
 ## Edge cases
 
@@ -61,8 +69,7 @@ can confirm a fifth pivot is the sixth. Pinned by test `accessors_and_metadata`.
   not H&S (test `equal_highs_without_taller_head_do_not_trigger`).
 - **Inverse with mismatched shoulders reports `0.0`** (test
   `inverse_mismatched_shoulders_do_not_trigger`).
-- **`reset` clears state** (test `reset_clears_state`).
-- **Streaming equals batch** (test `batch_equals_streaming`).
+- **Reset** forgets every swing.
 
 ## Examples
 
@@ -84,7 +91,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut pat = HeadAndShoulders::new();
     let mut last = 0.0;
     for (ts, (o, h, l, c)) in bars.iter().enumerate() {
-        last = pat.update(Candle::new(*o, *h, *l, *c, 1.0, ts as i64)?).unwrap();
+        last = pat.update(Candle::new(*o, *h, *l, *c, 1.0, ts as i64)?).unwrap_or(0.0);
     }
     println!("{last}"); // -1
     Ok(())

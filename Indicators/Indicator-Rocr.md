@@ -1,4 +1,4 @@
-# Rocr
+# Rate of Change Ratio (ROCR)
 
 > Rate of Change Ratio (`ROCR`) — `close / close[period]`, the momentum ratio
 > relative to the price `period` bars ago.
@@ -26,18 +26,17 @@ ROCR = close_t / close_{t-period}
 This is [`Rocp`](/Indicators/Indicator-Rocp) plus one (`ROCR = 1 + ROCP`): the ratio form
 centred on `1` rather than `0`. It is convenient for compounding, since chaining
 two ratios multiplies them. Where the reference price `close_{t-period}` is zero
-the result is guarded to `0`. See
-`crates/wickra-core/src/indicators/rocr.rs`.
+the result is guarded to `0`, the one case in which the identity with `ROCP` does not hold.
 
 ## Parameters
 
 | Name | Type | Default | Valid range | Description | Source |
 |------|------|---------|-------------|-------------|--------|
-| `period` | `usize` | none | `>= 1` | Lookback distance in bars. `period = 0` errors with `Error::PeriodZero`. | `rocr.rs:40` |
+| `period` | `usize` | `10` (Python) | `>= 1` | Bars between the two closes. | `rocr.rs:40` |
 
 ## Inputs / Outputs
 
-From `crates/wickra-core/src/indicators/rocr.rs`:
+Source: `rocr.rs`.
 
 ```rust
 use wickra::{Indicator, Rocr};
@@ -45,17 +44,12 @@ use wickra::{Indicator, Rocr};
 const _: fn(&mut Rocr, f64) -> Option<f64> = <Rocr as Indicator>::update;
 ```
 
-Python streams as `float | None`, batches as an `array.array('d')` (`NaN` for
-warmup). Node streams as `number | null`, batches as `Array<number>` with `NaN`
-placeholders.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
-`Rocr::new(period).warmup_period() == period + 1` (the `accessors_report_config`
-test pins `warmup_period() == 4` for `period = 3`). The first value is emitted at
-input index `period` — the `(period + 1)`-th input — once a reference price
-`period` bars back is available. The `known_value_is_a_ratio` test pins
-`out[0] == None`.
+`warmup_period()` is `period + 1`. With the Python default of 10, the eleventh close is
+divided by the first one.
 
 ## Edge cases
 
@@ -63,11 +57,9 @@ input index `period` — the `(period + 1)`-th input — once a reference price
   the output is `0`. The unit test `zero_reference_price_reports_zero` pins this.
 - **Constant series.** A flat price returns `1` for every emitted value. The unit
   test `constant_series_yields_one` pins this.
-- **Non-finite input.** `NaN` / infinity inputs are ignored: they leave the
-  window untouched and the last computed value is returned. The unit test
-  `non_finite_input_holds_last` pins this.
-- **Reset.** `r.reset()` clears the window and last value. The unit test
-  `reset_clears_state` pins this.
+- **NaN or infinity** [is skipped](/Conventions#invalid-input).
+- **Reset.** After `r.reset()` the chain of ratios you multiply has to start anew as well:
+  the first ratio comes `period + 1` closes later (`reset_clears_state`).
 
 ## Examples
 
@@ -157,4 +149,4 @@ form of the Rate of Change momentum oscillator.
 - [Indicator-Rocp](/Indicators/Indicator-Rocp) — the fractional form (`ROCR − 1`).
 - [Indicator-Rocr100](/Indicators/Indicator-Rocr100) — the same ratio ×100.
 - [Indicator-Roc](/Indicators/Indicator-Roc) — the percentage form.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All momentum oscillators](/Indicators-Overview#momentum-oscillators)

@@ -1,4 +1,4 @@
-# SpreadBollingerBands
+# Spread Bollinger Bands (Pairs Trading)
 
 > Bollinger bands applied to the spread `a − b` of two series — a ready-made
 > pairs mean-reversion envelope.
@@ -41,7 +41,7 @@ Source: `crates/wickra-core/src/indicators/spread_bollinger_bands.rs`.
 | Name      | Type    | Default | Valid range | Source | Description |
 |-----------|---------|---------|-------------|--------|-------------|
 | `period`  | `usize` | none    | `>= 2`      | `spread_bollinger_bands.rs:82` | Look-back window of spreads. |
-| `num_std` | `f64`   | none    | `> 0`       | `spread_bollinger_bands.rs:82` | Band width in standard deviations. Bad parameters error with `Error::InvalidPeriod`. |
+| `num_std` | `f64`   | none    | `> 0`       | `spread_bollinger_bands.rs:82` | Band width in standard deviations of the spread. |
 
 ## Inputs / Outputs
 
@@ -62,9 +62,8 @@ In Python `update(a, b)` returns a `(middle, upper, lower, percent_b)` tuple and
 
 ## Warmup
 
-`warmup_period() == period`. The unit test `accessors_and_metadata` pins
-`warmup_period() == 20` for `period = 20`; `warmup_returns_none` pins the first
-`Some` at the `period`-th pair.
+`warmup_period() == period`, counted in pairs. A pair in which one price is missing does not
+count.
 
 ## Edge cases
 
@@ -170,4 +169,4 @@ rather than a single price.
 
 - [Indicator-SpreadHurst](/Indicators/Indicator-SpreadHurst) — confirm the spread mean-reverts.
 - [Indicator-PairSpreadZScore](/Indicators/Indicator-PairSpreadZScore) — z-score timing on the spread.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All price statistics](/Indicators-Overview#price-statistics)

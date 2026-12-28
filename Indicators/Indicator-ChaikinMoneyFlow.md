@@ -1,4 +1,4 @@
-# ChaikinMoneyFlow
+# Chaikin Money Flow (CMF)
 
 > Chaikin Money Flow (CMF) — the ratio of money-flow volume to total
 > volume over a rolling window, bounded to `[−1, +1]`.
@@ -45,11 +45,8 @@ use wickra::{Indicator, ChaikinMoneyFlow, Candle};
 const _: fn(&mut ChaikinMoneyFlow, Candle) -> Option<f64> = <ChaikinMoneyFlow as Indicator>::update;
 ```
 
-`ChaikinMoneyFlow` is a **candle-input** indicator: it reads `high`, `low`,
-`close` and `volume`. In Python the streaming `update` accepts a 6-tuple or a
-dict; the batch helper takes `high`, `low`, `close`, `volume` numpy arrays.
-Node and WASM expose `update(high, low, close, volume)` and the matching
-`batch`.
+Where the close lies between low and high decides the sign, the volume the weight.
+[Signatures](/Conventions#signatures): high, low, close, volume.
 
 ## Warmup
 
@@ -153,4 +150,4 @@ matches the standard definition (StockCharts).
 - [Indicator-Adl](/Indicators/Indicator-Adl) — the cumulative line CMF is built on.
 - [Indicator-ChaikinOscillator](/Indicators/Indicator-ChaikinOscillator) — the
   EMA-difference oscillator on the ADL.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All volume indicators](/Indicators-Overview#volume)

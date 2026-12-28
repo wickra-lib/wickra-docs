@@ -187,4 +187,4 @@ originate with J. Peter Steidlmayer's Market Profile work at the CBOT (1980s).
 
 - [Indicator-ValueArea](/Indicators/Indicator-ValueArea) — POC / VAH / VAL from this distribution.
 - [Indicator-TpoProfile](/Indicators/Indicator-TpoProfile) — the time-based (volume-agnostic) profile.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All market-profile indicators](/Indicators-Overview#market-profile)

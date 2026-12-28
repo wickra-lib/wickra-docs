@@ -1,4 +1,4 @@
-# TtmTrend
+# TTM Trend
 
 > TTM Trend — John Carter's bar-coloring filter: is the close above or below the
 > average of recent median prices?
@@ -49,11 +49,8 @@ use wickra::{Candle, Indicator, TtmTrend};
 const _: fn(&mut TtmTrend, Candle) -> Option<f64> = <TtmTrend as Indicator>::update;
 ```
 
-The indicator reads only the high, low and close, so the batch bindings take
-those three columns. Node: `update(high, low, close)` / `batch(h[], l[], c[])`.
-Python: `update(candle)` (a full candle object) / `batch(high, low, close)` →
-`array.array('d')` (`NaN` for warmup). Node returns `number | null` /
-`Array<number>` with `NaN`.
+High and low make up the median that is averaged, the close is what is compared with it.
+[Signatures](/Conventions#signatures): high, low, close.
 
 ## Warmup
 
@@ -69,7 +66,7 @@ by `accessors_and_metadata` (`warmup_period() == 6`) and `warmup_then_emits`.
   holds median and close both at `10`; the close is *not strictly above* the
   reference, so the bar is `-1`. The comparison is strict `>`.
 - **Reset.** `reset_clears_state` clears the inner SMA.
-- **Streaming/batch:** `batch_equals_streaming`.
+- [Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Examples
 
@@ -179,4 +176,4 @@ John Carter, *Mastering the Trade*, 2005 — the TTM Trend bar-coloring system.
 
 - [Indicator-SuperTrend](/Indicators/Indicator-SuperTrend) — another trend on/off filter, ATR-banded.
 - [Indicator-TrendLabel](/Indicators/Indicator-TrendLabel) — a regime label from a different construction.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All trend indicators](/Indicators-Overview#trend-directional)

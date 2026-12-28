@@ -1,4 +1,4 @@
-# Vortex
+# Vortex Indicator (VI)
 
 > Vortex Indicator — a pair of oscillators (`VI+`, `VI−`) whose crossings
 > identify the start of a new trend.
@@ -37,11 +37,11 @@ down-trend.
 |----------|---------|---------------|-------------|-------------|
 | `period` | `usize` | `14` (Python) | `>= 1`      | Summation window. `0` errors with `Error::PeriodZero`. |
 
-The Python binding defaults `period` to `14`.
+Python defaults to `period = 14`.
 
 ## Inputs / Outputs
 
-From `crates/wickra-core/src/indicators/vortex.rs`:
+Source: `vortex.rs`.
 
 ```rust
 use wickra::{Indicator, Vortex, Candle, VortexOutput};
@@ -71,7 +71,7 @@ then needs `period` triples — the first output lands on input
 - **Non-negative.** Both `VI+` and `VI−` are sums of absolute values over
   a non-negative range, so neither is ever negative
   (`outputs_are_non_negative` pins this).
-- **Candle validation.** `Candle::new` rejects invalid bars upstream.
+- **Bad bars** [never arrive](/Conventions#invalid-input).
 - **Reset.** `vortex.reset()` clears the previous bar, the window and the
   three running sums.
 
@@ -102,8 +102,7 @@ Some(VortexOutput { plus: 1.6, minus: 0.4 })
 ```
 
 Over the two formed bars `Σ VM+ = 8`, `Σ VM− = 2`, `Σ TR = 5`, giving
-`VI+ = 1.6` and `VI− = 0.4`. This matches the `reference_values` test in
-`crates/wickra-core/src/indicators/vortex.rs`.
+`VI+ = 1.6` and `VI− = 0.4`, which the `reference_values` test asserts as well.
 
 ### Python
 
@@ -153,4 +152,4 @@ definition here follows their original.
 - [Indicator-Adx](/Indicators/Indicator-Adx) — Wilder's directional system.
 - [Indicator-Atr](/Indicators/Indicator-Atr) — the true range
   Vortex normalises against.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All trend indicators](/Indicators-Overview#trend-directional)

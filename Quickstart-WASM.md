@@ -1,6 +1,11 @@
+---
+title: "WASM quickstart — wasm-pack, wickra-wasm in the browser"
+description: "Run technical indicators in the browser: npm install wickra-wasm for a bundler, wasm-pack build --target web without one, then stream RSI and MACD."
+---
+
 # Quickstart: WASM
 
-> **Verified against the Rust reference.** Every one of Wickra's 515 indicators is replayed through all 10 languages and checked bit-for-bit against the Rust core's golden fixtures in CI — the math here is provably identical to every other binding ([how](FAQ#do-all-the-language-bindings-compute-the-same-values)).
+> **The browser computes what Rust computes.** `tests/golden.test.js` runs the WebAssembly build under Node against the Rust core's golden fixtures in CI ([tolerances](FAQ#do-all-the-language-bindings-compute-the-same-values)).
 
 A five-minute tour of the Wickra WASM binding. The same Rust core that
 powers the Python, Node.js, and Rust APIs is compiled to WebAssembly with
@@ -16,8 +21,9 @@ The published package is `wickra-wasm` on npm:
 npm install wickra-wasm
 ```
 
-The npm package is built for the bundler target, so it works directly with
-Webpack, Vite, Rollup, and similar toolchains.
+The npm package is built for the bundler target: its entry module imports the
+`.wasm` file, which webpack 5 resolves with `experiments.asyncWebAssembly` and
+Vite with `vite-plugin-wasm`.
 
 ## Build from source
 
@@ -58,19 +64,20 @@ With a `--target web` build, import the generated module directly:
 
 `init()` must be awaited once before any indicator is constructed — it fetches
 and instantiates the WebAssembly binary. After that the API mirrors the other
-bindings.
+bindings. Only the `web` target has it: the npm package is the bundler build,
+which the bundler instantiates on import, and exports the classes alone.
 
 ## Streaming
 
-```javascript
-import init, { RSI } from "wickra-wasm";
+From here on the samples use the npm package:
 
-await init();
+```javascript
+import { RSI } from "wickra-wasm";
 
 const rsi = new RSI(14);
 for (const price of liveFeed) {
-  const value = rsi.update(price);    // number, or null/undefined during warmup
-  if (value != null && value > 70) {
+  const value = rsi.update(price);    // number, or undefined during warmup
+  if (value !== undefined && value > 70) {
     console.log("overbought");
   }
 }
@@ -82,8 +89,8 @@ recomputing history on each tick.
 
 ## Multi-output indicators
 
-Several indicators return a structured object from `update` (or `null` during
-warmup). The full list and their field names:
+Indicators with several outputs return an object from `update` (`undefined` during
+warmup). The best-known ones and their field names:
 
 | Indicator           | `update` return shape                            |
 |---------------------|--------------------------------------------------|
@@ -97,14 +104,12 @@ warmup). The full list and their field names:
 | `SuperTrend`        | `{ value, direction }`                           |
 
 ```javascript
-import init, { MACD } from "wickra-wasm";
-
-await init();
+import { MACD } from "wickra-wasm";
 
 const macd = new MACD(12, 26, 9);
-let last = null;
+let last;
 for (let i = 0; i < 40; i++) {
-  last = macd.update(100 + i * 0.5);  // null during warmup, else { macd, signal, histogram }
+  last = macd.update(100 + i * 0.5);  // undefined during warmup, else { macd, signal, histogram }
 }
 console.log(last);
 ```
@@ -135,20 +140,12 @@ new SMA(20).batchInto(prices, out);           // exact, into a reused buffer
 new EMA(20).batchFastInto(prices, out);
 ```
 
-The fast batch runs a SIMD kernel where the indicator has one (moving
-averages, RSI, ATR, MACD and MACDFIX, Bollinger Bands, the Chaikin oscillator, skewness,
-Pearson correlation and more). The kernel reassociates the arithmetic, so each
-value agrees with the exact batch to within a few units in the last place
-rather than bit for bit; `NaN` placement and length are identical, and the
-result is the same on every platform. Where an indicator has no kernel, the
-fast batch is the exact batch. Keep the exact batch wherever you compare
-against streaming bit for bit; reach for the fast one when throughput is the
-point. See [Streaming vs Batch](Streaming-vs-Batch#the-opt-in-fast-batch).
+For a long backfill before the first chart frame `batchFast` pays off; a chart that must match the streaming values exactly keeps `batch` ([trade-off](Streaming-vs-Batch#the-opt-in-fast-batch)).
 
 ## Errors
 
-Unlike the Node binding (whose constructors clamp pathological values), the
-WASM binding's constructors throw a JavaScript error for invalid parameters:
+A constructor throws a JavaScript `Error` for an invalid parameter, with the
+message of the Rust core:
 
 ```javascript
 try {
@@ -176,4 +173,4 @@ wasm-pack build bindings/wasm --target web --release --features panic-hook
   entry point.
 - [Indicators Overview](Indicators-Overview) — every indicator and its
   parameters.
-- Source: <https://github.com/wickra-lib/wickra>
+- Source: [`bindings/wasm`](https://github.com/wickra-lib/wickra/tree/main/bindings/wasm)

@@ -1,4 +1,8 @@
-# GarmanKlassVolatility
+---
+title: "Garman-Klass Volatility — Formula & Code in Python, Rust"
+---
+
+# Garman-Klass Volatility
 
 > OHLC realised-volatility estimator. ~7.4× more statistically efficient
 > than close-to-close stddev under driftless GBM, but biased when overnight
@@ -42,9 +46,8 @@ and is handled by the `max(·, 0)` clamp on the rolling mean.
 | `period`          | `usize` | `20`    | `>= 1`     | `GarmanKlassVolatility::new` (`garman_klass.rs:74`) |
 | `trading_periods` | `usize` | `252`   | `>= 1`     | `garman_klass.rs:74` |
 
-Either parameter `== 0` returns [`Error::PeriodZero`]. Python defaults come
-from `#[pyo3(signature = (period=20, trading_periods=252))]`; the Node
-constructor takes both arguments explicitly.
+Python's `(20, 252)` is a month of daily bars, annualised. Set `trading_periods` to `1` for
+the volatility per bar; `0` is [`PeriodZero`](/Conventions#errors).
 
 ## Inputs / Outputs
 
@@ -54,18 +57,13 @@ use wickra::{Indicator, GarmanKlassVolatility, Candle};
 const _: fn(&mut GarmanKlassVolatility, Candle) -> Option<f64> = <GarmanKlassVolatility as Indicator>::update;
 ```
 
-- **Python.** `update(candle)` returns `float | None`;
-  `batch(open, high, low, close)` returns an `array.array('d')` with
-  `NaN` warmup.
-- **Node.** `update(open, high, low, close)` returns `number | null`;
-  `batch(open, high, low, close)` returns an `Array<number>` with `NaN`
-  warmup.
+[Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
 `warmup_period()` returns `period`; the first output lands on bar `period`
-(index `period − 1`). Pinned by `first_emission_at_warmup_period`
-(period 5: bars 1–4 return `None`, bar 5 emits).
+(index `period − 1`). No bar is spent on a previous close: each sample is taken inside one
+bar.
 
 ## Edge cases
 
@@ -150,5 +148,5 @@ stddev by combining the high-low range with the open-to-close body:
   OHLC alternative.
 - [YangZhangVolatility](/Indicators/Indicator-YangZhangVolatility) — adds overnight
   variance; recommended for data with gaps.
-- [HistoricalVolatility](/Indicators/Indicator-HistoricalVolatility) — close-to-close
-  baseline.
+- [HistoricalVolatility](/Indicators/Indicator-HistoricalVolatility) — closes only, but it
+  sees the gaps between bars.

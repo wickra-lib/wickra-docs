@@ -17,6 +17,17 @@
 | Warmup period       | `period`                                                             |
 | Interpretation      | `> 1.5` solid; `> 2` strong; `< 1` losing                            |
 
+## When to use it
+
+Use the profit factor as the first sanity check of a backtest: gross gains
+divided by gross losses over the window. Above 1 the strategy made more than it
+lost; 1.5 to 2 is a solid edge; well above 3 over a long sample is rare enough
+to suspect overfitting or too few trades. It ignores how the gains are spread
+over time, so read it with a risk-adjusted measure. The
+[gain/loss ratio](/Indicators/Indicator-GainLossRatio) averages instead of summing, the
+[Omega ratio](/Indicators/Indicator-OmegaRatio) generalises it to any threshold, and the
+[Kelly criterion](/Indicators/Indicator-KellyCriterion) turns the same numbers into a stake.
+
 ## Formula
 
 ```

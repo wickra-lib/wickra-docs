@@ -1,4 +1,4 @@
-# AtrRatchet
+# ATR Ratchet Stop (Kaufman)
 
 > Perry Kaufman's time-based volatility stop — it tightens by a fixed fraction of
 > ATR **every bar**, so a stalled trade is squeezed out even in a flat market.
@@ -10,10 +10,10 @@
 | Family | Trailing Stops |
 | Input type | `Candle` (high / low / close) |
 | Output type | `AtrRatchetOutput { value, direction }` |
-| Output range | `value` in price units; `direction` ∈ {−1, +1} |
+| Output range | [stop price and side](/Conventions#flipping-stops) |
 | Default parameters | `(atr_period = 14, start_mult = 4.0, increment = 0.1)` |
 | Warmup period | `atr_period` |
-| Interpretation | `direction > 0` long (stop below price); flip = exit/reverse. |
+| Interpretation | A flip without an adverse move means the trade ran out of time. |
 
 ## Formula
 
@@ -35,7 +35,7 @@ hit. The initial `start_mult · ATR` distance gives the trade room at entry. Sou
 |--------------|---------|---------|-------------|--------|-------------|
 | `atr_period` | `usize` | `14`    | `>= 1`      | `atr_ratchet.rs:62` | ATR window. `0` errors with `Error::PeriodZero`. |
 | `start_mult` | `f64`   | `4.0`   | `> 0`, finite | `atr_ratchet.rs:62` | Initial stop distance in ATR multiples. |
-| `increment`  | `f64`   | `0.1`   | `> 0`, finite | `atr_ratchet.rs:62` | ATR fraction added to the stop each bar. Non-positive errors with `Error::NonPositiveMultiplier`. |
+| `increment`  | `f64`   | `0.1`   | `> 0`, finite | `atr_ratchet.rs:62` | ATR fraction added to the stop each bar. Like `start_mult`, it must be a [positive multiplier](/Conventions#errors). |
 
 `params()` returns `(atr_period, start_mult, increment)`; `value` returns the
 current output if ready.
@@ -51,10 +51,8 @@ const _: fn(&mut AtrRatchet, Candle) -> Option<AtrRatchetOutput> =
     <AtrRatchet as Indicator>::update;
 ```
 
-A `Candle` in, an `Option<AtrRatchetOutput>` out. The Python binding returns a
-`(value, direction)` tuple from `update` and an `(n, 2)` array from `batch(high,
-low, close)`; Node returns `{ value, direction }` and a flat `Float64Array` of
-length `n*2`; WASM mirrors the object with camelCase keys.
+Only the close is compared with the stop; high and low enter through the ATR.
+[Signatures](/Conventions#signatures): high, low, close.
 
 ## Warmup
 
@@ -67,8 +65,6 @@ length `n*2`; WASM mirrors the object with camelCase keys.
   (`uptrend_keeps_stop_below_price` pins this).
 - **Stall → forced exit.** A long trade that goes flat is eventually overtaken by
   the creeping stop and flips short (`stall_eventually_triggers_flip` pins this).
-- **Finiteness.** `Candle::new` rejects non-finite fields, so no in-method guard
-  is needed.
 - **Reset.** `r.reset()` clears the ATR, the trend state and the last value
   (`reset_clears_state`).
 
@@ -136,8 +132,7 @@ for i in 0..60 {
 println!("{last:?}");
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -167,4 +162,4 @@ ratchet / time-based volatility stop.
 - [Indicator-Chandelier Exit](/Indicators/Indicator-ChandelierExit) — ATR stop off the recent extreme.
 - [Indicator-AtrTrailingStop](/Indicators/Indicator-AtrTrailingStop) — classic ATR trailing stop.
 - [Indicator-Psar](/Indicators/Indicator-Psar) — parabolic accelerating stop.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All trailing stops](/Indicators-Overview#trailing-stops)

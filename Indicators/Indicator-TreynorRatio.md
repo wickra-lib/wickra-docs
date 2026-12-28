@@ -14,7 +14,7 @@
 | Input type          | `(f64, f64)` — (asset return, benchmark return) pair per update      |
 | Output type         | `f64`                                                                |
 | Output range        | unbounded                                                            |
-| Default parameters  | `period`, `risk_free_per_period` both required                       |
+| Default parameters  | none but Python's `risk_free = 0.0`                                  |
 | Warmup period       | `period`                                                             |
 | Interpretation      | Excess return per unit of market-risk exposure                        |
 

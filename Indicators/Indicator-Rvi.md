@@ -1,4 +1,4 @@
-# RVI
+# Relative Vigor Index (RVI)
 
 > Relative Vigor Index — John Ehlers' ratio of intra-bar drive
 > `(close − open)` to intra-bar range `(high − low)`, each first smoothed
@@ -47,9 +47,8 @@ built in.
 |----------|---------|---------|------------|--------|
 | `period` | `usize` | `10`    | `>= 1`     | `Rvi::new` (`rvi.rs:59`) |
 
-`period == 0` returns [`Error::PeriodZero`]. Python default comes from
-`#[pyo3(signature = (period=10))]`; the Node constructor takes `period`
-explicitly. The public class is `RVI` in both bindings.
+Python defaults to 10 bars. The bindings' `RVI` is this vigor index; the volatility index
+of the same abbreviation is [`RVIVolatility`](/Indicators/Indicator-RviVolatility).
 
 ## Inputs / Outputs
 
@@ -61,12 +60,7 @@ const _: fn(&mut Rvi, Candle) -> Option<f64> = <Rvi as Indicator>::update;
 
 Uses all four OHLC fields.
 
-- **Python.** `update(candle)` returns `float | None`;
-  `batch(open, high, low, close)` returns an `array.array('d')` with
-  `NaN` warmup.
-- **Node.** `update(open, high, low, close)` returns `number | null`;
-  `batch(open, high, low, close)` returns an `Array<number>` with `NaN`
-  warmup.
+[Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 

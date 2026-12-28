@@ -1,4 +1,4 @@
-# ThreeLineStrike
+# Three Line Strike Candlestick Pattern
 
 > Four-bar pattern: three candles marching in one direction (a
 > three-soldiers / three-crows run) followed by a fourth, opposite-colour
@@ -14,8 +14,19 @@
 | Output type | `f64` — `+1.0` bullish, `-1.0` bearish, `0.0` otherwise |
 | Output range | `{-1.0, 0.0, +1.0}` |
 | Default parameters | none — `ThreeLineStrike::new()` |
-| Warmup period | `4` (first three bars always `0.0`) |
+| Warmup period | `4` (`None` before) |
 | Interpretation | Classically a *continuation*; the strike is a one-bar pullback |
+
+## When to use it
+
+Use the three line strike as context, not as a standalone signal. Three candles
+march one way — a [three white soldiers or three black crows](/Indicators/Indicator-ThreeSoldiersOrCrows)
+run — and a fourth candle opens beyond the third and closes back past the first
+one's open, erasing the whole run in a bar. The classical reading is
+continuation: the strike is a one-bar shake-out and the trend resumes. Modern
+tests of that edge disagree, so confirm with the bars that follow. The sign
+gives the direction of the original run. [Rising three methods](/Indicators/Indicator-RisingThreeMethods)
+is the gentler continuation pattern of the same idea.
 
 ## Formula
 
@@ -30,8 +41,7 @@ Bearish (-1.0): the mirror — three falling red candles struck by a green
 
 The sign follows the three-candle run, not the strike candle: a bullish
 three-line strike (`+1.0`) is read as bullish continuation despite the red
-fourth bar. Thresholds are geometric, not TA-Lib rolling averages. See
-`crates/wickra-core/src/indicators/three_line_strike.rs`.
+fourth bar. Source: `three_line_strike.rs`.
 
 ## Parameters
 
@@ -50,16 +60,11 @@ use wickra::{Indicator, ThreeLineStrike, Candle};
 const _: fn(&mut ThreeLineStrike, Candle) -> Option<f64> = <ThreeLineStrike as Indicator>::update;
 ```
 
-- **Always emits a value.** Never `None`; warmup and no-match bars return `0.0`.
-- **Node.** `update(open, high, low, close)` → `number`; `batch(open, high, low,
-  close)` → `Array<number>`.
-- **Python.** `update(candle)` → `float`; `batch(open, high, low, close)` → 1-D
-  `array.array('d')` (`0.0` on warmup / no-match).
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 4`. The first three bars return `0.0`
-(`first_three_bars_return_zero`, `accessors_and_metadata`).
+`warmup_period() == 4`; `None` before that.
 
 ## Edge cases
 
@@ -69,7 +74,7 @@ const _: fn(&mut ThreeLineStrike, Candle) -> Option<f64> = <ThreeLineStrike as I
 - **Both directions.** Bullish and bearish variants are pinned by
   `bullish_three_line_strike_is_plus_one` and
   `bearish_three_line_strike_is_minus_one`.
-- **Reset.** `reset()` clears the three-bar cache (`reset_clears_state`).
+- **Reset** clears the three cached bars.
 
 ## Examples
 
@@ -91,9 +96,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-Some(0.0)
-Some(0.0)
-Some(0.0)
+None
+None
+None
 Some(1.0)
 ```
 
@@ -112,7 +117,7 @@ h = np.array([11.1, 12.1, 13.1, 13.6])
 l = np.array([9.9,  10.4, 11.4, 9.4])
 c = np.array([11.0, 12.0, 13.0, 9.5])
 
-print(ta.ThreeLineStrike().batch(o, h, l, c))  # [0. 0. 0. 1.]
+print(ta.ThreeLineStrike().batch(o, h, l, c))  # nan, nan, nan, 1.0
 ```
 
 ### Node
@@ -161,7 +166,7 @@ for bar in candle_stream {
 
 ## References
 
-- Steve Nison, *Japanese Candlestick Charting Techniques* (1991).
+- [Nison, 1991](/Conventions#books)
 
 ## See also
 
@@ -169,4 +174,4 @@ for bar in candle_stream {
   strike acts on.
 - [RisingThreeMethods](/Indicators/Indicator-RisingThreeMethods) — a cleaner continuation
   pattern.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All candlestick patterns](/Indicators-Overview#candlestick-patterns)

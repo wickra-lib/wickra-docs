@@ -10,12 +10,23 @@
 | Field | Value |
 |-------|-------|
 | Family | Risk / Performance |
-| Input type | `f64` — one equity-curve sample per update |
+| Input type | `f64`, account equity |
 | Output type | `f64` — non-negative fraction of peak |
 | Output range | `[0, 1)` (`0.05` ≈ 5 % mean episode depth) |
 | Default parameters | `period` required |
 | Warmup period | `period` |
 | Interpretation | Average worst depth across separate drawdowns in the window |
+
+## When to use it
+
+Use the average drawdown to set expectations for an equity curve: how deep does
+a typical losing stretch go, rather than the worst one? Where
+[maximum drawdown](/Indicators/Indicator-MaxDrawdown) is a single number dominated by one bad
+episode, this averages the worst depth of every episode in the window, so it
+describes what an investor will live through repeatedly. Read it with the
+[drawdown duration](/Indicators/Indicator-DrawdownDuration) for how long those stretches last,
+and with the [Pain Index](/Indicators/Indicator-PainIndex) or [Ulcer Index](/Indicators/Indicator-UlcerIndex)
+when depth and duration should count together.
 
 ## Formula
 
@@ -109,7 +120,7 @@ Output:
 
 ```
 [None, None, None, Some(0.25)]
-Some(Some(0.15))
+Some(Some(0.15000000000000002))
 ```
 
 The first three samples are warmup (`None`); `out[3] = 0.25` matches the
@@ -193,4 +204,4 @@ for equity in equity_feed {
 - [MaxDrawdown](/Indicators/Indicator-MaxDrawdown) — single worst depth.
 - [UlcerIndex](/Indicators/Indicator-UlcerIndex) — RMS of the under-water series.
 - [DrawdownDuration](/Indicators/Indicator-DrawdownDuration) — time spent under water.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All risk indicators](/Indicators-Overview#risk-performance)

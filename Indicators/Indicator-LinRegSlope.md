@@ -1,4 +1,4 @@
-# LinRegSlope
+# Linear Regression Slope (LinRegSlope)
 
 > Linear Regression Slope — the slope of a rolling ordinary-least-squares
 > fit over the last `period` prices.
@@ -31,9 +31,8 @@ zero when it is ranging. This is TA-Lib's `LINEARREG_SLOPE`.
 
 ## Parameters
 
-`period` — the regression window. Must be at least `2` (a line needs two
-points). The Python binding defaults it to `14`; the Rust and Node
-constructors require it explicitly.
+`period`: over how many bars the slope is measured. Python's default is `14`, the minimum
+everywhere is `2`.
 
 ## Inputs / Outputs
 
@@ -45,8 +44,9 @@ use wickra::{Indicator, LinRegSlope};
 const _: fn(&mut LinRegSlope, f64) -> Option<f64> = <LinRegSlope as Indicator>::update;
 ```
 
-`LinRegSlope` is a **scalar** indicator: it consumes one `f64` price per step.
-Because `Input = f64` it can sit inside a [`Chain`](/Indicator-Chaining).
+It takes the slope of whatever you feed it. In a [`Chain`](/Indicator-Chaining) behind an
+OBV it answers whether volume is still flowing in.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -55,8 +55,7 @@ window holds a full `period` prices — on input index `period − 1`.
 
 ## Edge cases
 
-- **`period < 2`.** Rejected at construction — a regression line is undefined
-  for fewer than two points.
+- **`period = 1`** is an [`InvalidPeriod`](/Conventions#errors).
 - **Perfect line.** Fed a series rising by a fixed step, the slope is exactly
   that step (`perfect_line_returns_its_step` pins this).
 - **Constant series.** A flat input returns a slope of `0`.
@@ -144,4 +143,4 @@ TA-Lib's `LINEARREG_SLOPE`.
   endpoint of the same rolling fit.
 - [Indicator-Mom](/Indicators/Indicator-Mom) — raw price-difference
   momentum, the unsmoothed cousin.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All price statistics](/Indicators-Overview#price-statistics)

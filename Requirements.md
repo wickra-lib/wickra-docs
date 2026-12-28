@@ -1,4 +1,5 @@
 ---
+title: "Requirements — Rust, Python, Node.js, C#, Go, Java, R"
 description: "Minimum toolchains for every Wickra binding — Rust, Python, Node.js, WASM, C, C++, C#, Go, Java and R — to use the published packages or build from source."
 ---
 
@@ -14,7 +15,7 @@ the published package, and what extra you need to **build from source**.
 | Language    | Package / distribution                | Minimum supported            | Tested in CI                       |
 | ----------- | ------------------------------------- | ---------------------------- | ---------------------------------- |
 | **Rust**    | crates.io — `wickra`                  | **1.86** (MSRV)              | stable, Linux · macOS · Windows    |
-| **Python**  | PyPI — `wickra` (abi3 wheel)          | **3.9**                      | 3.9 · 3.10 · 3.11 · 3.12 · 3.13 × 3 OS |
+| **Python**  | PyPI — `wickra` (abi3 wheel)          | **3.9**                      | 3.9 · 3.11 · 3.12 · 3.13 × 3 OS    |
 | **Node.js** | npm — `wickra` (N-API 8, prebuilt)    | **22**                       | 22 · 24 (active LTS) × 3 OS        |
 | **WASM**    | npm — `wickra-wasm`                   | any modern JS engine         | browsers · Node.js · Deno · Bun    |
 | **C**       | `wickra.h` + library (each release)   | **C99** compiler             | smoke + archetype ctests × 3 OS    |
@@ -22,7 +23,7 @@ the published package, and what extra you need to **build from source**.
 | **C#**      | NuGet — `Wickra`                      | **.NET 8** (`net8.0`)        | net8.0 × 3 OS                      |
 | **Go**      | module — `wickra-lib/wickra-go/v2`    | **Go 1.23**                  | 1.23+ × 3 OS (cgo)                 |
 | **Java**    | Maven Central — `org.wickra:wickra`   | **Java 22** (FFM / Panama)   | built on JDK 25 LTS, target 22     |
-| **R**       | source package                        | **R ≥ 4.1**                  | —                                  |
+| **R**       | r-universe — `wickra`                 | **R ≥ 4.1**                  | release R × 3 OS                   |
 
 "Minimum supported" is the floor declared in the binding's manifest (Rust
 `rust-version`, Python `requires-python`, Node `engines`, C# `TargetFramework`,
@@ -116,5 +117,5 @@ compile a binding yourself:
 ## See also
 
 - [Quickstart pages](Quickstart-Rust) — a five-minute tour per language.
-- [Indicators overview](Indicators-Overview) — the full catalogue.
+- [Indicators overview](Indicators-Overview) — what you get once it is installed.
 - Source and releases: <https://github.com/wickra-lib/wickra>

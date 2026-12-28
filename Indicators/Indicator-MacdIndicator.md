@@ -1,4 +1,4 @@
-# MacdIndicator
+# Moving Average Convergence Divergence (MACD)
 
 > Moving Average Convergence Divergence — the difference of two EMAs, with
 > a third EMA on top as the signal line.
@@ -75,7 +75,7 @@ a `{ macd, signal, histogram }` object (or `null` during warmup).
 
 ## Warmup
 
-`warmup_period()` returns `slow + signal − 1`. The slow EMA seeds at
+`warmup_period()` is `slow + signal − 1`. The slow EMA seeds at
 input `slow`; from that point onward the signal EMA starts receiving
 `macd` values, and needs `signal − 1` further inputs to seed itself.
 For the classic `(12, 26, 9)` configuration this gives `26 + 9 − 1 = 34`
@@ -88,8 +88,8 @@ the unit test `first_emission_matches_warmup_period`.
   approaches `0`; with no movement in `macd`, the signal EMA also
   approaches `0`, and so does the histogram. The Rust test
   `constant_series_yields_zero_macd_eventually` pins this.
-- **Non-finite input.** `update(NaN)` or `update(±∞)` returns the
-  previously emitted `MacdOutput` without advancing any internal EMA.
+- **NaN or infinity** [is skipped](/Conventions#invalid-input) by all three EMAs, so MACD
+  and signal keep belonging to the same bar.
 - **Reset.** `reset()` resets all three EMAs and clears `last`. The next
   `warmup_period()` calls return `None` again.
 

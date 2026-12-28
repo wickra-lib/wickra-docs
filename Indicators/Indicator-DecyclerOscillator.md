@@ -15,7 +15,7 @@
 | Output type         | `f64`                                                                  |
 | Output range        | unbounded; centred near zero                                           |
 | Default parameters  | `fast`, `slow` both required (typical `(10, 30)`)                      |
-| Warmup period       | `2` (uses input directly until both decyclers fill)                    |
+| Warmup period       | `1` (`0` for the first two bars)                                       |
 | Interpretation      | `> 0` cycle-band above trend; `< 0` below; zero-cross signals shift    |
 
 ## Formula
@@ -43,15 +43,13 @@ must be strictly less than slow period" }` if `fast >= slow`.
 
 ## Inputs / Outputs
 
-`Indicator<Input = f64, Output = f64>`. Python:
-`DecyclerOscillator(fast, slow).batch(prices)` returns a 1-D
-`array.array('d')`. Node: same shape; `update(value)` returns `number`.
+A difference of two lines on the price scale, so its size grows with the price.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
-`warmup_period() == 2`. Both inner Decyclers use the pass-through-
-input initial condition for the first 2 bars; from bar 3 the
-recursions run.
+`warmup_period() == 1`. Both inner Decyclers hand the first two inputs through, so their
+difference is `0` there; from bar 3 the recursions run.
 
 ## Edge cases
 
@@ -144,8 +142,7 @@ for px in price_stream {
 
 ## References
 
-- John F. Ehlers, *Cycle Analytics for Traders*, Wiley (2013),
-  ch. 4 — Decycler difference construction.
+- [Ehlers, 2013](/Conventions#books), ch. 4 — Decycler difference construction.
 
 ## See also
 

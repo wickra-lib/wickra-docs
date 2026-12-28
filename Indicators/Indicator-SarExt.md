@@ -1,4 +1,4 @@
-# SarExt
+# Parabolic SAR Extended (SAREXT)
 
 > Parabolic SAR Extended (`SAREXT`) — Wilder's Parabolic SAR with a start value,
 > a reversal offset, independent long/short acceleration, and a **signed** output.
@@ -14,6 +14,17 @@
 | Default parameters | Wilder's `(0.02, 0.02, 0.20)` both directions, no start value or offset |
 | Warmup period | `2` (the first candle only seeds the trend) |
 | Interpretation | A trailing stop whose **sign** is the position: positive (below price) in a long, negative (above price) in a short. |
+
+## When to use it
+
+Use the extended Parabolic SAR as a stop-and-reverse system with control over
+both sides. It is J. Welles Wilder's trailing stop — it ratchets toward price and
+accelerates the longer a trend runs, and flips when price touches it — with a
+start value, an offset at each reversal, separate acceleration for long and
+short trends, and a signed output: positive while long, negative while short.
+The sign is the position and the absolute value is the stop. The standard
+[Parabolic SAR](/Indicators/Indicator-Psar) uses one acceleration for both sides, and
+[SuperTrend](/Indicators/Indicator-SuperTrend) trails by an ATR multiple instead.
 
 ## Formula
 
@@ -94,11 +105,9 @@ use wickra::{Indicator, SarExt, Candle};
 const _: fn(&mut SarExt, Candle) -> Option<f64> = <SarExt as Indicator>::update;
 ```
 
-`SarExt` is a **candle-input** indicator that reads `high` and `low`. In Python
-the constructor takes the eight parameters with defaults (so `wickra.SarExt()`
-gives the Wilder configuration); `update` accepts a candle and `batch` the
-`high`/`low`/`close` columns. Node and WASM expose `update(high, low, close)` and
-the matching `batch`.
+In Python all eight constructor parameters have defaults, so `wickra.SarExt()` gives the
+Wilder configuration. The stop is computed from high and low; a close is passed as well but
+has no influence. [Signatures](/Conventions#signatures): high, low, close.
 
 ## Warmup
 
@@ -220,4 +229,4 @@ base SAR; the extended controls match TA-Lib's `SAREXT`.
 
 - [Indicator-Psar](/Indicators/Indicator-Psar) — the classic unsigned Parabolic SAR.
 - [Indicator-SuperTrend](/Indicators/Indicator-SuperTrend) — an ATR-based trailing stop.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All trailing stops](/Indicators-Overview#trailing-stops)

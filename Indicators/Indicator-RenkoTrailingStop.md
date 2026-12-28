@@ -56,10 +56,8 @@ non-finite or non-positive `block_size`.
 
 ## Inputs / Outputs
 
-`Indicator<Input = f64, Output = f64>`. Python:
-`RenkoTrailingStop(block).batch(close)` returns an `array.array('d')`
-without warmup `NaN`s. Node: same shape; `update(close)` returns
-`number`.
+You pass ordinary closes, not Renko bricks: the indicator counts the whole blocks itself.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 

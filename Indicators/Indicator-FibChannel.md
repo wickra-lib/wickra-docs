@@ -48,20 +48,19 @@ const _: fn(&mut wickra::FibChannel, wickra::Candle) -> Option<wickra::FibChanne
   level_1618)` or `None`; `batch(high, low)` → `(n, 4)` `Matrix` (`NaN` warmup).
 - **Node.** `update(high, low)` → `{ base, level618, level1000, level1618 }` or
   `null`; `batch(high, low)` → flat `number[]` length `n*4`.
-- **WASM.** `update(high, low)` → object (same camelCase keys) or `null`.
+- WASM returns the object Node returns.
 
 ## Warmup
 
-`warmup_period() == 3`. Three confirmed pivots are required (two to slope the
-base, one for the width); before that `update` returns `None`. Pinned by tests
-`accessors_and_metadata` and `no_output_before_three_pivots`.
+`warmup_period()` reports `3`, the pivots it takes: two to slope the base line, one for the
+width. The third can be confirmed on the fourth bar at the earliest; until then `update`
+returns `None`.
 
 ## Edge cases
 
 - **Channel levels from three pivots** are exact (test
   `channel_levels_from_three_pivots`).
-- **`reset` clears all state** (test `reset_clears_state`).
-- **Streaming equals batch** (test `batch_equals_streaming`).
+- **Reset** drops base line and width together.
 
 ## Examples
 
@@ -145,7 +144,7 @@ for o, h, l, c, v, ts in candle_feed:
 
 ## References
 
-- Fischer, R. *Fibonacci Applications and Strategies for Traders* (1993).
+- [Fischer, 1993](/Conventions#books)
 
 ## See also
 

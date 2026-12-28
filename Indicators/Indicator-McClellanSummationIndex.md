@@ -1,4 +1,4 @@
-# McClellanSummationIndex
+# McClellan Summation Index
 
 > The McClellan Summation Index — the running cumulative sum of the McClellan
 > Oscillator. Where the oscillator measures breadth *momentum*, the summation index
@@ -9,7 +9,7 @@
 | Item                | Value                                                       |
 |---------------------|-------------------------------------------------------------|
 | Family              | Market Breadth                                              |
-| Input type          | `CrossSection` — the per-symbol state of the whole universe |
+| Input type          | [`CrossSection`](/Conventions#cross-section) |
 | Output type         | `f64` (cumulative; may be negative)                       |
 | Output range        | unbounded; centred on 0                                    |
 | Default parameters  | none (fixed 19/39 smoothing)                              |
@@ -40,8 +40,6 @@ None — inherits the oscillator's fixed 19/39 smoothing. Construct with
 
 ## Inputs / Outputs
 
-`Indicator<Input = CrossSection, Output = f64>`:
-
 ```rust
 use wickra::{CrossSection, Indicator, McClellanSummationIndex};
 
@@ -49,12 +47,8 @@ const _: fn(&mut McClellanSummationIndex, CrossSection) -> Option<f64> =
     <McClellanSummationIndex as Indicator>::update;
 ```
 
-The bindings pass a tick as four equal-length parallel arrays:
-
-- **Python**: `update(change, volume, new_high, new_low)`; `batch(...)` returns a
-  `array.array('d')`.
-- **Node**: `update(change, volume, newHigh, newLow)`; `batch` returns `number[]`.
-- **WASM**: `update(change, volume, newHigh, newLow)` only; flag arrays are numeric.
+It takes the raw universe, not the oscillator's output.
+[Signatures](/Conventions#cross-section): four arrays per tick.
 
 ## Warmup
 
@@ -70,7 +64,7 @@ index is `0.0` on the first tick and defined thereafter (tests
   `accumulates_the_oscillator`, worked values `0 -> -50 -> -117.5`).
 - **Reset.** `reset()` clears both the index and the embedded oscillator, which
   re-seeds on the next tick (test `reset_clears_state`).
-- **Invalid / empty universe.** Rejected at construction by `CrossSection::new`.
+- **An empty universe** is an error.
 
 ## Examples
 
@@ -152,4 +146,4 @@ The Summation Index is the McClellan trend gauge.
 
 - [Indicator-McClellanOscillator](/Indicators/Indicator-McClellanOscillator) — the oscillator
   this index accumulates.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All breadth indicators](/Indicators-Overview#market-breadth)

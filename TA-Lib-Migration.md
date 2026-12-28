@@ -1,4 +1,5 @@
 ---
+title: "TA-Lib migration — talib functions mapped to Wickra"
 description: "Port TA-Lib code to Wickra: a function-by-function lookup table from talib.X(...) to the matching Wickra indicator, with argument-order conventions."
 ---
 
@@ -6,7 +7,9 @@ description: "Port TA-Lib code to Wickra: a function-by-function lookup table fr
 
 A quick lookup table for users porting code from TA-Lib (the C library, or
 its Python binding `talib`) to Wickra. Replace `talib.X(...)` with the
-matching Wickra expression and the rest of your code keeps working.
+matching Wickra expression and the rest of your code keeps working. For a
+side-by-side comparison of the two — API, streaming, speed, install — see
+[Wickra vs TA-Lib](Wickra-vs-TA-Lib).
 
 ## Argument-order conventions
 
@@ -14,7 +17,8 @@ The two libraries take the same numeric arguments but differ in shape:
 
 - **TA-Lib (Python)** is functional and pass-by-array. `talib.RSI(close, n)`
   is a *recompute-everything* call: it walks the entire `close` series each
-  time, even when you only want the latest value.
+  time, even when you only want the latest value. (Its separate Streaming API,
+  `talib.stream`, keeps a handle per indicator instead.)
 - **Wickra** is a state machine. `wickra.RSI(n)` returns an *instance*; you
   call `.batch(close)` for the full series or `.update(price)` one price at
   a time. The same instance, fed one price per minute, drives a live
@@ -25,8 +29,7 @@ Keltner, Donchian, SuperTrend, …) return a tuple from `update` and a `Matrix`
 (one column per output, with `.shape` and `[i, j]` access) from `batch` — no
 NumPy required.
 
-TA-Lib's functions reorder nothing and promise no agreement with a streaming
-path; Wickra's `batch` is bit for bit its `update`. For a backfill where
+Wickra's `batch` is bit for bit its `update`. For a backfill where
 throughput matters more than that, `batch_fast` takes the same arguments and
 runs SIMD kernels within a few units in the last place of `batch` — see
 [Streaming vs Batch](Streaming-vs-Batch#the-opt-in-fast-batch).
@@ -233,5 +236,5 @@ short additions on top of the existing engine.
 - [Indicators Overview](Indicators-Overview) — every Wickra indicator,
   organised by family.
 - [Quickstart: Python](Quickstart-Python) — concrete Python usage.
-- [Streaming vs Batch](Streaming-vs-Batch) — why Wickra is fast at
-  per-tick updates while TA-Lib re-computes the whole series.
+- [Streaming vs Batch](Streaming-vs-Batch) — why one new bar costs the same
+  after ten bars and after ten million.

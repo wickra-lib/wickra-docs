@@ -1,4 +1,4 @@
-# TsfOscillator
+# Time Series Forecast Oscillator (TsfOscillator)
 
 > Time Series Forecast Oscillator — the percentage gap between the close
 > and the one-bar-ahead time-series forecast of the close.
@@ -40,11 +40,8 @@ oscillator is `0`. Source: `crates/wickra-core/src/indicators/tsf_oscillator.rs`
 |----------|---------|---------|------------|--------|
 | `period` | `usize` | `14`    | `>= 2`     | `TsfOscillator::new` (`tsf_oscillator.rs:52`) |
 
-`period < 2` returns [`Error::InvalidPeriod`] — a regression line is
-undefined for fewer than two points (test `rejects_short_period`). Python
-default comes from `#[pyo3(signature = (period=14))]`; the Node constructor
-takes `period` explicitly. The public class is `TsfOscillator` in both
-bindings.
+A line needs two points, so `period = 1` is an [`InvalidPeriod`](/Conventions#errors)
+(`rejects_short_period`). Python's default window is 14.
 
 ## Inputs / Outputs
 
@@ -54,9 +51,7 @@ use wickra::{Indicator, TsfOscillator};
 const _: fn(&mut TsfOscillator, f64) -> Option<f64> = <TsfOscillator as Indicator>::update;
 ```
 
-A single `f64` close in, an `Option<f64>` out (a percentage). Python maps
-this to `float | None` / an `array.array('d')` with `NaN` warmup; Node to
-`number | null` / `Array<number>` with `NaN` warmup.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -94,7 +89,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     // close = 9 → 100·(9 − 12)/9 = −33.33…
     let mut osc = TsfOscillator::new(3)?;
     let out = osc.batch(&[1.0, 2.0, 9.0]);
-    println!("{:?}", out); // [None, None, Some(-33.33333333333333)]
+    println!("{:?}", out); // [None, None, Some(-33.333333333333336)]
     Ok(())
 }
 ```
@@ -102,7 +97,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-[None, None, Some(-33.33333333333333)]
+[None, None, Some(-33.333333333333336)]
 ```
 
 ### Python

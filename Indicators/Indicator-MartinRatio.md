@@ -1,4 +1,4 @@
-# MartinRatio
+# Martin Ratio (Ulcer Performance Index)
 
 > The Ulcer Performance Index — mean return over the Ulcer Index (the RMS of
 > percentage drawdowns).
@@ -10,7 +10,7 @@
 | Family | Risk / Performance |
 | Input type | `f64` (per-period returns) |
 | Output type | `f64` |
-| Output range | unbounded (negative for net-losing windows) |
+| Output range | unbounded; below zero if the window lost money |
 | Default parameters | `(period = 14)` (Python) |
 | Warmup period | `period` |
 | Interpretation | Higher = more return per unit of underwater stress. |
@@ -55,13 +55,14 @@ use wickra::{Indicator, MartinRatio};
 const _: fn(&mut MartinRatio, f64) -> Option<f64> = <MartinRatio as Indicator>::update;
 ```
 
-An `f64` return in, an `Option<f64>` out. Python `update(ret)` / `batch(returns)`
-(NaN warmup); Node `update(ret)` / `batch(returns[])` (null warmup).
+Pass fractional returns. The numerator stays a fraction while the Ulcer Index below it is in
+percent, so typical values are small.
+[Signatures](/Conventions#signatures): one return.
 
 ## Warmup
 
-`warmup_period() == period`. The first value lands once `period` returns are seen
-(`reference_value` exercises the emission at index `period − 1`).
+`warmup_period() == period`. Drawdowns are measured from the highest point inside the window,
+not from an older all-time high.
 
 ## Edge cases
 
@@ -69,9 +70,9 @@ An `f64` return in, an `Option<f64>` out. Python `update(ret)` / `batch(returns)
   Ulcer Index `sqrt(101/3)`, Martin `(0.1/3) / sqrt(101/3)` (`reference_value` pins this).
 - **No drawdown.** A monotonically rising window has a zero Ulcer Index and reports
   `0.0` (`no_drawdown_is_zero` pins this).
-- **Losing window.** A net-losing window gives a negative ratio
-  (`losing_window_is_negative` pins this).
-- **Non-finite input.** A NaN/∞ return is skipped (`ignores_non_finite_input`).
+- **Losing window.** A negative mean return makes the ratio negative
+  (`losing_window_is_negative`).
+- **NaN or infinity** [is skipped](/Conventions#invalid-input).
 - **Reset.** `mr.reset()` clears the window (`reset_clears_state` pins this).
 
 ## Examples
@@ -92,7 +93,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-Some(0.005744817400227442)
+Some(0.005744849896214262)
 ```
 
 ### Python
@@ -128,8 +129,7 @@ for r in daily_returns {
 }
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -143,8 +143,8 @@ Streaming `update` and `batch` are equivalent tick-for-tick
 
 ## Common pitfalls
 
-- **No-drawdown anomaly.** A window that only rises reports `0.0` (undefined), not
-  infinity.
+- **Reading `0.0` as "no return".** It can also mean "no drawdown": an Ulcer Index of zero
+  cannot be divided by, and `0.0` stands in for the result.
 - **Percent scale.** Do not mix Martin values with Sterling/Burke values — the
   denominator units differ (percent vs fraction).
 - **Risk-free omitted.** This rolling form uses the raw mean return; subtract the
@@ -159,5 +159,5 @@ the Ulcer Index and the Ulcer Performance Index (Martin Ratio).
 
 - [Indicator-SterlingRatio](/Indicators/Indicator-SterlingRatio) — average drawdown.
 - [Indicator-BurkeRatio](/Indicators/Indicator-BurkeRatio) — sum of squared drawdowns.
-- [Indicator-SharpeRatio](/Indicators/Indicator-SharpeRatio) — mean over total volatility.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [Indicator-SharpeRatio](/Indicators/Indicator-SharpeRatio) — same numerator, with volatility in place of drawdown.
+- [All risk indicators](/Indicators-Overview#risk-performance)

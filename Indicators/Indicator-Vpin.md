@@ -1,4 +1,4 @@
-# Vpin
+# Volume-Synchronized Probability of Informed Trading (VPIN)
 
 > Volume-Synchronised Probability of Informed Trading — order-flow toxicity from
 > volume-bucketed buy/sell imbalance (Easley, López de Prado & O'Hara, 2012).
@@ -12,7 +12,7 @@
 | Output type | `f64` |
 | Output range | `[0, 1]` |
 | Default parameters | `bucket_volume` (`> 0`) and `num_buckets` (`>= 1`) are required |
-| Warmup period | `num_buckets` (nominal; data-dependent) |
+| Warmup period | `1`; a value needs `num_buckets` full buckets |
 | Interpretation | Near `1` = one-sided, likely-informed (toxic) flow; near `0` = balanced. |
 
 ## Formula
@@ -30,7 +30,7 @@ The aggressor `Side` of each trade classifies its volume directly. A single
 trade may span several buckets; its volume is split across boundaries. Values
 near `1` signal a strongly one-sided flow (a toxic regime).
 
-Source: `crates/wickra-core/src/indicators/vpin.rs`.
+Source: `vpin.rs`.
 
 ## Parameters
 
@@ -43,23 +43,21 @@ Source: `crates/wickra-core/src/indicators/vpin.rs`.
 
 ## Inputs / Outputs
 
-From `crates/wickra-core/src/indicators/vpin.rs`:
-
 ```rust
 use wickra::{Indicator, Trade, Vpin};
 // Vpin: Input = Trade, Output = f64
 const _: fn(&mut Vpin, Trade) -> Option<f64> = <Vpin as Indicator>::update;
 ```
 
-Node `update(price, size, isBuy)` and `batch(price[], size[], isBuy[])`; Python
-`update(price, size, is_buy)` and `batch(price, size, is_buy)` → `array.array('d')`.
+Size fills the volume buckets and the side says whether it counts as buying or selling in
+them; the price is not used.
+[Signatures](/Conventions#trades-and-books): price, size, side.
 
 ## Warmup
 
-Readiness is volume-driven, so `warmup_period() == num_buckets` is a *nominal*
-minimum (one trade per bucket); `is_ready()` reflects the true bucket count. The
-unit test `accessors_and_metadata` pins `warmup_period() == 50` for
-`num_buckets = 50`.
+Readiness depends on volume, not on the number of trades. One large trade can fill every
+bucket at once, so `warmup_period()` only promises the lower bound `1`. Ask `is_ready()`: it
+turns true with the bucket that completes the window.
 
 ## Edge cases
 
@@ -145,7 +143,7 @@ trade-cluster size and `num_buckets` to set the smoothing horizon. Pair with
   correctly (buyer-initiated = `true`). If your feed lacks side, classify it
   (e.g. tick rule) before feeding.
 - **Volume, not count.** Buckets close on cumulative *volume*, not trade count;
-  `warmup_period()` is therefore only a nominal lower bound.
+  a hundred small trades may not complete a single one.
 
 ## References
 
@@ -156,4 +154,4 @@ World" (2012).
 
 - [Indicator-OrderFlowImbalance](/Indicators/Indicator-OrderFlowImbalance) — quote-side pressure.
 - [Indicator-TradeImbalance](/Indicators/Indicator-TradeImbalance) — signed-volume imbalance.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All microstructure indicators](/Indicators-Overview#microstructure)

@@ -1,4 +1,4 @@
-# PMO
+# Price Momentum Oscillator (PMO)
 
 > Price Momentum Oscillator — Carl Swenlin's DecisionPoint PMO line: a
 > doubly-smoothed rate of change.
@@ -14,6 +14,18 @@
 | Default parameters | `(smoothing1 = 35, smoothing2 = 20)` (Python) |
 | Warmup period | `2` |
 | Interpretation | Smoothed momentum; zero-line and signal-line crosses are the signals. |
+
+## What is the PMO indicator?
+
+The Price Momentum Oscillator (PMO) is Carl Swenlin's DecisionPoint momentum
+line: a one-bar percentage rate of change, smoothed twice with custom
+exponential averages (35 and 20 periods by default). The smoothing makes it far
+calmer than a raw [rate of change](/Indicators/Indicator-Roc). Traders read three signals:
+PMO crossing zero (momentum changing sign), PMO crossing its signal line (a
+10-period EMA of PMO, built with a chained EMA), and PMO turning from an
+extreme. Because it works in percentage terms, readings compare across
+instruments. The [True Strength Index](/Indicators/Indicator-Tsi) is the closest relative, a
+double-smoothed momentum measure scaled to a fixed range.
 
 ## Formula
 
@@ -46,7 +58,7 @@ property returns `(smoothing1, smoothing2)`.
 
 ## Inputs / Outputs
 
-From `crates/wickra-core/src/indicators/pmo.rs`:
+Source: `pmo.rs`.
 
 ```rust
 use wickra::{Indicator, Pmo};
@@ -54,9 +66,7 @@ use wickra::{Indicator, Pmo};
 const _: fn(&mut Pmo, f64) -> Option<f64> = <Pmo as Indicator>::update;
 ```
 
-A single `f64` close in, an `Option<f64>` out. Python maps this to
-`float | None` / `array.array('d')` (NaN warmup); Node to `number | null` /
-`Array<number>` (NaN warmup).
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -96,7 +106,7 @@ Output:
 
 ```
 None
-Some(10.0)
+Some(10.000000000000009)
 ```
 
 The first `update` only records the price. The second produces
@@ -164,4 +174,4 @@ Carl Swenlin, DecisionPoint Price Momentum Oscillator. The
   oscillator.
 - [Indicator-Chaining](/Indicator-Chaining) — how to add the
   signal-line EMA.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All momentum oscillators](/Indicators-Overview#momentum-oscillators)

@@ -12,8 +12,8 @@
 | Input type         | `Candle` (uses `high`, `low`)                          |
 | Output type        | `f64` (`+1` / `-1` / `0`)                              |
 | Output range       | `{-1.0, 0.0, +1.0}`                                    |
-| Default parameters | none (swing threshold 5%, level tolerance 3%, baked)   |
-| Warmup period      | `5`                                                    |
+| Default parameters | none                                                   |
+| Warmup period      | `4`                                                    |
 | Interpretation     | Reversal — confirmed on the second matching extreme    |
 
 ## Formula
@@ -46,17 +46,13 @@ const _: fn(&mut wickra::DoubleTopBottom, wickra::Candle) -> Option<f64> =
     <wickra::DoubleTopBottom as wickra::Indicator>::update;
 ```
 
-- **Python.** `update((o,h,l,c,v,ts))` → `float` (`0.0` until a pattern, never
-  `None`); `batch(open, high, low, close)` → `array.array('d')`.
-- **Node.** `update(open, high, low, close)` → `number`;
-  `batch(open, high, low, close)` → `number[]`.
-- **WASM.** `update(open, high, low, close)` → `number`.
+- `None` until there are three swings.
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 5`. Three confirmed pivots are required and the earliest bar
-that can confirm a third pivot is the fifth; before that the detector returns
-`0.0`. The metadata is pinned by test `accessors_and_metadata`.
+`warmup_period() == 4`: peak, trough, peak are three swings, and the first bar
+already seeds the tracker.
 
 ## Edge cases
 
@@ -64,7 +60,6 @@ that can confirm a third pivot is the fifth; before that the detector returns
 - **Double bottom reports `+1`** (test `double_bottom_is_plus_one`).
 - **Mismatched second peak reports `0.0`** (test `unequal_tops_do_not_trigger`).
 - **`reset` clears the swing state and history** (test `reset_clears_state`).
-- **Streaming equals batch** (test `batch_equals_streaming`).
 
 ## Examples
 
@@ -83,7 +78,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut pat = DoubleTopBottom::new();
     let mut last = 0.0;
     for (ts, (o, h, l, c)) in bars.iter().enumerate() {
-        last = pat.update(Candle::new(*o, *h, *l, *c, 1.0, ts as i64)?).unwrap();
+        last = pat.update(Candle::new(*o, *h, *l, *c, 1.0, ts as i64)?).unwrap_or(0.0);
     }
     println!("{last}"); // -1
     Ok(())

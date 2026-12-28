@@ -1,4 +1,4 @@
-# Pin
+# Probability of Informed Trading (PIN)
 
 > The Probability of Informed Trading (EKOP) — estimated from the buy/sell
 > imbalance over a rolling window of trades.
@@ -11,7 +11,7 @@
 | Input type | `Trade` (price / size / side) |
 | Output type | `f64` |
 | Output range | `[0, 1]` |
-| Default parameters | `(window = 20)` (Python) |
+| Default parameters | none, `window` is required |
 | Warmup period | `window` |
 | Interpretation | High = one-sided/informed flow; low = balanced/uninformed. |
 
@@ -26,21 +26,18 @@ The EKOP model splits flow into uninformed (balanced) and informed (one-directio
 on private information) components; `PIN = αμ / (αμ + 2ε)` is the probability a
 trade is information-motivated. Over a single window the informed flow appears as
 the net imbalance `|B − S|` and the uninformed flow as the balanced remainder,
-giving this moment estimator. Source:
-`crates/wickra-core/src/indicators/pin.rs`.
+giving this moment estimator. Source: `pin.rs`.
 
 ## Parameters
 
 | Name     | Type    | Default       | Valid range | Source | Description |
 |----------|---------|---------------|-------------|--------|-------------|
-| `window` | `usize` | `20` (Python) | `>= 1`      | `pin.rs:58` | Rolling window of trades. `0` errors with `Error::PeriodZero`. |
+| `window` | `usize` | none          | `>= 1`      | `pin.rs:58` | Rolling window of trades. `0` errors with `Error::PeriodZero`. |
 
 The `window` getter returns the window; `value` returns the current output if
 ready.
 
 ## Inputs / Outputs
-
-From `crates/wickra-core/src/indicators/pin.rs`:
 
 ```rust
 use wickra::{Indicator, Pin};
@@ -125,8 +122,7 @@ for trade in trade_feed {
 }
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -154,4 +150,4 @@ Information, and Infrequently Traded Stocks", *Journal of Finance*.
 - [Indicator-Vpin](/Indicators/Indicator-Vpin) — the volume-synchronised variant.
 - [Indicator-TradeSignAutocorrelation](/Indicators/Indicator-TradeSignAutocorrelation) — flow persistence.
 - [Indicator-OrderFlowImbalance](/Indicators/Indicator-OrderFlowImbalance) — signed flow.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All microstructure indicators](/Indicators-Overview#microstructure)

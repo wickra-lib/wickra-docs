@@ -1,4 +1,4 @@
-# Tsf
+# Time Series Forecast (TSF)
 
 > Time Series Forecast (`TSF`) — the rolling least-squares line projected one bar
 > past the window, a trend-following one-step-ahead forecast.
@@ -30,8 +30,7 @@ TSF           = a + b·period
 Where [`LinearRegression`](/Indicators/Indicator-LinearRegression) evaluates the fit at the
 current bar (`a + b·(period − 1)`), `TSF` advances it one further bar. The result
 is a least-squares trend extrapolation — smoother and less laggy than a moving
-average on a trending series. Each update is O(1) over a sliding window. See
-`crates/wickra-core/src/indicators/tsf.rs`.
+average on a trending series. Each update is O(1) over a sliding window.
 
 ## Parameters
 
@@ -41,7 +40,7 @@ average on a trending series. Each update is O(1) over a sliding window. See
 
 ## Inputs / Outputs
 
-From `crates/wickra-core/src/indicators/tsf.rs`:
+Source: `tsf.rs`.
 
 ```rust
 use wickra::{Indicator, Tsf};
@@ -49,16 +48,12 @@ use wickra::{Indicator, Tsf};
 const _: fn(&mut Tsf, f64) -> Option<f64> = <Tsf as Indicator>::update;
 ```
 
-Python streams as `float | None`, batches as an `array.array('d')` (`NaN` for
-warmup). Node streams as `number | null`, batches as `Array<number>` with `NaN`
-placeholders.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
-`Tsf::new(period).warmup_period() == period`. The first value is emitted once
-`period` points fill the window. The unit tests `accessors_report_config` and
-`reference_value` (which asserts `out[0]` and `out[1]` are `None` for
-`period = 3`) pin this.
+`warmup_period()` is `period`. The value returned with bar `t` is a forecast for `t + 1`;
+shift the series by one bar before you compare it with the prices.
 
 ## Edge cases
 
@@ -68,8 +63,7 @@ placeholders.
   `y = 10 + 2x`, forecast at `x = 3` is `16`).
 - **Short period.** `Tsf::new(1)` returns `Err(Error::InvalidPeriod)`. The unit
   test `rejects_short_period` pins this.
-- **Reset.** `tsf.reset()` clears the window and the running sums. The unit test
-  `reset_clears_state` pins this.
+- **Reset.** `tsf.reset()` clears the window and the running sums (`reset_clears_state`).
 
 ## Examples
 
@@ -160,4 +154,4 @@ regression-based studies.
 - [Indicator-LinearRegression](/Indicators/Indicator-LinearRegression) — the fit at the current bar.
 - [Indicator-LinRegIntercept](/Indicators/Indicator-LinRegIntercept) — the fit at the window start.
 - [Indicator-LinRegSlope](/Indicators/Indicator-LinRegSlope) — the per-bar slope.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All price statistics](/Indicators-Overview#price-statistics)

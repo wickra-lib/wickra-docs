@@ -1,4 +1,4 @@
-# MatchingLow
+# Matching Low Candlestick Pattern
 
 > Two-bar bullish reversal. Two black candles in a decline close at the
 > *same* level: the second sell-off cannot push price any lower, so the
@@ -13,7 +13,7 @@
 | Output type | `f64` — `+1.0` bullish, `0.0` otherwise (never `-1.0`) |
 | Output range | `{0.0, +1.0}` |
 | Default parameters | none — `MatchingLow::new()` |
-| Warmup period | `2` (first bar always `0.0`) |
+| Warmup period | `2` (`None` before) |
 | Interpretation | Bullish support floor after a decline |
 
 ## Formula
@@ -34,8 +34,7 @@ None. Constructed with `MatchingLow::new()`.
 
 ## Signed ±1 encoding
 
-Single-direction shape: `+1.0` bullish, `0.0` no pattern — one feature-matrix
-dimension.
+Bullish only: [candlestick signs](/Conventions#candlestick-signs).
 
 ## Inputs / Outputs
 
@@ -45,16 +44,11 @@ use wickra::{Indicator, MatchingLow, Candle};
 const _: fn(&mut MatchingLow, Candle) -> Option<f64> = <MatchingLow as Indicator>::update;
 ```
 
-- **Always emits a value.** Never `None`; warmup and no-match bars return `0.0`.
-- **Node.** `update(open, high, low, close)` → `number`; `batch(open, high, low,
-  close)` → `Array<number>`.
-- **Python.** `update(candle)` → `float`; `batch(open, high, low, close)` → 1-D
-  `array.array('d')` (`0.0` on warmup / no-match).
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 2`. The first bar returns `0.0` (`first_bar_returns_zero`,
-`accessors_and_metadata`).
+`warmup_period() == 2`; `None` before that.
 
 ## Edge cases
 
@@ -62,7 +56,7 @@ const _: fn(&mut MatchingLow, Candle) -> Option<f64> = <MatchingLow as Indicator
   (`different_close_yields_zero`).
 - **Both bars must be black.** A white second bar yields `0.0`
   (`second_bar_white_yields_zero`).
-- **Reset.** `reset()` clears the one-bar cache (`reset_clears_state`).
+- **Reset** forgets the prior candle.
 
 ## Examples
 
@@ -82,7 +76,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-Some(0.0)
+None
 Some(1.0)
 ```
 
@@ -100,7 +94,7 @@ h = np.array([15.1, 13.1])
 l = np.array([9.9,  9.9])
 c = np.array([10.0, 10.0])
 
-print(ta.MatchingLow().batch(o, h, l, c))  # [0. 1.]
+print(ta.MatchingLow().batch(o, h, l, c))  # nan, 1.0
 ```
 
 ### Node
@@ -140,10 +134,10 @@ for bar in candle_stream {
 
 ## References
 
-- Steve Nison, *Japanese Candlestick Charting Techniques* (1991).
+- [Nison, 1991](/Conventions#books)
 
 ## See also
 
 - [StickSandwich](/Indicators/Indicator-StickSandwich) — the three-bar version.
 - [HomingPigeon](/Indicators/Indicator-HomingPigeon) — another soft two-bar bottoming pattern.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All candlestick patterns](/Indicators-Overview#candlestick-patterns)

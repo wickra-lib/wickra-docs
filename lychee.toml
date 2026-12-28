@@ -22,4 +22,8 @@ exclude_all_private = true
 exclude = [
   'docs\.wickra\.org/\$(\{|%7B)path',
   'www\.npmjs\.com/package/wickra',
+  # r-universe's HTML pages sit behind a Cloudflare challenge that answers
+  # 403 to every non-browser client; live in a browser, and the package
+  # state is read from r-universe's API, which is not challenged.
+  'wickra-lib\.r-universe\.dev',
 ]

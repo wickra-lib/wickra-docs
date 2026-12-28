@@ -1,4 +1,4 @@
-# PpoHistogram
+# PPO Histogram
 
 > PPO Histogram — the `ppo − signal` bar of the Percentage Price Oscillator,
 > a scale-free counterpart to the MACD histogram.
@@ -38,11 +38,9 @@ Source: `crates/wickra-core/src/indicators/ppo_histogram.rs`.
 | `slow`   | `usize` | `26`    | `> 0`             | `PpoHistogram::new` (`ppo_histogram.rs:55`) |
 | `signal` | `usize` | `9`     | `> 0`             | `PpoHistogram::new` (`ppo_histogram.rs:55`) |
 
-Any zero period returns [`Error::PeriodZero`]; `fast >= slow` returns
-[`Error::InvalidPeriod`] (test `rejects_invalid_periods`). Python defaults
-come from `#[pyo3(signature = (fast=12, slow=26, signal=9))]`; the Node
-constructor takes the three periods explicitly. The public class is
-`PpoHistogram` in both bindings.
+With no arguments Python uses 12, 26 and 9, the MACD lengths, so the two histograms can be
+laid over each other. `fast` must be the shorter one
+([`InvalidPeriod`](/Conventions#errors) otherwise).
 
 ## Inputs / Outputs
 
@@ -52,9 +50,7 @@ use wickra::{Indicator, PpoHistogram};
 const _: fn(&mut PpoHistogram, f64) -> Option<f64> = <PpoHistogram as Indicator>::update;
 ```
 
-A single `f64` close in, an `Option<f64>` out (percentage-point histogram).
-Python maps this to `float | None` / an `array.array('d')` with `NaN`
-warmup; Node to `number | null` / `Array<number>` with `NaN` warmup.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -73,9 +69,8 @@ input 8).
 - **Steady linear trend.** Unlike the MACD histogram, on a constant-slope
   ramp the PPO ratio keeps drifting (the gap is divided by the rising slow
   EMA), so the histogram stays nonzero (shown in the example below).
-- **Non-finite inputs.** A `NaN`/`inf` input returns the last value without
-  advancing either the PPO stage or the signal EMA (test
-  `ignores_non_finite_input`).
+- **NaN or infinity** [is skipped](/Conventions#invalid-input) by the PPO stage and the
+  signal EMA.
 - **Reset.** `reset()` clears the PPO, the signal EMA and the cached output
   (test `reset_clears_state`).
 
@@ -162,6 +157,24 @@ version, see [MacdHistogram](/Indicators/Indicator-MacdHistogram).
 
 - Gerald Appel, *Technical Analysis: Power Tools for Active Investors*,
   Financial Times Prentice Hall, 2005.
+
+## How it differs from MACD Histogram and PPO
+
+All three come from the same two EMAs; they differ in the unit and in whether
+the signal line is subtracted:
+
+| Indicator | Output | Unit | Comparable across assets |
+|---|---|---|---|
+| [MacdHistogram](/Indicators/Indicator-MacdHistogram) | `macd − EMA(macd)` | price | no |
+| [Ppo](/Indicators/Indicator-Ppo) | `100 · (EMA_fast − EMA_slow) / EMA_slow` | percent | yes |
+| PpoHistogram | `ppo − EMA(ppo)` | percent | yes |
+
+An asset at `$100` with `EMA_fast = 101`, `EMA_slow = 100`, and one at `$10,000`
+with `10,100` against `10,000`, have MACD lines of `1` and `100` — but the same
+PPO of `1.0 %`. The MACD histogram inherits that factor of 100; the PPO
+histogram does not, so one threshold ("histogram above `0.2`") works across a
+whole watch-list. Within one instrument the two histograms cross zero on the
+same bars; only their scale differs.
 
 ## See also
 

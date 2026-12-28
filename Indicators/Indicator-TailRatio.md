@@ -1,4 +1,4 @@
-# TailRatio
+# Tail Ratio
 
 > The fatness of the right tail against the left — the 95th percentile of returns
 > over the absolute 5th percentile.
@@ -11,7 +11,7 @@
 | Input type | `f64` (per-period returns) |
 | Output type | `f64` |
 | Output range | `>= 0`, unbounded (`> 1` = fatter upside, `< 1` = fatter downside) |
-| Default parameters | `(period = 252)` (Python) |
+| Default parameters | `(period = 20)` (Python); take more for a real tail |
 | Warmup period | `period` |
 | Interpretation | `> 1` upside surprises dominate; `< 1` crashes dominate. |
 
@@ -34,7 +34,7 @@ exactly zero has no measurable left tail and reports `0.0`. Source:
 
 | Name     | Type    | Default        | Valid range | Source | Description |
 |----------|---------|----------------|-------------|--------|-------------|
-| `period` | `usize` | `252` (Python) | `>= 2`      | `tail_ratio.rs:60` | Window of returns. `< 2` errors with `Error::InvalidPeriod` (percentiles need two points to interpolate). |
+| `period` | `usize` | `20` (Python) | `>= 2`      | `tail_ratio.rs:60` | Window of returns. `< 2` errors with `Error::InvalidPeriod` (percentiles need two points to interpolate). |
 
 The `period` getter returns the window.
 
@@ -48,13 +48,12 @@ use wickra::{Indicator, TailRatio};
 const _: fn(&mut TailRatio, f64) -> Option<f64> = <TailRatio as Indicator>::update;
 ```
 
-An `f64` return in, an `Option<f64>` out. Python `update(ret)` / `batch(returns)`
-(NaN warmup); Node `update(ret)` / `batch(returns[])` (null warmup).
+[Signatures](/Conventions#signatures): one return.
 
 ## Warmup
 
-`warmup_period() == period`. The first value lands once `period` returns are seen;
-the test `reference_value` exercises the first emission at index `period − 1`.
+`warmup_period() == period`. Percentiles are interpolated between the sorted returns, so they
+exist for any window length; whether they describe a tail depends on it.
 
 ## Edge cases
 
@@ -64,8 +63,7 @@ the test `reference_value` exercises the first emission at index `period − 1`.
   (`fatter_right_tail_exceeds_one` pins this).
 - **Flat window.** An all-zero window has no left tail and reports `0.0`
   (`flat_window_is_zero` pins this).
-- **Non-finite input.** A NaN/∞ return is skipped, not buffered
-  (`ignores_non_finite_input` pins this).
+- **NaN or infinity** [is skipped](/Conventions#invalid-input).
 - **Reset.** `tr.reset()` clears the window (`reset_clears_state` pins this).
 
 ## Examples
@@ -78,15 +76,15 @@ use wickra::{BatchExt, Indicator, TailRatio};
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut tr = TailRatio::new(5)?;
     let out = tr.batch(&[-0.04, -0.02, 0.0, 0.02, 0.04]);
-    println!("{:?}", out[4]); // Some(1.0)
+    println!("{:?}", out[4]); // 1, a symmetric window
     Ok(())
 }
 ```
 
-Output:
+Output (`1` up to rounding):
 
 ```
-Some(1.0)
+Some(0.9999999999999998)
 ```
 
 ### Python
@@ -122,8 +120,7 @@ for r in daily_returns {
 }
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -153,6 +150,6 @@ method used by NumPy `percentile`.
 ## See also
 
 - [Indicator-CommonSenseRatio](/Indicators/Indicator-CommonSenseRatio) — profit factor × tail ratio.
-- [Indicator-SharpeRatio](/Indicators/Indicator-SharpeRatio) — mean over total volatility.
+- [Indicator-SharpeRatio](/Indicators/Indicator-SharpeRatio) — uses all returns; this looks only at the outer ones.
 - [Indicator-JarqueBera](/Indicators/Indicator-JarqueBera) — distribution non-normality.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All risk indicators](/Indicators-Overview#risk-performance)

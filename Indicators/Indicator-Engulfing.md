@@ -1,4 +1,4 @@
-# Engulfing
+# Engulfing Candlestick Pattern
 
 > Two-bar reversal pattern. The current candle's body fully engulfs
 > the prior candle's body and points in the opposite direction. One
@@ -34,8 +34,7 @@ bearish (-1.0): prev green AND curr red
               AND curr_body > prev_body
 ```
 
-Output is `0.0` for the first bar (no previous). See
-`crates/wickra-core/src/indicators/engulfing.rs`.
+The first bar has no previous one and gets `None`. Source: `engulfing.rs`.
 
 ## Parameters
 
@@ -43,21 +42,15 @@ None.
 
 ## Signed ±1 encoding
 
-This pattern already emits the uniform candlestick sign convention
-shared across the family — `+1.0` bullish, `−1.0` bearish, `0.0`
-no pattern — so it drops straight into a machine-learning feature
-matrix where the bullish and bearish variants of the pattern
-occupy a single dimension.
+Two-sided: [candlestick signs](/Conventions#candlestick-signs).
 
 ## Inputs / Outputs
 
-`Indicator<Input = Candle, Output = f64>`. Python / Node: same
-shape as other multi-bar candlestick patterns (first bar `NaN` /
-`null`).
+[Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 2`. First bar always returns `0.0`.
+`warmup_period() == 2`; `None` before that.
 
 ## Edge cases
 
@@ -100,7 +93,7 @@ l = np.array([99.0,  99.0])
 c = np.array([99.5,  101.5])
 
 e = ta.Engulfing()
-print(e.batch(o, h, l, c))  # [0.0, 1.0]
+print(e.batch(o, h, l, c))  # nan, 1.0
 ```
 
 ### Node
@@ -148,7 +141,7 @@ for bar in candle_stream {
 
 ## References
 
-- Steve Nison, *Japanese Candlestick Charting Techniques* (1991).
+- [Nison, 1991](/Conventions#books)
 
 ## See also
 

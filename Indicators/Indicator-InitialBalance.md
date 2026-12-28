@@ -16,7 +16,7 @@
 | Output type         | `InitialBalanceOutput { high, low }`                                 |
 | Output range        | unbounded (price-units)                                              |
 | Default parameters  | `period = 12` (1-hour IB on 5-minute US equity bars)                 |
-| Warmup period       | `period`                                                             |
+| Warmup period       | `1` (locks with bar `period`)                                        |
 | Interpretation      | Session opening-balance zone; breaks signal trend day                 |
 
 ## Formula
@@ -40,8 +40,8 @@ boundary. See
 |----------|---------|---------|------------|-------------|
 | `period` | `usize` | `12`    | `> 0`      | Number of bars defining the IB window. |
 
-`InitialBalance::new` returns `Error::PeriodZero` for `period == 0`.
-`InitialBalance::classic()` returns the `12`-bar factory.
+`InitialBalance::classic()` is `new(12)`: the first hour of 5-minute bars. A balance of
+zero bars is [`PeriodZero`](/Conventions#errors).
 
 ## Inputs / Outputs
 
@@ -51,19 +51,20 @@ fields (`high`, `low`).
 - **Python.** `InitialBalance(period).batch(high, low)` returns an
   `(n, 2)` array. Note: batch mode is most useful for session-
   aggregated bars; on continuous data the locked behaviour
-  produces constant output post-warmup.
+  produces constant output from bar `period` on.
 - **Node.** Flat `number[]` of length `n * 2`.
 
 ## Warmup
 
-`warmup_period() == period`. First `period - 1` bars return `None`;
-bar `period` emits and locks the value.
+`warmup_period() == 1`. Every bar returns a range: until bar `period` the running one, which
+can still grow, and from then on the locked one. Count the bars yourself if you may only act
+on the finished balance.
 
 ## Edge cases
 
 - **No automatic reset.** This is the most important caveat —
   must `reset()` at session boundaries manually.
-- **Lock-in semantics.** Post-warmup output is constant until
+- **Lock-in semantics.** From bar `period` on the output is constant until
   reset.
 - **Reset.** Clears the running high/low and the lock.
 

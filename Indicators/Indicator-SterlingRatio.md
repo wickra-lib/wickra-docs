@@ -1,4 +1,4 @@
-# SterlingRatio
+# Sterling Ratio
 
 > Return per unit of *typical* pain — mean return over the average depth of the
 > drawdown episodes of the compounded equity curve.
@@ -10,10 +10,22 @@
 | Family | Risk / Performance |
 | Input type | `f64` (per-period returns) |
 | Output type | `f64` |
-| Output range | unbounded (negative for net-losing windows) |
+| Output range | unbounded in both directions |
 | Default parameters | `(period = 12)` (Python) |
 | Warmup period | `period` |
 | Interpretation | Higher = more return per average drawdown episode. |
+
+## What is the Sterling ratio?
+
+The Sterling ratio divides a strategy's mean return by the average depth of its
+drawdown episodes — return per unit of the typical loss rather than the worst
+one. It rewards equity curves that grind higher with shallow, frequent dips over
+those with rare deep crashes, and it is steadier than the
+[Calmar ratio](/Indicators/Indicator-CalmarRatio), which a single drawdown dominates. Wickra
+computes it over a rolling window of returns. The [Burke ratio](/Indicators/Indicator-BurkeRatio)
+uses the root-sum-square of drawdowns and the [Martin ratio](/Indicators/Indicator-MartinRatio)
+the Ulcer Index; together with the [Sharpe ratio](/Indicators/Indicator-SharpeRatio) they show
+whether volatility and drawdowns tell the same story.
 
 ## Formula
 
@@ -59,13 +71,13 @@ use wickra::{Indicator, SterlingRatio};
 const _: fn(&mut SterlingRatio, f64) -> Option<f64> = <SterlingRatio as Indicator>::update;
 ```
 
-An `f64` return in, an `Option<f64>` out. Python `update(ret)` / `batch(returns)`
-(NaN warmup); Node `update(ret)` / `batch(returns[])` (null warmup).
+One fractional return per period, monthly in the usual reading (hence Python's `period = 12`).
+[Signatures](/Conventions#signatures): one return.
 
 ## Warmup
 
-`warmup_period() == period`. The first value lands once `period` returns are seen
-(`reference_value` exercises the emission at index `period − 1`).
+`warmup_period() == period`. The episodes are found anew in every window; one that began
+before it is only seen from the window's first bar on.
 
 ## Edge cases
 
@@ -77,9 +89,9 @@ An `f64` return in, an `Option<f64>` out. Python `update(ret)` / `batch(returns)
   is booked at its trough so far, not dropped.
 - **No drawdown.** A monotonically rising window reports `0.0`
   (`no_drawdown_is_zero` pins this).
-- **Losing window.** A net-losing window gives a negative ratio
-  (`losing_window_is_negative` pins this).
-- **Non-finite input.** A NaN/∞ return is skipped (`ignores_non_finite_input`).
+- **Losing window.** Below zero, since the numerator is the mean return itself
+  (`losing_window_is_negative`).
+- **NaN or infinity** [is skipped](/Conventions#invalid-input).
 - **Reset.** `sr.reset()` clears the window (`reset_clears_state` pins this).
 
 ## Examples
@@ -136,8 +148,7 @@ for r in monthly_returns {
 }
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -153,8 +164,8 @@ Streaming `update` and `batch` are equivalent tick-for-tick
 
 ## Common pitfalls
 
-- **No-drawdown anomaly.** A window that only rises reports `0.0` (undefined), not
-  infinity.
+- **Sorting by the raw number.** Windows without any episode return `0.0` and end up behind
+  mediocre ones.
 - **Frequency.** `mean(returns)` is per-period — annualise consistently if you quote
   an annualised Sterling Ratio.
 - **Outlier blindness.** Because it averages episode depths, a single catastrophic
@@ -173,6 +184,6 @@ Bacon, C. R., *Practical Portfolio Performance Measurement and Attribution*
 ## See also
 
 - [Indicator-BurkeRatio](/Indicators/Indicator-BurkeRatio) — root of summed squared episode depths.
-- [Indicator-MartinRatio](/Indicators/Indicator-MartinRatio) — return over the Ulcer Index.
-- [Indicator-SharpeRatio](/Indicators/Indicator-SharpeRatio) — mean over total volatility.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [Indicator-MartinRatio](/Indicators/Indicator-MartinRatio) — charges for time under water as well as for depth.
+- [Indicator-SharpeRatio](/Indicators/Indicator-SharpeRatio) — for returns without marked drawdown phases.
+- [All risk indicators](/Indicators-Overview#risk-performance)

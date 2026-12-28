@@ -1,4 +1,4 @@
-# RogersSatchellVolatility
+# Rogers-Satchell Volatility
 
 > Drift-free OHLC realised-volatility estimator. Exact under arbitrary
 > Brownian drift — the drift component cancels algebraically.
@@ -36,11 +36,9 @@ and `ln(L/·) <= 0`, so both products contribute non-negative terms.
 | `period`          | `usize` | `20`    | `>= 1`     | `RogersSatchellVolatility::new` (`rogers_satchell.rs:68`) |
 | `trading_periods` | `usize` | `252`   | `>= 1`     | `rogers_satchell.rs:68` |
 
-Either parameter `== 0` returns [`Error::PeriodZero`]. `trading_periods`
-is the annualisation factor (`252` daily, `52` weekly, `12` monthly, `1`
-for raw per-bar volatility). Python defaults come from
-`#[pyo3(signature = (period=20, trading_periods=252))]`; the Node
-constructor takes both arguments explicitly.
+`trading_periods` is the annualisation factor (`252` daily, `52` weekly, `12` monthly, `1`
+for raw per-bar volatility). Python starts from 20 daily bars. Both must be at least
+[`1`](/Conventions#errors).
 
 ## Inputs / Outputs
 
@@ -50,19 +48,13 @@ use wickra::{Indicator, RogersSatchellVolatility, Candle};
 const _: fn(&mut RogersSatchellVolatility, Candle) -> Option<f64> = <RogersSatchellVolatility as Indicator>::update;
 ```
 
-- **Python.** `update(candle)` returns `float | None`;
-  `batch(open, high, low, close)` returns an `array.array('d')` with
-  `NaN` warmup.
-- **Node.** `update(open, high, low, close)` returns `number | null`;
-  `batch(open, high, low, close)` returns an `Array<number>` with `NaN`
-  warmup.
+[Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
 `warmup_period()` returns `period`. The rolling mean of the per-bar samples
 needs a full `period` window, so the first non-`None` output lands on bar
-`period` (index `period − 1`). Pinned by `first_emission_at_warmup_period`
-(period 5: bars 1–4 return `None`, bar 5 emits).
+`period` (index `period − 1`).
 
 ## Edge cases
 
@@ -150,5 +142,5 @@ geometry, and crucially does so *without* being fooled by a steady trend:
 - [YangZhangVolatility](/Indicators/Indicator-YangZhangVolatility) — adds overnight
   variance.
 - [ParkinsonVolatility](/Indicators/Indicator-ParkinsonVolatility) — high-low only.
-- [HistoricalVolatility](/Indicators/Indicator-HistoricalVolatility) — close-to-close
-  baseline.
+- [HistoricalVolatility](/Indicators/Indicator-HistoricalVolatility) — standard deviation
+  of close-to-close returns, one price per bar.

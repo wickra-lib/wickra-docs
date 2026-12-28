@@ -1,4 +1,4 @@
-# Butterfly
+# Butterfly Harmonic Pattern
 
 > Five-point (X-A-B-C-D) harmonic with a `0.786` B and an **extended** D that
 > overshoots X (AD/XA 1.27–1.618). Bullish (D a swing low) → `+1`, bearish → `-1`.
@@ -15,6 +15,16 @@
 | Warmup period      | `6`                                                    |
 | Interpretation     | Reversal at an extended D                              |
 
+## When to use it
+
+Use the Butterfly to catch a reversal at a new extreme: unlike the
+[Gartley](/Indicators/Indicator-Gartley) and [Bat](/Indicators/Indicator-Bat), whose D sits inside the XA
+leg, the Butterfly's D overshoots X, at 1.27–1.618 of XA. That makes it a
+pattern of exhaustion after a final push, with a strong reversal when it works
+and a wider stop than the inside patterns. The `0.786` B retracement is its
+marker. The [Crab](/Indicators/Indicator-Crab) extends further still, to 1.618. The signal is
+`+1` for a bullish D at a swing low and `-1` for a bearish one.
+
 ## Formula
 
 ```
@@ -26,13 +36,12 @@ last five pivots X-A-B-C-D:
 direction: D a swing low → +1, a swing high → -1
 ```
 
-See `crates/wickra-core/src/indicators/butterfly.rs`.
+Source: `butterfly.rs`.
 
 ## Parameters
 
-None. Swing threshold `0.05` is a baked-in family constant (`pattern_swing.rs`);
-the Fibonacci windows are documented detector constants. `Butterfly::new` is
-infallible.
+None. Neither the four ratio windows nor the
+[swing size](/Conventions#swing-patterns) can be tuned.
 
 ## Inputs / Outputs
 
@@ -41,11 +50,8 @@ const _: fn(&mut wickra::Butterfly, wickra::Candle) -> Option<f64> =
     <wickra::Butterfly as wickra::Indicator>::update;
 ```
 
-- **Python.** `update((o,h,l,c,v,ts))` → `float` (never `None`);
-  `batch(open, high, low, close)` → `array.array('d')`.
-- **Node.** `update(open, high, low, close)` → `number`;
-  `batch(open, high, low, close)` → `number[]`.
-- **WASM.** `update(open, high, low, close)` → `number`.
+- `None` until there are five swings.
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
@@ -56,9 +62,8 @@ const _: fn(&mut wickra::Butterfly, wickra::Candle) -> Option<f64> =
 
 - **Bullish Butterfly reports `+1`** (test `bullish_butterfly_is_plus_one`).
 - **Bearish Butterfly reports `-1`** (test `bearish_butterfly_is_minus_one`).
-- **Legs outside the windows report `0.0`** (test `out_of_ratio_does_not_trigger`).
-- **`reset` clears state** (test `reset_clears_state`).
-- **Streaming equals batch** (test `batch_equals_streaming`).
+- **A leg off its ratio** gives `0.0`.
+- **Reset** forgets every swing.
 
 ## Examples
 
@@ -80,7 +85,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut pat = Butterfly::new();
     let mut last = 0.0;
     for (ts, (o, h, l, c)) in bars.iter().enumerate() {
-        last = pat.update(Candle::new(*o, *h, *l, *c, 1.0, ts as i64)?).unwrap();
+        last = pat.update(Candle::new(*o, *h, *l, *c, 1.0, ts as i64)?).unwrap_or(0.0);
     }
     println!("{last}"); // 1
     Ok(())
@@ -127,7 +132,7 @@ console.log(last); // 1
 pat = ta.Butterfly()
 for o, h, l, c, v, ts in candle_feed:
     signal = pat.update((o, h, l, c, v, ts))
-    if signal != 0:
+    if signal:  # neither None nor 0.0
         pass  # Butterfly completed at an extended D — reversal setup
 ```
 

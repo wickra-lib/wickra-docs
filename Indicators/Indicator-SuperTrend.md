@@ -1,4 +1,4 @@
-# SuperTrend
+# SuperTrend Indicator
 
 > SuperTrend — an ATR-banded trailing stop that flips sides when price
 > closes through the band, reporting both the stop level and the trend
@@ -56,11 +56,10 @@ use wickra::{Indicator, SuperTrend, Candle, SuperTrendOutput};
 const _: fn(&mut SuperTrend, Candle) -> Option<SuperTrendOutput> = <SuperTrend as Indicator>::update;
 ```
 
-`SuperTrend` is a **candle-input** indicator (it reads `high`, `low`, `close`).
-Python's streaming `update` returns a `(value, direction)` tuple; the batch
-helper returns an `(n, 2)` array with columns `[value, direction]`. Node's
-`update` returns `{ value, direction }` and `batch` a flat `[v0, d0, v1, d1, …]`
-array; WASM matches Node.
+`value` is whichever of the two bands is active: the lower one while `direction` is `+1.0`,
+the upper one while it is `-1.0`. The pair is the one all
+[flipping stops](/Conventions#flipping-stops) return.
+[Signatures](/Conventions#signatures): high, low, close.
 
 ## Warmup
 
@@ -167,5 +166,5 @@ the widely used TradingView / Olivier Seban definition.
 - [Indicator-Psar](/Indicators/Indicator-Psar) — Wilder's parabolic stop-and-reverse.
 - [Indicator-AtrTrailingStop](/Indicators/Indicator-AtrTrailingStop) — a plain
   ATR trailing stop without the band ratchet.
-- [Indicator-Atr](/Indicators/Indicator-Atr) — the volatility measure underneath.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [Indicator-Atr](/Indicators/Indicator-Atr) — the half-width of the bands, times `multiplier`.
+- [All trailing stops](/Indicators-Overview#trailing-stops)

@@ -43,7 +43,7 @@ bar since the last flip has a zero range) collapses `vf` to `0`.
 Wickra does not emit Klinger's 13-period signal line; compose it
 yourself as `EMA(KVO, 13)` if needed.
 
-See `crates/wickra-core/src/indicators/kvo.rs`.
+Source: `kvo.rs`.
 
 ## Parameters
 
@@ -59,10 +59,8 @@ is `(34, 55)`; Python defaults are
 
 ## Inputs / Outputs
 
-`Indicator<Input = Candle, Output = f64>`. Python:
-`KVO.batch(high, low, close, volume)` returns a 1-D array of length `n`
-with `NaN` during warmup. Node: `batch(high, low, close, volume)`
-returns a `number[]` of length `n`.
+One line per bar, in units of volume times 100.
+[Signatures](/Conventions#signatures): high, low, close, volume.
 
 ## Warmup
 

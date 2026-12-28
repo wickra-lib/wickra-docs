@@ -18,6 +18,18 @@
 | Warmup period       | `period`                                                             |
 | Interpretation      | `> 1` profitable above threshold; `> 2` strong                       |
 
+## When to use it
+
+Use the Omega ratio to compare strategies whose returns are not normally
+distributed. It divides the sum of returns above a threshold by the sum of
+shortfalls below it, so it keeps the whole shape of both tails instead of
+reducing risk to one standard deviation as the Sharpe ratio does. Above 1, gains
+above the threshold outweigh losses below it. Set the threshold to zero for
+"more profit than loss", or to the per-period risk-free rate for a stricter
+test. The [Sortino ratio](/Indicators/Indicator-SortinoRatio) also looks only at the downside,
+and the [gain/loss ratio](/Indicators/Indicator-GainLossRatio) and
+[profit factor](/Indicators/Indicator-ProfitFactor) are its trade-level cousins.
+
 ## Formula
 
 ```

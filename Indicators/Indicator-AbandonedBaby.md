@@ -1,4 +1,4 @@
-# AbandonedBaby
+# Abandoned Baby Candlestick Pattern
 
 > Strong three-bar reversal where a doji is "abandoned" by price gaps on
 > both sides, isolating it from the candle before and after. One of the
@@ -13,7 +13,7 @@
 | Output type | `f64` — `+1.0` bullish, `-1.0` bearish, `0.0` otherwise |
 | Output range | `{-1.0, 0.0, +1.0}` |
 | Default parameters | `tolerance = 0.001` (doji flatness); bindings use the default |
-| Warmup period | `3` (first two bars always `0.0`) |
+| Warmup period | `3` (`None` before) |
 | Interpretation | High-conviction reversal; gap-isolated doji marks the turn |
 
 ## Formula
@@ -38,13 +38,12 @@ the doji truly abandoned. See
 |------|------|---------|-------------|--------|
 | `tolerance` | `f64` | `0.001` | `[0.0, 1.0)` | `AbandonedBaby::with_tolerance` (`abandoned_baby.rs`) |
 
-`with_tolerance` outside `[0, 1)` errors (`rejects_invalid_tolerance`,
-`accepts_valid_tolerance`). Python/Node construct with the default.
+A tolerance outside `[0, 1)` is a construction error; Python and Node.js always use
+`0.001`.
 
 ## Signed ±1 encoding
 
-Emits the uniform candlestick sign convention — `+1.0` bullish, `−1.0` bearish,
-`0.0` no pattern — a single feature-matrix dimension.
+Two-sided: [candlestick signs](/Conventions#candlestick-signs).
 
 ## Inputs / Outputs
 
@@ -54,16 +53,11 @@ use wickra::{Indicator, AbandonedBaby, Candle};
 const _: fn(&mut AbandonedBaby, Candle) -> Option<f64> = <AbandonedBaby as Indicator>::update;
 ```
 
-- **Always emits a value.** Never `None`; warmup and no-match bars return `0.0`.
-- **Node.** `update(open, high, low, close)` → `number`; `batch(open, high, low,
-  close)` → `Array<number>`.
-- **Python.** `update(candle)` → `float`; `batch(open, high, low, close)` → 1-D
-  `array.array('d')` (`0.0` on warmup / no-match).
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 3`. The first two bars return `0.0`
-(`first_two_bars_return_zero`, `accessors_and_metadata`).
+`warmup_period() == 3`; `None` before that.
 
 ## Edge cases
 
@@ -71,7 +65,7 @@ const _: fn(&mut AbandonedBaby, Candle) -> Option<f64> = <AbandonedBaby as Indic
   (`middle_not_doji_yields_zero`).
 - **Both gaps required.** Missing either full gap yields `0.0`
   (`no_gap_yields_zero`).
-- **Reset.** `reset()` clears the two-bar cache (`reset_clears_state`).
+- **Reset** clears the two cached bars.
 
 ## Examples
 
@@ -92,8 +86,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-Some(0.0)
-Some(0.0)
+None
+None
 Some(1.0)
 ```
 
@@ -112,7 +106,7 @@ h = np.array([20.1, 13.1, 18.1])
 l = np.array([14.9, 12.9, 15.9])
 c = np.array([15.0, 13.0, 18.0])
 
-print(ta.AbandonedBaby().batch(o, h, l, c))  # [0. 0. 1.]
+print(ta.AbandonedBaby().batch(o, h, l, c))  # nan, nan, 1.0
 ```
 
 ### Node
@@ -158,11 +152,11 @@ for bar in candle_stream {
 
 ## References
 
-- Steve Nison, *Japanese Candlestick Charting Techniques* (1991).
+- [Nison, 1991](/Conventions#books)
 
 ## See also
 
 - [MorningDojiStar](/Indicators/Indicator-MorningDojiStar) /
   [EveningDojiStar](/Indicators/Indicator-EveningDojiStar) — same shape with body gaps only.
 - [DojiStar](/Indicators/Indicator-DojiStar) — the two-bar doji-gap precursor.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All candlestick patterns](/Indicators-Overview#candlestick-patterns)

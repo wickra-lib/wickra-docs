@@ -1,4 +1,4 @@
-# OrderBookImbalanceTopN
+# Top-N Levels Order Book Imbalance (OrderBookImbalanceTopN)
 
 > Signed depth pressure over the top `levels` of each side — the same
 > imbalance as Top-1, but aggregated across the visible near book.
@@ -8,7 +8,7 @@
 | Item                | Value                                                          |
 |---------------------|----------------------------------------------------------------|
 | Family              | Microstructure                                                 |
-| Input type          | `OrderBook` — sorted bid/ask depth snapshot                    |
+| Input type          | [`OrderBook`](/Conventions#trades-and-books)                    |
 | Output type         | `f64`                                                          |
 | Output range        | `[−1, +1]`                                                     |
 | Default parameters  | `levels` required (`≥ 1`)                                      |
@@ -34,9 +34,8 @@ Both depths zero → `0`. Stateless, O(levels). See
 
 ## Inputs / Outputs
 
-`Indicator<Input = OrderBook, Output = f64>`. Bindings:
-`update(bid_px, bid_sz, ask_px, ask_sz)`; Python / Node `batch` over a list of
-snapshots → 1-D array. WASM streaming-only.
+The constructor fixes how many levels are summed on each side; pass at least that many.
+[Signatures](/Conventions#trades-and-books): four arrays per snapshot.
 
 ## Warmup
 
@@ -121,4 +120,4 @@ liquidity a real order would consume.
   slowest version.
 - [DepthSlope](/Indicators/Indicator-DepthSlope) — the shape, not just the imbalance, of
   depth.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All microstructure indicators](/Indicators-Overview#microstructure)

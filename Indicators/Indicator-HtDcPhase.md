@@ -1,4 +1,4 @@
-# HtDcPhase
+# Hilbert Transform Dominant Cycle Phase (HT_DCPHASE)
 
 > Hilbert Transform Dominant Cycle Phase (`HT_DCPHASE`) — the phase angle, in
 > degrees, of the dominant cycle recovered by Ehlers' Hilbert-transform engine.
@@ -35,11 +35,8 @@ collapses to `±90°` by the sign of the real part — a degenerate guard pinned
 the `near_zero_imaginary_collapses_to_signed_ninety` unit test. See
 `crates/wickra-core/src/indicators/ht_dcphase.rs`.
 
-**TA-Lib parity.** `HtDcPhase` is identical to TA-Lib `HT_DCPHASE` (to `1e-9`)
-from bar 202 on the 3000-bar TA-Lib reference series. Before that the two
-start-ups differ — TA-Lib primes its Hilbert state with zeros after a WMA
-burn-in, Wickra waits for its tap buffers to fill — and the shared recursion
-then converges.
+**TA-Lib parity.** Same phase as `HT_DCPHASE` from bar 202 on. Until then the
+[start-up](/Conventions#hilbert-parity) can shift it.
 
 ## Parameters
 
@@ -76,11 +73,9 @@ fill before a phase is emitted (`count < 50` returns `None`). The unit tests
   within `±0.001` of zero, the phase collapses to `+90°` (non-negative real) or
   `−90°` (negative real) instead of dividing by ~zero. The unit test
   `near_zero_imaginary_collapses_to_signed_ninety` pins this.
-- **Non-finite input.** `NaN` / infinity inputs are ignored; the last emitted
-  value is returned. The unit test `ignores_non_finite_input` pins this.
-- **Batch equals streaming.** The unit test `batch_equals_streaming` pins this.
-- **Reset.** `ht.reset()` clears every tap buffer and recursive accumulator. The
-  unit test `reset_clears_state` pins this.
+- **NaN or infinity** [is skipped](/Conventions#invalid-input).
+- **Reset.** `ht.reset()` clears every tap buffer and recursive accumulator, so the
+  start-up phase is gone through again (`reset_clears_state`).
 
 ## Examples
 
@@ -171,4 +166,4 @@ John F. Ehlers, *Rocket Science for Traders* (2001); matches TA-Lib's
 - [Indicator-HtPhasor](/Indicators/Indicator-HtPhasor) — the quadrature pair the phase is derived from.
 - [Indicator-HtTrendMode](/Indicators/Indicator-HtTrendMode) — trend/cycle classification built on the phase.
 - [Indicator-HilbertDominantCycle](/Indicators/Indicator-HilbertDominantCycle) — the dominant cycle period.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All Ehlers indicators](/Indicators-Overview#ehlers-cycle-dsp)

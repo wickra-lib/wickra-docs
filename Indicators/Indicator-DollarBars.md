@@ -1,4 +1,4 @@
-# DollarBars
+# Dollar Bars
 
 > Drift-robust OHLC bars — one bar per fixed amount of traded *value* (`price ×
 > volume`).
@@ -15,6 +15,18 @@
 | Default parameters | `(dollar_per_bar = 50000.0)` |
 | Warmup | none (emits once accumulated value reaches the threshold) |
 | Interpretation | Each bar = equal traded value. |
+
+## What are dollar bars?
+
+Dollar bars are price bars sampled by traded value instead of time: a new bar
+closes each time `price × volume` adds up to a fixed amount. Marcos López de
+Prado recommends them as the default sampling for machine-learning features,
+because each bar carries the same economic weight whether the market is quiet
+or busy, and whether the asset traded at 10 or at 60 000. Time bars over-sample
+quiet hours and under-sample busy ones; dollar bars fix that, and unlike
+[volume bars](/Indicators/Indicator-VolumeBars) they stay comparable across years of price
+appreciation. [Tick bars](/Indicators/Indicator-TickBars) sample by trade count and
+[imbalance bars](/Indicators/Indicator-ImbalanceBars) by order-flow imbalance.
 
 ## Formula
 
@@ -35,7 +47,7 @@ features. Source: `crates/wickra-core/src/indicators/dollar_bars.rs`.
 
 | Name             | Type  | Default    | Valid range   | Source | Description |
 |------------------|-------|------------|---------------|--------|-------------|
-| `dollar_per_bar` | `f64` | `50000.0`  | finite, `> 0` | `dollar_bars.rs:62` | Traded-value threshold per bar. Non-finite or non-positive errors with `Error::InvalidPeriod`. |
+| `dollar_per_bar` | `f64` | `50000.0`  | finite, `> 0` | `dollar_bars.rs:62` | Traded-value threshold per bar. |
 
 The `dollar_per_bar` and `accumulated` getters expose the configuration and the
 in-progress value.
@@ -64,8 +76,8 @@ list[tuple]`; Node `update(open, high, low, close, volume) -> DollarBar[]`. No
 - **Below threshold.** Value short of the threshold emits nothing
   (`below_threshold_emits_nothing` pins this).
 - **Reset.** `reset()` discards the in-progress bar (`reset_clears_state` pins this).
-- **Batch.** `batch` concatenates completed bars; length is data-dependent
-  (`batch_concatenates_completed_bars` pins this).
+- **Batch.** How many bars come back depends on price as well as volume: the same volume at
+  twice the price makes about twice the bars. One candle closes one bar at most.
 
 ## Examples
 
@@ -124,8 +136,7 @@ for candle in feed {
 }
 ```
 
-`batch` is equivalent to replaying `update` candle-by-candle and concatenating
-(`batch_concatenates_completed_bars` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch), bar for bar.
 
 ## Interpretation
 
@@ -142,16 +153,15 @@ for candle in feed {
   for finer resolution.
 - **Overshoot.** The closing bar keeps the crossing candle's excess value, so bar
   values are `>= dollar_per_bar`.
-- **Not an `Indicator`.** No warmup, emits a `Vec`, cannot join a `Chain`.
+- **Chaining.** Bars are not a number per input; feed their closes to an indicator yourself.
 
 ## References
 
-López de Prado, M. (2018), *Advances in Financial Machine Learning*, ch. 2 —
-dollar bars as the recommended information-driven sampling.
+[López de Prado, 2018](/Conventions#books), ch. 2 — dollar bars as the recommended information-driven sampling.
 
 ## See also
 
 - [Indicator-VolumeBars](/Indicators/Indicator-VolumeBars) — equal traded volume.
 - [Indicator-TickBars](/Indicators/Indicator-TickBars) — equal trade count.
-- [Indicator-ImbalanceBars](/Indicators/Indicator-ImbalanceBars) — order-flow imbalance.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [ImbalanceBars](/Indicators/Indicator-ImbalanceBars) — close on one-sided flow instead of value.
+- [All bar builders](/Indicators-Overview#alt-chart-bars)

@@ -1,4 +1,4 @@
-# RSI
+# Relative Strength Index (RSI)
 
 > Relative Strength Index — Wilder's bounded momentum oscillator that maps
 > the ratio of average gains to average losses onto the `[0, 100]` range.
@@ -197,9 +197,8 @@ last  : 57.91502067008556
   array against `period` and indexing into the warmup region. The first
   `Some` arrives at the *(period + 1)*-th `update`; in batch form, indices
   `0..period` are `None`/`NaN`. See [Warmup Periods](/Warmup-Periods).
-- **Non-finite inputs are absorbed silently.** `update(f64::NAN)` does not
-  advance the state and returns the previous value. If you depend on a 1:1
-  input-to-output mapping, pre-validate your data before feeding it in.
+- **`None` is not always warmup.** A `NaN` price also gives `None`, on any bar, and leaves the
+  averages alone. Ask `is_ready()` if you need to tell the two cases apart.
 
 ## References
 

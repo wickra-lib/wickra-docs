@@ -19,7 +19,7 @@
 | Output type         | `TdSequentialOutput { setup, countdown, direction: f64 }` (signed: positive = buy, negative = sell) |
 | Output range        | `setup ∈ [-setup_target, setup_target]`, `countdown ∈ [-countdown_target, countdown_target]` |
 | Default parameters  | `setup_lookback=4`, `setup_target=9`, `countdown_lookback=2`, `countdown_target=13`         |
-| Warmup period       | `max(setup_lookback, countdown_lookback) + 1`                                               |
+| Warmup period       | one bar more than the longer of the two lookbacks                                               |
 | Interpretation      | Buy `(setup=9, countdown=13)` or sell `(-9, -13)` signals momentum exhaustion                |
 
 ## Formula

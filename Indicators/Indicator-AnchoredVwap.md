@@ -17,6 +17,18 @@
 | Warmup period       | `1` after anchor set                                                 |
 | Interpretation      | Volume-weighted "fair price" since anchor event                       |
 
+## What is anchored VWAP?
+
+Anchored VWAP is the volume-weighted average price of every trade since a bar
+you choose — an earnings release, a gap day, a swing high — instead of since the
+session open. It answers one question: on average, are the people who bought
+since that event in profit or not? Price above the line says the buyers since
+the anchor are ahead; price below it says they are under water. Traders anchor
+two or three of them on the events that matter and watch price react at each.
+Use the session [VWAP](/Indicators/Indicator-Vwap) for the day's fair price, a
+[rolling VWAP](/Indicators/Indicator-RollingVwap) for a fixed look-back, and the anchored one
+when the starting point is an event rather than a clock time.
+
 ## Formula
 
 ```
@@ -24,8 +36,7 @@ AVWAP_t = Σ_{i ≥ anchor} (typical_price_i · volume_i)
         / Σ_{i ≥ anchor} volume_i
 ```
 
-The indicator emits `None` until the first anchored bar has been
-ingested. `AnchoredVwap::set_anchor()` re-anchors at the **next**
+Without a call to `set_anchor()` the first bar you feed is the anchor. `AnchoredVwap::set_anchor()` re-anchors at the **next**
 bar that arrives, clearing the running sums — matching the
 conventional "click-to-anchor" trader workflow. See
 `crates/wickra-core/src/indicators/anchored_vwap.rs`.
@@ -37,9 +48,8 @@ set imperatively via `set_anchor()`.
 
 ## Inputs / Outputs
 
-`Indicator<Input = Candle, Output = f64>`. Python:
-`AnchoredVwap(...)` — anchor is typically set externally
-before feeding bars; bindings expose `set_anchor()`.
+Python (`AnchoredVWAP`) calls the method `set_anchor()`, Node.js and WASM `setAnchor()`.
+[Signatures](/Conventions#signatures): high, low, close, volume.
 
 ## Warmup
 
@@ -48,8 +58,8 @@ value.
 
 ## Edge cases
 
-- **Anchor not yet set.** Returns `None` until first
-  `set_anchor()` call AND at least one subsequent bar.
+- **Anchor never set.** The average runs from the first bar on, like a session VWAP that is
+  never reset.
 - **Zero-volume bar after anchor.** Contributes nothing; running
   totals don't move. If every bar after the anchor has zero
   volume, AVWAP stays `None`.

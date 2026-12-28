@@ -1,4 +1,4 @@
-# SinglePrints
+# Single Prints (Market Profile)
 
 > The count of price levels touched by exactly one bar — Market Profile "single
 > prints" that mark fast, low-acceptance moves.
@@ -34,7 +34,7 @@ acceptance. Source: `crates/wickra-core/src/indicators/single_prints.rs`.
 | Name     | Type    | Default       | Valid range | Source | Description |
 |----------|---------|---------------|-------------|--------|-------------|
 | `period` | `usize` | `20` (Python) | `>= 1`      | `single_prints.rs:56` | Rolling profile window. |
-| `bins`   | `usize` | `24` (Python) | `>= 1`      | `single_prints.rs:56` | Price levels. `0` for either errors with `Error::PeriodZero`. |
+| `bins`   | `usize` | `24` (Python) | `>= 1`      | `single_prints.rs:56` | Price levels, and so the largest count possible. |
 
 `params()` returns `(period, bins)`; `value` returns the current count if ready.
 
@@ -53,8 +53,8 @@ low)`; Node `update(high, low)` / `batch(...)`.
 
 ## Warmup
 
-`warmup_period() == period`. The profile window must fill first
-(`first_emission_at_warmup_period` pins this).
+`warmup_period() == period`: with fewer bars almost every level would count as single
+(`first_emission_at_warmup_period`).
 
 ## Edge cases
 
@@ -63,10 +63,8 @@ low)`; Node `update(high, low)` / `batch(...)`.
 - **Ramp → many.** A one-directional ramp visits most levels once
   (`ramp_has_many_single_prints` pins this).
 - **Non-negative.** The count is `>= 0` (`output_non_negative` pins this).
-- **Finiteness.** `Candle::new` rejects non-finite fields, so no in-method guard
-  is needed.
-- **Reset.** `s.reset()` clears the window and the last value
-  (`reset_clears_state`).
+- **Reset.** `s.reset()` empties the window; the levels are laid anew over the next
+  `period` bars (`reset_clears_state`).
 
 ## Examples
 
@@ -118,8 +116,7 @@ for candle in feed {
 }
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -146,6 +143,6 @@ Steidlmayer, J. P. — Market Profile; Dalton, J. F. (1993), *Mind Over Markets*
 ## See also
 
 - [Indicator-TpoProfile](/Indicators/Indicator-TpoProfile) — the time-price-opportunity profile.
-- [Indicator-HighLowVolumeNodes](/Indicators/Indicator-HighLowVolumeNodes) — HVN/LVN levels.
+- [Indicator-HighLowVolumeNodes](/Indicators/Indicator-HighLowVolumeNodes) — thin levels by volume instead of by visits.
 - [Indicator-ValueArea](/Indicators/Indicator-ValueArea) — the value area.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All market-profile indicators](/Indicators-Overview#market-profile)

@@ -85,9 +85,8 @@ the first non-`None` value appears on the 5th input (index 4).
 - **Flat range / squeeze.** Real markets never give exactly `0.0`, but very
   low-volatility windows produce visibly narrow bands; the upper and lower
   bands collapse onto the middle band (the "Bollinger squeeze").
-- **NaN / infinity input.** The implementation skips non-finite inputs:
-  `if !input.is_finite() { return self.current(); }`. The window is not
-  advanced and the previous `BollingerOutput` (or `None`) is returned.
+- **NaN or infinity** [is skipped](/Conventions#invalid-input). The window is not advanced,
+  so the bands do not narrow because a price is missing.
 - **Multiplier validation.** `multiplier <= 0` or non-finite returns
   `Error::NonPositiveMultiplier`. `period == 0` returns `Error::PeriodZero`.
 - **Reset.** `reset()` clears the window and both running sums, returning the
@@ -166,8 +165,8 @@ Output:
 4.0 -> None
 4.0 -> None
 4.0 -> None
-5.0 -> (5.759591794226543, 3.8, 1.8404082057734565, 0.9797958971132716)
-9.0 -> (9.078143885933063, 5.2, 1.321856114066938, 1.939071942966531)
+5.0 -> (5.759591794226543, 3.8, 1.8404082057734574, 0.9797958971132712)
+9.0 -> (9.078143885933063, 5.2, 1.3218561140669367, 1.9390719429665317)
 ```
 
 ### Node
@@ -186,8 +185,8 @@ Output:
 
 ```
 length: 32
-row 4 [upper, middle, lower, stddev]: [ 5.759591794226543, 3.8, 1.8404082057734565, 0.9797958971132716 ]
-row 7 [upper, middle, lower, stddev]: [ 9.577708763999665, 6, 2.422291236000335, 1.7888543819998326 ]
+row 4 [upper, middle, lower, stddev]: [ 5.759591794226543, 3.8, 1.8404082057734574, 0.9797958971132712 ]
+row 7 [upper, middle, lower, stddev]: [ 9.577708763999663, 6, 2.4222912360003366, 1.7888543819998317 ]
 ```
 
 Streaming returns the named object `{ upper, middle, lower, stddev }`:
@@ -209,8 +208,8 @@ Output:
 5 -> {
   upper: 5.759591794226543,
   middle: 3.8,
-  lower: 1.8404082057734565,
-  stddev: 0.9797958971132716
+  lower: 1.8404082057734574,
+  stddev: 0.9797958971132712
 }
 ```
 

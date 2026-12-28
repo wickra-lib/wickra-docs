@@ -32,7 +32,7 @@ The local day is the wall-clock day of `Candle::timestamp` shifted by
 
 | Name                 | Type  | Default | Constraint | Source                    | Description |
 |----------------------|-------|---------|------------|---------------------------|-------------|
-| `utc_offset_minutes` | `i32` | `0`     | none       | `session_high_low.rs:39`  | Shifts the instant before deriving the day boundary. |
+| `utc_offset_minutes` | `i32` | `0`     | none       | `session_high_low.rs:39`  | Moves the moment at which the high and low start over. |
 
 `SessionHighLow::new` is infallible.
 

@@ -42,14 +42,11 @@ never exceeds `fast_limit` and only the `slow_limit` bound can bind.
 FAMA uses half MAMA's adaptive alpha, so it lags MAMA — crossovers
 signal trend reversals. Full math derivations in Ehlers'
 *Cycle Analytics for Traders* (2013, ch. 8) and the original 2001
-MESA paper. See `crates/wickra-core/src/indicators/mama.rs`.
+MESA paper.
 
-**TA-Lib parity.** With `(0.5, 0.05)` MAMA is identical to TA-Lib `MAMA` (to
-`1e-9`) from bar 152 and FAMA from bar 316 on the 3000-bar TA-Lib reference
-series. Before that the two start-ups differ — TA-Lib primes its Hilbert state
-with zeros after a WMA burn-in, Wickra waits for its tap buffers to fill — and
-the shared recursion then converges. FAMA, smoothed with half of MAMA's alpha,
-forgets the start-up more slowly.
+**TA-Lib parity.** With `(0.5, 0.05)` the first line equals TA-Lib's `MAMA` from bar 152 on,
+the second its `fama` from bar 316 on. The bars before differ by the
+[start-up](/Conventions#hilbert-parity).
 
 ## Parameters
 
@@ -198,7 +195,7 @@ for px in price_stream {
 
 - John F. Ehlers, *MESA and Trading Market Cycles*, Wiley (2001) —
   original presentation.
-- John F. Ehlers, *Cycle Analytics for Traders*, Wiley (2013), ch. 8.
+- [Ehlers, 2013](/Conventions#books), ch. 8.
 
 ## See also
 

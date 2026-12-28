@@ -1,4 +1,4 @@
-# BeltHold
+# Belt Hold Candlestick Pattern
 
 > Single-bar reversal: a long candle that opens at one extreme of its
 > range (an opening marubozu) and runs the other way — a bullish belt-hold
@@ -41,8 +41,7 @@ sits at the bar extreme (within `tol`) and the long body runs away from it. See
 
 ## Signed ±1 encoding
 
-Emits the uniform candlestick sign convention — `+1.0` bullish, `−1.0` bearish,
-`0.0` no pattern — a single feature-matrix dimension.
+Two-sided: [candlestick signs](/Conventions#candlestick-signs).
 
 ## Inputs / Outputs
 
@@ -52,15 +51,12 @@ use wickra::{Indicator, BeltHold, Candle};
 const _: fn(&mut BeltHold, Candle) -> Option<f64> = <BeltHold as Indicator>::update;
 ```
 
-- **Always emits a value.** Never `None`; non-matching bars return `0.0`.
-- **Node.** `update(open, high, low, close)` → `number`; `batch(open, high, low,
-  close)` → `Array<number>`.
-- **Python.** `update(candle)` → `float`; `batch(open, high, low, close)` → 1-D
-  `array.array('d')` (`0.0` on no-match).
+- No pattern is `0.0`, never `None`.
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 1` — emits from the first candle (`accessors_and_metadata`).
+`warmup_period() == 1`: no waiting.
 
 ## Edge cases
 
@@ -68,8 +64,8 @@ const _: fn(&mut BeltHold, Candle) -> Option<f64> = <BeltHold as Indicator>::upd
   (`opening_shadow_yields_zero`).
 - **Short body.** A body under half the range yields `0.0`
   (`short_body_yields_zero`).
-- **Zero range.** A flat bar yields `0.0` (`zero_range_yields_zero`).
-- **Reset.** `reset()` clears the has-emitted flag (`reset_clears_state`).
+- **Zero range.** No open to hold: `0.0`.
+- **Reset** only clears readiness.
 
 ## Examples
 
@@ -150,10 +146,10 @@ for bar in candle_stream {
 
 ## References
 
-- Steve Nison, *Japanese Candlestick Charting Techniques* (1991).
+- [Nison, 1991](/Conventions#books)
 
 ## See also
 
 - [OpeningMarubozu](/Indicators/Indicator-OpeningMarubozu) — the same geometry.
 - [Marubozu](/Indicators/Indicator-Marubozu) — both ends shaved.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All candlestick patterns](/Indicators-Overview#candlestick-patterns)

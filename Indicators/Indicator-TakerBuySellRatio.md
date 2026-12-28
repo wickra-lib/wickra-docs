@@ -1,4 +1,4 @@
-# TakerBuySellRatio
+# Taker Buy/Sell Volume Ratio (TakerBuySellRatio)
 
 > Aggressive (taker) buy volume divided by taker sell volume — the
 > perpetual-feed analogue of trade imbalance, read straight off the venue's
@@ -9,12 +9,21 @@
 | Item                | Value                                                          |
 |---------------------|----------------------------------------------------------------|
 | Family              | Derivatives                                                    |
-| Input type          | `DerivativesTick` — a perp / futures market tick               |
+| Input type          | [`DerivativesTick`](/Conventions#derivatives-tick)               |
 | Output type         | `f64` (ratio)                                                 |
 | Output range        | `>= 0`; `0` when there is no taker sell volume                |
 | Default parameters  | none                                                           |
 | Warmup period       | `1`                                                            |
 | Interpretation      | Aggressive order-flow balance                               |
+
+## When to use it
+
+Use the taker buy/sell ratio to see which side is trading aggressively: volume
+that lifted offers divided by volume that hit bids. Takers move price, so a
+ratio held above 1 confirms buyers driving an advance, and a flip below 1 during
+a rally can precede a turn. It is the derivatives-feed version of the
+[trade imbalance](/Indicators/Indicator-TradeImbalance) computed from individual trades. The
+[long/short ratio](/Indicators/Indicator-LongShortRatio) shows positions held rather than flow.
 
 ## Formula
 
@@ -31,15 +40,14 @@ None. Construct with `TakerBuySellRatio::new()`.
 
 ## Inputs / Outputs
 
-`Indicator<Input = DerivativesTick, Output = f64>`. The bindings expose the two
+The bindings expose the two
 fields this indicator reads: `update(taker_buy_volume, taker_sell_volume)`.
 Python / Node `batch` accept two equal-length arrays
-`(taker_buy_volume, taker_sell_volume)` and return a 1-D array; WASM is
-streaming-only.
+`(taker_buy_volume, taker_sell_volume)` and return a 1-D array.
 
 ## Warmup
 
-`warmup_period() == 1`; emits on the first tick.
+`warmup_period() == 1`: one interval's taker volumes are enough for one ratio.
 
 ## Edge cases
 
@@ -99,4 +107,4 @@ the direction of an aggressive move; a flip can precede a turn.
 
 - [TradeImbalance](/Indicators/Indicator-TradeImbalance) — the trade-tape equivalent.
 - [LongShortRatio](/Indicators/Indicator-LongShortRatio) — positioning analogue.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All derivatives indicators](/Indicators-Overview#derivatives)

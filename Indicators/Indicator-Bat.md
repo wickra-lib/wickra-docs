@@ -1,4 +1,4 @@
-# Bat
+# Bat Harmonic Pattern
 
 > Five-point (X-A-B-C-D) harmonic with a shallow B and a deep `0.886` D
 > completion. Bullish (D a swing low) → `+1`, bearish → `-1`.
@@ -15,6 +15,16 @@
 | Warmup period      | `6`                                                    |
 | Interpretation     | Reversal at the D completion                           |
 
+## When to use it
+
+Use the Bat when you trade harmonic reversals and want a tight stop: its D point
+completes at the `0.886` retracement of XA, close to X, so the stop just beyond X
+is small against the reversal it targets. The shallow B (`0.382`–`0.50`) is what
+tells it apart from the [Gartley](/Indicators/Indicator-Gartley), whose B sits at `0.618`; the
+[Butterfly](/Indicators/Indicator-Butterfly) and [Crab](/Indicators/Indicator-Crab) complete beyond X instead.
+The signal is `+1` when D is a swing low and `-1` when it is a swing high; treat
+it as a zone to watch for confirmation, not a market order.
+
 ## Formula
 
 ```
@@ -26,12 +36,11 @@ last five pivots X-A-B-C-D:
 direction: D a swing low → +1, a swing high → -1
 ```
 
-See `crates/wickra-core/src/indicators/bat.rs`.
+Source: `bat.rs`.
 
 ## Parameters
 
-None. Swing threshold `0.05` is a baked-in family constant (`pattern_swing.rs`);
-the Fibonacci windows are documented detector constants. `Bat::new` is infallible.
+None: the ratios above and the [swing size](/Conventions#swing-patterns) are fixed.
 
 ## Inputs / Outputs
 
@@ -40,11 +49,8 @@ const _: fn(&mut wickra::Bat, wickra::Candle) -> Option<f64> =
     <wickra::Bat as wickra::Indicator>::update;
 ```
 
-- **Python.** `update((o,h,l,c,v,ts))` → `float` (never `None`);
-  `batch(open, high, low, close)` → `array.array('d')`.
-- **Node.** `update(open, high, low, close)` → `number`;
-  `batch(open, high, low, close)` → `number[]`.
-- **WASM.** `update(open, high, low, close)` → `number`.
+- `None` until there are five swings.
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
@@ -55,9 +61,8 @@ const _: fn(&mut wickra::Bat, wickra::Candle) -> Option<f64> =
 
 - **Bullish Bat reports `+1`** (test `bullish_bat_is_plus_one`).
 - **Bearish Bat reports `-1`** (test `bearish_bat_is_minus_one`).
-- **Legs outside the windows report `0.0`** (test `out_of_ratio_does_not_trigger`).
-- **`reset` clears state** (test `reset_clears_state`).
-- **Streaming equals batch** (test `batch_equals_streaming`).
+- **One leg off its ratio** is no Bat: `0.0`.
+- **Reset** forgets every swing.
 
 ## Examples
 
@@ -79,7 +84,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut pat = Bat::new();
     let mut last = 0.0;
     for (ts, (o, h, l, c)) in bars.iter().enumerate() {
-        last = pat.update(Candle::new(*o, *h, *l, *c, 1.0, ts as i64)?).unwrap();
+        last = pat.update(Candle::new(*o, *h, *l, *c, 1.0, ts as i64)?).unwrap_or(0.0);
     }
     println!("{last}"); // 1
     Ok(())
@@ -126,7 +131,7 @@ console.log(last); // 1
 pat = ta.Bat()
 for o, h, l, c, v, ts in candle_feed:
     signal = pat.update((o, h, l, c, v, ts))
-    if signal != 0:
+    if signal:  # neither None nor 0.0
         pass  # Bat completed at D — reversal setup (long if +1, short if -1)
 ```
 

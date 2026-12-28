@@ -1,4 +1,4 @@
-# Hikkake
+# Hikkake Pattern
 
 > Three-bar trap. An inside bar sets up a breakout that immediately fails
 > on the next bar, trapping breakout traders and pointing the opposite
@@ -13,7 +13,7 @@
 | Output type | `f64` — `+1.0` bullish setup, `-1.0` bearish setup, `0.0` otherwise |
 | Output range | `{-1.0, 0.0, +1.0}` |
 | Default parameters | none — `Hikkake::new()` |
-| Warmup period | `3` (first two bars always `0.0`) |
+| Warmup period | `3` (`None` before) |
 | Interpretation | Failed-breakout trap; fade the false break |
 
 ## Formula
@@ -28,8 +28,7 @@ bearish (-1.0): bar3 makes a HIGHER high AND HIGHER low than bar2
 
 The detector fires when the three-bar setup completes on bar3; it does not
 separately flag the optional later confirmation bar. A range-based pattern
-(uses highs/lows, not bodies). See
-`crates/wickra-core/src/indicators/hikkake.rs`.
+(uses highs/lows, not bodies). Source: `hikkake.rs`.
 
 ## Parameters
 
@@ -48,16 +47,11 @@ use wickra::{Indicator, Hikkake, Candle};
 const _: fn(&mut Hikkake, Candle) -> Option<f64> = <Hikkake as Indicator>::update;
 ```
 
-- **Always emits a value.** Never `None`; warmup and no-match bars return `0.0`.
-- **Node.** `update(open, high, low, close)` → `number`; `batch(open, high, low,
-  close)` → `Array<number>`.
-- **Python.** `update(candle)` → `float`; `batch(open, high, low, close)` → 1-D
-  `array.array('d')` (`0.0` on warmup / no-match).
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 3`. The first two bars return `0.0`
-(`first_two_bars_return_zero`, `accessors_and_metadata`).
+`warmup_period() == 3`; `None` before that.
 
 ## Edge cases
 
@@ -65,7 +59,7 @@ const _: fn(&mut Hikkake, Candle) -> Option<f64> = <Hikkake as Indicator>::updat
   `0.0` (`not_inside_bar_yields_zero`).
 - **Bar 3 must break one way cleanly.** A bar3 that engulfs bar2 (both higher
   high and lower low, an outside bar) yields `0.0` (`outside_bar3_yields_zero`).
-- **Reset.** `reset()` clears the two-bar cache (`reset_clears_state`).
+- **Reset** clears the two cached bars.
 
 ## Examples
 
@@ -86,8 +80,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-Some(0.0)
-Some(0.0)
+None
+None
 Some(1.0)
 ```
 
@@ -105,7 +99,7 @@ h = np.array([15.0, 13.0, 12.0])
 l = np.array([5.0,  8.0,  6.0])
 c = np.array([12.0, 12.0, 7.0])
 
-print(ta.Hikkake().batch(o, h, l, c))  # [0. 0. 1.]
+print(ta.Hikkake().batch(o, h, l, c))  # nan, nan, 1.0
 ```
 
 ### Node
@@ -159,4 +153,4 @@ for bar in candle_stream {
 
 - [HikkakeModified](/Indicators/Indicator-HikkakeModified) — close-confirmed variant.
 - [Harami](/Indicators/Indicator-Harami) — the inside-bar reversal pattern.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All candlestick patterns](/Indicators-Overview#candlestick-patterns)

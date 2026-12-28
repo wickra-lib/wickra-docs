@@ -1,4 +1,4 @@
-# HikkakeModified
+# Modified Hikkake Pattern (HikkakeModified)
 
 > Dan Chesler's Modified Hikkake (TA-Lib `CDLHIKKAKEMOD`) — a refinement of the
 > [Hikkake](/Indicators/Indicator-Hikkake) trap. Two nested inside bars coil the
@@ -43,9 +43,8 @@ separately. Pattern-shape check only — no trend filter is applied. See
 **TA-Lib parity.** On the TA-Lib reference pattern series the signals on the
 breakout bar (bar 4, the pattern's setup bar) are identical to `CDLHIKKAKEMOD`
 (`±1` here, `±100` there). TA-Lib additionally emits `±200` on a later
-confirmation bar; Wickra flags only the setup bar. TA-Lib sizes bodies and
-shadows against 5- or 10-bar rolling averages ("candle settings"), while Wickra
-sizes them against the pattern's own bars.
+confirmation bar; Wickra flags only the setup bar. How sizes are judged
+[differs too](/Conventions#candlestick-signs).
 
 ## Parameters
 
@@ -53,8 +52,7 @@ None. Constructed with `HikkakeModified::new()`.
 
 ## Signed ±1 encoding
 
-Emits the uniform candlestick sign convention — `+1.0` bullish, `−1.0` bearish,
-`0.0` no pattern — a single feature-matrix dimension.
+Two-sided: [candlestick signs](/Conventions#candlestick-signs).
 
 ## Inputs / Outputs
 
@@ -66,10 +64,7 @@ const _: fn(&mut HikkakeModified, Candle) -> Option<f64> = <HikkakeModified as I
 
 - **Warmup returns `None`.** The first three bars return `None`; from bar 4 on
   every bar emits `+1.0`, `-1.0` or `0.0`.
-- **Node.** `update(open, high, low, close)` → `number | null`; `batch(open, high,
-  low, close)` → `Array<number>` (`NaN` on warmup).
-- **Python.** `update(candle)` → `float | None`; `batch(open, high, low, close)` →
-  1-D `array.array('d')` (`NaN` on warmup, `0.0` on no-match).
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
@@ -186,10 +181,10 @@ for bar in candle_stream {
 - Daniel Chesler, "Trading False Moves with the Hikkake Pattern", *Active
   Trader* (2004) — the original hikkake and its modified variant.
 - TA-Lib, `CDLHIKKAKEMOD` (Modified Hikkake Pattern).
-- Steve Nison, *Japanese Candlestick Charting Techniques* (1991).
+- [Nison, 1991](/Conventions#books)
 
 ## See also
 
 - [Hikkake](/Indicators/Indicator-Hikkake) — the plain break-only variant.
 - [Harami](/Indicators/Indicator-Harami) — the inside-bar reversal pattern.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All candlestick patterns](/Indicators-Overview#candlestick-patterns)

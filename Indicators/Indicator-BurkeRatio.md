@@ -1,4 +1,4 @@
-# BurkeRatio
+# Burke Ratio
 
 > Return per unit of *severe* pain — mean return over the Euclidean norm of the
 > equity curve's drawdown-episode depths.
@@ -10,7 +10,7 @@
 | Family | Risk / Performance |
 | Input type | `f64` (per-period returns) |
 | Output type | `f64` |
-| Output range | unbounded (negative for net-losing windows) |
+| Output range | unbounded, with the sign of the mean return |
 | Default parameters | `(period = 12)` (Python) |
 | Warmup period | `period` |
 | Interpretation | Higher = more return per deep drawdown; outlier-sensitive. |
@@ -59,13 +59,13 @@ use wickra::{Indicator, BurkeRatio};
 const _: fn(&mut BurkeRatio, f64) -> Option<f64> = <BurkeRatio as Indicator>::update;
 ```
 
-An `f64` return in, an `Option<f64>` out. Python `update(ret)` / `batch(returns)`
-(NaN warmup); Node `update(ret)` / `batch(returns[])` (null warmup).
+Returns go in as fractions (`0.01` for one percent); the equity curve is compounded from them
+inside. [Signatures](/Conventions#signatures): one return.
 
 ## Warmup
 
-`warmup_period() == period`. The first value lands once `period` returns are seen
-(`reference_value` exercises the emission at index `period − 1`).
+`warmup_period() == period`. Every window is its own little equity curve starting at `1`, so
+a loss in its first period already counts as a drawdown.
 
 ## Edge cases
 
@@ -77,9 +77,9 @@ An `f64` return in, an `Option<f64>` out. Python `update(ret)` / `batch(returns)
   is booked at its trough so far, not dropped.
 - **No drawdown.** A monotonically rising window reports `0.0`
   (`no_drawdown_is_zero` pins this).
-- **Losing window.** A net-losing window gives a negative ratio
-  (`losing_window_is_negative` pins this).
-- **Non-finite input.** A NaN/∞ return is skipped (`ignores_non_finite_input`).
+- **Losing window.** The ratio turns negative, and a *deeper* drawdown then brings it closer
+  to zero; do not rank losing strategies by it (`losing_window_is_negative`).
+- **NaN or infinity** [is skipped](/Conventions#invalid-input).
 - **Reset.** `br.reset()` clears the window (`reset_clears_state` pins this).
 
 ## Examples
@@ -136,8 +136,7 @@ for r in monthly_returns {
 }
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -151,8 +150,8 @@ Streaming `update` and `batch` are equivalent tick-for-tick
 
 ## Common pitfalls
 
-- **No-drawdown anomaly.** A window that only rises reports `0.0` (undefined), not
-  infinity.
+- **A perfect window scores `0.0`.** Without an episode there is nothing to divide by. Check
+  the drawdown separately before you sort by the ratio.
 - **Window dependence.** The summed denominator grows with the number of episodes
   a window can hold — compare Burke ratios only at equal `period`.
 - **Episodes, not bars.** Time under water is not penalised: a long, shallow
@@ -166,6 +165,6 @@ Burke, G. (1994), *A Sharper Sharpe Ratio*, Futures Magazine — the Burke Ratio
 ## See also
 
 - [Indicator-SterlingRatio](/Indicators/Indicator-SterlingRatio) — average drawdown-episode depth.
-- [Indicator-MartinRatio](/Indicators/Indicator-MartinRatio) — return over the Ulcer Index.
-- [Indicator-SharpeRatio](/Indicators/Indicator-SharpeRatio) — mean over total volatility.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [Indicator-MartinRatio](/Indicators/Indicator-MartinRatio) — also squares drawdowns, but every bar of them.
+- [Indicator-SharpeRatio](/Indicators/Indicator-SharpeRatio) — punishes upward swings like downward ones.
+- [All risk indicators](/Indicators-Overview#risk-performance)

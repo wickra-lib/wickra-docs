@@ -1,4 +1,4 @@
-# CumulativeVolumeIndex
+# Cumulative Volume Index (CVI)
 
 > The Cumulative Volume Index — the running total of net advancing volume,
 > `CVI_t = CVI_{t−1} + (advancing volume − declining volume)`. Only its slope and
@@ -9,7 +9,7 @@
 | Item                | Value                                                       |
 |---------------------|-------------------------------------------------------------|
 | Family              | Market Breadth                                              |
-| Input type          | `CrossSection` — the per-symbol state of the whole universe |
+| Input type          | [`CrossSection`](/Conventions#cross-section) |
 | Output type         | `f64` (cumulative; may be negative)                       |
 | Output range        | unbounded; may be negative                                |
 | Default parameters  | none                                                        |
@@ -42,8 +42,6 @@ None. Construct with `CumulativeVolumeIndex::new()`.
 
 ## Inputs / Outputs
 
-`Indicator<Input = CrossSection, Output = f64>`:
-
 ```rust
 use wickra::{CrossSection, CumulativeVolumeIndex, Indicator};
 
@@ -51,12 +49,8 @@ const _: fn(&mut CumulativeVolumeIndex, CrossSection) -> Option<f64> =
     <CumulativeVolumeIndex as Indicator>::update;
 ```
 
-The bindings pass a tick as four equal-length parallel arrays:
-
-- **Python**: `update(change, volume, new_high, new_low)`; `batch(...)` returns a
-  `array.array('d')`.
-- **Node**: `update(change, volume, newHigh, newLow)`; `batch` returns `number[]`.
-- **WASM**: `update(change, volume, newHigh, newLow)` only; flag arrays are numeric.
+`change` and `volume` are read, the flags are not.
+[Signatures](/Conventions#cross-section): four arrays per tick.
 
 ## Warmup
 
@@ -70,7 +64,7 @@ The bindings pass a tick as four equal-length parallel arrays:
 - **Zero volume.** A volume-free tick leaves the index unchanged (test
   `zero_volume_leaves_index_unchanged`).
 - **Reset.** `reset()` restarts the index from zero (test `reset_clears_state`).
-- **Invalid / empty universe.** Rejected at construction by `CrossSection::new`.
+- **An empty universe** is an error.
 
 ## Examples
 
@@ -153,4 +147,4 @@ whole market.
 
 - [Indicator-AdVolumeLine](/Indicators/Indicator-AdVolumeLine) — the same cumulative
   net-volume line under its other name.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All breadth indicators](/Indicators-Overview#market-breadth)

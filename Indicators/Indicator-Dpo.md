@@ -1,4 +1,4 @@
-# DPO
+# Detrended Price Oscillator (DPO)
 
 > Detrended Price Oscillator — removes the trend from price by comparing a
 > shifted past price to the moving average, exposing the underlying cycle.
@@ -43,7 +43,7 @@ exposed as a read-only property.
 
 ## Inputs / Outputs
 
-From `crates/wickra-core/src/indicators/dpo.rs`:
+Source: `dpo.rs`.
 
 ```rust
 use wickra::{Indicator, Dpo};
@@ -51,9 +51,7 @@ use wickra::{Indicator, Dpo};
 const _: fn(&mut Dpo, f64) -> Option<f64> = <Dpo as Indicator>::update;
 ```
 
-A single `f64` close in, an `Option<f64>` out. Python maps this to
-`float | None` / `array.array('d')` (NaN warmup); Node to `number | null` /
-`Array<number>` (NaN warmup).
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -156,4 +154,4 @@ The Detrended Price Oscillator is a standard cycle-analysis study; the
   detrends against.
 - [Indicator-Roc](/Indicators/Indicator-Roc) — momentum, the indicator DPO is
   often confused with.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All price oscillators](/Indicators-Overview#price-oscillators)

@@ -1,4 +1,4 @@
-# AtrBands
+# ATR Bands
 
 > A close-anchored envelope of width `multiplier · ATR`. The standard
 > volatility-targeting band traders use to set initial stop-loss and
@@ -37,10 +37,8 @@ per 2·ATR move").
 | `period`     | `usize` | `14`    | `>= 1`        | `AtrBands::new` (`atr_bands.rs:58`) |
 | `multiplier` | `f64`   | `3.0`   | finite, `> 0` | `atr_bands.rs:59` |
 
-`period == 0` returns [`Error::PeriodZero`]; a non-finite or non-positive
-`multiplier` returns [`Error::NonPositiveMultiplier`]. Python defaults come
-from `#[pyo3(signature = (period=14, multiplier=3.0))]`; the Node constructor
-takes both arguments explicitly.
+Python's `AtrBands()` is `(14, 3.0)`: three average ranges of room on each side of the close.
+The width must be a [positive multiplier](/Conventions#errors).
 
 ## Inputs / Outputs
 
@@ -50,13 +48,8 @@ use wickra::{Indicator, AtrBands, Candle, AtrBandsOutput};
 const _: fn(&mut AtrBands, Candle) -> Option<AtrBandsOutput> = <AtrBands as Indicator>::update;
 ```
 
-- **Python streaming.** `update(candle)` returns `(upper, middle, lower)` or `None`.
-- **Python batch.** `AtrBands.batch(high, low, close)` returns an `(n, 3)`
-  `Matrix` with columns `[upper, middle, lower]`; warmup rows are `NaN`.
-- **Node streaming.** `update(high, low, close)` returns a
-  `{ upper, middle, lower }` object or `null`.
-- **Node batch.** `batch(high, low, close)` returns a flat `Array<number>`
-  of length `n * 3`.
+[Signatures](/Conventions#signatures): high, low, close.
+Output: [three bands](/Conventions#bands), of which `middle` is the close you passed.
 
 ## Warmup
 

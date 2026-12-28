@@ -15,8 +15,19 @@
 | Output type         | `f64`                                                                |
 | Output range        | unbounded (anchored at `1000.0`)                                     |
 | Default parameters  | none                                                                 |
-| Warmup period       | `2`                                                                  |
+| Warmup period       | `1`                                                                  |
 | Interpretation      | "Crowd money" trend on noisy days                                     |
+
+## When to use it
+
+Use the Positive Volume Index to follow what price does on busy days. It only
+moves when volume rises above the previous bar's, on the idea — Norman
+Fosback's — that the crowd trades on volume spikes. A rising PVI means advances
+are happening on heavy days, the crowd buying; Fosback compared it with its
+255-day average for a bull-market reading, which he found less reliable than the
+[Negative Volume Index](/Indicators/Indicator-Nvi), its mirror for quiet days. Read the two
+together. [On-balance volume](/Indicators/Indicator-Obv) and the
+[accumulation/distribution line](/Indicators/Indicator-Adl) weigh every bar's volume instead.
 
 ## Formula
 
@@ -29,20 +40,21 @@ PVI_t = PVI_{t-1} · (1 + (close_t - close_{t-1}) / close_{t-1})
 PVI_t = PVI_{t-1}    otherwise
 ```
 
-See `crates/wickra-core/src/indicators/pvi.rs`.
+Only the comparison sign differs from the [`Nvi`](/Indicators/Indicator-Nvi) rule.
 
 ## Parameters
 
-None.
+The start of the index, `1000` unless you set it: `Pvi::with_baseline(…)`, or `baseline` in
+Python and Node.js.
 
 ## Inputs / Outputs
 
-`Indicator<Input = Candle, Output = f64>`. Same as
-[Nvi](/Indicators/Indicator-Nvi).
+[Signatures](/Conventions#signatures): close, volume.
 
 ## Warmup
 
-`warmup_period() == 2`.
+`warmup_period() == 1`. The first bar has no volume to be compared with and returns the
+start.
 
 ## Edge cases
 

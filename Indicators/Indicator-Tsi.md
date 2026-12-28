@@ -1,4 +1,4 @@
-# TSI
+# True Strength Index (TSI)
 
 > True Strength Index — a double-smoothed momentum oscillator that strips
 > noise while keeping a clean, zero-centred read on trend pressure.
@@ -41,7 +41,7 @@ explicitly. The `periods` property returns `(long, short)`.
 
 ## Inputs / Outputs
 
-From `crates/wickra-core/src/indicators/tsi.rs`:
+Source: `tsi.rs`.
 
 ```rust
 use wickra::{Indicator, Tsi};
@@ -49,9 +49,7 @@ use wickra::{Indicator, Tsi};
 const _: fn(&mut Tsi, f64) -> Option<f64> = <Tsi as Indicator>::update;
 ```
 
-A single `f64` close in, an `Option<f64>` out. Python maps this to
-`float | None` / `array.array('d')` (NaN warmup); Node to `number | null` /
-`Array<number>` (NaN warmup).
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -154,4 +152,4 @@ The double-EMA-of-momentum definition here follows Blau's original.
 - [Indicator-Mom](/Indicators/Indicator-Mom) — the raw momentum TSI smooths.
 - [Indicator-MacdIndicator](/Indicators/Indicator-MacdIndicator) — another
   EMA-difference momentum oscillator with a signal line.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All momentum oscillators](/Indicators-Overview#momentum-oscillators)

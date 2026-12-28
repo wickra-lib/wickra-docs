@@ -1,4 +1,4 @@
-# LogReturn
+# Log Return
 
 > Logarithmic return over a fixed lag: `ln(price_t / price_{t−period})` — the
 > additive, scale-free return basis for volatility and statistical models.
@@ -33,7 +33,7 @@ Source: `crates/wickra-core/src/indicators/log_return.rs`.
 
 | Name     | Type    | Default | Valid range | Source | Description |
 |----------|---------|---------|-------------|--------|-------------|
-| `period` | `usize` | none    | `>= 1`      | `log_return.rs:52` | Lag in bars. `period = 0` errors with `Error::PeriodZero`. |
+| `period` | `usize` | `1` (Python) | `>= 1`      | `log_return.rs:52` | Lag in bars. |
 
 ## Inputs / Outputs
 
@@ -45,9 +45,7 @@ use wickra::{Indicator, LogReturn};
 const _: fn(&mut LogReturn, f64) -> Option<f64> = <LogReturn as Indicator>::update;
 ```
 
-Python streams as `float | None`, batches as an `array.array('d')` (`NaN` for
-warmup). Node streams as `number | null`, batches as `Array<number>` with `NaN`
-placeholders.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -62,9 +60,7 @@ current price plus the `period`-bar-ago price. The unit test
   test `constant_series_yields_zero` pins this.
 - **Additivity.** The 2-bar log return equals the sum of the two 1-bar log
   returns; the unit test `additive_across_time` pins it.
-- **Non-finite inputs.** NaN / ±inf are ignored: state is untouched and
-  `update` returns `None` (`NaN` / `null` in the bindings) for that tick. The
-  unit test `ignores_non_finite_input` pins this.
+- **NaN or infinity** [is skipped](/Conventions#invalid-input).
 - **Non-positive prices.** `ln` is undefined for `price <= 0`, so such ticks are
   skipped the same way: `update` returns `None` and the previous valid price is
   kept as the reference. The unit test `skips_non_positive_prices` pins this.
@@ -88,7 +84,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-[None, Some(0.09531017980432486)]
+[None, Some(0.09531017980432493)]
 ```
 
 `ln(110 / 100) = ln(1.1) ≈ 0.0953`. This matches the `known_value` unit test.
@@ -107,7 +103,7 @@ Output:
 
 ```
 100.0 -> None
-110.0 -> 0.09531017980432486
+110.0 -> 0.09531017980432493
 ```
 
 ### Node
@@ -122,7 +118,7 @@ Output:
 
 ```
 100 -> null
-110 -> 0.09531017980432486
+110 -> 0.09531017980432493
 ```
 
 ## Interpretation
@@ -155,4 +151,4 @@ finance; see Campbell, Lo & MacKinlay, *The Econometrics of Financial Markets*
 
 - [Indicator-Roc](/Indicators/Indicator-Roc) — the simple-percentage analogue.
 - [Indicator-RealizedVolatility](/Indicators/Indicator-RealizedVolatility) — built on these returns.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All price statistics](/Indicators-Overview#price-statistics)

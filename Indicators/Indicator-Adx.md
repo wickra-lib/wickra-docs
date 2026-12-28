@@ -1,4 +1,4 @@
-# ADX
+# Average Directional Index (ADX)
 
 > Wilder's Average Directional Index — the smoothed strength of a trend,
 > plus the two directional components (`+DI`, `−DI`) that say which
@@ -94,7 +94,7 @@ tuple or `None`.
 
 Node's `ADX.batch(high, low, close)` returns a flat `number[]` of length
 `n * 3`, interleaved `[plus_di_0, minus_di_0, adx_0, plus_di_1, …]`.
-Only `batch` is exposed on the Node binding — no `update`.
+`update(high, low, close)` returns `{ plusDi, minusDi, adx }` or `null`.
 
 ## Warmup
 

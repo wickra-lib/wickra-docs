@@ -15,6 +15,17 @@
 | Warmup period      | `period`                                                 |
 | Interpretation     | Typical day's travel; sizing stops / targets             |
 
+## When to use it
+
+Average Daily Range is the yardstick for intraday distances: how far does this
+instrument usually travel in a day? Size stops and targets as a fraction of it
+(a target of one ADR from the open, a stop at a third of one), and treat a day
+whose range already equals the ADR as stretched — follow-through gets less
+likely from there. Because it averages completed calendar days only, it does not
+move while today is forming. [ATR](/Indicators/Indicator-Atr) measures the same idea per bar
+and includes gaps; the [session range](/Indicators/Indicator-SessionRange) reports today's
+range so far, the number to compare against the ADR.
+
 ## Formula
 
 ```
@@ -30,9 +41,9 @@ The current day is excluded until a new day begins. See
 | Name                 | Type    | Default | Constraint | Source                       | Description |
 |----------------------|---------|---------|------------|------------------------------|-------------|
 | `period`             | `usize` | `14`    | `> 0`      | `average_daily_range.rs:36`  | Number of completed sessions to average. |
-| `utc_offset_minutes` | `i32`   | `0`     | none       | `average_daily_range.rs:37`  | Shifts the instant before deriving the day boundary. |
+| `utc_offset_minutes` | `i32`   | `0`     | none       | `average_daily_range.rs:37`  | Decides at which moment one day's range is closed and pushed into the mean. |
 
-`AverageDailyRange::new` returns `Error::PeriodZero` for `period == 0`.
+A `period` of zero days is [`PeriodZero`](/Conventions#errors).
 
 ## Inputs / Outputs
 
@@ -43,7 +54,7 @@ const _: fn(&mut wickra::AverageDailyRange, wickra::Candle) -> Option<f64> =
 
 - **Python.** `update((o,h,l,c,v,ts))` → `float | None`;
   `batch(open, high, low, close, volume, timestamp)` → `array.array('d')` (`NaN` warmup).
-- **Node.** `update(...)` → `number | null`; `batch(...)` → `number[]`.
+- **Node.** The same six columns; `update` → `number | null`.
 - **WASM.** `update(...)` → `number | undefined`.
 
 ## Warmup

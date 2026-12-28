@@ -1,4 +1,4 @@
-# GapSideBySideWhite
+# Side-by-Side White Lines Candlestick Pattern (GapSideBySideWhite)
 
 > Three-bar continuation. After a gap away from the first bar, two white
 > candles of similar size open at roughly the same level (side by side)
@@ -14,7 +14,7 @@
 | Output type | `f64` — `+1.0` gap up, `-1.0` gap down, `0.0` otherwise |
 | Output range | `{-1.0, 0.0, +1.0}` |
 | Default parameters | none — `GapSideBySideWhite::new()` |
-| Warmup period | `3` (first two bars always `0.0`) |
+| Warmup period | `3` (`None` before) |
 | Interpretation | Trend continuation in the gap direction |
 
 ## Formula
@@ -49,16 +49,11 @@ use wickra::{Indicator, GapSideBySideWhite, Candle};
 const _: fn(&mut GapSideBySideWhite, Candle) -> Option<f64> = <GapSideBySideWhite as Indicator>::update;
 ```
 
-- **Always emits a value.** Never `None`; warmup and no-match bars return `0.0`.
-- **Node.** `update(open, high, low, close)` → `number`; `batch(open, high, low,
-  close)` → `Array<number>`.
-- **Python.** `update(candle)` → `float`; `batch(open, high, low, close)` → 1-D
-  `array.array('d')` (`0.0` on warmup / no-match).
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 3`. The first two bars return `0.0`
-(`first_two_bars_return_zero`, `accessors_and_metadata`).
+`warmup_period() == 3`; `None` before that.
 
 ## Edge cases
 
@@ -67,7 +62,7 @@ const _: fn(&mut GapSideBySideWhite, Candle) -> Option<f64> = <GapSideBySideWhit
 - **Must be side by side.** Opens too far apart, or mismatched body sizes, yield
   `0.0` (`not_side_by_side_yields_zero`).
 - **Gap required.** No gap from the first bar → `0.0` (`no_gap_yields_zero`).
-- **Reset.** `reset()` clears the two-bar cache (`reset_clears_state`).
+- **Reset** clears the two cached bars.
 
 ## Examples
 
@@ -88,8 +83,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-Some(0.0)
-Some(0.0)
+None
+None
 Some(1.0)
 ```
 
@@ -107,7 +102,7 @@ h = np.array([11.1, 14.1, 14.1])
 l = np.array([9.9,  12.9, 12.9])
 c = np.array([11.0, 14.0, 14.0])
 
-print(ta.GapSideBySideWhite().batch(o, h, l, c))  # [0. 0. 1.]
+print(ta.GapSideBySideWhite().batch(o, h, l, c))  # nan, nan, 1.0
 ```
 
 ### Node
@@ -154,11 +149,11 @@ for bar in candle_stream {
 
 ## References
 
-- Steve Nison, *Japanese Candlestick Charting Techniques* (1991).
+- [Nison, 1991](/Conventions#books)
 
 ## See also
 
 - [TasukiGap](/Indicators/Indicator-TasukiGap) — gap continuation with a counter candle.
 - [UpsideGapThreeMethods](/Indicators/Indicator-UpsideGapThreeMethods) — gap continuation
   that partly fills.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All candlestick patterns](/Indicators-Overview#candlestick-patterns)

@@ -1,4 +1,5 @@
 ---
+title: "FAQ — batch vs streaming, speed, thread safety, TA-Lib"
 description: "Wickra FAQ — batch vs streaming parity, the exact fast batch, binding parity, warmup and NaN handling, thread safety, speed, custom indicators and how Wickra differs from TA-Lib."
 ---
 
@@ -35,21 +36,35 @@ with streaming; use `batch_fast` when a backfill's speed matters more. See
 
 ## Do all the language bindings compute the same values?
 
-Yes — proven, not promised. The Rust core emits a shared golden fixture (a
-deterministic input series plus its reference output) for every one of the 515
-indicators, and **all 10 languages** — Rust, Python, Node.js, WASM, C, C++, C#,
-Go, Java and R — replay that input and are checked **bit-for-bit against the
-Rust reference in CI**. There is one implementation; every binding is verified
-to match it exactly (this check has already caught and fixed real cross-language
-marshalling bugs).
+Yes. There is one implementation, in Rust, and Python, Node.js, WASM, C, C++, C#,
+Go, Java and R call it. What the core computes for all 515 indicators over a fixed
+input series is recorded as a golden fixture, and CI replays that input through every
+language and compares the results with the record. The check has already caught real
+marshalling bugs between languages.
+
+It compares with a relative tolerance, not bit by bit:
+
+- **462 of the 515 indicators** use only IEEE-754 arithmetic, which gives the same bits
+  on every machine. Their bound is `1e-12`.
+- **The other 53** call a logarithm, sine, exponential or similar from the platform's
+  math library, and those libraries differ in the last bit. Their bound is `1e-6`.
+- The C and C++ runner applies `1e-6` to all 515. The Python modules do so except for the
+  358 that return a single value per bar. In R, four indicators have `1e-9`, because
+  R reads the decimal input with a parser of its own.
+
+The 53 are listed in
+[`libm_dependent.txt`](https://github.com/wickra-lib/wickra/blob/main/testdata/golden/libm_dependent.txt).
+Within one language on one machine there is no tolerance: `batch` equals `update`
+[bit for bit](Conventions#streaming-equals-batch).
 
 ## What does `warmup_period()` mean?
 
 It's the number of inputs an indicator needs before it emits its first
 non-`None` value. For RSI(14) that's 15 (14 diffs plus the seed); for
 SMA(20) it's 20; for MACD(12, 26, 9) it's 34 (`slow + signal − 1`). After
-warmup the indicator never goes back to `None`. The complete table lives
-at [Warmup Periods](Warmup-Periods).
+warmup `None` only comes back for an input that is refused, such as `NaN`, or where a formula
+has no answer: a range divided by a volume of `0`, for example. The complete table lives at
+[Warmup Periods](Warmup-Periods).
 
 ## Why am I getting `None` / `NaN` for the first N values?
 
@@ -115,8 +130,8 @@ you configure instead: most indicators do constant work, and the ones that need
 an order statistic or a full-window pass scale with the period, never with the
 series. In Python the exact batch beats TA-Lib on RSI, MACD and ATR, and the
 opt-in fast batch leads TA-Lib and tulipy on every indicator measured; per tick
-Wickra is 9–56× faster than `talipp` (the only incremental Python peer) and
-thousands of times faster than the libraries that recompute. Against the other
+Wickra is 9–56× faster than the incremental `talipp` and thousands of times
+faster than calling an array function again on every tick. Against the other
 Rust TA crates (`kand`, `ta-rs`, `yata`) the fast batch wins every indicator and
 the exact batch RSI, MACD, Bollinger and ATR; per tick `ta-rs`, which skips
 warmup and validation, leads. In .NET, on QuanTAlib's own benchmark setup, the
@@ -143,18 +158,19 @@ with the latest market history via
 
 ## How is Wickra different from TA-Lib / pandas-ta / talipp?
 
-- TA-Lib and pandas-ta are batch-only — every new tick triggers a full
-  recomputation. Wickra never revisits the history behind the tick. The
-  numerical results are the
-  same; the speed gap shows up in live trading and large backtests.
+- pandas-ta and TA-Lib's Function API work on arrays — every new tick triggers a
+  full recomputation. TA-Lib's Streaming API opens a handle over the history and
+  advances that. Wickra's one object starts empty, warms up tick by tick and
+  serves the backtest too.
 - talipp is streaming-first like Wickra but Python-only and slower per
   update.
 - `finta` is batch-only and pure-Python.
-- `ta-lib-python` and TA-Lib both require C build tooling on Windows;
-  Wickra ships pre-built native wheels.
+- All of them are Python (TA-Lib has a C core with ports to a few other
+  languages); Wickra gives the same values in ten languages.
 
 See the [TA-Lib Migration](TA-Lib-Migration) guide for a direct
-function-by-function mapping.
+function-by-function mapping, and [Wickra vs TA-Lib](Wickra-vs-TA-Lib) for the
+two compared on API, streaming, speed and install.
 
 ## See also
 

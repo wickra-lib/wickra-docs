@@ -1,4 +1,4 @@
-# RealizedSpread
+# Realized Spread
 
 > The share of a trade's effective spread that a liquidity provider
 > keeps once the mid has moved over a fixed horizon. Effective spread
@@ -9,7 +9,7 @@
 | Item                | Value                                                          |
 |---------------------|----------------------------------------------------------------|
 | Family              | Microstructure                                                 |
-| Input type          | `TradeQuote` — a trade plus the mid prevailing at execution    |
+| Input type          | [`TradeQuote`](/Conventions#trades-and-books)    |
 | Output type         | `f64` (basis points)                                           |
 | Output range        | unbounded                                                      |
 | Default parameters  | `horizon` required (`≥ 1`)                                     |
@@ -36,11 +36,10 @@ removed. O(1) per update via a small ring buffer. See
 
 ## Inputs / Outputs
 
-`Indicator<Input = TradeQuote, Output = f64>`. Bindings:
-`update(price, size, is_buy, mid)`. Each `update` buffers the current trade and
+Each `update(price, size, is_buy, mid)` buffers the current trade and
 emits the realized spread for the trade made `horizon` updates ago, so the
 returned value lags the input by `horizon`. Python / Node `batch` take four
-equal-length arrays and return a 1-D array (NaN during warmup). WASM streaming-only.
+equal-length arrays and return a 1-D array whose first `horizon` entries are NaN.
 
 ## Warmup
 
@@ -134,4 +133,4 @@ sizing the adverse-selection cost a venue's flow carries.
 - [KylesLambda](/Indicators/Indicator-KylesLambda) — the price-impact slope that fills the
   effective-minus-realized gap.
 - [Microprice](/Indicators/Indicator-Microprice) — a fair value that anticipates the move.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All microstructure indicators](/Indicators-Overview#microstructure)

@@ -1,4 +1,4 @@
-# HeikinAshiOscillator
+# Heikin-Ashi Oscillator
 
 > The Heikin-Ashi candle body (`ha_close − ha_open`), optionally EMA-smoothed, as
 > a zero-line oscillator — the HA colour/strength turned into a number.
@@ -65,8 +65,6 @@ seeds over `period` bars (`first_emission_at_warmup_period` pins this).
   (`downtrend_is_negative` pins this).
 - **Flat market → 0.** A balanced bar yields a zero body
   (`flat_market_near_zero` pins this).
-- **Finiteness.** `Candle::new` rejects non-finite fields, so no in-method guard
-  is needed.
 - **Reset.** `h.reset()` clears the HA state, the EMA and the last value
   (`reset_clears_state`).
 
@@ -80,7 +78,7 @@ use wickra::{BatchExt, Candle, Indicator, HeikinAshiOscillator};
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut h = HeikinAshiOscillator::new(3)?;
     let candles: Vec<Candle> = (0..40)
-        .map(|i| { let b = 100.0 + 2.0 * f64::from(i); Candle::new(b, b + 1.0, b - 1.0, b + 1.5, 1_000.0, 0).unwrap() })
+        .map(|i| { let b = 100.0 + 2.0 * f64::from(i); Candle::new(b, b + 2.0, b - 1.0, b + 1.5, 1_000.0, 0).unwrap() })
         .collect();
     println!("last > 0: {}", h.batch(&candles).last().unwrap().unwrap() > 0.0);
     Ok(())
@@ -127,8 +125,7 @@ for candle in feed {
 }
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -155,4 +152,4 @@ is a common derivation.
 - [Indicator-HeikinAshi](/Indicators/Indicator-HeikinAshi) — the candle transform.
 - [Indicator-SmoothedHeikinAshi](/Indicators/Indicator-SmoothedHeikinAshi) — EMA-smoothed HA.
 - [Indicator-ElderImpulse](/Indicators/Indicator-ElderImpulse) — bar-colour trend/momentum system.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [Ichimoku and chart styles](/Indicators-Overview#ichimoku-charts)

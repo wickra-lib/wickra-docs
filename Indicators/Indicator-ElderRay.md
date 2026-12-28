@@ -1,4 +1,4 @@
-# ElderRay
+# Elder Ray Index (Bull and Bear Power)
 
 > Elder Ray — Alexander Elder's Bull Power / Bear Power: how far each bar's high
 > and low stretch from an EMA of the close.
@@ -37,7 +37,7 @@ Source: `crates/wickra-core/src/indicators/elder_ray.rs`.
 |----------|---------|---------|-------------|--------|-------------|
 | `period` | `usize` | 13      | `>= 1`      | `elder_ray.rs:60` | EMA period for the consensus mean. `0` errors with `Error::PeriodZero`. |
 
-(Python class `wickra.ElderRay(period)`; Node `new ta.ElderRay(period)`.)
+Elder's own 13 is the default in Python; the other languages ask for it.
 
 ## Inputs / Outputs
 
@@ -50,11 +50,11 @@ const _: fn(&mut ElderRay, Candle) -> Option<ElderRayOutput> =
     <ElderRay as Indicator>::update;
 ```
 
-Two outputs per bar. Node: `update(open, high, low, close)` returns
-`{ bullPower, bearPower } | null`; `batch(o[], h[], l[], c[])` returns a flat
+Two outputs per bar. Node: `update(high, low, close)` returns
+`{ bullPower, bearPower } | null`; `batch(high[], low[], close[])` returns a flat
 `Array<number>` of length `n*2` (`[bull, bear, bull, bear, …]`, `NaN` for
 warmup). Python: `update(candle)` returns `(bull, bear) | None`;
-`batch(open, high, low, close)` returns an `(n, 2)` `Matrix`.
+`batch(high, low, close)` returns an `(n, 2)` `Matrix`.
 
 ## Warmup
 
@@ -70,7 +70,7 @@ seeded (bar `period`, index `period − 1`). Pinned by `accessors_and_metadata`
 - **Equivalence to a manual EMA.** `matches_manual_ema` runs a standalone EMA on
   the closes and reproduces both powers bar-for-bar.
 - **Reset.** `reset_clears_state` clears the inner EMA.
-- **Streaming/batch:** `batch_equals_streaming`.
+- [Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Examples
 
@@ -113,7 +113,7 @@ op = np.array([10.0, 12.0, 14.0])
 hi = np.array([11.0, 13.0, 16.0])
 lo = np.array([9.0, 11.0, 13.0])
 cl = np.array([10.0, 12.0, 14.0])
-print(er.batch(hi, lo, cl))   # (3, 2): [bull, bear] rows, NaN for warmup
+print(np.array(er.batch(hi, lo, cl).tolist()))   # (3, 2): [bull, bear] rows, NaN for warmup
 ```
 
 Output:
@@ -141,7 +141,7 @@ Output:
 
 ```
 [ NaN, NaN, NaN, NaN, 4, 1 ]
-{ bullPower: 4, bearPower: 1 }
+{ bullPower: 3, bearPower: 0 }
 ```
 
 ### Streaming
@@ -179,8 +179,8 @@ the EMA's slope:
 - **Ignoring the EMA slope.** The powers are only meaningful alongside the trend
   direction; Bull/Bear Power signals are filtered by the EMA's slope, not taken
   in isolation.
-- **Comparing magnitudes across instruments.** The powers are in price units;
-  normalise (or compare to ATR) before cross-instrument comparison.
+- **One threshold for several markets.** The powers are in price units; normalise (or
+  compare to ATR) before you compare one instrument's with another's.
 
 ## References
 
@@ -191,4 +191,4 @@ Power) system.
 
 - [Indicator-Ema](/Indicators/Indicator-Ema) — the consensus mean the powers are measured against.
 - [Indicator-ElderImpulse](/Indicators/Indicator-ElderImpulse) — Elder's impulse system (EMA slope + MACD-hist).
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All momentum oscillators](/Indicators-Overview#momentum-oscillators)

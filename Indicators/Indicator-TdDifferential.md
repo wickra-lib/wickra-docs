@@ -19,6 +19,16 @@
 | Warmup period       | `3`                                                                  |
 | Interpretation      | Single-bar reversal signal; momentum shift detector                  |
 
+## When to use it
+
+Use TD Differential to flag a single exhaustion bar. After two consecutive lower
+closes, it fires a buy (`+1`) when the bar's buying pressure has already grown
+and its selling pressure shrunk against the previous bar — price still fell, but
+the balance inside the bars shifted; the sell signal is the mirror. On its own it
+is noisy, so DeMark's practice is to read it in context: near a completed
+[TD Setup](/Indicators/Indicator-TdSetup) or a countdown of
+[TD Sequential](/Indicators/Indicator-TdSequential), where an exhaustion bar matters.
+
 ## Formula
 
 Pressure is measured against DeMark's *true* range, which folds in the
@@ -56,12 +66,8 @@ None — `TdDifferential::new()` takes no arguments.
 
 ## Inputs / Outputs
 
-`Indicator<Input = Candle, Output = f64>`. Python:
-`TdDifferential().batch(high, low, close)` returns a 1-D
-`array.array('d')` (first two bars are `NaN`). Node:
-`batch(high, low, close)` returns `number[]` (first two bars `NaN`);
-`update(high, low, close)` returns `number | null` (first two bars
-`null`).
+Each bar gives `+1.0`, `-1.0` or `0.0`; the first two give nothing yet.
+[Signatures](/Conventions#signatures): high, low, close.
 
 ## Warmup
 

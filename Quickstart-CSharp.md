@@ -1,10 +1,16 @@
+---
+title: "C# quickstart — dotnet add package Wickra"
+description: "Wickra for C#: dotnet add package Wickra, the native library prebuilt for Linux, macOS and Windows on x64 and arm64, nothing to compile. Targets .NET 8+."
+---
+
 # Quickstart: C&#35;
 
-> **Verified against the Rust reference.** Every one of Wickra's 515 indicators is replayed through all 10 languages and checked bit-for-bit against the Rust core's golden fixtures in CI — the math here is provably identical to every other binding ([how](FAQ#do-all-the-language-bindings-compute-the-same-values)).
+> **Compared with Rust's output.** `Wickra.Tests/GoldenAllTests.g.cs` runs all 515 indicators through this package under `dotnet test`, with `Update` and with `Batch`, against the Rust core's golden fixtures ([tolerances](FAQ#do-all-the-language-bindings-compute-the-same-values)).
 
 A five-minute tour of the Wickra C# binding — the first language shim on the
-C ABI hub. By the end you will have streamed an RSI, run a batch SMA, and read a
-multi-output MACD, all as idiomatic C#.
+C ABI hub. Indicators are `IDisposable` classes behind a `SafeHandle`
+(`using var sma = new Sma(14)`); the tour streams an `Rsi`, batches an `Sma` and
+reads the three outputs of a `MacdIndicator`.
 
 ## Install
 
@@ -34,11 +40,10 @@ sma.Reset();                     // back to a fresh state
 // disposed (freed) at the end of the using scope
 ```
 
-The alt-chart bar builders (`RenkoBars`, `KagiBars`, …) have no
-`WarmupPeriod` / `IsReady` — a candle can complete 0..n bars, so they have no
-warmup.
+`RenkoBars`, `KagiBars` and the other [bar builders](Conventions#streaming-equals-batch) have
+no warmup, and so neither `WarmupPeriod` nor `IsReady`.
 
-`Update` never revisits the history behind the tick. Prefer `using` for
+Prefer `using` for
 deterministic cleanup; a
 `SafeHandle` also frees the handle from the finalizer, so a missed `Dispose`
 never leaks permanently.
@@ -70,8 +75,8 @@ double[] outValues = sma.Batch(new double[] { 1, 2, 3, 4, 5 });
 // outValues -> { NaN, NaN, 2.0, 3.0, 4.0 }
 ```
 
-The first RSI value lands on tick 15. Batch output is bit-for-bit identical to
-feeding the same inputs through `Update` one at a time.
+The first RSI value lands on tick 15. `Batch` returns a `double[]` with
+[the same values](Conventions#streaming-equals-batch), `NaN` where the loop had none.
 
 ## The opt-in fast batch
 
@@ -88,15 +93,7 @@ using var ema = new Ema(20);
 double[] fast = ema.BatchFast(prices);   // or ema.BatchFast(prices, output)
 ```
 
-The fast batch runs a SIMD kernel where the indicator has one (moving
-averages, RSI, ATR, MACD and MACDFIX, Bollinger Bands, the Chaikin oscillator, skewness,
-Pearson correlation and more). The kernel reassociates the arithmetic, so each
-value agrees with the exact batch to within a few units in the last place
-rather than bit for bit; `NaN` placement and length are identical, and the
-result is the same on every platform. Where an indicator has no kernel, the
-fast batch is the exact batch. Keep the exact batch wherever you compare
-against streaming bit for bit; reach for the fast one when throughput is the
-point. See [Streaming vs Batch](Streaming-vs-Batch#the-opt-in-fast-batch).
+`BatchFast` gives up the bit-for-bit promise of `Batch` for speed; when a C# backtest has to replay a live run exactly, stay on `Batch` ([why](Streaming-vs-Batch#the-opt-in-fast-batch)).
 
 ## Multi-output indicators
 
@@ -114,8 +111,8 @@ foreach (var price in feed)
 }
 ```
 
-Candle-input indicators (ATR, ADX, OBV, …) take the OHLCV fields plus a
-timestamp, e.g. `atr.Update(open, high, low, close, volume, timestamp)`.
+For an ATR or any other candle indicator, pass the bar's fields one by one and the
+timestamp last: `atr.Update(open, high, low, close, volume, timestamp)`.
 
 ## A deeper example
 
@@ -133,7 +130,6 @@ dotnet run --project examples/csharp/streaming
 ## See also
 
 - [Quickstart: C](Quickstart-C) — the C ABI hub the C# binding links against.
-- [Streaming vs Batch](Streaming-vs-Batch) — the `batch == repeated update`
-  contract that holds across every binding.
-- [Indicators overview](Indicators-Overview) — the full catalogue.
-- Source: <https://github.com/wickra-lib/wickra>
+- [Streaming vs Batch](Streaming-vs-Batch) — `Update` for live data, `Batch` for a backtest.
+- [Indicators overview](Indicators-Overview) — the class names and their parameters.
+- Source: [`bindings/csharp`](https://github.com/wickra-lib/wickra/tree/main/bindings/csharp)

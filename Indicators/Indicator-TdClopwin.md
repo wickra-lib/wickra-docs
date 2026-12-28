@@ -1,4 +1,4 @@
-# TdClopwin
+# TD Clopwin (DeMark)
 
 > Tom DeMark's TD Clopwin — the inside-body cousin of TD Clop: the bar's open and
 > close both sit inside the prior body, a compression bar whose direction hints at
@@ -67,10 +67,8 @@ low, close)`; Node `update(open, high, low, close)` / `batch(...)`.
 - **Bearish inside.** Inside body, close < open → `−1`
   (`bearish_inside_body_sell` pins this).
 - **Outside body → 0.** Any leg outside → `0.0` (`outside_body_is_zero` pins this).
-- **Finiteness.** `Candle::new` rejects non-finite fields, so no in-method guard
-  is needed.
-- **Reset.** `td.reset()` clears the prior bar and the last value
-  (`reset_clears_state`).
+- **Reset.** `td.reset()` drops the outer body; the candle after it sets a new one and
+  cannot signal itself (`reset_clears_state`).
 
 ## Examples
 
@@ -126,8 +124,7 @@ for candle in feed {
 }
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -147,11 +144,11 @@ Streaming `update` and `batch` are equivalent tick-for-tick
 
 ## References
 
-Perl, J. (2008), *DeMark Indicators*, Bloomberg Press.
+[Perl, 2008](/Conventions#books).
 
 ## See also
 
 - [Indicator-TdClop](/Indicators/Indicator-TdClop) — the beyond-the-body reversal.
 - [Indicator-TdTrap](/Indicators/Indicator-TdTrap) — inside-bar breakout signal.
 - [Indicator-Harami](/Indicators/Indicator-Harami) — classic inside-bar pattern.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All DeMark indicators](/Indicators-Overview#demark)

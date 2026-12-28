@@ -1,4 +1,4 @@
-# RollingPercentileRank
+# Rolling Percentile Rank
 
 > The percentile rank of the most-recent value within its trailing window, in
 > `[0, 100]` — a self-normalising oscillator with no distributional assumption.
@@ -46,13 +46,12 @@ const _: fn(&mut RollingPercentileRank, f64) -> Option<f64> =
     <RollingPercentileRank as Indicator>::update;
 ```
 
-Python streams as `float | None`, batches as an `array.array('d')`. Node streams
-as `number | null`, batches as `Array<number>`.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
-`warmup_period() == period`. The unit test `accessors_and_metadata` pins
-`warmup_period() == 14` for `period = 14`.
+`warmup_period() == period`. A rank among three values says little; it is given only among
+all `period`.
 
 ## Edge cases
 
@@ -143,4 +142,4 @@ The "mean" tie-handling matches `scipy.stats.percentileofscore(kind='mean')`.
 
 - [Indicator-ZScore](/Indicators/Indicator-ZScore) — the parametric analogue.
 - [Indicator-RollingQuantile](/Indicators/Indicator-RollingQuantile) — the inverse mapping (rank → value).
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All price statistics](/Indicators-Overview#price-statistics)

@@ -1,4 +1,4 @@
-# KST
+# Know Sure Thing (KST)
 
 > Martin Pring's Know Sure Thing — a long-horizon momentum oscillator
 > combining four SMA-smoothed [Roc](/Indicators/Indicator-Roc) series with Pring's fixed
@@ -41,9 +41,8 @@ Nine `usize` parameters, all required non-zero (zero returns
 | `signal`        | 9              | Smoothing length for the signal line. |
 
 Source: `Kst::new` (`kst.rs:72`). `Kst::classic()` returns
-`(10, 15, 20, 30, 10, 10, 10, 15, 9)`. Python defaults come from the pyo3
-signature; the Node constructor takes all nine explicitly. The public class
-is `KST` in both bindings.
+`(10, 15, 20, 30, 10, 10, 10, 15, 9)`. Python's `KST()` fills in the same nine; the
+Node.js constructor wants every one of them.
 
 ## Inputs / Outputs
 

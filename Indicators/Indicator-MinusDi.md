@@ -1,7 +1,7 @@
-# MinusDi
+# Minus Directional Indicator (-DI)
 
-> Wilder's Minus Directional Indicator (`MINUS_DI`) — `100 · smoothed(−DM) /
-> smoothed(TR)`, the bearish half of the directional system behind `Adx`.
+> `MINUS_DI` says which share of all recent price range was new ground for the
+> sellers. Crossing above `PLUS_DI` it marks the moment a rally hands over.
 
 ## Quick reference
 
@@ -11,34 +11,29 @@
 | Input type | `Candle` (uses `high`, `low`, `close`) |
 | Output type | `f64` |
 | Output range | `[0, 100]` |
-| Default parameters | `period` is required |
-| Warmup period | `period + 1` — the first candle only seeds the previous close (first value at candle index `period`) |
-| Interpretation | Strength of downward directional movement, normalised by true range; `> +DI` marks a down-trend. |
+| Default parameters | `period = 14` in Python |
+| Warmup period | `period + 1` |
+| Interpretation | Above `+DI`: sellers hold the direction. |
 
 ## Formula
-
-For each bar, with Wilder-smoothing over `period`:
 
 ```
 −DI = 100 · smoothed(−DM) / smoothed(TR)
 ```
 
-where `−DM` is the [minus directional movement](/Indicators/Indicator-MinusDm) and `TR` is
-the true range. Both running sums are seeded over the first `period` raw values,
-then advanced by the Wilder recursion `smoothed − smoothed / period + raw`.
-Dividing `−DM` by true range normalises it to a `0–100` scale comparable across
-instruments. When the smoothed true range is zero (a perfectly flat market) the
-indicator returns `0`. See `crates/wickra-core/src/indicators/minus_di.rs`.
+The numerator is [`MinusDm`](/Indicators/Indicator-MinusDm), the denominator the
+[true range](/Indicators/Indicator-TrueRange) under the same Wilder smoothing. A down
+move can never be longer than the true range of its bar, which is why the quotient ends at
+`100`. The division comes before the multiplication in `minus_di.rs`: if every bit of range
+was downward movement the result is `100` exactly.
 
 ## Parameters
 
 | Name | Type | Default | Valid range | Description | Source |
 |------|------|---------|-------------|-------------|--------|
-| `period` | `usize` | none | `>= 1` | Wilder smoothing length (Wilder's default is `14`). `period = 0` errors with `Error::PeriodZero`. | `minus_di.rs:52` |
+| `period` | `usize` | `14` (Python) | `>= 1` | One length for numerator and denominator. | `minus_di.rs:52` |
 
 ## Inputs / Outputs
-
-From `crates/wickra-core/src/indicators/minus_di.rs`:
 
 ```rust
 use wickra::{Indicator, MinusDi, Candle};
@@ -46,47 +41,41 @@ use wickra::{Indicator, MinusDi, Candle};
 const _: fn(&mut MinusDi, Candle) -> Option<f64> = <MinusDi as Indicator>::update;
 ```
 
-`MinusDi` is a **candle-input** indicator that reads `high`, `low` and `close`.
-In Python the streaming `update` accepts a candle; the batch helper takes `high`,
-`low`, `close` numpy arrays and returns an `array.array('d')` (`NaN` for warmup).
-Node and WASM expose `update(high, low, close)` and the matching `batch`.
+The previous close matters here, unlike in `MinusDm`: a gap down widens the true range.
+[Signatures](/Conventions#signatures): high, low, close.
 
 ## Warmup
 
-`MinusDi::new(period).warmup_period() == period + 1` (the `accessors_report_config`
-unit test pins `warmup_period() == 8` for `period = 7`). Because directional
-movement and true range both need the previous bar, the **first emitted value**
-appears at candle index `period`. The `downtrend_drives_minus_di_high` test pins
-`out[0] == None` and `out[3].is_some()` for `period = 3`.
+`period + 1` candles, the same as for `PlusDi`, `Dx` and `MinusDm`. All four can therefore
+be fed side by side and answer on the same bar.
 
 ## Edge cases
 
-- **Flat market.** With no range and no movement the smoothed true range is
-  zero, so `−DI` is returned as `0`. The unit test `flat_market_returns_zero`
-  pins this.
-- **Strong down-trend.** In a clean down-trend `−DI` is large and bounded by
-  `100`. The unit test `downtrend_drives_minus_di_high` pins
-  `0 < last <= 100`.
-- **Zero period.** `MinusDi::new(0)` returns `Err(Error::PeriodZero)`. The unit
-  test `rejects_zero_period` pins this.
-- **Reset.** `di.reset()` restores the initial state. The unit test
-  `reset_restores_initial_state` pins this.
+- **No range at all.** Identical bars with `high == low` would divide zero by zero; the
+  result is `0` (`flat_market_returns_zero`).
+- **A gap down.** The move from low to low counts in full, and so does the gap in the true
+  range, so the line rises but stays inside its scale.
+- **Reset.** `di.reset()` clears both smoothed sums; do it on every line of the directional
+  system or their crossings compare different windows (`reset_restores_initial_state`).
 
 ## Examples
+
+A rally of four points turns at the fifth bar. Every bar is two points tall.
 
 ### Rust
 
 ```rust
-use wickra::{BatchExt, Candle, Indicator, MinusDi};
+use wickra::{Candle, Indicator, MinusDi, PlusDi};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    // Each bar shifts down by 2 with a constant range of 4: −DM = 2, TR = 4 per bar.
-    let c = |h: f64, l: f64, cl: f64| Candle::new(cl, h, l, cl, 1.0, 0).unwrap();
-    let candles: Vec<Candle> = (0..5)
-        .map(|i| c(102.0 - 2.0 * i as f64, 98.0 - 2.0 * i as f64, 99.0 - 2.0 * i as f64))
-        .collect();
-    let mut di = MinusDi::new(3)?;
-    println!("{:?}", di.batch(&candles));
+    let closes = [50.0, 51.0, 52.0, 53.0, 54.0, 52.0, 49.0, 47.0, 46.0];
+    let (mut plus, mut minus) = (PlusDi::new(3)?, MinusDi::new(3)?);
+    for c in closes {
+        let bar = Candle::new(c, c + 1.0, c - 1.0, c, 1.0, 0)?;
+        if let (Some(p), Some(m)) = (plus.update(bar), minus.update(bar)) {
+            println!("{c}: +DI {p:.2}  -DI {m:.2}");
+        }
+    }
     Ok(())
 }
 ```
@@ -94,13 +83,16 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-[None, None, None, Some(50.0), Some(50.0)]
+53: +DI 50.00  -DI 0.00
+54: +DI 50.00  -DI 0.00
+52: +DI 28.57  -DI 28.57
+49: +DI 15.38  -DI 50.00
+47: +DI 10.13  -DI 55.70
+46: +DI 7.55  -DI 54.25
 ```
 
-With a steady `−DM = 2` and `TR = 4` per bar, the seed gives
-`100 · (3·2) / (3·4) = 50`, held there by the Wilder step. (The
-`downtrend_drives_minus_di_high` test pins the qualitative `0 < −DI <= 100`
-contract.)
+One bar after the top the lines meet, at the second they have crossed. On the last bar the
+fall slows from two points to one, and `−DI` gives way although the price is at its low.
 
 ### Python
 
@@ -108,15 +100,16 @@ contract.)
 import numpy as np
 import wickra as ta
 
-di = ta.MINUS_DI(3)
-i = np.arange(5.0)
-print(di.batch(102 - 2 * i, 98 - 2 * i, 99 - 2 * i))
+close = np.array([50.0, 51.0, 52.0, 53.0, 54.0, 52.0, 49.0, 47.0, 46.0])
+minus = np.asarray(ta.MINUS_DI(3).batch(close + 1, close - 1, close))
+plus = np.asarray(ta.PLUS_DI(3).batch(close + 1, close - 1, close))
+print(np.flatnonzero(minus > plus))
 ```
 
 Output:
 
 ```
-[nan nan nan 50. 50.]
+[6 7 8]
 ```
 
 ### Node
@@ -124,41 +117,42 @@ Output:
 ```javascript
 const ta = require('wickra');
 const di = new ta.MINUS_DI(3);
-for (let i = 0; i < 5; i++) console.log(di.update(102 - 2 * i, 98 - 2 * i, 99 - 2 * i));
+for (const c of [50, 51, 52, 53, 54, 52, 49]) {
+  const v = di.update(c + 1, c - 1, c);
+  if (v !== null) console.log(c, v.toFixed(2));
+}
 ```
 
 Output:
 
 ```
-null
-null
-null
-50
-50
+53 0.00
+54 0.00
+52 28.57
+49 50.00
 ```
 
 ## Interpretation
 
-`−DI` is the bearish leg of Wilder's directional system. Read it relative to
-[`PlusDi`](/Indicators/Indicator-PlusDi): `−DI > +DI` marks a down-trending regime, and a
-`−DI`/`+DI` cross is a trend-change signal. The normalised spread between the two
-is [`Dx`](/Indicators/Indicator-Dx); its Wilder average is [`Adx`](/Indicators/Indicator-Adx), which
-gauges trend strength without direction.
+Watch three things: that the line is above [`PlusDi`](/Indicators/Indicator-PlusDi), that
+it is still rising, and that [`Adx`](/Indicators/Indicator-Adx) agrees that there is a
+trend at all. A cross in a sideways market is common and means little. For a short
+position, a falling `−DI` is the earlier warning, the cross back the later one.
 
 ## Common pitfalls
 
-- **Sign confusion.** `−DI` is a **non-negative** magnitude on a `0–100` scale;
-  the "minus" labels the *direction* it measures, not the value's sign.
-- **Reading `−DI` alone.** It is only meaningful against `+DI` and `Adx`.
+- **Taking `−DI = 50` for "half the bars fell".** It is a share of range, not of bars: one
+  long down bar can outweigh several small ones.
+- **Expecting `+DI` and `−DI` to add up to `100`.** Overlap between bars belongs to neither.
+  In the example they sum to `50` during the rally.
 
 ## References
 
-J. Welles Wilder Jr., *New Concepts in Technical Trading Systems* (1978),
-matching TA-Lib's `MINUS_DI`.
+Part of Wilder's directional system of 1978, see [`Adx`](/Indicators/Indicator-Adx) for the
+book. TA-Lib has the same line as `MINUS_DI`.
 
 ## See also
 
-- [Indicator-PlusDi](/Indicators/Indicator-PlusDi) — the bullish counterpart.
-- [Indicator-MinusDm](/Indicators/Indicator-MinusDm) — the un-normalised numerator.
-- [Indicator-Dx](/Indicators/Indicator-Dx) / [Indicator-Adx](/Indicators/Indicator-Adx) — the spread and its smoothed average.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [Indicator-PlusDi](/Indicators/Indicator-PlusDi) — the line it is read against.
+- [Indicator-Dx](/Indicators/Indicator-Dx) — the distance between the two, as one number.
+- [Indicator-MinusDm](/Indicators/Indicator-MinusDm) — which bars count as downward movement.

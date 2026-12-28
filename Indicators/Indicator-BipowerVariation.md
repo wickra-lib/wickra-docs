@@ -1,4 +1,4 @@
-# BipowerVariation
+# Realized Bipower Variation
 
 > Realized Bipower Variation — a jump-robust estimator of integrated variance
 > built from products of *adjacent* absolute log returns instead of squares.
@@ -51,9 +51,7 @@ use wickra::{Indicator, BipowerVariation};
 const _: fn(&mut BipowerVariation, f64) -> Option<f64> = <BipowerVariation as Indicator>::update;
 ```
 
-A single `f64` close in, an `Option<f64>` out. Python maps this to
-`float | None` / `array.array('d')` (NaN warmup); Node to `number | null` /
-`Array<number>` (NaN warmup).
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -74,8 +72,7 @@ lands on input `period + 1` (`first_emission_at_warmup_period` pins this).
   re-anchors (`skips_non_positive_prices`).
 - **Non-negative.** Products of magnitudes are non-negative, so `BV >= 0`
   (`output_is_non_negative` pins this).
-- **NaN / infinity inputs.** Non-finite inputs are silently dropped
-  (`ignores_non_finite_input`).
+- **NaN or infinity** [is skipped](/Conventions#invalid-input).
 - **Reset.** `bv.reset()` clears the previous price, the window and the running
   sum (`reset_clears_state`).
 
@@ -146,8 +143,7 @@ for i in 0..60 {
 println!("{last:?}");
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -188,4 +184,4 @@ with Stochastic Volatility and Jumps," *Journal of Financial Econometrics* 2(1),
 
 - [Indicator-RealizedVolatility](/Indicators/Indicator-RealizedVolatility) — the non-robust `Σ r²` counterpart.
 - [Indicator-JumpIndicator](/Indicators/Indicator-JumpIndicator) — discrete jump flag from trailing volatility.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All volatility indicators](/Indicators-Overview#volatility-bands)

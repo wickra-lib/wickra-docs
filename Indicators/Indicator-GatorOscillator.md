@@ -1,4 +1,4 @@
-# GatorOscillator
+# Gator Oscillator
 
 > Gator Oscillator — Bill Williams' convergence/divergence view of the
 > Alligator: how far apart the Jaw, Teeth and Lips are spread.
@@ -77,7 +77,7 @@ first reading. Pinned by `accessors_and_metadata` (`warmup_period() == 13`) and
 - **Open mouth.** `trending_series_opens_the_mouth` feeds a clean uptrend; the
   lines separate, giving `upper > 0` and `lower < 0`.
 - **Reset.** `reset_clears_state` clears the inner Alligator.
-- **Streaming/batch:** `batch_equals_streaming`.
+- [Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Examples
 
@@ -189,4 +189,4 @@ Bill Williams, *Trading Chaos*, 1995 — the Alligator and its Gator Oscillator.
 ## See also
 
 - [Indicator-Alligator](/Indicators/Indicator-Alligator) — the three SMMA lines the Gator measures the spread of.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All trend indicators](/Indicators-Overview#trend-directional)

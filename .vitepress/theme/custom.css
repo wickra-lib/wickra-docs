@@ -244,3 +244,124 @@
     z-index: var(--vp-z-index-nav);
   }
 }
+
+/* seo-a11y: begin -- written by wickra-script-helpers sites/site_seo.py */
+
+/*
+ * The top nav does not fit between 768 px and 1279 px: VitePress switches from
+ * the hamburger to the inline menu at 768 px, but the inline menu of a Wickra
+ * site is ~900 px wide, so tablets and phones held across scrolled the whole
+ * page sideways (+390 to +472 px at 844 px). Keep the hamburger and its
+ * full-screen menu up to the width where VitePress itself drops the "..."
+ * extra menu.
+ */
+@media (min-width: 768px) and (max-width: 1279.98px) {
+  .VPNavBar .VPNavBarMenu,
+  .VPNavBar .VPNavBarExtra {
+    display: none !important;
+  }
+  .VPNavBar .VPNavBarHamburger {
+    display: flex !important;
+  }
+  .VPNavScreen {
+    display: block !important;
+  }
+}
+
+/*
+ * Touch screens: menu, sidebar and footer links at least 48 px tall (the size
+ * Lighthouse asks for) so a finger hits the one it aims at.
+ */
+@media (pointer: coarse) {
+  .VPNavScreenMenuLink,
+  .VPNavScreenMenuGroupLink,
+  .VPNavScreenMenuGroup .button {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+  }
+  .VPSidebarItem .item > .link > .text,
+  .VPSidebarItem .item > .text {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+  .wk-footer-badges a {
+    padding: 8px 4px;
+  }
+  .wk-footer-meta a {
+    display: inline-block;
+    padding: 14px 4px;
+  }
+}
+
+/*
+ * Contrast: VitePress' tertiary text (#929295 light, #6a6a71 dark) is 3.2:1
+ * on the page background, below WCAG AA's 4.5:1. It colours the footer's
+ * second line and the language label of every code block. The GitHub themes'
+ * comment colour (#6a737d) is 4.4:1 on the light code background and 3.7:1
+ * on the dark one.
+ */
+:root {
+  --vp-c-text-3: #6b6b70;
+}
+.dark {
+  --vp-c-text-3: #8b8b92;
+}
+/*
+ * Light mode: the brand cyan (#0ea5e9) is 2.8:1 on white, so text drawn in it
+ * -- links, inline code, the active tab and sidebar entry -- uses the darker
+ * brand shade (#0369a1, 5.6:1). Dark mode's #38bdf8 is 7.9:1 already.
+ */
+:root:not(.dark) {
+  --vp-code-color: var(--vp-c-brand-3);
+}
+:root:not(.dark) .vp-doc a,
+:root:not(.dark) .wk-tabs-tab.active,
+:root:not(.dark) .wk-tabs-tab:hover,
+:root:not(.dark) .VPSidebarItem.is-active > .item .text,
+:root:not(.dark) .VPNavBarMenuLink.active {
+  color: var(--vp-c-brand-3) !important;
+}
+.vp-code span[style*='--shiki-light:#6a737d' i] {
+  --shiki-light: #57606a !important;
+}
+.dark .vp-code span[style*='--shiki-dark:#6a737d' i] {
+  --shiki-dark: #8b949e !important;
+}
+
+/*
+ * Feature cards: `1fr` tracks never shrink below their longest word, so one
+ * long word ("view-models") pushed a two-column row 8 px past a 390 px phone.
+ */
+.VPFeatures .container .items {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+@media (min-width: 768px) {
+  .VPFeatures .container .items {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+.VPFeature .title,
+.VPFeature .details {
+  overflow-wrap: break-word;
+}
+
+/*
+ * The nav logo carries width/height attributes (no layout shift while it
+ * loads); the height above stays the one that sizes it.
+ */
+.VPNavBarTitle .logo {
+  width: auto;
+}
+
+/*
+ * The hero mark carries width/height attributes (index.md's hero.image) so the
+ * browser reserves its square before the SVG loads. Without them the SVG had
+ * no intrinsic size and filled half its container, capped by VitePress'
+ * max-width; this keeps exactly that size (160 / 196 / 280 px, measured).
+ */
+.VPHero .image-src {
+  width: 50%;
+}
+
+/* seo-a11y: end */

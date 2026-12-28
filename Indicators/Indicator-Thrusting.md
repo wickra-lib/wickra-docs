@@ -1,4 +1,4 @@
-# Thrusting
+# Thrusting Candlestick Pattern
 
 > Two-bar bearish continuation, deeper than In-Neck but short of a
 > piercing reversal. A long black candle in a decline is followed by a
@@ -15,7 +15,7 @@
 | Output type | `f64` — `-1.0` bearish, `0.0` otherwise (never `+1.0`) |
 | Output range | `{-1.0, 0.0}` |
 | Default parameters | none — `Thrusting::new()` |
-| Warmup period | `2` (first bar always `0.0`) |
+| Warmup period | `2` (`None` before) |
 | Interpretation | Bearish continuation; deepest bounce that is still not a reversal |
 
 ## Formula
@@ -29,8 +29,7 @@ bar2 closes above the in-neck zone but below the body midpoint:
 ```
 
 Bearish-only (never `+1.0`). A close *at or above* the midpoint would be a
-piercing pattern (a reversal) instead. See
-`crates/wickra-core/src/indicators/thrusting.rs`.
+piercing pattern (a reversal) instead. Source: `thrusting.rs`.
 
 ## Parameters
 
@@ -38,8 +37,7 @@ None. Constructed with `Thrusting::new()`.
 
 ## Signed ±1 encoding
 
-Single-direction shape: `−1.0` bearish, `0.0` no pattern — one feature-matrix
-dimension.
+Bearish only: [candlestick signs](/Conventions#candlestick-signs).
 
 ## Inputs / Outputs
 
@@ -49,16 +47,11 @@ use wickra::{Indicator, Thrusting, Candle};
 const _: fn(&mut Thrusting, Candle) -> Option<f64> = <Thrusting as Indicator>::update;
 ```
 
-- **Always emits a value.** Never `None`; warmup and no-match bars return `0.0`.
-- **Node.** `update(open, high, low, close)` → `number`; `batch(open, high, low,
-  close)` → `Array<number>`.
-- **Python.** `update(candle)` → `float`; `batch(open, high, low, close)` → 1-D
-  `array.array('d')` (`0.0` on warmup / no-match).
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 2`. The first bar returns `0.0` (`first_bar_returns_zero`,
-`accessors_and_metadata`).
+`warmup_period() == 2`; `None` before that.
 
 ## Edge cases
 
@@ -67,7 +60,7 @@ const _: fn(&mut Thrusting, Candle) -> Option<f64> = <Thrusting as Indicator>::u
 - **Close past the midpoint.** A close at/above mid-body is a piercing reversal,
   not a thrust (`close_past_midpoint_yields_zero`).
 - **Second bar must be white.** Otherwise `0.0` (`second_bar_black_yields_zero`).
-- **Reset.** `reset()` clears the one-bar cache (`reset_clears_state`).
+- **Reset** forgets the prior candle.
 
 ## Examples
 
@@ -87,7 +80,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-Some(0.0)
+None
 Some(-1.0)
 ```
 
@@ -105,7 +98,7 @@ h = np.array([15.1, 11.6])
 l = np.array([9.0,  6.9])
 c = np.array([10.0, 11.5])
 
-print(ta.Thrusting().batch(o, h, l, c))  # [ 0. -1.]
+print(ta.Thrusting().batch(o, h, l, c))  # nan, -1.0
 ```
 
 ### Node
@@ -146,10 +139,10 @@ for bar in candle_stream {
 
 ## References
 
-- Steve Nison, *Japanese Candlestick Charting Techniques* (1991).
+- [Nison, 1991](/Conventions#books)
 
 ## See also
 
 - [OnNeck](/Indicators/Indicator-OnNeck) / [InNeck](/Indicators/Indicator-InNeck) — shallower bounces.
 - [PiercingDarkCloud](/Indicators/Indicator-PiercingDarkCloud) — the reversal past mid-body.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All candlestick patterns](/Indicators-Overview#candlestick-patterns)

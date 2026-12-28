@@ -1,4 +1,4 @@
-# NewPriceLines
+# New Price Lines (Shinne)
 
 > The Japanese "eight/ten new price lines" exhaustion count — `count` consecutive
 > higher (or lower) closes warns the run is stretched.
@@ -11,7 +11,7 @@
 | Input type | `Candle` (close) |
 | Output type | `f64` (signed signal) |
 | Output range | `{−1, 0, +1}` |
-| Default parameters | `(count = 8)` (Python) |
+| Default parameters | `(count = 5)` (Python) |
 | Warmup period | `2` |
 | Interpretation | `−1` overbought (up-run exhausted); `+1` oversold. |
 
@@ -35,7 +35,7 @@ above `count` and clears the instant a close breaks it. Source:
 
 | Name    | Type    | Default      | Valid range | Source | Description |
 |---------|---------|--------------|-------------|--------|-------------|
-| `count` | `usize` | `8` (Python) | `>= 2`      | `new_price_lines.rs:55` | Consecutive new closes that trigger the exhaustion signal. `< 2` errors with `Error::InvalidPeriod`. |
+| `count` | `usize` | `5` (Python) | `>= 2`      | `new_price_lines.rs:55` | Consecutive new closes that trigger the exhaustion signal. `< 2` errors with `Error::InvalidPeriod`. |
 
 `count()` returns the threshold; `streak()` the current `(up, down)` run length;
 `value` returns the current signal if ready.
@@ -71,8 +71,7 @@ pins this).
   streak (`break_in_streak_clears_signal` pins this).
 - **Unchanged close resets.** An equal close zeroes both streaks
   (`unchanged_close_resets_streak` pins this).
-- **Finiteness.** `Candle::new` rejects non-finite fields, so no in-method guard
-  is needed.
+- **Bad bars** [never arrive](/Conventions#invalid-input).
 - **Reset.** `n.reset()` clears the prior close, both streaks and the last value
   (`reset_clears_state`).
 
@@ -135,8 +134,7 @@ for candle in feed {
 }
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -164,4 +162,4 @@ A classic Japanese candlestick concept ("shinne" / new price); see Nison, S.
 
 - [Indicator-TdSetup](/Indicators/Indicator-TdSetup) — the DeMark consecutive-close count.
 - [Indicator-Rsi](/Indicators/Indicator-Rsi) — overbought/oversold by momentum.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All candlestick patterns](/Indicators-Overview#candlestick-patterns)

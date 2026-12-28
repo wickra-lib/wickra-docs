@@ -1,4 +1,4 @@
-# OIWeighted
+# Open-Interest-Weighted Price (OIWeighted)
 
 > The running mean mark price, weighting each tick by its open interest — the
 > price level the bulk of outstanding positioning sits around.
@@ -8,12 +8,24 @@
 | Item                | Value                                                          |
 |---------------------|----------------------------------------------------------------|
 | Family              | Derivatives                                                    |
-| Input type          | `DerivativesTick` — a perp / futures market tick               |
+| Input type          | [`DerivativesTick`](/Conventions#derivatives-tick)               |
 | Output type         | `f64` (price scale)                                           |
 | Output range        | unbounded (price scale)                                        |
 | Default parameters  | none                                                           |
 | Warmup period       | `1`                                                            |
 | Interpretation      | Fair-value anchor for positioning                           |
+
+## When to use it
+
+Use the open-interest-weighted price as the fair-value anchor of a futures
+market: the average mark price, each tick weighted by the contracts open at the
+time, so it sits where most outstanding positions were built. Price far above
+it means the bulk of recent positioning is in profit and the market is
+stretched; far below, the positioning is under water — the setting for
+liquidations. It plays the role [VWAP](/Indicators/Indicator-Vwap) plays for traded volume. The
+[open interest delta](/Indicators/Indicator-OpenInterestDelta) shows positions being built or
+closed, and the [OI/price divergence](/Indicators/Indicator-OIPriceDivergence) compares that
+with the price move.
 
 ## Formula
 
@@ -32,14 +44,14 @@ None. Construct with `OIWeighted::new()`.
 
 ## Inputs / Outputs
 
-`Indicator<Input = DerivativesTick, Output = f64>`. The bindings expose the two
-fields this indicator reads: `update(mark_price, open_interest)`. Python / Node
+The price to average, then its weight: `update(mark_price, open_interest)`. Python / Node
 `batch` accept two equal-length arrays `(mark_price, open_interest)` and return a
-1-D array; WASM is streaming-only.
+1-D array.
 
 ## Warmup
 
-`warmup_period() == 1`; emits on the first tick.
+`warmup_period() == 1`. The first value is the first mark price; the average forms from
+there on.
 
 ## Edge cases
 
@@ -105,4 +117,4 @@ crowd built.
 - [OpenInterestDelta](/Indicators/Indicator-OpenInterestDelta) — the raw OI change.
 - [OIPriceDivergence](/Indicators/Indicator-OIPriceDivergence) — OI vs price moves.
 - [Vwap](/Indicators/Indicator-Vwap) — the volume-weighted analogue.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All derivatives indicators](/Indicators-Overview#derivatives)

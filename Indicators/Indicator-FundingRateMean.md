@@ -1,4 +1,4 @@
-# FundingRateMean
+# Funding Rate Moving Average (FundingRateMean)
 
 > The rolling mean funding rate over a trailing window of ticks. Smoothing the
 > raw rate reveals the persistent carry regime behind the per-interval noise.
@@ -8,12 +8,22 @@
 | Item                | Value                                                          |
 |---------------------|----------------------------------------------------------------|
 | Family              | Derivatives                                                    |
-| Input type          | `DerivativesTick` — a perp / futures market tick               |
+| Input type          | [`DerivativesTick`](/Conventions#derivatives-tick)               |
 | Output type         | `f64` (rate per funding interval)                              |
 | Output range        | unbounded; may be negative                                     |
 | Default parameters  | `window`                                                       |
 | Warmup period       | `window`                                                       |
 | Interpretation      | Sustained carry regime                                        |
+
+## When to use it
+
+Use the funding rate mean to see the carry regime behind the per-interval noise
+of the [funding rate](/Indicators/Indicator-FundingRate): a positive mean over the window is a
+market that has paid to be long for a while, a negative one a market paying to
+be short. A strategy that collects funding sizes on this average, not on the
+latest print. The [funding rate z-score](/Indicators/Indicator-FundingRateZScore) tells how
+far today's rate sits from this mean, and the [funding basis](/Indicators/Indicator-FundingBasis)
+separates a real premium from a stale rate.
 
 ## Formula
 
@@ -31,14 +41,13 @@ running sum over a `VecDeque`. See
 |----------|----------------------------------|------------|
 | `window` | number of ticks in the average   | `>= 1`     |
 
-Construct with `FundingRateMean::new(window)`; `window == 0` is rejected.
+`FundingRateMean::new(window)` averages the last `window` rates; with one funding interval
+per tick, `window = 3` is a day on a venue that settles every eight hours. `0` is an error.
 
 ## Inputs / Outputs
 
-`Indicator<Input = DerivativesTick, Output = f64>`. The bindings expose only the
-field this indicator reads: `update(funding_rate)`. Python / Node `batch` accept
-a single `funding_rate` array and return a 1-D array (`NaN` during warmup); WASM
-is streaming-only.
+Averaging happens over the rates alone: `update(funding_rate)`. `batch` takes an
+array of rates and returns the means, `NaN` until the first window is full.
 
 ## Warmup
 
@@ -106,4 +115,4 @@ stale-funding artefact.
 
 - [FundingRate](/Indicators/Indicator-FundingRate) — the raw rate.
 - [FundingRateZScore](/Indicators/Indicator-FundingRateZScore) — the normalised extreme.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All derivatives indicators](/Indicators-Overview#derivatives)

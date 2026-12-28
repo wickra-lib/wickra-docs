@@ -1,4 +1,4 @@
-# CalendarSpread
+# Calendar Spread (Future vs Perpetual)
 
 > The dated future's relative premium to the perpetual mark — the roll yield
 > between the two contracts a basis trade actually holds.
@@ -8,12 +8,22 @@
 | Item                | Value                                                          |
 |---------------------|----------------------------------------------------------------|
 | Family              | Derivatives                                                    |
-| Input type          | `DerivativesTick` — a perp / futures market tick               |
+| Input type          | [`DerivativesTick`](/Conventions#derivatives-tick)               |
 | Output type         | `f64` (fraction; × 10 000 for bps)                            |
 | Output range        | unbounded around zero                                          |
 | Default parameters  | none                                                           |
 | Warmup period       | `1`                                                            |
 | Interpretation      | Inter-contract roll yield                                   |
+
+## When to use it
+
+Use the calendar spread when you hold, or are pricing, a basis trade between a
+dated future and the perpetual: it is the premium of that future over the
+perpetual's mark, the exact roll yield the trade earns or pays. Positive means
+the future trades above the perpetual (contango), negative means below
+(backwardation). The [term-structure basis](/Indicators/Indicator-TermStructureBasis) measures
+the future against spot instead, and the [funding basis](/Indicators/Indicator-FundingBasis)
+the perpetual against spot — together the three legs show where a carry sits.
 
 ## Formula
 
@@ -31,14 +41,15 @@ None. Construct with `CalendarSpread::new()`.
 
 ## Inputs / Outputs
 
-`Indicator<Input = DerivativesTick, Output = f64>`. The bindings expose the two
+The bindings expose the two
 fields this indicator reads: `update(futures_price, mark_price)`. Python / Node
 `batch` accept two equal-length arrays `(futures_price, mark_price)` and return a
-1-D array of fractions; WASM is streaming-only.
+1-D array of fractions.
 
 ## Warmup
 
-`warmup_period() == 1`; emits on the first tick.
+`warmup_period() == 1`: a spread compares two prices of the same moment, so every tick has
+one.
 
 ## Edge cases
 
@@ -97,4 +108,4 @@ roll yield that trade earns or pays.
 
 - [TermStructureBasis](/Indicators/Indicator-TermStructureBasis) — dated future vs spot.
 - [FundingBasis](/Indicators/Indicator-FundingBasis) — perpetual vs spot.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All derivatives indicators](/Indicators-Overview#derivatives)

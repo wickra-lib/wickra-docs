@@ -1,4 +1,4 @@
-# NakedPoc
+# Naked Point of Control (Virgin POC)
 
 > The nearest untested ("virgin") point of control — a heavily-traded prior-session
 > price the market has not yet revisited, an outstanding magnet.
@@ -35,7 +35,7 @@ outstanding one. Source: `crates/wickra-core/src/indicators/naked_poc.rs`.
 | Name          | Type    | Default       | Valid range | Source | Description |
 |---------------|---------|---------------|-------------|--------|-------------|
 | `session_len` | `usize` | `20` (Python) | `>= 1`      | `naked_poc.rs:60` | Candles per session. |
-| `bins`        | `usize` | `24` (Python) | `>= 1`      | `naked_poc.rs:60` | Profile buckets for the session POC. `0` for either errors with `Error::PeriodZero`. |
+| `bins`        | `usize` | `24` (Python) | `>= 1`      | `naked_poc.rs:60` | Profile buckets for the session POC, which is reported as the middle of the fullest one. |
 
 `params()` returns `(session_len, bins)`; `naked_count()` the number of outstanding
 POCs; `value` returns the current nearest naked POC if ready.
@@ -66,8 +66,6 @@ boundary (`first_emission_at_session_end` pins this).
   (`revisit_marks_poc_tested` pins this).
 - **No naked → close.** With every POC revisited, the output is the close
   (`empty_naked_reports_close` pins this).
-- **Finiteness.** `Candle::new` rejects non-finite fields, so no in-method guard
-  is needed.
 - **Reset.** `n.reset()` clears the session, the naked list and the last value
   (`reset_clears_state`).
 
@@ -120,8 +118,7 @@ for candle in feed {
 }
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -149,6 +146,6 @@ by Market Profile and order-flow traders.
 ## See also
 
 - [Indicator-CompositeProfile](/Indicators/Indicator-CompositeProfile) — composite POC and value area.
-- [Indicator-VolumeProfile](/Indicators/Indicator-VolumeProfile) — the full profile.
-- [Indicator-HighLowVolumeNodes](/Indicators/Indicator-HighLowVolumeNodes) — HVN/LVN levels.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [Indicator-VolumeProfile](/Indicators/Indicator-VolumeProfile) — the histogram a POC is the peak of.
+- [Indicator-HighLowVolumeNodes](/Indicators/Indicator-HighLowVolumeNodes) — the busiest and the thinnest level.
+- [All market-profile indicators](/Indicators-Overview#market-profile)

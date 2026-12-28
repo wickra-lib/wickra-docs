@@ -1,4 +1,4 @@
-# TradeImbalance
+# Trade Volume Imbalance (TradeImbalance)
 
 > The rolling buy/sell volume imbalance over the last `window` trades.
 > `+1` all aggressive buying, `−1` all selling, `0` balanced.
@@ -8,7 +8,7 @@
 | Item                | Value                                                          |
 |---------------------|----------------------------------------------------------------|
 | Family              | Microstructure                                                 |
-| Input type          | `Trade` — an executed trade with an aggressor side             |
+| Input type          | [`Trade`](/Conventions#trades-and-books)             |
 | Output type         | `f64`                                                          |
 | Output range        | `[−1, +1]`                                                     |
 | Default parameters  | `window` required (`≥ 1`)                                      |
@@ -37,7 +37,7 @@ ring buffer. Empty / zero-volume window → `0`. See
 
 `Indicator<Input = Trade, Output = f64>`. Bindings:
 `update(price, size, is_buy)`; Python / Node `batch` take three equal-length
-arrays → 1-D array (NaN during warmup). WASM streaming-only.
+arrays → 1-D array (NaN during warmup).
 
 ## Warmup
 
@@ -118,4 +118,4 @@ is trend; strong imbalance *without* it is absorption.
 - [CumulativeVolumeDelta](/Indicators/Indicator-CumulativeVolumeDelta) — the unbounded,
   cumulative view of the same flow.
 - [Footprint](/Indicators/Indicator-Footprint) — flow imbalance resolved by price level.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All microstructure indicators](/Indicators-Overview#microstructure)

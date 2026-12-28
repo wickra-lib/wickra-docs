@@ -1,4 +1,4 @@
-# ConcealingBabySwallow
+# Concealing Baby Swallow Candlestick Pattern
 
 > Rare four-bar bullish reversal. Two black marubozu lead a steep
 > decline; the third is a black candle that gaps down on the open yet
@@ -16,7 +16,7 @@
 | Output type | `f64` — `+1.0` bullish, `0.0` otherwise (never `-1.0`) |
 | Output range | `{0.0, +1.0}` |
 | Default parameters | none — `ConcealingBabySwallow::new()` |
-| Warmup period | `4` (first three bars always `0.0`) |
+| Warmup period | `4` (`None` before) |
 | Interpretation | Capitulation bottom inside a steep downtrend |
 
 ## Formula
@@ -31,8 +31,7 @@ bar4 black, engulfs bar3 incl. shadows:  open4 > high3  and  close4 < low3
 `black_marubozu(c)` requires `open > close`, `range > 0`, and both shadows
 `≤ 5 %` of range. The pattern is bullish-only (never `−1.0`): four black candles
 whose final, larger candle "swallows" the third yet fails to extend the decline
-is read as exhaustion. Thresholds are geometric, not TA-Lib rolling averages.
-See `crates/wickra-core/src/indicators/concealing_baby_swallow.rs`.
+is read as exhaustion. Source: `concealing_baby_swallow.rs`.
 
 ## Parameters
 
@@ -40,8 +39,7 @@ None. Constructed with `ConcealingBabySwallow::new()`.
 
 ## Signed ±1 encoding
 
-Single-direction shape: `+1.0` bullish, `0.0` no pattern — one feature-matrix
-dimension.
+Bullish only: [candlestick signs](/Conventions#candlestick-signs).
 
 ## Inputs / Outputs
 
@@ -51,16 +49,11 @@ use wickra::{Indicator, ConcealingBabySwallow, Candle};
 const _: fn(&mut ConcealingBabySwallow, Candle) -> Option<f64> = <ConcealingBabySwallow as Indicator>::update;
 ```
 
-- **Always emits a value.** Never `None`; warmup and no-match bars return `0.0`.
-- **Node.** `update(open, high, low, close)` → `number`; `batch(open, high, low,
-  close)` → `Array<number>`.
-- **Python.** `update(candle)` → `float`; `batch(open, high, low, close)` → 1-D
-  `array.array('d')` (`0.0` on warmup / no-match).
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 4`. The first three bars return `0.0`
-(`warmup_returns_zero`, `accessors_and_metadata`).
+`warmup_period() == 4`; `None` before that.
 
 ## Edge cases
 
@@ -74,7 +67,7 @@ const _: fn(&mut ConcealingBabySwallow, Candle) -> Option<f64> = <ConcealingBaby
 - **Fourth bar must engulf shadows.** A non-black or non-engulfing fourth candle
   yields `0.0` (`fourth_bar_not_black_yields_zero`,
   `fourth_bar_not_engulfing_yields_zero`).
-- **Reset.** `reset()` clears the three-bar cache (`reset_clears_state`).
+- **Reset** clears the three cached bars.
 
 ## Examples
 
@@ -96,9 +89,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-Some(0.0)
-Some(0.0)
-Some(0.0)
+None
+None
+None
 Some(1.0)
 ```
 
@@ -117,7 +110,7 @@ h = np.array([20.1, 16.1, 13.0, 14.1])
 l = np.array([14.9, 11.9, 9.9,  8.9])
 c = np.array([15.0, 12.0, 10.0, 9.0])
 
-print(ta.ConcealingBabySwallow().batch(o, h, l, c))  # [0. 0. 0. 1.]
+print(ta.ConcealingBabySwallow().batch(o, h, l, c))  # nan, nan, nan, 1.0
 ```
 
 ### Node
@@ -163,7 +156,7 @@ for bar in candle_stream {
 
 ## References
 
-- Steve Nison, *Japanese Candlestick Charting Techniques* (1991).
+- [Nison, 1991](/Conventions#books)
 
 ## See also
 
@@ -171,4 +164,4 @@ for bar in candle_stream {
   bottoming pattern.
 - [ThreeStarsInSouth](/Indicators/Indicator-ThreeStarsInSouth) — three-bar bearish-looking
   bottoming setup.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All candlestick patterns](/Indicators-Overview#candlestick-patterns)

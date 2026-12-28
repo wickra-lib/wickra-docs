@@ -1,4 +1,4 @@
-# OuHalfLife
+# Ornstein-Uhlenbeck Half-Life (OuHalfLife)
 
 > The Ornstein–Uhlenbeck half-life of mean reversion for the spread `a − b` —
 > how many bars a deviation takes to decay by half.
@@ -53,9 +53,8 @@ const _: fn(&mut OuHalfLife, (f64, f64)) -> Option<f64> =
     <OuHalfLife as Indicator>::update;
 ```
 
-Python streams as `update(a, b) -> float | None` and batches over two
-equal-length arrays. Node streams as `update(a, b)` and batches over `a[]`,
-`b[]`.
+The spread is the plain difference `a − b`; scale one leg first if your hedge ratio is not 1.
+[Signatures](/Conventions#signatures): a pair of series.
 
 ## Warmup
 
@@ -159,5 +158,5 @@ Chan, E. (2013), *Algorithmic Trading*, on half-life sizing of pairs trades.
 ## See also
 
 - [Indicator-SpreadAr1Coefficient](/Indicators/Indicator-SpreadAr1Coefficient) — AR(1) reversion strength.
-- [Indicator-Cointegration](/Indicators/Indicator-Cointegration) — ADF-style cointegration test.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [Indicator-Cointegration](/Indicators/Indicator-Cointegration) — finds the hedge ratio, and says whether there is anything to revert to.
+- [All price statistics](/Indicators-Overview#price-statistics)

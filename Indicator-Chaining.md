@@ -72,36 +72,33 @@ Output:
 ```
 chain emitted at input #21: 100
 chain emitted at input #22: 100
-chain.warmup_period() = 22
+chain.warmup_period() = 21
 ```
 
 (The value is `100` because the input is the monotonic ramp `1, 2, ..., 22`;
 an RSI on a strictly increasing series is `100` by construction. The point
 is the *timing* of the first emission.)
 
-## Why first emission is at input 21, and `warmup_period` is 22
+## Why the first emission is at input 21
 
-`Chain::warmup_period` is implemented conservatively:
+The two warmups overlap by one bar: the input on which the first stage emits is
+also the first input of the second. `Chain::warmup_period` counts that bar once:
 
 ```rust
 use wickra::{Chain, Ema, Indicator, Rsi};
 
-// Chain::warmup_period is the sum of both stages' warmups:
+// Both stages' warmups, minus the bar they share:
 let chain = Chain::new(Ema::new(14)?, Rsi::new(7)?);
-assert_eq!(chain.warmup_period(), 14 + 8);
+assert_eq!(chain.warmup_period(), 14 + 8 - 1);
 ```
 
-For `Chain::new(Ema::new(14)?, Rsi::new(7)?)` this expands to
-`14 + 8 = 22` (RSI(7)'s warmup is `period + 1 = 8` — see
-[Warmup Periods](Warmup-Periods) for the off-by-one detail).
+EMA(14) produces its first value on input 14, and RSI(7) needs 8 of them (its
+warmup is `period + 1`, see [Warmup Periods](Warmup-Periods) for the off-by-one
+detail). The eighth arrives on input 14 + 7 = **21**, the number
+`warmup_period()` reports.
 
-In practice the chain emits one input earlier than that conservative sum
-because the moment EMA(14) starts producing values is input 14, and RSI(7)
-needs 8 EMA outputs to seed, so RSI(7) is ready on EMA output number 8,
-which corresponds to input 14 + 7 = **21**. The conservative formula
-`first.warmup + second.warmup` ignores this overlap; treat
-`warmup_period()` as an upper bound and `is_ready()` as the source of truth
-for "can I read a value yet":
+In a loop there is no need to count. `is_ready()` answers "can I read a value
+yet":
 
 ```rust
 use wickra::{Chain, Ema, Indicator, Rsi};
@@ -192,11 +189,8 @@ use wickra::{Chain, EhlersStochastic, SuperSmoother};
 let smoothed_stoch = Chain::new(SuperSmoother::new(10)?, EhlersStochastic::new(20)?);
 ```
 
-As with every chain, `warmup_period()` is the conservative sum of the two
-stages' warmups (`RoofingFilter::warmup_period() + EhlersStochastic::warmup_period()`),
-and `is_ready()` is the source of truth for the first readable value — the
-filtered series usually becomes available a little earlier than the
-conservative sum (see the EMA→RSI analysis above).
+The warmup follows [the rule of the EMA → RSI chain](#why-the-first-emission-is-at-input-21):
+the two stages' warmups minus the one bar they share.
 
 ## Python and Node
 
@@ -228,4 +222,4 @@ binding's `update` method. No information is lost.
   the RSI `period + 1` off-by-one.
 - [Streaming vs Batch](Streaming-vs-Batch) — `Chain` works with both
   paths automatically, via `BatchExt`.
-- Source: <https://github.com/wickra-lib/wickra>
+- Source: [`traits.rs`](https://github.com/wickra-lib/wickra/blob/main/crates/wickra-core/src/traits.rs), where `Chain` is defined.

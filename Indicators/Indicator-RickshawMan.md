@@ -1,4 +1,4 @@
-# RickshawMan
+# Rickshaw Man Candlestick Pattern
 
 > Single-bar indecision signal. A long-legged doji whose tiny body sits
 > near the *middle* of a wide range — the most balanced form of
@@ -10,7 +10,7 @@
 |-------|-------|
 | Family | Candlestick Patterns |
 | Input type | `Candle` |
-| Output type | `f64` — `+1.0` detected (indecision), `0.0` otherwise |
+| Output type | `f64` — `+1.0` or `0.0` |
 | Output range | `{0.0, +1.0}` |
 | Default parameters | none — `RickshawMan::new()` |
 | Warmup period | `1` |
@@ -48,15 +48,12 @@ use wickra::{Indicator, RickshawMan, Candle};
 const _: fn(&mut RickshawMan, Candle) -> Option<f64> = <RickshawMan as Indicator>::update;
 ```
 
-- **Always emits a value.** Never `None`; non-matching bars return `0.0`.
-- **Node.** `update(open, high, low, close)` → `number`; `batch(open, high, low,
-  close)` → `Array<number>`.
-- **Python.** `update(candle)` → `float`; `batch(open, high, low, close)` → 1-D
-  `array.array('d')` (`0.0` on no-match).
+- No pattern is `0.0`, never `None`.
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 1` — emits from the first candle (`accessors_and_metadata`).
+`warmup_period() == 1`: no waiting.
 
 ## Edge cases
 
@@ -66,7 +63,7 @@ const _: fn(&mut RickshawMan, Candle) -> Option<f64> = <RickshawMan as Indicator
   (`one_sided_shadow_yields_zero`).
 - **Not a doji.** A real body yields `0.0` (`non_doji_yields_zero`); a flat bar
   yields `0.0` (`zero_range_yields_zero`).
-- **Reset.** `reset()` clears the has-emitted flag (`reset_clears_state`).
+- **Reset** only clears readiness.
 
 ## Examples
 
@@ -140,10 +137,10 @@ for bar in candle_stream {
 
 ## References
 
-- Steve Nison, *Japanese Candlestick Charting Techniques* (1991).
+- [Nison, 1991](/Conventions#books)
 
 ## See also
 
 - [LongLeggedDoji](/Indicators/Indicator-LongLeggedDoji) — the parent (no centring rule).
 - [Doji](/Indicators/Indicator-Doji) — the general doji detector.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All candlestick patterns](/Indicators-Overview#candlestick-patterns)

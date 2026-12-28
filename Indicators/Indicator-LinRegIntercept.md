@@ -1,4 +1,4 @@
-# LinRegIntercept
+# Linear Regression Intercept (LinRegIntercept)
 
 > Linear Regression Intercept (`LINEARREG_INTERCEPT`) — the intercept `a` of the
 > rolling least-squares fit `y = a + b·x` over the last `period` inputs.
@@ -48,16 +48,12 @@ use wickra::{Indicator, LinRegIntercept};
 const _: fn(&mut LinRegIntercept, f64) -> Option<f64> = <LinRegIntercept as Indicator>::update;
 ```
 
-Python streams as `float | None`, batches as an `array.array('d')` (`NaN` for
-warmup). Node streams as `number | null`, batches as `Array<number>` with `NaN`
-placeholders.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
-`LinRegIntercept::new(period).warmup_period() == period`. The first value is
-emitted once `period` points fill the window. The unit tests
-`accessors_report_config` and `reference_value` (which asserts `out[0]` and
-`out[1]` are `None` for `period = 3`) pin this.
+`warmup_period()` is `period`. The intercept is the line's value at the *oldest* price of
+the window, so it always describes a point `period − 1` bars back.
 
 ## Edge cases
 
@@ -67,8 +63,7 @@ emitted once `period` points fill the window. The unit tests
   `y = 10 + 2x`, intercept `10`).
 - **Short period.** `LinRegIntercept::new(1)` returns `Err(Error::InvalidPeriod)`.
   The unit test `rejects_short_period` pins this.
-- **Reset.** `lr.reset()` clears the window and the running sums. The unit test
-  `reset_clears_state` pins this.
+- **Reset.** `lr.reset()` clears the window and the running sums (`reset_clears_state`).
 
 ## Examples
 
@@ -159,4 +154,4 @@ closed-form OLS coefficients are standard least-squares results.
 - [Indicator-LinearRegression](/Indicators/Indicator-LinearRegression) — the fit at the current bar.
 - [Indicator-LinRegSlope](/Indicators/Indicator-LinRegSlope) — the slope `b`.
 - [Indicator-Tsf](/Indicators/Indicator-Tsf) — the fit projected one bar ahead.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All price statistics](/Indicators-Overview#price-statistics)

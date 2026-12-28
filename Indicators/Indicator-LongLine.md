@@ -1,4 +1,4 @@
-# LongLine
+# Long Line Candlestick Pattern
 
 > A single candle whose range is *longer* than the recent average and
 > whose body dominates that range — a solid directional bar. Because
@@ -53,17 +53,12 @@ use wickra::{Indicator, LongLine, Candle};
 const _: fn(&mut LongLine, Candle) -> Option<f64> = <LongLine as Indicator>::update;
 ```
 
-- **Always emits a value.** Never `None`; warmup and no-match bars return `0.0`.
-- **Node.** `update(open, high, low, close)` → `number`; `batch(open, high, low,
-  close)` → `Array<number>`.
-- **Python.** `update(candle)` → `float`; `batch(open, high, low, close)` → 1-D
-  `array.array('d')` (`0.0` while the rolling average fills).
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
 `warmup_period() == period` (default `5`). The first `period` candles return
-`0.0` while the rolling average fills (`warmup_returns_zero`,
-`accessors_and_metadata`).
+`None` while the rolling average fills (`warmup_withholds`).
 
 ## Edge cases
 
@@ -96,7 +91,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-[Some(0.0), Some(0.0), Some(0.0), Some(0.0), Some(0.0), Some(1.0)]
+[None, None, None, None, None, Some(1.0)]
 ```
 
 The sixth bar's range `3.1` beats the `1.0` baseline and its body dominates — a
@@ -113,7 +108,7 @@ h = np.array([10.5]*5 + [13.0])
 l = np.array([9.5]*5  + [9.9])
 c = np.array([10.1]*5 + [12.9])
 
-print(ta.LongLine().batch(o, h, l, c))  # [0. 0. 0. 0. 0. 1.]
+print(ta.LongLine().batch(o, h, l, c))  # five nan, then 1.0
 ```
 
 ### Node
@@ -157,10 +152,10 @@ for bar in candle_stream {
 
 ## References
 
-- Steve Nison, *Japanese Candlestick Charting Techniques* (1991).
+- [Nison, 1991](/Conventions#books)
 
 ## See also
 
 - [ShortLine](/Indicators/Indicator-ShortLine) — the compact counterpart.
 - [Marubozu](/Indicators/Indicator-Marubozu) — the shadowless full-body bar.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All candlestick patterns](/Indicators-Overview#candlestick-patterns)

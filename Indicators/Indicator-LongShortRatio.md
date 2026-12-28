@@ -1,4 +1,4 @@
-# LongShortRatio
+# Long/Short Ratio
 
 > Aggregate long size divided by aggregate short size — a crowd-positioning
 > gauge straight off the venue's long/short feed.
@@ -8,12 +8,23 @@
 | Item                | Value                                                          |
 |---------------------|----------------------------------------------------------------|
 | Family              | Derivatives                                                    |
-| Input type          | `DerivativesTick` — a perp / futures market tick               |
+| Input type          | [`DerivativesTick`](/Conventions#derivatives-tick)               |
 | Output type         | `f64` (ratio)                                                 |
 | Output range        | `>= 0`; `0` when there are no shorts                          |
 | Default parameters  | none                                                           |
 | Warmup period       | `1`                                                            |
 | Interpretation      | Crowd positioning / contrarian extreme                      |
+
+## When to use it
+
+Use the long/short ratio to read crowd positioning on a derivatives venue:
+aggregate long size over aggregate short size. Above 1, longs dominate. Its
+extremes are contrarian — an overwhelmingly long crowd is fuel for a long
+squeeze when price turns — and its baseline differs between venues and
+instruments, so watch its drift and extremes rather than the level. The
+[taker buy/sell ratio](/Indicators/Indicator-TakerBuySellRatio) shows who is trading
+aggressively right now, and the [funding rate](/Indicators/Indicator-FundingRate) what the
+crowded side pays.
 
 ## Formula
 
@@ -30,14 +41,13 @@ None. Construct with `LongShortRatio::new()`.
 
 ## Inputs / Outputs
 
-`Indicator<Input = DerivativesTick, Output = f64>`. The bindings expose the two
-fields this indicator reads: `update(long_size, short_size)`. Python / Node
+Long first, short second: `update(long_size, short_size)`. Python / Node
 `batch` accept two equal-length arrays `(long_size, short_size)` and return a
-1-D array; WASM is streaming-only.
+1-D array.
 
 ## Warmup
 
-`warmup_period() == 1`; emits on the first tick.
+`warmup_period() == 1`: the ratio is taken fresh from each tick.
 
 ## Edge cases
 
@@ -98,4 +108,4 @@ venue and instrument.
 ## See also
 
 - [TakerBuySellRatio](/Indicators/Indicator-TakerBuySellRatio) — aggressive-flow analogue.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All derivatives indicators](/Indicators-Overview#derivatives)

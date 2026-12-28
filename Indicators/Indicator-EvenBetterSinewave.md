@@ -1,4 +1,4 @@
-# EvenBetterSinewave
+# Even Better Sinewave (Ehlers)
 
 > Ehlers' EBSW — a self-normalising cycle oscillator that swings cleanly in
 > `[−1, +1]` regardless of price amplitude.
@@ -54,9 +54,7 @@ const _: fn(&mut EvenBetterSinewave, f64) -> Option<f64> =
     <EvenBetterSinewave as Indicator>::update;
 ```
 
-An `f64` in, an `Option<f64>` out. The Python binding takes a scalar for `update`
-and a 1-D numpy array for `batch` (NaN warmup); Node takes `update(value)` and
-`batch(values[])`.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -70,8 +68,7 @@ window (`first_emission_at_warmup_period` pins this).
   (`cyclic_input_swings_both_signs` pins this).
 - **Zero power → 0.** A degenerate window with zero power returns `0` (guarded in
   the source).
-- **Non-finite input.** A NaN/∞ input is ignored and the last value returned
-  (`ignores_non_finite` pins this).
+- **NaN or infinity** [is skipped](/Conventions#invalid-input).
 - **Reset.** `e.reset()` clears the highpass, the SuperSmoother, the filter buffer
   and the last value (`reset_clears_state`).
 
@@ -124,8 +121,7 @@ for i in 0..120 {
 println!("{last:?}");
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -152,6 +148,6 @@ Better Sinewave Indicator").
 ## See also
 
 - [Indicator-SineWave](/Indicators/Indicator-SineWave) — the Hilbert-transform sinewave.
-- [Indicator-BandpassFilter](/Indicators/Indicator-BandpassFilter) — single-band cycle isolator.
+- [Indicator-BandpassFilter](/Indicators/Indicator-BandpassFilter) — shows the cycle with its amplitude, not normalised to `±1`.
 - [Indicator-Reflex](/Indicators/Indicator-Reflex) — zero-lag cycle oscillator.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All Ehlers indicators](/Indicators-Overview#ehlers-cycle-dsp)

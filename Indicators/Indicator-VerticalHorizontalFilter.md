@@ -1,4 +1,4 @@
-# VerticalHorizontalFilter
+# Vertical Horizontal Filter (VHF)
 
 > Vertical Horizontal Filter (VHF) — net distance covered divided by total
 > distance walked; a trend-versus-range gauge.
@@ -43,9 +43,9 @@ use wickra::{Indicator, VerticalHorizontalFilter};
 const _: fn(&mut VerticalHorizontalFilter, f64) -> Option<f64> = <VerticalHorizontalFilter as Indicator>::update;
 ```
 
-`VerticalHorizontalFilter` is a **scalar** indicator: it consumes one `f64`
-close per step. Because `Input = f64` it can sit inside a
-[`Chain`](/Indicator-Chaining).
+Any series works as input, not only closes: behind an RSI in a
+[`Chain`](/Indicator-Chaining) it tells whether the RSI is trending.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -135,4 +135,4 @@ is the standard one.
 
 - [Indicator-ChoppinessIndex](/Indicators/Indicator-ChoppinessIndex) — the same
   trending-vs-ranging question on an inverted `[0, 100]` scale.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All trend indicators](/Indicators-Overview#trend-directional)

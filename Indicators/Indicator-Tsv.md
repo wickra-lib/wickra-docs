@@ -17,6 +17,17 @@
 | Warmup period       | `period + 1`                                                          |
 | Interpretation      | Net accumulation/distribution over the window                         |
 
+## When to use it
+
+Use Don Worden's Time Segmented Volume to measure accumulation and distribution
+with the size of each move taken into account: every bar adds its volume times
+its close-to-close change, summed over the window (18 bars by Worden's
+default). Positive means net buying over the window, negative net selling, and a
+cross of zero is a change of regime. Divergences against price — price making a
+new high while TSV fails to — are its main use. [On-balance volume](/Indicators/Indicator-Obv)
+counts only the direction of each bar, and the
+[Klinger oscillator](/Indicators/Indicator-Kvo) adds a trend measure on top.
+
 ## Formula
 
 ```
@@ -24,7 +35,7 @@ flow_t = (close_t - close_{t-1}) · volume_t     (signed money flow)
 TSV_t  = Σ_{i=t-period+1..t} flow_i              (rolling window sum)
 ```
 
-See `crates/wickra-core/src/indicators/tsv.rs`.
+Source: `tsv.rs`.
 
 ## Parameters
 
@@ -34,9 +45,7 @@ See `crates/wickra-core/src/indicators/tsv.rs`.
 
 ## Inputs / Outputs
 
-`Indicator<Input = Candle, Output = f64>`. Python:
-`Tsv(period).batch(close, volume)` returns an `array.array('d')` with
-`NaN` warmup. Node: same shape.
+[Signatures](/Conventions#signatures): close, volume.
 
 ## Warmup
 

@@ -1,4 +1,4 @@
-# RSX
+# Jurik RSX (Noise-Free RSI)
 
 > RSX — a noise-free RSI built from Jurik's three-stage smoothing cascade:
 > RSI-like readings with a fraction of the bar-to-bar jitter.
@@ -34,7 +34,7 @@ yields an oscillator that follows the RSI but is dramatically smoother for the
 same length, so it whipsaws far less. A flat market (no movement) returns the
 neutral `50`.
 
-Source: `crates/wickra-core/src/indicators/rsx.rs`.
+Source: `rsx.rs`.
 
 ## Parameters
 
@@ -47,16 +47,13 @@ Source: `crates/wickra-core/src/indicators/rsx.rs`.
 
 ## Inputs / Outputs
 
-From `crates/wickra-core/src/indicators/rsx.rs`:
-
 ```rust
 use wickra::{Indicator, Rsx};
 // Rsx: Input = f64, Output = f64
 const _: fn(&mut Rsx, f64) -> Option<f64> = <Rsx as Indicator>::update;
 ```
 
-Python returns `float | None` (streaming) / `array.array('d')` (batch, `NaN` for
-warmup). Node returns `number | null` / `Array<number>` with `NaN`.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -74,10 +71,8 @@ on the fourth).
 - **Bounded.** `output_stays_in_range` pins every emission to `[0, 100]`.
 - **Strong uptrend → high.** `strong_uptrend_is_high` checks a sustained rise
   pushes the RSX well above 50.
-- **NaN / infinity inputs.** Ignored, returning the last value —
-  `ignores_non_finite_input`.
+- **NaN or infinity** [is skipped](/Conventions#invalid-input).
 - **Reset.** `reset_clears_state` rebuilds the full cascade.
-  **Streaming/batch:** `batch_equals_streaming`.
 
 ## Examples
 
@@ -190,4 +185,4 @@ The RSX is a public reconstruction of Mark Jurik's smoothing applied to the RSI
 - [Indicator-Rsi](/Indicators/Indicator-Rsi) — the oscillator RSX smooths.
 - [Indicator-Jma](/Indicators/Indicator-Jma) — Jurik-style smoothing applied to price.
 - [Indicator-ConnorsRsi](/Indicators/Indicator-ConnorsRsi) — another RSI refinement.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All momentum oscillators](/Indicators-Overview#momentum-oscillators)

@@ -1,4 +1,4 @@
-# LadderBottom
+# Ladder Bottom Candlestick Pattern
 
 > Five-bar bullish reversal. Three long black candles step the market down
 > like rungs of a ladder, a fourth black candle finally shows an upper
@@ -32,9 +32,8 @@ TA-Lib `CDLLADDERBOTTOM`). See
 `crates/wickra-core/src/indicators/ladder_bottom.rs`.
 
 **TA-Lib parity.** On the TA-Lib reference pattern series the signals are
-identical to `CDLLADDERBOTTOM` (`+1` here, `+100` there). TA-Lib sizes bodies
-and shadows against 5- or 10-bar rolling averages ("candle settings"), while
-Wickra sizes them against the pattern's own bars.
+identical to `CDLLADDERBOTTOM` (`+1` here, `+100` there), although the two judge
+sizes [differently](/Conventions#candlestick-signs).
 
 ## Parameters
 
@@ -42,8 +41,7 @@ None. Constructed with `LadderBottom::new()`.
 
 ## Signed ±1 encoding
 
-Single-direction shape: `+1.0` bullish, `0.0` no pattern — one feature-matrix
-dimension.
+Bullish only: [candlestick signs](/Conventions#candlestick-signs).
 
 ## Inputs / Outputs
 
@@ -55,10 +53,7 @@ const _: fn(&mut LadderBottom, Candle) -> Option<f64> = <LadderBottom as Indicat
 
 - **Warmup emits `None`.** The first four bars return `None`; from the fifth bar
   on every bar emits `Some(1.0)` or `Some(0.0)`.
-- **Node.** `update(open, high, low, close)` → `number | null`; `batch(open, high,
-  low, close)` → `Array<number>` (`NaN` on warmup).
-- **Python.** `update(candle)` → `float | None`; `batch(open, high, low, close)` →
-  1-D `array.array('d')` (`nan` on warmup, `0.0` on no-match).
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
@@ -73,7 +68,7 @@ const _: fn(&mut LadderBottom, Candle) -> Option<f64> = <LadderBottom as Indicat
   (`not_three_descending_blacks_yields_zero`).
 - **Fifth bar must close above bar 4's high.** A white bar that opens above
   bar 4's open but closes at or below `high4` yields `0.0`.
-- **Reset.** `reset()` clears the four-bar cache (`reset_clears_state`).
+- **Reset** clears the four cached bars.
 
 ## Examples
 
@@ -163,7 +158,7 @@ for bar in candle_stream {
 
 ## References
 
-- Steve Nison, *Japanese Candlestick Charting Techniques* (1991).
+- [Nison, 1991](/Conventions#books)
 - TA-Lib `CDLLADDERBOTTOM`.
 
 ## See also
@@ -172,4 +167,4 @@ for bar in candle_stream {
   multi-black bottoming pattern.
 - [RisingThreeMethods](/Indicators/Indicator-RisingThreeMethods) — five-bar bullish
   continuation.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All candlestick patterns](/Indicators-Overview#candlestick-patterns)

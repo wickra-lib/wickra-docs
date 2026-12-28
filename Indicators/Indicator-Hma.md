@@ -1,4 +1,4 @@
-# HMA
+# Hull Moving Average (HMA)
 
 > Hull Moving Average — Alan Hull's
 > `WMA(2·WMA(n/2) − WMA(n), √n)`, a near-lag-free trend filter that
@@ -12,7 +12,7 @@
 | Input type | `f64` (single close) |
 | Output type | `f64` |
 | Output range | unbounded; tracks the input price scale |
-| Default parameters | `period` is required (no default in either binding) |
+| Default parameters | none, `period` is required |
 | Warmup period (`warmup_period()`) | `period + round(√period).max(1) − 1` — exact first-emission index |
 | Interpretation | Near-zero-lag trend line with an inherent smoothing step. |
 
@@ -37,14 +37,11 @@ for `period = 14`, `half = 7`, `smooth = 4`.
 
 | Name     | Type    | Default | Valid range | Description |
 |----------|---------|---------|-------------|-------------|
-| `period` | `usize` | none    | `>= 1`      | Top-level lookback. The inner WMA periods are derived from it. `period = 0` errors with `Error::PeriodZero`. |
-
-(Python class `wickra.HMA(period)` has no `#[pyo3(signature)]` default;
-pass `period` explicitly.)
+| `period` | `usize` | none    | `>= 1`      | Top-level lookback. The inner WMA periods are derived from it. |
 
 ## Inputs / Outputs
 
-From `crates/wickra-core/src/indicators/hma.rs`:
+Source: `hma.rs`.
 
 ```rust
 use wickra::{Indicator, Hma};
@@ -52,9 +49,7 @@ use wickra::{Indicator, Hma};
 const _: fn(&mut Hma, f64) -> Option<f64> = <Hma as Indicator>::update;
 ```
 
-Python returns `float | None` (streaming) / `array.array('d')` (batch,
-`NaN` for warmup). Node returns `number | null` / `Array<number>` with
-`NaN`.
+[Signatures](/Conventions#signatures): one price.
 
 ## Warmup
 
@@ -227,4 +222,4 @@ original HMA derivation, hosted on Hull's site at
 - [Indicator-Wma](/Indicators/Indicator-Wma) — the building block.
 - [Indicator-Tema](/Indicators/Indicator-Tema) — same lag-reduction goal, EMA-based.
 - [Indicator-Kama](/Indicators/Indicator-Kama) — adaptive smoothing instead of fixed.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All moving averages](/Indicators-Overview#moving-averages)

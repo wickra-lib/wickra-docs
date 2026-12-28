@@ -1,4 +1,4 @@
-# AdVolumeLine
+# Advance/Decline Volume Line (AdVolumeLine)
 
 > The Advance/Decline Volume Line — the running cumulative sum of net advancing
 > volume across a universe. The volume-weighted analogue of the A/D Line: a rising
@@ -9,7 +9,7 @@
 | Item                | Value                                                       |
 |---------------------|-------------------------------------------------------------|
 | Family              | Market Breadth                                              |
-| Input type          | `CrossSection` — the per-symbol state of the whole universe |
+| Input type          | [`CrossSection`](/Conventions#cross-section) |
 | Output type         | `f64` (cumulative net-volume line)                         |
 | Output range        | unbounded; may be negative                                 |
 | Default parameters  | none                                                        |
@@ -26,9 +26,8 @@ line = line + net                            # cumulative
 where `advancing_volume` is the total `volume` of symbols with a positive `change`
 and `declining_volume` the total `volume` of symbols with a negative `change`
 (unchanged symbols contribute to neither). The line is a running total, so only its
-slope and divergences against price matter, not its absolute level. Stateless per
-tick and O(universe size). See
-`crates/wickra-core/src/indicators/ad_volume_line.rs`.
+slope and divergences against price matter, not its absolute level. Source:
+`ad_volume_line.rs`.
 
 ## Parameters
 
@@ -40,8 +39,6 @@ None. Construct with `AdVolumeLine::new()`.
 
 ## Inputs / Outputs
 
-`Indicator<Input = CrossSection, Output = f64>`:
-
 ```rust
 use wickra::{AdVolumeLine, CrossSection, Indicator};
 
@@ -49,14 +46,8 @@ const _: fn(&mut AdVolumeLine, CrossSection) -> Option<f64> =
     <AdVolumeLine as Indicator>::update;
 ```
 
-A `CrossSection` is one tick carrying the universe as a list of `Member`s. The
-bindings pass a tick as four equal-length parallel arrays:
-
-- **Python**: `update(change, volume, new_high, new_low)`; `batch(...)` takes one
-  array group per tick and returns an `array.array('d')`.
-- **Node**: `update(change, volume, newHigh, newLow)`; `batch` returns `number[]`.
-- **WASM**: `update(change, volume, newHigh, newLow)` only; the flag arrays are
-  numeric (non-zero is true).
+`change` decides the side, `volume` the amount.
+[Signatures](/Conventions#cross-section): four arrays per tick.
 
 ## Warmup
 
@@ -149,9 +140,26 @@ The AD Volume Line answers "is volume confirming the breadth move?".
 - Colby, R. W. (2002). *The Encyclopedia of Technical Market Indicators* (2nd ed.)
   — Advance/Decline Volume Line.
 
+## How it differs from the Accumulation/Distribution Line and the Up/Down Volume Ratio
+
+The names are close, the inputs are not:
+
+| Indicator | Input | Per tick | Accumulates |
+|---|---|---|---|
+| AdVolumeLine | a whole universe's volume, split by advancing/declining symbols | `adv_volume − decl_volume` | yes, a running total |
+| [UpDownVolumeRatio](/Indicators/Indicator-UpDownVolumeRatio) | the same universe snapshot | `adv_volume / decl_volume` | no |
+| [Adl](/Indicators/Indicator-Adl) | **one** instrument's candles | close location × volume | yes, a running total |
+
+A tick where advancing symbols trade 600 units and declining symbols 400 adds
+`+200` to the AdVolumeLine and reads `1.5` on the Up/Down Volume Ratio. The
+ADL never sees that tick at all — it is a single-instrument money-flow line,
+fed one candle at a time. AdVolumeLine is a **breadth** measure: it tracks
+whether volume is flowing into the rising or the falling part of the market, and
+its divergences against an index are what it is read for.
+
 ## See also
 
 - [Indicator-CumulativeVolumeIndex](/Indicators/Indicator-CumulativeVolumeIndex) — the
   volume-normalised variant.
 - [Indicator-AdvanceDecline](/Indicators/Indicator-AdvanceDecline) — the issue-count A/D Line.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All breadth indicators](/Indicators-Overview#market-breadth)

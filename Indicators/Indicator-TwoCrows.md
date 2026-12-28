@@ -1,4 +1,4 @@
-# TwoCrows
+# Two Crows Candlestick Pattern
 
 > Three-bar bearish reversal after an advance. A long white candle is
 > followed by two black candles: the first gaps its body up, the second
@@ -14,7 +14,7 @@
 | Output type | `f64` — `-1.0` bearish, `0.0` otherwise (never `+1.0`) |
 | Output range | `{-1.0, 0.0}` |
 | Default parameters | none — `TwoCrows::new()` |
-| Warmup period | `3` (first two bars always `0.0`) |
+| Warmup period | `3` (`None` before) |
 | Interpretation | Bearish reversal at the top of an advance |
 
 ## Formula
@@ -27,8 +27,7 @@ bar3 red & opens inside bar2's body:             bar2.close < bar3.open  < bar2.
 ```
 
 Bearish-only (never `+1.0`). The second crow erasing the gap by closing back
-inside the white body is the reversal tell. Thresholds are geometric, not
-TA-Lib rolling averages. See `crates/wickra-core/src/indicators/two_crows.rs`.
+inside the white body is the reversal tell. Source: `two_crows.rs`.
 
 ## Parameters
 
@@ -36,8 +35,7 @@ None. Constructed with `TwoCrows::new()`.
 
 ## Signed ±1 encoding
 
-Single-direction shape: `−1.0` bearish, `0.0` no pattern — one feature-matrix
-dimension.
+Bearish only: [candlestick signs](/Conventions#candlestick-signs).
 
 ## Inputs / Outputs
 
@@ -47,16 +45,11 @@ use wickra::{Indicator, TwoCrows, Candle};
 const _: fn(&mut TwoCrows, Candle) -> Option<f64> = <TwoCrows as Indicator>::update;
 ```
 
-- **Always emits a value.** Never `None`; warmup and no-match bars return `0.0`.
-- **Node.** `update(open, high, low, close)` → `number`; `batch(open, high, low,
-  close)` → `Array<number>`.
-- **Python.** `update(candle)` → `float`; `batch(open, high, low, close)` → 1-D
-  `array.array('d')` (`0.0` on warmup / no-match).
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 3`. The first two bars return `0.0`
-(`first_two_bars_return_zero`, `accessors_and_metadata`).
+`warmup_period() == 3`; `None` before that.
 
 ## Edge cases
 
@@ -64,7 +57,7 @@ const _: fn(&mut TwoCrows, Candle) -> Option<f64> = <TwoCrows as Indicator>::upd
   white body, the result is `0.0` (`no_gap_up_yields_zero`).
 - **Third close not inside the first body.** A third close that does not return
   into the white body yields `0.0` (`third_close_below_first_body_yields_zero`).
-- **Reset.** `reset()` clears the two-bar cache (`reset_clears_state`).
+- **Reset** clears the two cached bars.
 
 ## Examples
 
@@ -85,8 +78,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-Some(0.0)
-Some(0.0)
+None
+None
 Some(-1.0)
 ```
 
@@ -105,7 +98,7 @@ h = np.array([12.2, 14.2, 13.6])
 l = np.array([9.9,  12.9, 10.9])
 c = np.array([12.0, 13.0, 11.0])
 
-print(ta.TwoCrows().batch(o, h, l, c))  # [ 0.  0. -1.]
+print(ta.TwoCrows().batch(o, h, l, c))  # nan, nan, -1.0
 ```
 
 ### Node
@@ -147,10 +140,10 @@ for bar in candle_stream {
 
 ## References
 
-- Steve Nison, *Japanese Candlestick Charting Techniques* (1991).
+- [Nison, 1991](/Conventions#books)
 
 ## See also
 
 - [UpsideGapTwoCrows](/Indicators/Indicator-UpsideGapTwoCrows) — the gap-holding sibling.
 - [Engulfing](/Indicators/Indicator-Engulfing) — stronger two-bar reversal.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All candlestick patterns](/Indicators-Overview#candlestick-patterns)

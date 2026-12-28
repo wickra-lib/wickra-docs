@@ -1,4 +1,4 @@
-# OnNeck
+# On-Neck Candlestick Pattern
 
 > Two-bar bearish continuation. In a decline a long black candle is
 > followed by a white candle that opens below the black bar's low yet
@@ -14,7 +14,7 @@
 | Output type | `f64` — `-1.0` bearish, `0.0` otherwise (never `+1.0`) |
 | Output range | `{-1.0, 0.0}` |
 | Default parameters | none — `OnNeck::new()` |
-| Warmup period | `2` (first bar always `0.0`) |
+| Warmup period | `2` (`None` before) |
 | Interpretation | Bearish continuation; the weakest of the neck-line bounces |
 
 ## Formula
@@ -38,8 +38,7 @@ None. Constructed with `OnNeck::new()`.
 
 ## Signed ±1 encoding
 
-Single-direction shape: `−1.0` bearish, `0.0` no pattern — one feature-matrix
-dimension.
+Bearish only: [candlestick signs](/Conventions#candlestick-signs).
 
 ## Inputs / Outputs
 
@@ -49,16 +48,11 @@ use wickra::{Indicator, OnNeck, Candle};
 const _: fn(&mut OnNeck, Candle) -> Option<f64> = <OnNeck as Indicator>::update;
 ```
 
-- **Always emits a value.** Never `None`; warmup and no-match bars return `0.0`.
-- **Node.** `update(open, high, low, close)` → `number`; `batch(open, high, low,
-  close)` → `Array<number>`.
-- **Python.** `update(candle)` → `float`; `batch(open, high, low, close)` → 1-D
-  `array.array('d')` (`0.0` on warmup / no-match).
+- [Signatures](/Conventions#signatures): candle, or OHLC arrays.
 
 ## Warmup
 
-`warmup_period() == 2`. The first bar returns `0.0` (`first_bar_returns_zero`,
-`accessors_and_metadata`).
+`warmup_period() == 2`; `None` before that.
 
 ## Edge cases
 
@@ -66,7 +60,7 @@ const _: fn(&mut OnNeck, Candle) -> Option<f64> = <OnNeck as Indicator>::update;
   In-Neck/Thrusting/piercing, not On-Neck (`close_into_body_yields_zero`).
 - **Second bar must be white and open below the low.** Otherwise `0.0`
   (`second_bar_black_yields_zero`, `opens_above_low_yields_zero`).
-- **Reset.** `reset()` clears the one-bar cache (`reset_clears_state`).
+- **Reset** forgets the prior candle.
 
 ## Examples
 
@@ -86,7 +80,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Output:
 
 ```
-Some(0.0)
+None
 Some(-1.0)
 ```
 
@@ -104,7 +98,7 @@ h = np.array([15.1, 9.1])
 l = np.array([9.0,  6.9])
 c = np.array([10.0, 9.0])
 
-print(ta.OnNeck().batch(o, h, l, c))  # [ 0. -1.]
+print(ta.OnNeck().batch(o, h, l, c))  # nan, -1.0
 ```
 
 ### Node
@@ -145,11 +139,11 @@ for bar in candle_stream {
 
 ## References
 
-- Steve Nison, *Japanese Candlestick Charting Techniques* (1991).
+- [Nison, 1991](/Conventions#books)
 
 ## See also
 
 - [InNeck](/Indicators/Indicator-InNeck) — bounce just into the body.
 - [Thrusting](/Indicators/Indicator-Thrusting) — bounce toward mid-body.
 - [PiercingDarkCloud](/Indicators/Indicator-PiercingDarkCloud) — the reversal past mid-body.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All candlestick patterns](/Indicators-Overview#candlestick-patterns)

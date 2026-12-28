@@ -1,4 +1,4 @@
-# ProfileShape
+# Volume Profile Shape (P, b, D)
 
 > Classifies the rolling volume profile by where its point of control sits: P-shape
 > (+1), b-shape (−1), or D/normal (0).
@@ -55,16 +55,14 @@ A `Candle` in, an `Option<f64>` out (`+1`/`0`/`−1`). Python `update(candle)` /
 
 ## Warmup
 
-`warmup_period() == period`. The profile window must fill first
-(`first_emission_at_warmup_period` pins this).
+`warmup_period() == period`. The shape is only judged over a full window
+(`first_emission_at_warmup_period`).
 
 ## Edge cases
 
 - **P-shape.** Heavy top volume → `+1` (`heavy_top_is_p_shape` pins this).
 - **b-shape.** Heavy bottom volume → `−1` (`heavy_bottom_is_b_shape` pins this).
 - **D-shape.** Balanced middle → `0` (`balanced_is_d_shape` pins this).
-- **Finiteness.** `Candle::new` rejects non-finite fields, so no in-method guard
-  is needed.
 - **Reset.** `p.reset()` clears the window and the last value
   (`reset_clears_state`).
 
@@ -127,8 +125,7 @@ for candle in feed {
 }
 ```
 
-Streaming `update` and `batch` are equivalent tick-for-tick
-(`batch_equals_streaming` pins this).
+[Streaming equals batch](/Conventions#streaming-equals-batch).
 
 ## Interpretation
 
@@ -152,7 +149,7 @@ Dalton, J. F. (1993), *Mind Over Markets*; Steidlmayer, J. P. — Market Profile
 
 ## See also
 
-- [Indicator-VolumeProfile](/Indicators/Indicator-VolumeProfile) — the full profile.
-- [Indicator-HighLowVolumeNodes](/Indicators/Indicator-HighLowVolumeNodes) — HVN/LVN levels.
+- [Indicator-VolumeProfile](/Indicators/Indicator-VolumeProfile) — the histogram this code sums up in one sign.
+- [Indicator-HighLowVolumeNodes](/Indicators/Indicator-HighLowVolumeNodes) — where the peak lies, as a price.
 - [Indicator-ValueArea](/Indicators/Indicator-ValueArea) — the 70% value area.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All market-profile indicators](/Indicators-Overview#market-profile)

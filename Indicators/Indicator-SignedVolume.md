@@ -1,4 +1,4 @@
-# SignedVolume
+# Signed Trade Volume (SignedVolume)
 
 > A trade's size signed by its aggressor: `+size` for a buy, `−size`
 > for a sell. The atom of order-flow analysis.
@@ -8,7 +8,7 @@
 | Item                | Value                                                          |
 |---------------------|----------------------------------------------------------------|
 | Family              | Microstructure                                                 |
-| Input type          | `Trade` — an executed trade with an aggressor side             |
+| Input type          | [`Trade`](/Conventions#trades-and-books)             |
 | Output type         | `f64`                                                          |
 | Output range        | unbounded; sign follows the aggressor                          |
 | Default parameters  | none                                                           |
@@ -32,7 +32,7 @@ None. Construct with `SignedVolume::new()`.
 `Indicator<Input = Trade, Output = f64>`. Bindings:
 `update(price, size, is_buy)` (`is_buy = true` for a buyer-initiated trade).
 Python / Node `batch` take three equal-length arrays `(price, size, is_buy)` →
-1-D array. WASM streaming-only.
+1-D array.
 
 ## Warmup
 
@@ -110,4 +110,4 @@ price gives the [Footprint](/Indicators/Indicator-Footprint).
 - [TradeImbalance](/Indicators/Indicator-TradeImbalance) — its bounded, windowed
   normalisation.
 - [Footprint](/Indicators/Indicator-Footprint) — signed volume resolved by price level.
-- [Indicators-Overview](/Indicators-Overview) — the full taxonomy.
+- [All microstructure indicators](/Indicators-Overview#microstructure)
